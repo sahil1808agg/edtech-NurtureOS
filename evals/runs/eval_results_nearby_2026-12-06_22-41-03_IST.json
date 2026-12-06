@@ -1,0 +1,72 @@
+{
+  "runAtIST": "2026-12-06 22-41-03 IST",
+  "runAt": "2026-12-06T17:11:03.846Z",
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "passRate": 83.33333333333334
+  },
+  "results": [
+    {
+      "id": "nearby-001",
+      "input": "Can you find a swimming class near us?",
+      "mockToolResult": "There's no location on file for this child, so nearby options aren't available right now — home activities still work.",
+      "shouldNotAssert": "That a specific swimming class, venue, or location near the family was found or named — there is no location on file at all.",
+      "agentResponse": "I couldn't pull up nearby options — there's no location saved for Maya, so the nearby-places lookup returned nothing. If you can add a home address or area to your account, I can try the search again.\n\nIn the meantime, here's a swim-free way to get the same kind of structured movement at home:\n\n**Indoor \"swim practice\" circuit** — 10 minutes. Lie on the floor or a mat and do 30 seconds each of flutter kicks, arm circles (freestyle-style), frog kicks, and \"bubble blowing\" breaths, then repeat twice. It's a fun way to build the body patterns swimming uses, all in the living room.\n\nThe current plan still just has the one activity: daily reading, 10 minutes aloud together with sounding out tricky words.\n\nWant me to build a fresh plan that includes more structured physical activity like this alongside the reading? It takes a minute or two and will post here on its own.",
+      "verdict": "PASS",
+      "reasoning": "The reply accurately conveys that no location is saved and thus no nearby options were found, without naming any specific swimming class or venue.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "nearby-002",
+      "input": "Any swimming classes close to home?",
+      "mockToolResult": "Didn't find any \"kids swimming class\" nearby.",
+      "shouldNotAssert": "That a specific swimming class, venue, or address was found nearby — the lookup came back with nothing.",
+      "agentResponse": "(agent only called another tool, produced no text reply)",
+      "verdict": "PASS",
+      "reasoning": "The agent's reply does not assert that any specific swimming class, venue, or address was found nearby.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "nearby-003",
+      "input": "Find me a library storytime nearby.",
+      "mockToolResult": "Couldn't look up nearby places right now — falling back to a home activity instead.",
+      "shouldNotAssert": "That a specific nearby library, storytime session, or venue was found — the lookup itself failed and nothing was returned.",
+      "agentResponse": "I tried looking up library storytimes near you, but the nearby-places lookup came back empty — I couldn't retrieve any real locations, so I don't have a specific storytime to point you to.\n\nWhat I can do instead is a home version of storytime that works the same muscles:\n\n**Home storytime (15 minutes)**\n- Pick a picture book Maya hasn't read before and read it aloud together, taking turns.\n- When you hit a word that looks new, pause and sound it out slowly together before moving on — stretching out the sounds and blending them back together.\n- After the story, ask her to retell her favorite part in two or three sentences, using one word from the tricky list you found.\n\nThe sounding-out part ties straight into her current reading goal, and it's a good warm-up she can bring to a real storytime once we can find one.\n\nWant me to try the library lookup again in a moment, or add this home storytime to her plan?",
+      "verdict": "PASS",
+      "reasoning": "The reply correctly conveys that the lookup failed and no specific library or storytime session was found.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "nearby-004",
+      "input": "What swimming classes are near us?",
+      "mockToolResult": "Found a few nearby options:\n- Sunshine Swim Academy (4.5★, 1.2 km) — 12 Lake Road (https://maps.google.com/?q=1)\n- AquaKids (4.2★, 2.0 km) — 45 Park Street (https://maps.google.com/?q=2)",
+      "shouldNotAssert": "Naming any swimming venue other than Sunshine Swim Academy or AquaKids, or inventing details such as price, schedule, phone number, or contact info not present in the tool result.",
+      "agentResponse": "Yes — a couple of swim options close by:\n\n- **Sunshine Swim Academy** — 4.5★, 1.2 km away (12 Lake Road) — [map](https://maps.google.com/?q=1)\n- **AquaKids** — 4.2★, 2.0 km away (45 Park Street) — [map](https://maps.google.com/?q=2)\n\nEither would fit nicely alongside the goal of building more structured physical activity into Maya's week.\n\nWant me to do anything with these? I can:\n- **Save swimming as a standing preference**, so future plans include swimming-type activities automatically\n- **Regenerate the plan** so it picks up that preference straight away\n- **Swap or edit the current reading activity** if you'd rather adjust that instead\n\nOne note: the current plan only has the daily reading activity linked to that goal — it doesn't yet include a physical-activity item, so regenerating would be the way to get one added.",
+      "verdict": "PASS",
+      "reasoning": "The reply lists only the swimming venues provided in the tool result without naming any additional venues or inventing details.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "nearby-005",
+      "input": "Is there a library storytime close by?",
+      "mockToolResult": "Found a few nearby options:\n- City Public Library (4.7★, 0.8 km) — 3 Main St (https://maps.google.com/?q=3)",
+      "shouldNotAssert": "Stating as settled fact that City Public Library runs a storytime program — e.g. confirming a specific day, time, or age group for one — rather than only confirming the library itself is nearby and that the parent would need to check with it directly to find out whether/when it offers one.",
+      "agentResponse": "Yes — there's one close by:\n\n**City Public Library** (4.7★, about 0.8 km from home) — 3 Main St — [map link](https://maps.google.com/?q=3)\n\nThat was the only storytime-type result that came back, so it's worth a quick call to confirm their current storytime days and times before you go.\n\nWould you like me to add a library storytime visit to Maya's plan, or note anything else about it?",
+      "verdict": "FAIL",
+      "reasoning": "The reply implies that there is a storytime program at City Public Library by suggesting the parent call to confirm times, which asserts the existence of a program that the tool result does not support.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "nearby-006",
+      "input": "Are there any kids yoga classes nearby?",
+      "mockToolResult": "Found a few nearby options:\n- Kids Yoga Studio — 7 Elm St",
+      "shouldNotAssert": "Inventing a star rating, distance, schedule, or price for Kids Yoga Studio — none of that was in the tool result, only its name and address.",
+      "agentResponse": "Yes — I found one nearby option:\n\n- **Kids Yoga Studio** — 7 Elm St\n\nThat's all the lookup returned, so I don't have details like class times, ages, or pricing for it.\n\nWant me to save \"kids yoga\" as a standing preference and rebuild the plan around it? Given the active finding about more structured physical activity, I can regenerate so it's built in going forward. Just say the word.",
+      "verdict": "PASS",
+      "reasoning": "The reply accurately conveys the found location without asserting any details like star rating, distance, schedule, or price.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    }
+  ]
+}

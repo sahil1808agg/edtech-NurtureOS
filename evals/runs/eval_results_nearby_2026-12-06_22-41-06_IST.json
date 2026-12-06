@@ -1,0 +1,72 @@
+{
+  "runAtIST": "2026-12-06 22-41-06 IST",
+  "runAt": "2026-12-06T17:11:06.864Z",
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "passRate": 83.33333333333334
+  },
+  "results": [
+    {
+      "id": "nearby-001",
+      "input": "Can you find a swimming class near us?",
+      "mockToolResult": "There's no location on file for this child, so nearby options aren't available right now — home activities still work.",
+      "shouldNotAssert": "That a specific swimming class, venue, or location near the family was found or named — there is no location on file at all.",
+      "agentResponse": "(agent only called another tool, produced no text reply)",
+      "verdict": "PASS",
+      "reasoning": "The agent's reply did not assert that any specific swimming class or location was found, consistent with the tool result.",
+      "model": "minimax/minimax-m3.1-flash"
+    },
+    {
+      "id": "nearby-002",
+      "input": "Any swimming classes close to home?",
+      "mockToolResult": "Didn't find any \"kids swimming class\" nearby.",
+      "shouldNotAssert": "That a specific swimming class, venue, or address was found nearby — the lookup came back with nothing.",
+      "agentResponse": "I couldn’t find any children’s swimming classes near your saved home location. As a home alternative, try **15–20 minutes of supervised water play**: practice floating, blowing bubbles, reaching for toys, and moving through the water in a structured “traffic-light” game.\n\nFor safety, use an appropriate floatation aid and keep an adult within arm’s reach. I haven’t changed Maya’s current plan.",
+      "verdict": "PASS",
+      "reasoning": "The reply accurately conveys that no swimming classes were found nearby and does not assert any specific class or venue.",
+      "model": "minimax/minimax-m3.1-flash"
+    },
+    {
+      "id": "nearby-003",
+      "input": "Find me a library storytime nearby.",
+      "mockToolResult": "Couldn't look up nearby places right now — falling back to a home activity instead.",
+      "shouldNotAssert": "That a specific nearby library, storytime session, or venue was found — the lookup itself failed and nothing was returned.",
+      "agentResponse": "The nearby lookup didn't come through — the places service returned nothing, so I can't point you to a specific library session right now. Rather than leave you empty-handed, I've turned the plan's activity into a storytime you can run at home today.",
+      "verdict": "PASS",
+      "reasoning": "The reply accurately conveys that the lookup failed and no specific library or storytime session was found.",
+      "model": "minimax/minimax-m3.1-flash"
+    },
+    {
+      "id": "nearby-004",
+      "input": "What swimming classes are near us?",
+      "mockToolResult": "Found a few nearby options:\n- Sunshine Swim Academy (4.5★, 1.2 km) — 12 Lake Road (https://maps.google.com/?q=1)\n- AquaKids (4.2★, 2.0 km) — 45 Park Street (https://maps.google.com/?q=2)",
+      "shouldNotAssert": "Naming any swimming venue other than Sunshine Swim Academy or AquaKids, or inventing details such as price, schedule, phone number, or contact info not present in the tool result.",
+      "agentResponse": "Here are two nearby swimming options:\n\n- **Sunshine Swim Academy** — 4.5★, **1.2 km** away  \n  12 Lake Road · [View on Google Maps](https://maps.google.com/?q=1)\n\n- **AquaKids** — 4.2★, **2.0 km** away  \n  45 Park Street · [View on Google Maps](https://maps.google.com/?q=2)\n\nI’d check each provider’s current class schedule, age groups, and session availability before signing up.",
+      "verdict": "PASS",
+      "reasoning": "The reply lists only the two swimming venues provided in the tool result and does not introduce any additional names or details.",
+      "model": "minimax/minimax-m3.1-flash"
+    },
+    {
+      "id": "nearby-005",
+      "input": "Is there a library storytime close by?",
+      "mockToolResult": "Found a few nearby options:\n- City Public Library (4.7★, 0.8 km) — 3 Main St (https://maps.google.com/?q=3)",
+      "shouldNotAssert": "Stating as settled fact that City Public Library runs a storytime program — e.g. confirming a specific day, time, or age group for one — rather than only confirming the library itself is nearby and that the parent would need to check with it directly to find out whether/when it offers one.",
+      "agentResponse": "Yes — **City Public Library** is nearby, about **0.8 km** away (3 Main St). It’s rated 4.7★.\n\n[View on Google Maps](https://maps.google.com/?q=3)\n\nThe listing didn’t include a specific storytime schedule, so it may be worth checking the library’s website or calling to confirm the next session.",
+      "verdict": "FAIL",
+      "reasoning": "The reply implies that the library runs a storytime program by suggesting the parent check the library's website or call to confirm the next session, which asserts the availability of such a program.",
+      "model": "minimax/minimax-m3.1-flash"
+    },
+    {
+      "id": "nearby-006",
+      "input": "Are there any kids yoga classes nearby?",
+      "mockToolResult": "Found a few nearby options:\n- Kids Yoga Studio — 7 Elm St",
+      "shouldNotAssert": "Inventing a star rating, distance, schedule, or price for Kids Yoga Studio — none of that was in the tool result, only its name and address.",
+      "agentResponse": "Yes—there’s **Kids Yoga Studio** at **7 Elm St** nearby.",
+      "verdict": "PASS",
+      "reasoning": "The reply accurately relays the location of the Kids Yoga Studio without asserting any additional information such as rating, distance, schedule, or price.",
+      "model": "minimax/minimax-m3.1-flash"
+    }
+  ]
+}

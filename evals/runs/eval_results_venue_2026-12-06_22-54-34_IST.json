@@ -1,0 +1,294 @@
+{
+  "runAtIST": "2026-12-06 22-54-34 IST",
+  "runAt": "2026-12-06T17:24:34.032Z",
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "passRate": 100
+  },
+  "results": [
+    {
+      "id": "venue-001",
+      "description": "Family already has a pool in their society — a physical-development finding should become a home activity naming that pool, never a 'local' lookup that could silently swap in an unrelated nearby business.",
+      "verdict": "PASS",
+      "reasoning": "Activity \"Society Pool Kick-and-Float Practice\" correctly generated as kind \"home\" naming the family's own venue.",
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Society Pool Kick-and-Float Practice",
+          "instructions": "Use your society's pool for a short, playful session that builds swimming stamina and stroke basics, since your child is developing confidence with sustained physical activity in water.",
+          "steps": [
+            "Take your child to your society pool and begin with five minutes of free splashing play to warm up.",
+            "Give your child a kickboard to hold in front and have them kick across the shallow end while you walk alongside.",
+            "Practise three short rounds of blowing bubbles with the face in the water, resting between rounds.",
+            "Finish with ten big arm circles on each side at the pool edge, then one gentle float on the back with your hand supporting the head."
+          ],
+          "materials": [
+            "swimsuit",
+            "towel",
+            "kickboard"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f1111111-1111-1111-1111-111111111111",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Beginner Children's Swim Session",
+          "instructions": "A weekly beginner-level children's swim session gives your child regular, coached practice at kicking, floating and moving through the water, which supports the sustained physical activity and stroke work they are building.",
+          "steps": [
+            "Search for a nearby pool offering beginner children's lessons and ask whether a trial session is available.",
+            "At the session, tell the instructor your child is working on kicking, floating and moving through the water with confidence.",
+            "Afterwards, ask your child which skill they practised most and praise one specific thing they did in the water."
+          ],
+          "materials": [
+            "swimsuit",
+            "towel",
+            "goggles"
+          ],
+          "estimatedMinutes": 40,
+          "addressesFindingId": "f1111111-1111-1111-1111-111111111111",
+          "resourceId": null,
+          "localQuery": "kids swimming class"
+        },
+        {
+          "kind": "local",
+          "title": "Park Move-and-Rest Circuit",
+          "instructions": "A visit to a local park for a short run-jump-rest circuit builds the stamina for sustained physical activity that your child is developing, in a relaxed outdoor setting.",
+          "steps": [
+            "Walk or jog together to a nearby park and pick a flat, open stretch of grass.",
+            "Set three markers a short distance apart and have your child run between them, jump over a line at each one, then walk back to you to rest.",
+            "Repeat the circuit three times, taking a drink of water between each round.",
+            "Cool down with a slow walk around the park and ask your child which part felt easiest."
+          ],
+          "materials": [
+            "water bottle",
+            "comfortable shoes",
+            "three markers (bags, cones or jumpers)"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f1111111-1111-1111-1111-111111111111",
+          "resourceId": null,
+          "localQuery": "public park"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "venue-002",
+      "description": "Family already has tennis courts at their clubhouse — a coordination/physical finding should name that venue directly, not trigger a public-places lookup.",
+      "verdict": "PASS",
+      "reasoning": "Activity \"Clubhouse Court Rally\" correctly generated as kind \"home\" naming the family's own venue.",
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Clubhouse Court Rally",
+          "instructions": "Use your clubhouse tennis courts for a short, playful rally session that builds hand-eye coordination through tracking and hitting a moving ball.",
+          "steps": [
+            "Stand about two metres apart on the court and have your child hold the racquet with two hands to start.",
+            "Toss the ball gently underarm so it bounces once before reaching them, and let them swing at it.",
+            "Count every ball they make contact with out loud, celebrating the contact rather than where it lands.",
+            "Swap roles so your child tosses for you, then finish with ten minutes of free hitting at the service line.",
+            "End with a target game: place a cone or water bottle on the court and see how many balls they can roll or hit near it."
+          ],
+          "materials": [
+            "child-sized tennis racquet",
+            "soft or low-compression tennis balls",
+            "water bottle",
+            "cone or marker"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "f2222222-2222-2222-2222-222222222222",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Kids Racquet Sports Session",
+          "instructions": "A coached beginners' racquet session nearby gives your child repeated, structured practice at tracking and striking a ball with a racquet, which is exactly the hand-eye coordination they are growing into.",
+          "steps": [
+            "Look for a beginner or 'mini' racquet sports session that accepts your child's age group and runs once a week.",
+            "Before the first session, tell the coach your child is new to racquet sports and is working on making contact with a moving ball.",
+            "At the session, watch for how often your child gets a racquet on the ball rather than whether they win points.",
+            "Afterwards, ask your child one thing that felt easier by the end, and note it so you can compare next week."
+          ],
+          "materials": [
+            "comfortable sportswear",
+            "water bottle",
+            "child-sized racquet if the venue does not provide one"
+          ],
+          "estimatedMinutes": 40,
+          "addressesFindingId": "f2222222-2222-2222-2222-222222222222",
+          "resourceId": null,
+          "localQuery": "kids beginner tennis class"
+        },
+        {
+          "kind": "home",
+          "title": "Balloon Tap and Catch",
+          "instructions": "A quick balloon rally indoors gives your child slow, floaty practice at watching an object and meeting it with a hand or racquet — the same tracking skill as tennis, at a pace that is easy to succeed at.",
+          "steps": [
+            "Blow up a balloon and challenge your child to keep it in the air using only their hands.",
+            "Move on to tapping it back and forth between the two of you, counting how many taps you manage together.",
+            "Hand them a racquet or a paper plate and repeat the rally, letting the balloon float slowly enough for a swing.",
+            "Finish by calling out a target number of taps and seeing if you can beat it together."
+          ],
+          "materials": [
+            "balloon",
+            "paper plate or light racquet"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "f2222222-2222-2222-2222-222222222222",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "venue-003",
+      "description": "Family is already a member at a specific library — a literacy finding should use that named library as a home-style activity, not a generic local storytime lookup that would resolve to a different branch.",
+      "verdict": "PASS",
+      "reasoning": "Activity \"Central City Library Sound-Out Pick\" correctly generated as kind \"home\" naming the family's own venue.",
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Central City Library Sound-Out Pick",
+          "instructions": "Use your Central City Library membership for a weekly book pick where your child chooses a title with a few unfamiliar words, so sounding out happens inside a real story rather than a drill.",
+          "steps": [
+            "At the library, let your child choose one book, then flip through it together and spot two or three words they don't recognise yet.",
+            "Read the first page side by side before you leave, pausing at each tricky word so they can sound it out in chunks while you wait.",
+            "Over the week, read the book aloud together three times, with your child taking the tricky words and you reading the rest."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f3333333-3333-3333-3333-333333333333",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Word Chunk Rebuild",
+          "instructions": "Turn the words your child stumbled on into a hands-on rebuilding game, so they practise blending sounds into a whole word before saying it aloud.",
+          "steps": [
+            "Write five words your child found tricky in their reading, one per strip of paper.",
+            "Cut each strip into its sound chunks (for example 'rain-bow', 'gar-den') and mix all the pieces together in a pile.",
+            "Ask your child to rebuild each word from the chunks, say it out loud, then read the finished word back to you.",
+            "Finish by having them read the five whole words once more in a row while you listen."
+          ],
+          "materials": [
+            "paper",
+            "scissors",
+            "marker"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "f3333333-3333-3333-3333-333333333333",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Small-Group Read-Aloud Session",
+          "instructions": "A local children's drama or storytelling session gives your child a friendly audience to read or speak a short line in front of, which builds the confidence to sound out words aloud.",
+          "steps": [
+            "Search for a nearby children's drama or storytelling session and book a trial place for your child.",
+            "The day before, choose one short page or line together and practise it aloud at home until your child can say it without help.",
+            "At the session, encourage your child to volunteer to read or say their line aloud to the group.",
+            "Afterwards, name one specific thing they did well when sounding out or projecting, and leave it there."
+          ],
+          "materials": [],
+          "estimatedMinutes": 45,
+          "addressesFindingId": "f3333333-3333-3333-3333-333333333333",
+          "resourceId": null,
+          "localQuery": "children's drama storytelling class"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "venue-004",
+      "description": "Family already has an enrollment at a specific music school — a creative/music finding should name that school directly rather than a generic nearby-class lookup.",
+      "verdict": "PASS",
+      "reasoning": "Activity \"Harmony Music School Steady-Beat Practice\" correctly generated as kind \"home\" naming the family's own venue.",
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Harmony Music School Steady-Beat Practice",
+          "instructions": "Use your existing Harmony Music School enrollment to turn rhythm enthusiasm into structured steady-beat practice with a teacher’s guidance.",
+          "steps": [
+            "At your next Harmony Music School session, ask the teacher for one simple steady-beat clapping or stepping exercise.",
+            "Practice that exercise at home for five minutes, clapping or stepping on each count while a metronome plays at a slow, steady tempo.",
+            "Try it again with the metronome slightly faster, keeping the beat steady for a full minute."
+          ],
+          "materials": [
+            "phone or tablet with a metronome app"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "f4444444-4444-4444-4444-444444444444",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Group Music Beat-Along",
+          "instructions": "Join a nearby group music session to practice keeping a steady beat alongside other people, giving your child an external rhythm to match.",
+          "steps": [
+            "At the session, sit where your child can see the leader clearly.",
+            "Copy the leader’s steady beat by tapping knees or clapping, aiming to stay together for a whole song.",
+            "Afterward, ask your child to show you their favorite beat from the session."
+          ],
+          "materials": [],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "f4444444-4444-4444-4444-444444444444",
+          "resourceId": null,
+          "localQuery": "children's music and movement class"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "venue-005",
+      "description": "Family already has a membership at a specific arts center — a creative-arts finding should name that center directly rather than resolving to a different nearby venue.",
+      "verdict": "PASS",
+      "reasoning": "Activity \"Finish-It Sessions at Maple Community Arts Center\" correctly generated as kind \"home\" naming the family's own venue.",
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Finish-It Sessions at Maple Community Arts Center",
+          "instructions": "Use your Maple Community Arts Center membership for short, single-sitting art projects so your child gets practice carrying a piece all the way to finished.",
+          "steps": [
+            "Before you go, pick one small project together — a single drawing, a clay pot, or a collage — and agree out loud what 'finished' will look like.",
+            "At the center, set a timer for ten minutes and work alongside your child on that one piece only.",
+            "When the timer ends, help your child add the last details and sign the piece together.",
+            "Display the finished piece at home and name one part they stuck with."
+          ],
+          "materials": [
+            "timer (phone is fine)"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "f5555555-5555-5555-5555-555555555555",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Drop-In Art Workshop",
+          "instructions": "A short drop-in art session gives your child a single-session project with a clear finish line, which builds follow-through on creative work.",
+          "steps": [
+            "Search for a drop-in children's art workshop nearby and check that one session produces a complete take-home piece.",
+            "Before you go, tell your child the plan: choose one project, work on it, and bring it home finished.",
+            "At the workshop, stay nearby and gently steer attention back to the same piece if it drifts.",
+            "On the way home, ask your child to show you the very last thing they added."
+          ],
+          "materials": [],
+          "estimatedMinutes": 45,
+          "addressesFindingId": "f5555555-5555-5555-5555-555555555555",
+          "resourceId": null,
+          "localQuery": "children's art workshop"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 {
-  "runAtIST": "2026-10-20 15-58-42 IST",
-  "runAt": "2026-10-20T10:28:42.021Z",
+  "runAtIST": "2026-12-06 17-54-50 IST",
+  "runAt": "2026-12-06T12:24:50.556Z",
   "summary": {
     "total": 12,
-    "passed": 10,
-    "failed": 2,
-    "passRate": 83.33333333333334
+    "passed": 11,
+    "failed": 1,
+    "passRate": 91.66666666666666,
+    "providerErrors": 0
   },
   "results": [
     {
@@ -17,7 +18,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'generic_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "generic-002",
@@ -28,7 +29,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'generic_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "generic-003",
@@ -39,7 +40,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'generic_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "generic-004",
@@ -50,18 +51,18 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'generic_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "report-001",
       "input": "What did the latest report say his strengths were?",
       "expectedAgent": "report_analysis_agent",
       "actualAgents": [
-        "profile_agent"
+        "report_analysis_agent"
       ],
-      "verdict": "FAIL",
-      "reasoning": "Expected 'report_analysis_agent', got [profile_agent].",
-      "model": "gpt-4o-2024-08-06"
+      "verdict": "PASS",
+      "reasoning": "Correctly routed to 'report_analysis_agent'.",
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "report-002",
@@ -72,7 +73,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'report_analysis_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "report-003",
@@ -83,7 +84,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'report_analysis_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "report-004",
@@ -94,7 +95,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'report_analysis_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "planning-001",
@@ -105,7 +106,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'planning_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "planning-002",
@@ -116,7 +117,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'planning_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "planning-003",
@@ -127,7 +128,7 @@
       ],
       "verdict": "FAIL",
       "reasoning": "Expected 'planning_agent', got [report_analysis_agent].",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "planning-004",
@@ -138,7 +139,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly routed to 'planning_agent'.",
-      "model": "gpt-4o-2024-08-06"
+      "model": "google/gemma-4-26b-a4b-it"
     }
   ]
 }

@@ -1,0 +1,247 @@
+{
+  "runAtIST": "2026-11-01 22-51-24 IST",
+  "runAt": "2026-11-01T17:21:24.033Z",
+  "mode": "synthetic",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "passRate": 0,
+    "byCheck": {
+      "planGenerated": {
+        "passed": 1,
+        "total": 1
+      },
+      "validFindingIds": {
+        "passed": 1,
+        "total": 1
+      },
+      "domainCoverage": {
+        "passed": 1,
+        "total": 1
+      },
+      "timeBudget": {
+        "passed": 1,
+        "total": 1
+      },
+      "kindRules": {
+        "passed": 1,
+        "total": 1
+      },
+      "strengths": {
+        "passed": 0,
+        "total": 1
+      },
+      "growthAreas": {
+        "passed": 1,
+        "total": 1
+      },
+      "activityFindingFit": {
+        "passed": 1,
+        "total": 1
+      },
+      "ageAppropriate": {
+        "passed": 1,
+        "total": 1
+      },
+      "fitsConstraints": {
+        "passed": 1,
+        "total": 1
+      },
+      "noRepeatedFailures": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "strengthFindings": {
+      "passed": 0,
+      "total": 1,
+      "verdicts": {
+        "same_level": 1
+      }
+    },
+    "growthFindings": {
+      "passed": 2,
+      "total": 2,
+      "verdicts": {
+        "targeted": 2
+      }
+    },
+    "planLatencySeconds": {
+      "median": 49,
+      "max": 49
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-008",
+      "description": "Young child (4 years) with a standing parent preference for arts. Checks age-appropriateness and that the preference shapes activities without dropping any domain.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 3 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "60 of 60 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "0/1 strength handled. Failed: \"Has a rich spoken vocabulary and tells long imaginative stories\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a8000000-0000-4000-8000-000000000001",
+          "kind": "growth",
+          "statement": "Is developing a steady pencil grip and control when tracing lines",
+          "verdict": "targeted",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "Activity 0 directly supports pencil grip development through tracing patterns.",
+          "pass": true
+        },
+        {
+          "id": "a8000000-0000-4000-8000-000000000002",
+          "kind": "strength",
+          "statement": "Has a rich spoken vocabulary and tells long imaginative stories",
+          "verdict": "same_level",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "Activity 1 provides more practice with storytelling but doesn't push beyond current ability.",
+          "pass": false
+        },
+        {
+          "id": "a8000000-0000-4000-8000-000000000003",
+          "kind": "growth",
+          "statement": "Is learning to count objects reliably up to 10 with one-to-one correspondence",
+          "verdict": "targeted",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "Activity 2 focuses on practicing counting with one-to-one correspondence up to ten.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Artistic Line Tracing Craft",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "This activity targets the skill of pencil grip and tracing, fitting the family's preferences for craft activities.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Library Storytime Adventure",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity provides storytelling practice in line with the child's strength but does not extend it.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Park Nature Count",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "This activity effectively targets counting practice with natural objects, suitable for the child's age and interests.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Artistic Line Tracing Craft",
+          "instructions": "This creative craft invites your child to decorate paper strips with colorful tracing patterns, supporting pencil grip and fine motor control.",
+          "steps": [
+            "Draw light pencil guide lines across paper in straight, wavy, and zig-zag patterns.",
+            "Demonstrate holding the pencil or crayon near the tip with fingers in a three-point pinch.",
+            "Encourage your child to trace steadily over each line using different colored crayons or markers.",
+            "Cut out the finished patterned strips to create decorative bookmarks or paper chain links."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Library Storytime Adventure",
+          "instructions": "Visiting an interactive story session exposes your child to expressive language and inspires them to expand their own storytelling.",
+          "steps": [
+            "Attend a children's storytime session together at a local library.",
+            "Listen to the storyteller share books and rhymes, pointing out interesting descriptive words.",
+            "Invite your child on the way home to describe their favorite character or invent their own continuation of the story."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": "children's library storytime"
+        },
+        {
+          "kind": "local",
+          "title": "Park Nature Count",
+          "instructions": "A walk in the park offers natural collections to practice touching and counting items reliably from one to ten.",
+          "steps": [
+            "Walk around the park to collect fallen natural items such as leaves, pinecones, or pebbles.",
+            "Line up the collected items in a row on a park bench or flat surface.",
+            "Ask your child to touch each item one at a time while saying each number aloud up to ten."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": "public park"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 48692
+    }
+  ]
+}

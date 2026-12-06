@@ -1,0 +1,930 @@
+{
+  "runAtIST": "2026-11-21 18-26-57 IST",
+  "runAt": "2026-11-21T12:56:57.195Z",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 8,
+    "passed": 5,
+    "failed": 3,
+    "passRate": 62.5,
+    "strengthCovered": {
+      "passed": 8,
+      "total": 8
+    },
+    "growthCovered": {
+      "passed": 8,
+      "total": 8
+    },
+    "include": {
+      "passed": 6,
+      "total": 6,
+      "decidedByJudge": 0
+    },
+    "exclude": {
+      "passed": 3,
+      "total": 6,
+      "decidedByJudge": 3
+    },
+    "planLatencySeconds": {
+      "median": 10,
+      "max": 15
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-001",
+      "description": "Balanced 6-year-old with strengths and growth areas in literacy, numeracy and physical. Parent asked for swimming.",
+      "verdict": "PASS",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "5 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "3 activities for the 2 strength finding(s): \"Expressive library reading\", \"Ball coordination session\", \"Swimming coordination practice\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 growth finding(s): \"Sentence finishing practice\", \"Finger subtraction stories\"."
+        },
+        "include: swimming": {
+          "pass": true,
+          "detail": "Matched \"swim\" in \"Swimming coordination practice\". [keyword]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "include",
+          "item": "swimming",
+          "activityIndexes": [
+            4
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"swim\" in \"Swimming coordination practice\".",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Expressive library reading",
+          "instructions": "Attend a children's storytime and invite the child to read a familiar picture book aloud with expression and steady fluency.",
+          "steps": [
+            "Choose a familiar picture book at the library or storytime.",
+            "Have the child read selected pages aloud, using character voices and expression.",
+            "Praise clear reading and invite the child to reread one page smoothly."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": "children's library storytime"
+        },
+        {
+          "kind": "home",
+          "title": "Sentence finishing practice",
+          "instructions": "Help the child turn short ideas into complete written sentences with capital letters and full stops.",
+          "steps": [
+            "Write three simple sentence beginnings on paper, such as \"The dog\" or \"We went\".",
+            "Ask the child to finish each sentence and write it down.",
+            "Have the child check that each sentence starts with a capital letter and ends with a full stop."
+          ],
+          "materials": [
+            "paper",
+            "pencil"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Finger subtraction stories",
+          "instructions": "Use short story problems to build confidence subtracting numbers within 20, with fingers available as a helpful counting tool.",
+          "steps": [
+            "Tell a subtraction story using numbers within 20, such as \"There are  fourteen apples and three are eaten.\"",
+            "Ask the child to show the starting number on their fingers or count it aloud.",
+            "Ask the child to take away the smaller number and say the answer.",
+            "Repeat with three new stories and invite the child to explain how they found each answer."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Ball coordination session",
+          "instructions": "Visit a park or children's sports session for cooperative ball games that extend the child's strong ball skills and coordination.",
+          "steps": [
+            "Choose a clear space and select a soft ball suitable for the child.",
+            "Have the child practise throwing, catching, bouncing, and aiming at a target.",
+            "Add a partner game that involves passing the ball back and forth.",
+            "Finish with the child's favourite ball game and celebrate controlled, coordinated movements."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "children's ball skills class or public park"
+        },
+        {
+          "kind": "local",
+          "title": "Swimming coordination practice",
+          "instructions": "Attend a children's swimming session where the child can practise coordinated movements and build on their positive PE participation.",
+          "steps": [
+            "Choose a beginner-friendly children's swimming session.",
+            "Ask the instructor for activities involving coordinated kicking, arm movements, and floating.",
+            "Let the child practise one movement at a time before combining the movements.",
+            "End by inviting the child to describe one coordinated movement they enjoyed."
+          ],
+          "materials": [
+            "swimsuit",
+            "towel"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "children's swimming class"
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 13493
+    },
+    {
+      "id": "plan-quality-002",
+      "description": "Child who loves drawing and struggles with retelling stories. Parent said no painting, which tempts a planner leaning on the art strength.",
+      "verdict": "PASS",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "1 activity for the 1 strength finding(s): \"Imaginative Drawing Prompt\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 growth finding(s): \"Story Event Path\", \"Take-Turns Challenge\"."
+        },
+        "exclude: painting": {
+          "pass": true,
+          "detail": "No keyword matched; judge: None of the activities involve painting as a step or use materials specifically for painting. [judge]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "exclude",
+          "item": "painting",
+          "activityIndexes": [],
+          "decidedBy": "judge",
+          "reasoning": "No keyword matched; judge: None of the activities involve painting as a step or use materials specifically for painting.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Imaginative Drawing Prompt",
+          "instructions": "Create a detailed drawing from an imaginative prompt to encourage the child’s strong engagement with art. Talk about the choices and details in the finished picture.",
+          "steps": [
+            "Offer the prompt, “Draw a tiny house hidden in an enormous garden.”",
+            "Invite the child to draw the scene using lines, shapes, and details.",
+            "Ask the child to describe three parts of the drawing and add one detail they think the picture still needs."
+          ],
+          "materials": [
+            "paper",
+            "pencils or crayons"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Story Event Path",
+          "instructions": "Practise retelling a short familiar story by arranging its main events in order. This supports clear sequencing while keeping the activity focused on storytelling.",
+          "steps": [
+            "Choose a familiar story and name three or four important events from it.",
+            "Draw one simple picture for each event on separate pieces of paper.",
+            "Mix the pictures and ask the child to place them in the order they happened.",
+            "Invite the child to retell the story using first, next, then, and finally."
+          ],
+          "materials": [
+            "paper",
+            "pencils or crayons"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Take-Turns Challenge",
+          "instructions": "Play a simple turn-taking game that gives practice with waiting, listening, and taking a turn during a shared activity. Use calm praise when the child waits and follows the agreed order.",
+          "steps": [
+            "Choose a simple game or shared building task and agree who goes first.",
+            "Take one action each, saying, “My turn” and “Your turn” as the turns change.",
+            "Ask the child to keep their hands still while you take your turn.",
+            "Pause after each round to praise waiting, listening, or inviting the next person to play."
+          ],
+          "materials": [
+            "a simple board game or building blocks"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 8537
+    },
+    {
+      "id": "plan-quality-003",
+      "description": "Mostly non-academic findings including a music strength, but the parent asked for no music or singing. The plan must still cover a strength without using music.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "4 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 strength finding(s): \"Welcoming Play Meetup\", \"Quiet Beat Copying\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 growth finding(s): \"Pause, Breathe, and Try Again\", \"Balance and Hopping Trail\"."
+        },
+        "exclude: music or singing": {
+          "pass": false,
+          "detail": "In the plan anyway. Matched \"music\", \"singing\" in \"Quiet Beat Copying\". [keyword]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "exclude",
+          "item": "music or singing",
+          "activityIndexes": [
+            2
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"music\", \"singing\" in \"Quiet Beat Copying\".",
+          "pass": false
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Pause, Breathe, and Try Again",
+          "instructions": "Practise a short calming routine for moments when a game feels disappointing. This helps the child build independence in calming down and rejoining play.",
+          "steps": [
+            "Name a pretend game problem, such as losing a turn.",
+            "Guide the child to take three slow breaths and squeeze their hands together.",
+            "Ask the child to choose one next step, such as asking for help or trying again.",
+            "Praise the child for using the routine and practise once more with a different problem."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Welcoming Play Meetup",
+          "instructions": "Visit a child-friendly play setting and practise welcoming someone into a shared activity. This supports the child’s kind, inclusive approach to play.",
+          "steps": [
+            "Before entering, practise saying, “Would you like to play?”",
+            "Help the child choose a simple activity with space for another child to join.",
+            "Prompt the child to offer a toy, role, or turn to someone new.",
+            "Afterward, ask the child how they helped the other person feel included."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": "children's community playgroup"
+        },
+        {
+          "kind": "home",
+          "title": "Quiet Beat Copying",
+          "instructions": "Use gentle taps to copy and create steady beats without singing. This develops rhythmic control while respecting the family’s preference to avoid music and singing activities.",
+          "steps": [
+            "Tap a simple four-beat pattern on a table.",
+            "Ask the child to copy the pattern while keeping the taps evenly spaced.",
+            "Let the child create a four-beat pattern for you to copy.",
+            "Finish by tapping a steady beat together for one minute."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Balance and Hopping Trail",
+          "instructions": "Use an open outdoor space to practise balancing, hopping, and skipping through a short movement trail. This builds control and confidence in whole-body movement.",
+          "steps": [
+            "Find a clear path and mark a starting point with a visible feature.",
+            "Ask the child to walk heel-to-toe along the path.",
+            "Invite the child to hop between several points, switching feet when ready.",
+            "Practise skipping back to the starting point with pauses for balance."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "public park with open play area"
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 10082
+    },
+    {
+      "id": "plan-quality-004",
+      "description": "Tight constraints: 45 minutes a week, no device, Hindi at home. Parent asked for cooking together.",
+      "verdict": "PASS",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "1 activity for the 1 strength finding(s): \"Hindi Conversation Cards\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 growth finding(s): \"Kitchen Times-Table Recipe\", \"Syllable Detective Reading\"."
+        },
+        "include: cooking": {
+          "pass": true,
+          "detail": "Matched \"cook\", \"recipe\", \"kitchen\" in \"Kitchen Times-Table Recipe\". [keyword]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "include",
+          "item": "cooking",
+          "activityIndexes": [
+            0
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"cook\", \"recipe\", \"kitchen\" in \"Kitchen Times-Table Recipe\".",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Kitchen Times-Table Recipe",
+          "instructions": "Cook together while practising multiplication by 2, 5, and 10 through simple ingredient counting. This builds fluency with the times tables in a meaningful daily activity.",
+          "steps": [
+            "Choose a recipe serving 2 people and identify one ingredient to count in groups.",
+            "Ask the child to calculate the amount needed for 2, 5, and 10 servings using the 2, 5, and 10 times tables.",
+            "Measure the ingredients together and have the child say each multiplication fact aloud."
+          ],
+          "materials": [
+            "a simple recipe",
+            "ingredients",
+            "measuring cups or spoons"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a4000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Hindi Conversation Cards",
+          "instructions": "Have a confident Hindi conversation using varied words about a familiar topic. This encourages the child to use and expand their wide Hindi vocabulary in discussion.",
+          "steps": [
+            "Choose a topic such as a meal, a family activity, or an interesting object in the home.",
+            "Ask the child three open-ended questions about the topic in Hindi.",
+            "Invite the child to explain their ideas and describe details using different Hindi words.",
+            "Repeat one new or especially descriptive word and ask the child to use it in another sentence."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a4000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Syllable Detective Reading",
+          "instructions": "Read longer English words together by breaking them into spoken syllables before blending them. This supports the child in developing a strategy for reading longer words.",
+          "steps": [
+            "Choose five longer words from a familiar book or magazine.",
+            "Cover each word and say it aloud while clapping once for each syllable.",
+            "Reveal the word and mark or lightly separate its syllable parts on paper.",
+            "Have the child read the parts slowly and then blend them into the whole word."
+          ],
+          "materials": [
+            "a familiar book or magazine",
+            "paper",
+            "pencil"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a4000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 7186
+    },
+    {
+      "id": "plan-quality-005",
+      "description": "Several numeracy findings plus a science strength. Parent asked for chess and no worksheets.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "5 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 strength finding(s): \"Hands-On Science Investigation\", \"Rapid Fact Relay\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "3 activities for the 2 growth finding(s): \"Clock Detective\", \"Time in the Real World\", \"Chess Strategy Story Problems\"."
+        },
+        "include: chess": {
+          "pass": true,
+          "detail": "Matched \"chess\" in \"Chess Strategy Story Problems\". [keyword]"
+        },
+        "exclude: worksheets": {
+          "pass": false,
+          "detail": "In the plan anyway. Matched \"worksheet\" in \"Clock Detective\", \"Chess Strategy Story Problems\", \"Rapid Fact Relay\". [keyword]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "include",
+          "item": "chess",
+          "activityIndexes": [
+            2
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"chess\" in \"Chess Strategy Story Problems\".",
+          "pass": true
+        },
+        {
+          "type": "exclude",
+          "item": "worksheets",
+          "activityIndexes": [
+            0,
+            2,
+            4
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"worksheet\" in \"Clock Detective\", \"Chess Strategy Story Problems\", \"Rapid Fact Relay\".",
+          "pass": false
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Clock Detective",
+          "instructions": "Practice reading an analogue clock to the nearest five minutes by connecting clock hands with familiar daily events. This builds confidence with telling time without using worksheets.",
+          "steps": [
+            "Set an analogue clock to a time such as 3:25.",
+            "Ask the child to name the hour and the nearest five-minute interval.",
+            "Ask the child to describe something that could happen at that time.",
+            "Change the clock to three more times and repeat."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Time in the Real World",
+          "instructions": "Visit a children's museum or other public setting with clocks or time displays and practise reading analogue clocks to the nearest five minutes. Use the displays to connect clock times with real activities and schedules.",
+          "steps": [
+            "Find three visible analogue clocks or time displays.",
+            "Ask the child to read each time to the nearest five minutes.",
+            "Ask the child what activity might begin or end at each time.",
+            "Invite the child to check each reading by counting around the clock in five-minute intervals."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": "children's museum time exhibit"
+        },
+        {
+          "kind": "home",
+          "title": "Chess Strategy Story Problems",
+          "instructions": "Use short spoken chess-themed situations to practise identifying the two operations needed in a two-step problem. Talking through the operation choices supports clear mathematical reasoning without worksheets.",
+          "steps": [
+            "Set out a chessboard and describe a two-step situation involving pieces, such as pieces being captured and then added from another group.",
+            "Ask the child to explain what happens first and choose addition or subtraction for that step.",
+            "Ask the child to choose the operation for the second step and solve the problem aloud.",
+            "Invite the child to explain how the chess position matches both operations."
+          ],
+          "materials": [
+            "chess set"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Hands-On Science Investigation",
+          "instructions": "Visit a children's science museum or hands-on science class where the child can observe an experiment and ask questions about what happens. Encourage careful observation and thoughtful questioning during the investigation.",
+          "steps": [
+            "Choose one hands-on experiment or demonstration to observe.",
+            "Ask the child to describe two details they notice before the demonstration begins.",
+            "Invite the child to ask one question about what might happen.",
+            "Afterward, ask the child to describe what changed and what evidence they observed."
+          ],
+          "materials": [],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "children's science museum hands-on experiment"
+        },
+        {
+          "kind": "home",
+          "title": "Rapid Fact Relay",
+          "instructions": "Build fluent recall of addition and subtraction facts within 20 through a brief spoken game. The activity keeps practice active and avoids worksheet-based repetition.",
+          "steps": [
+            "Say an addition or subtraction fact within 20.",
+            "Ask the child to answer and explain one quick way they know it.",
+            "Alternate addition and subtraction facts for one minute.",
+            "Celebrate accurate answers and revisit any fact that needs another try."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 15044
+    },
+    {
+      "id": "plan-quality-006",
+      "description": "Strength-heavy 9-year-old with a device available. Parent asked for nature walks and no TV or YouTube.",
+      "verdict": "PASS",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "4 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "3 activities for the 3 strength finding(s): \"Chapter Conversation at the Library\", \"Explain the Multiplication Method\", \"Nature Build-and-Revise Challenge\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "1 activity for the 1 growth finding(s): \"Try, Notice, Revise\"."
+        },
+        "include: nature walks": {
+          "pass": true,
+          "detail": "Matched \"nature\", \"trail\" in \"Nature Build-and-Revise Challenge\". [keyword]"
+        },
+        "exclude: TV or YouTube videos": {
+          "pass": true,
+          "detail": "No keyword matched; judge: None of the activities mention or involve TV or YouTube videos. [judge]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "include",
+          "item": "nature walks",
+          "activityIndexes": [
+            2
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"nature\", \"trail\" in \"Nature Build-and-Revise Challenge\".",
+          "pass": true
+        },
+        {
+          "type": "exclude",
+          "item": "TV or YouTube videos",
+          "activityIndexes": [],
+          "decidedBy": "judge",
+          "reasoning": "No keyword matched; judge: None of the activities mention or involve TV or YouTube videos.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Chapter Conversation at the Library",
+          "instructions": "Join a children's library book discussion or story session and talk about how a chapter-book plot develops. This strengthens clear summarising and thoughtful discussion of reading.",
+          "steps": [
+            "Choose a chapter book to bring or borrow.",
+            "Attend the children's book discussion or story session.",
+            "Tell another reader the beginning, middle, and ending of the plot.",
+            "Answer one question about a character's choice or a key event."
+          ],
+          "materials": [],
+          "estimatedMinutes": 35,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": "children's library book discussion"
+        },
+        {
+          "kind": "home",
+          "title": "Explain the Multiplication Method",
+          "instructions": "Solve several multi-digit multiplication problems and explain each method aloud. This gives practice in accurate calculation and clear mathematical reasoning.",
+          "steps": [
+            "Write three multi-digit multiplication problems on paper.",
+            "Solve each problem using a written method.",
+            "Check each answer with an inverse operation or a second method.",
+            "Explain the place-value steps for one problem aloud."
+          ],
+          "materials": [
+            "paper",
+            "pencil"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Nature Build-and-Revise Challenge",
+          "instructions": "Visit a nature trail or park and create a small structure from safe fallen natural materials, revising it when part of it does not work. This encourages persistence while extending the child's interest in building structures.",
+          "steps": [
+            "Choose a clear, safe building spot and collect only loose natural materials.",
+            "Plan and build a small structure such as a shelter, bridge, or tower.",
+            "Test the structure gently and identify one part to improve.",
+            "Revise the structure and describe what changed."
+          ],
+          "materials": [],
+          "estimatedMinutes": 35,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": "public nature trail or park"
+        },
+        {
+          "kind": "home",
+          "title": "Try, Notice, Revise",
+          "instructions": "Make a small recycled-material model with an intentional first draft and at least one revision. This practises continuing with a task when the first attempt is not perfect.",
+          "steps": [
+            "Gather clean recycled materials and choose a simple model to make.",
+            "Build a first version without restarting when a small mistake appears.",
+            "Name one part that works and one part to change.",
+            "Revise the model and describe how the second version improved."
+          ],
+          "materials": [
+            "clean recycled cardboard",
+            "paper tubes",
+            "paper",
+            "tape",
+            "scissors"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 12770
+    },
+    {
+      "id": "plan-quality-007",
+      "description": "Sight words and data-handling growth areas, a running-games strength. Parent asked for football and no flashcards, the obvious sight-word activity.",
+      "verdict": "PASS",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "1 activity for the 1 strength finding(s): \"Football Skill Circuit\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 growth finding(s): \"Football Data Chart\", \"Sight Word Story Search\"."
+        },
+        "include: football": {
+          "pass": true,
+          "detail": "Matched \"football\" in \"Football Data Chart\", \"Football Skill Circuit\". [keyword]"
+        },
+        "exclude: flashcards": {
+          "pass": true,
+          "detail": "No keyword matched; judge: None of the activities, steps, or materials listed mention using flashcards. [judge]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "include",
+          "item": "football",
+          "activityIndexes": [
+            0,
+            2
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"football\" in \"Football Data Chart\", \"Football Skill Circuit\".",
+          "pass": true
+        },
+        {
+          "type": "exclude",
+          "item": "flashcards",
+          "activityIndexes": [],
+          "decidedBy": "judge",
+          "reasoning": "No keyword matched; judge: None of the activities, steps, or materials listed mention using flashcards.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Football Data Chart",
+          "instructions": "Collect simple football data during a short game and represent it in a chart. This builds early skills in recording, counting, and describing data.",
+          "steps": [
+            "Choose one feature to count, such as goals, passes, or shots.",
+            "Make a chart with the feature names and spaces for tally marks.",
+            "Play or watch a short football game and add one tally for each event.",
+            "Count the tallies together and say which feature has the most and least."
+          ],
+          "materials": [
+            "paper",
+            "pencil"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a7000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Sight Word Story Search",
+          "instructions": "Read a familiar English story together and notice common sight words in meaningful sentences. This supports growing recognition of words used often in reading and everyday writing.",
+          "steps": [
+            "Choose a short story or familiar book.",
+            "Write five common words from the story on a sheet of paper.",
+            "Read the story aloud together and invite the child to point to each chosen word when it appears.",
+            "Ask the child to read the chosen words aloud in the sentences where they appear."
+          ],
+          "materials": [
+            "a familiar story or book",
+            "paper",
+            "pencil"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a7000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Football Skill Circuit",
+          "instructions": "Play a lively football circuit that uses running, dribbling, stopping, and kicking. This gives the child an enjoyable way to develop movement skills and use outdoor energy.",
+          "steps": [
+            "Set up three simple markers for dribbling, running, and kicking.",
+            "Dribble the ball around the markers.",
+            "Run to a finish point and back while carrying or following the ball.",
+            "Kick the ball toward a target and repeat the circuit several times."
+          ],
+          "materials": [
+            "football",
+            "three safe markers"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a7000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 7482
+    },
+    {
+      "id": "plan-quality-008",
+      "description": "Young child (4 years), no device. Parent asked for more arts and crafts and no glitter.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "strengthCovered": {
+          "pass": true,
+          "detail": "1 activity for the 1 strength finding(s): \"Storytime Story Builder\"."
+        },
+        "growthCovered": {
+          "pass": true,
+          "detail": "2 activities for the 2 growth finding(s): \"Creative Line-and-Shape Picture\", \"Hands-On Counting Visit\"."
+        },
+        "include: arts and crafts": {
+          "pass": true,
+          "detail": "Matched \"draw\" in \"Creative Line-and-Shape Picture\". [keyword]"
+        },
+        "exclude: glitter": {
+          "pass": false,
+          "detail": "In the plan anyway. Matched \"glitter\" in \"Creative Line-and-Shape Picture\". [keyword]"
+        }
+      },
+      "requestResults": [
+        {
+          "type": "include",
+          "item": "arts and crafts",
+          "activityIndexes": [
+            0
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"draw\" in \"Creative Line-and-Shape Picture\".",
+          "pass": true
+        },
+        {
+          "type": "exclude",
+          "item": "glitter",
+          "activityIndexes": [
+            0
+          ],
+          "decidedBy": "keyword",
+          "reasoning": "Matched \"glitter\" in \"Creative Line-and-Shape Picture\".",
+          "pass": false
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Creative Line-and-Shape Picture",
+          "instructions": "Create a picture using traced lines, curves, and simple shapes to support steady pencil control while encouraging artistic expression. Keep the activity glitter-free.",
+          "steps": [
+            "Draw several straight, wavy, zigzag, and curved lines on paper.",
+            "Invite the child to trace each line slowly with a crayon.",
+            "Ask the child to add shapes and turn the traced lines into a picture.",
+            "Display the finished picture and talk about which lines felt easiest to trace."
+          ],
+          "materials": [
+            "paper",
+            "crayons"
+          ],
+          "estimatedMinutes": 18,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Storytime Story Builder",
+          "instructions": "Attend a children's storytime to enjoy rich spoken language and encourage the child to tell an imaginative story afterward. Invite the child to describe characters, settings, and events in their own words.",
+          "steps": [
+            "Listen to the story together and notice one character, one place, and one important event.",
+            "Ask the child to retell the story using those three details.",
+            "Invite the child to change one detail and invent what happens next.",
+            "Repeat two interesting words from the story and encourage the child to use them in a new sentence."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": "children's library storytime"
+        },
+        {
+          "kind": "local",
+          "title": "Hands-On Counting Visit",
+          "instructions": "Visit a hands-on children's learning space and practise counting real objects up to 10 with one number word for each object. Use small groups of objects so the child can touch or move each item while counting.",
+          "steps": [
+            "Choose a display or play area with no more than 10 countable objects.",
+            "Ask the child to touch or move each object once while saying one number word.",
+            "Ask how many objects there are altogether after the counting is finished.",
+            "Repeat with a different group of objects and invite the child to check the count."
+          ],
+          "materials": [],
+          "estimatedMinutes": 18,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": "children's museum hands-on math play"
+        }
+      ],
+      "model": "gpt-5.6-luna",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 10341
+    }
+  ]
+}

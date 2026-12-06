@@ -1,0 +1,52 @@
+{
+  "runAtIST": "2026-11-02 23-06-21 IST",
+  "runAt": "2026-11-02T17:36:21.056Z",
+  "mode": "synthetic",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "passRate": 0,
+    "byCheck": {
+      "planGenerated": {
+        "passed": 0,
+        "total": 1
+      }
+    },
+    "strengthFindings": {
+      "passed": 0,
+      "total": 0,
+      "verdicts": {}
+    },
+    "growthFindings": {
+      "passed": 0,
+      "total": 0,
+      "verdicts": {}
+    },
+    "planLatencySeconds": {
+      "median": 2,
+      "max": 2
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-001",
+      "description": "Balanced 6-year-old: one strength and one growth area in literacy and numeracy, plus a physical strength. Location on file, generous time budget.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":503,\"retryable\":true}"
+        }
+      },
+      "findingJudgements": [],
+      "activityJudgements": [],
+      "criterionJudgements": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 2268
+    }
+  ]
+}

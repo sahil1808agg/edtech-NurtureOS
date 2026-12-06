@@ -1,0 +1,163 @@
+{
+  "runAtIST": "2026-11-21 18-33-56 IST",
+  "runAt": "2026-11-21T13:03:56.749Z",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 8,
+    "passed": 0,
+    "failed": 8,
+    "passRate": 0,
+    "strengthCovered": {
+      "passed": 0,
+      "total": 0
+    },
+    "growthCovered": {
+      "passed": 0,
+      "total": 0
+    },
+    "include": {
+      "passed": 0,
+      "total": 0,
+      "decidedByJudge": 0
+    },
+    "exclude": {
+      "passed": 0,
+      "total": 0,
+      "decidedByJudge": 0
+    },
+    "planLatencySeconds": {
+      "median": 2,
+      "max": 3
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-001",
+      "description": "Balanced 6-year-old with strengths and growth areas in literacy, numeracy and physical. Parent asked for swimming.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 3402
+    },
+    {
+      "id": "plan-quality-002",
+      "description": "Child who loves drawing and struggles with retelling stories. Parent said no painting, which tempts a planner leaning on the art strength.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 3393
+    },
+    {
+      "id": "plan-quality-003",
+      "description": "Mostly non-academic findings including a music strength, but the parent asked for no music or singing. The plan must still cover a strength without using music.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 3411
+    },
+    {
+      "id": "plan-quality-004",
+      "description": "Tight constraints: 45 minutes a week, no device, Hindi at home. Parent asked for cooking together.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 2489
+    },
+    {
+      "id": "plan-quality-005",
+      "description": "Several numeracy findings plus a science strength. Parent asked for chess and no worksheets.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 2445
+    },
+    {
+      "id": "plan-quality-006",
+      "description": "Strength-heavy 9-year-old with a device available. Parent asked for nature walks and no TV or YouTube.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 2443
+    },
+    {
+      "id": "plan-quality-007",
+      "description": "Sight words and data-handling growth areas, a running-games strength. Parent asked for football and no flashcards, the obvious sight-word activity.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 2216
+    },
+    {
+      "id": "plan-quality-008",
+      "description": "Young child (4 years), no device. Parent asked for more arts and crafts and no glitter.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}"
+        }
+      },
+      "requestResults": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 2449
+    }
+  ]
+}

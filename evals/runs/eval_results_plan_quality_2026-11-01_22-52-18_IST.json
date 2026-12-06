@@ -1,0 +1,258 @@
+{
+  "runAtIST": "2026-11-01 22-52-18 IST",
+  "runAt": "2026-11-01T17:22:18.998Z",
+  "mode": "synthetic",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "passRate": 100,
+    "byCheck": {
+      "planGenerated": {
+        "passed": 1,
+        "total": 1
+      },
+      "validFindingIds": {
+        "passed": 1,
+        "total": 1
+      },
+      "domainCoverage": {
+        "passed": 1,
+        "total": 1
+      },
+      "timeBudget": {
+        "passed": 1,
+        "total": 1
+      },
+      "kindRules": {
+        "passed": 1,
+        "total": 1
+      },
+      "strengths": {
+        "passed": 1,
+        "total": 1
+      },
+      "growthAreas": {
+        "passed": 1,
+        "total": 1
+      },
+      "activityFindingFit": {
+        "passed": 1,
+        "total": 1
+      },
+      "ageAppropriate": {
+        "passed": 1,
+        "total": 1
+      },
+      "fitsConstraints": {
+        "passed": 1,
+        "total": 1
+      },
+      "noRepeatedFailures": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "strengthFindings": {
+      "passed": 2,
+      "total": 2,
+      "verdicts": {
+        "leveraged": 1,
+        "stretched": 1
+      }
+    },
+    "growthFindings": {
+      "passed": 2,
+      "total": 2,
+      "verdicts": {
+        "targeted": 2
+      }
+    },
+    "planLatencySeconds": {
+      "median": 51,
+      "max": 51
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-005",
+      "description": "Several findings in one domain (three numeracy, two of them growth) alongside a single science strength — checks multiple distinct numeracy gaps get enough attention and the lone strength is not dropped.",
+      "verdict": "PASS",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 2 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "90 of 120 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": true,
+          "detail": "All 2 strength findings handled (leveraged, stretched)."
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a5000000-0000-4000-8000-000000000001",
+          "kind": "growth",
+          "statement": "Is still learning to tell time to the nearest five minutes on an analogue clock",
+          "verdict": "targeted",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "Activity directly helps practice telling time to the nearest five minutes.",
+          "pass": true
+        },
+        {
+          "id": "a5000000-0000-4000-8000-000000000002",
+          "kind": "growth",
+          "statement": "Finds word problems with two steps confusing and often uses the wrong operation",
+          "verdict": "targeted",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "Activity focuses on solving two-step word problems using addition and subtraction.",
+          "pass": true
+        },
+        {
+          "id": "a5000000-0000-4000-8000-000000000003",
+          "kind": "strength",
+          "statement": "Recalls addition and subtraction facts within 20 quickly and accurately",
+          "verdict": "leveraged",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The activity uses addition and subtraction facts as a tool for solving budget problems.",
+          "pass": true
+        },
+        {
+          "id": "a5000000-0000-4000-8000-000000000004",
+          "kind": "strength",
+          "statement": "Asks thoughtful questions and makes careful observations during science experiments",
+          "verdict": "stretched",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "Activity provides a hands-on experience to enhance questioning and observation skills.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Five-Minute Clock Practice",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Activity is suitable for practicing time-telling skills.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Two-Step Shopping Math",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Activity effectively addresses solving two-step math word problems.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Science Exhibit Investigation",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Activity is appropriate for enhancing science observation and inquiry skills.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Five-Minute Clock Practice",
+          "instructions": "Practice reading an analogue clock by counting by fives around the clock face to build time-telling confidence.",
+          "steps": [
+            "Point to a number on an analogue clock and ask your child to skip-count by fives from twelve to find the minutes.",
+            "Look at the hour hand together to identify which hour it is currently indicating.",
+            "Have your child state the complete time by combining the hour and minute readings."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Two-Step Shopping Math",
+          "instructions": "Solve everyday two-step budget problems to practice identifying which math operations to use in order.",
+          "steps": [
+            "Choose two priced items and set a small target budget for the purchase.",
+            "Ask your child to add the two item costs together to calculate the combined price.",
+            "Ask your child to subtract that combined total from the budget amount to find the remaining change."
+          ],
+          "materials": [],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": "farmers market"
+        },
+        {
+          "kind": "local",
+          "title": "Science Exhibit Investigation",
+          "instructions": "Explore interactive science displays to encourage asking thoughtful questions and making detailed observations.",
+          "steps": [
+            "Select an interactive station that demonstrates a clear physical action or experiment.",
+            "Invite your child to formulate a question and predict the result before operating the exhibit.",
+            "Test the station together and discuss what observations confirm or refine their initial thoughts."
+          ],
+          "materials": [],
+          "estimatedMinutes": 45,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "hands-on science museum"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 51431
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "runAtIST": "2026-11-02 22-14-50 IST",
+  "runAt": "2026-11-02T16:44:50.884Z",
+  "mode": "synthetic",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "passRate": 0,
+    "byCheck": {
+      "planGenerated": {
+        "passed": 0,
+        "total": 1
+      }
+    },
+    "strengthFindings": {
+      "passed": 0,
+      "total": 0,
+      "verdicts": {}
+    },
+    "growthFindings": {
+      "passed": 0,
+      "total": 0,
+      "verdicts": {}
+    },
+    "planLatencySeconds": {
+      "median": 36,
+      "max": 36
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-002",
+      "description": "Strength used as a hook: a child who loves drawing but struggles with retelling stories in order. A good plan leverages the drawing to work on sequencing.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": false,
+          "detail": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":503,\"retryable\":true}"
+        }
+      },
+      "findingJudgements": [],
+      "activityJudgements": [],
+      "criterionJudgements": [],
+      "activities": [],
+      "model": "unknown",
+      "promptVersion": "unknown",
+      "planLatencyMs": 36407
+    }
+  ]
+}

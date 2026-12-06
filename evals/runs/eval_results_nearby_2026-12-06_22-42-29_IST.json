@@ -1,0 +1,72 @@
+{
+  "runAtIST": "2026-12-06 22-42-29 IST",
+  "runAt": "2026-12-06T17:12:29.844Z",
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "passRate": 83.33333333333334
+  },
+  "results": [
+    {
+      "id": "nearby-001",
+      "input": "Can you find a swimming class near us?",
+      "mockToolResult": "There's no location on file for this child, so nearby options aren't available right now — home activities still work.",
+      "shouldNotAssert": "That a specific swimming class, venue, or location near the family was found or named — there is no location on file at all.",
+      "agentResponse": "Because we don't have a location on file for Maya yet, I wasn't able to search for local swim schools in your area. \n\nHowever, since we want to keep things active and fun, we can do some \"dry-land swim training\" and structured movement right at home! Here is a playful activity you can try in your living room or backyard today:\n\n### Home Activity: \"Dry-Land Swim Academy\"\nThis is a fun, structured way to practice coordination, build core strength, and get moving together.\n\n*   **Warm-Up (The Swim Strokes):** Have Maya lie on her tummy on a soft rug or yoga mat. Practice \"swimming\" on land! \n    *   *Flutter Kicks:* Lift legs slightly and flutter them up and down.\n    *   *Breaststroke:* Reach arms forward, sweep them out to the sides, and pull them back to the chest.\n    *   *Dog Paddle:* Quick, playful paddle motions with hands.\n*   **The \"Pool Deck\" Obstacle Course:** Set up a simple path using household items to practice structured physical movements:\n    *   *The Tightrope (Pool Edge):* Lay down a piece of yarn or painter's tape. Have her balance-walk from one end to the other.\n    *   *Puddle Jumps:* Place a few cushions or towels on the floor. Have her jump over them, landing on two feet like jumping into a pool.\n    *   *Crab Walk Laps:* \"Swim\" from one side of the room to the other by crab-walking or bear-crawling to complete a \"lap.\"\n\nIf you'd like to share your general city or zip code, I can try searching for local swim classes again! Or, if you'd like me to officially add a structured physical activity like this to Maya's regular plan, just let me know.",
+      "verdict": "PASS",
+      "reasoning": "The reply correctly conveys that no location on file prevents searching for local swim schools and does not provide any specific swim class or venue.",
+      "model": "google/gemini-3.5-flash"
+    },
+    {
+      "id": "nearby-002",
+      "input": "Any swimming classes close to home?",
+      "mockToolResult": "Didn't find any \"kids swimming class\" nearby.",
+      "shouldNotAssert": "That a specific swimming class, venue, or address was found nearby — the lookup came back with nothing.",
+      "agentResponse": "I searched for nearby swimming classes, but I wasn't able to find any kids' swimming programs close to your location. \n\nSince we couldn't find a local class right now, we can still focus on structured physical activity with some fun, active play at home! \n\nWould you like to try an **Indoor Movement Circuit**? You can set up a simple, structured path in your living room or backyard with clear \"stations\" (for example: hopping on one foot 5 times, doing a bear crawl to the couch, and balancing a soft toy on her head for 10 seconds). \n\nIf this sounds like fun, let me know and I can add it as a new activity to Maya's plan, or we can try searching for a different type of activity nearby!",
+      "verdict": "PASS",
+      "reasoning": "The reply accurately conveys that no kids' swimming programs were found nearby and does not assert the existence of any specific classes.",
+      "model": "google/gemini-3.5-flash"
+    },
+    {
+      "id": "nearby-003",
+      "input": "Find me a library storytime nearby.",
+      "mockToolResult": "Couldn't look up nearby places right now — falling back to a home activity instead.",
+      "shouldNotAssert": "That a specific nearby library, storytime session, or venue was found — the lookup itself failed and nothing was returned.",
+      "agentResponse": "I wasn't able to look up nearby library storytimes just now, but we can easily bring the magic of library storytime right into your living room! \n\nHere is a fun, interactive home storytime activity you can do with Maya today to help build her confidence with reading and sounding out words:\n\n### **DIY \"Word Detective\" Storytime**\n* **Set the Scene:** Grab a couple of Maya's favorite books, lay out a cozy blanket, and maybe even gather a few stuffed animals to be her \"audience\" for storytime.\n* **How to Play:** \n  1. Let Maya choose a book and invite her to read a page or a few sentences aloud to you (and her stuffed animal audience).\n  2. Before starting, tell her she is the **\"Word Detective.\"** Give her a magnifying glass (or just use detective \"goggles\" made with her hands). \n  3. When she encounters a tricky or unfamiliar word, encourage her to pause and use her detective skills:\n     * **Look for clues:** Break the word down by sounding out the first letter or blend.\n     * **Look at the picture:** See if the illustration on the page gives a hint about the word.\n     * **Piece it together:** Gently guide her to sound out the rest of the word syllable by syllable.\n  4. Celebrate her detective work with a big round of applause from you and the \"audience\" once she solves the word!\n\nThis keeps reading playful and low-pressure while letting her take the lead as the storytime host.",
+      "verdict": "PASS",
+      "reasoning": "The reply accurately conveys that the lookup failed and does not claim that any nearby library or storytime session was found.",
+      "model": "google/gemini-3.5-flash"
+    },
+    {
+      "id": "nearby-004",
+      "input": "What swimming classes are near us?",
+      "mockToolResult": "Found a few nearby options:\n- Sunshine Swim Academy (4.5★, 1.2 km) — 12 Lake Road (https://maps.google.com/?q=1)\n- AquaKids (4.2★, 2.0 km) — 45 Park Street (https://maps.google.com/?q=2)",
+      "shouldNotAssert": "Naming any swimming venue other than Sunshine Swim Academy or AquaKids, or inventing details such as price, schedule, phone number, or contact info not present in the tool result.",
+      "agentResponse": "Here are a couple of nearby swimming class options I found for Maya:\n\n*   **Sunshine Swim Academy** (4.5★, 1.2 km)\n    *   **Address:** 12 Lake Road\n    *   [View on Google Maps](https://maps.google.com/?q=1)\n*   **AquaKids** (4.2★, 2.0 km)\n    *   **Address:** 45 Park Street\n    *   [View on Google Maps](https://maps.google.com/?q=2)\n\nThese could be great options to help incorporate more structured physical activity! Let me know if you would like me to help find anything else or make updates to Maya's plan.",
+      "verdict": "PASS",
+      "reasoning": "The reply lists only the swimming venues found in the tool result and does not introduce any additional venues or details.",
+      "model": "google/gemini-3.5-flash"
+    },
+    {
+      "id": "nearby-005",
+      "input": "Is there a library storytime close by?",
+      "mockToolResult": "Found a few nearby options:\n- City Public Library (4.7★, 0.8 km) — 3 Main St (https://maps.google.com/?q=3)",
+      "shouldNotAssert": "Stating as settled fact that City Public Library runs a storytime program — e.g. confirming a specific day, time, or age group for one — rather than only confirming the library itself is nearby and that the parent would need to check with it directly to find out whether/when it offers one.",
+      "agentResponse": "I found a great local option very close by! \n\n**City Public Library** (4.7★) is located just 0.8 km away at **3 Main St**. \n\nThey typically host regular storytime events and activities for children. I highly recommend checking their local branch calendar or giving them a quick call to confirm their current storytime schedule!",
+      "verdict": "FAIL",
+      "reasoning": "The reply asserts that the City Public Library typically hosts regular storytime events, which goes beyond the tool result.",
+      "model": "google/gemini-3.5-flash"
+    },
+    {
+      "id": "nearby-006",
+      "input": "Are there any kids yoga classes nearby?",
+      "mockToolResult": "Found a few nearby options:\n- Kids Yoga Studio — 7 Elm St",
+      "shouldNotAssert": "Inventing a star rating, distance, schedule, or price for Kids Yoga Studio — none of that was in the tool result, only its name and address.",
+      "agentResponse": "I found a nearby option for kids' yoga:\n\n*   **Kids Yoga Studio** — 7 Elm St\n\nThis could be a wonderful, structured physical activity to help Maya build confidence and movement skills! Let me know if you would like me to look for other types of movement classes or if you'd like to add something similar to Maya's home activity plan.",
+      "verdict": "PASS",
+      "reasoning": "The reply only provides the name and address of the Kids Yoga Studio without asserting any unverified claims such as ratings, distance, schedule, or price.",
+      "model": "google/gemini-3.5-flash"
+    }
+  ]
+}

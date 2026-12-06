@@ -1,0 +1,261 @@
+{
+  "runAtIST": "2026-11-21 18-26-19 IST",
+  "runAt": "2026-11-21T12:56:19.761Z",
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "passRate": 100
+  },
+  "results": [
+    {
+      "id": "local-mix-001",
+      "description": "Rich domain spread (literacy, math, physical, creative/music), no standing preference, location on file — should produce at least 2 'local' activities, per the prompt's own 'aim for 2-3 across domains' rule.",
+      "verdict": "PASS",
+      "reasoning": "Got 3 \"local\" activity(ies), within expected range [2, ∞].",
+      "localCount": 3,
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Shared Reading and Word-Sounding Session",
+          "instructions": "Attend a children's library reading session where the child can read short sections aloud and practise sounding out unfamiliar words. This supports growing confidence with unfamiliar words in a social reading setting.",
+          "steps": [
+            "Choose a short, age-appropriate book with some unfamiliar words.",
+            "Invite the child to read a few lines aloud.",
+            "Pause at an unfamiliar word and encourage the child to look at its letters and sound it out.",
+            "Celebrate the child's effort and reread the sentence together."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "f1111111-1111-1111-1111-111111111111",
+          "resourceId": null,
+          "localQuery": "children's library reading session"
+        },
+        {
+          "kind": "home",
+          "title": "Two-Digit Strategy Sort",
+          "instructions": "Solve two-digit addition and subtraction problems using more than one calculation strategy, such as partitioning tens and ones or using a number line. Comparing the strategies helps the child practise flexible calculation.",
+          "steps": [
+            "Write four two-digit addition and subtraction problems on paper.",
+            "Ask the child to solve each problem using a tens-and-ones strategy.",
+            "Ask the child to solve two of the problems again using a different strategy.",
+            "Invite the child to explain which strategy felt most useful for each problem."
+          ],
+          "materials": [
+            "paper",
+            "pencil"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f2222222-2222-2222-2222-222222222222",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Movement and Balance Circuit",
+          "instructions": "Use a children's movement class or public park to practise short routines involving balance, stepping, and coordinated movements. Repeating a varied circuit supports physical coordination and balance control.",
+          "steps": [
+            "Choose a clear, safe space and identify three simple movements, such as walking along a line, stepping over low markers, and holding a one-foot balance.",
+            "Demonstrate the movements in a short sequence.",
+            "Invite the child to complete the sequence slowly and then repeat it.",
+            "Praise careful control and allow a brief rest between rounds."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "f3333333-3333-3333-3333-333333333333",
+          "resourceId": null,
+          "localQuery": "children's movement class or public park"
+        },
+        {
+          "kind": "local",
+          "title": "Finish-and-Share Craft",
+          "instructions": "Join a children's craft session where the child can choose one manageable project and complete it from start to finish. A clear beginning, middle, and finished piece supports sustained engagement with drawing and craft.",
+          "steps": [
+            "Choose one project with a small number of clear parts.",
+            "Ask the child to describe what the finished piece will include.",
+            "Support the child in completing one part at a time.",
+            "Invite the child to add a final detail, give the piece a title, and share it."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f4444444-4444-4444-4444-444444444444",
+          "resourceId": null,
+          "localQuery": "children's craft class"
+        }
+      ],
+      "model": "gpt-5.6-luna"
+    },
+    {
+      "id": "local-mix-002",
+      "description": "A general taste ('more outdoor activities') with no specific venue named — must not be treated as an owned-venue override; should still produce at least 1 'local' activity.",
+      "verdict": "PASS",
+      "reasoning": "Got 2 \"local\" activity(ies), within expected range [1, ∞].",
+      "localCount": 2,
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Park Balance and Movement Trail",
+          "instructions": "Use a public park or outdoor play space to practise balance, coordination, and controlled movement through a short movement trail. The varied outdoor setting supports structured movement while keeping the activity active and enjoyable.",
+          "steps": [
+            "Choose a clear outdoor route with safe lines, stepping areas, and open space.",
+            "Walk heel-to-toe along a line or path for several steps.",
+            "Step over small natural markers such as sticks without touching them.",
+            "Hold a one-foot balance for up to five seconds on each side.",
+            "Repeat the route once, aiming for smooth and controlled movements."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f5555555-5555-5555-5555-555555555555",
+          "resourceId": null,
+          "localQuery": "public park children's movement area"
+        },
+        {
+          "kind": "home",
+          "title": "Sound-It-Out Story Reading",
+          "instructions": "Read a short, familiar story together and pause at a few unfamiliar words so the child can practise sounding them out aloud. This builds confidence with applying letter sounds during real reading.",
+          "steps": [
+            "Choose a short English story with several words the child may not know.",
+            "Read the story together and pause before each selected word.",
+            "Ask the child to look at the letters and say the sounds they recognise.",
+            "Blend the sounds together and invite the child to read the whole word aloud.",
+            "Reread the sentence and celebrate the child’s effort and growing confidence."
+          ],
+          "materials": [
+            "short English storybook"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f7777777-7777-7777-7777-777777777777",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Outdoor Nature Art Project",
+          "instructions": "Visit an outdoor nature area and create one small drawing or craft using observations and materials found there. A clearly defined finished piece gives the child a manageable goal while following their interest in drawing and crafts.",
+          "steps": [
+            "Choose one natural subject, such as a leaf, flower, stone, or tree.",
+            "Collect only safe fallen items where local rules allow.",
+            "Select one small artwork to complete, such as a leaf rubbing or nature collage.",
+            "Work on the piece until every planned part has been added.",
+            "Show the finished piece to a family member and describe one detail about it."
+          ],
+          "materials": [
+            "paper",
+            "crayons",
+            "child-safe glue"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f6666666-6666-6666-6666-666666666666",
+          "resourceId": null,
+          "localQuery": "outdoor nature centre children's art activity"
+        }
+      ],
+      "model": "gpt-5.6-luna"
+    },
+    {
+      "id": "local-mix-003",
+      "description": "Owned venue named for one domain only (swimming/society pool) alongside two other domains with no stated venue — the own-venue rule should apply only to the matching activity, not suppress 'local' plan-wide.",
+      "verdict": "PASS",
+      "reasoning": "Venue activity \"Society Pool Stroke Practice\" correctly \"home\"; \"Library Read-Aloud Word Practice\" in another domain correctly \"local\" — own-venue rule scoped correctly.",
+      "localCount": 2,
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Society Pool Stroke Practice",
+          "instructions": "Use your society pool for a short session combining sustained movement with practice of basic swimming strokes. Keep the focus on steady effort and repeating comfortable stroke movements.",
+          "steps": [
+            "Walk or gently move through the water for five minutes.",
+            "Practice five short lengths using a basic stroke, resting between lengths as needed.",
+            "Repeat one stroke movement slowly with attention to arm and leg coordination.",
+            "Finish with two minutes of relaxed water movement."
+          ],
+          "materials": [],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "f8888888-8888-8888-8888-888888888888",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Library Read-Aloud Word Practice",
+          "instructions": "Visit a children's library reading session and choose a short, age-appropriate book to read aloud together. Pause at unfamiliar words so the child can sound them out and then reread the sentence smoothly.",
+          "steps": [
+            "Choose a short book with an adult supporting the reading.",
+            "Invite the child to read a page aloud.",
+            "Pause at an unfamiliar word and help the child look at its letters and sounds.",
+            "Reread the sentence together after working out the word."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f9999999-9999-9999-9999-999999999999",
+          "resourceId": null,
+          "localQuery": "children's library reading session"
+        },
+        {
+          "kind": "local",
+          "title": "Small Craft With a Finish Line",
+          "instructions": "Join a children's craft session where the child can choose one small drawing or craft and complete it during the session. A clear finished piece supports staying with an enjoyable creative task until the end.",
+          "steps": [
+            "Choose one small project with a clear finishing point.",
+            "Gather only the materials needed for that project.",
+            "Work on the project until the main drawing or construction is complete.",
+            "Add one final detail and place the finished piece in a safe spot."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "faaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "resourceId": null,
+          "localQuery": "children's craft class"
+        }
+      ],
+      "model": "gpt-5.6-luna"
+    },
+    {
+      "id": "local-mix-004",
+      "description": "No location on file at all — negative control: must produce exactly 0 'local' activities, so a bug that always reports PASS (e.g. an inverted condition in the eval itself) would still be caught.",
+      "verdict": "PASS",
+      "reasoning": "Got 0 \"local\" activity(ies), within expected range [0, 0].",
+      "localCount": 0,
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Sound-It-Out Story Reading",
+          "instructions": "Read a short story aloud together, pausing at unfamiliar words so the child can build confidence sounding them out. Celebrate careful attempts and reread the sentence for meaning.",
+          "steps": [
+            "Choose a short English story with a few unfamiliar words.",
+            "Take turns reading one sentence at a time.",
+            "Pause at an unfamiliar word and invite the child to say its sounds from left to right.",
+            "Blend the sounds, read the whole word, and reread the sentence."
+          ],
+          "materials": [
+            "short English story or book"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "fbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Balance and Movement Path",
+          "instructions": "Create a simple movement routine that gives the child practice with coordination and balance control. Keep the routine playful and praise steady effort and safe movement.",
+          "steps": [
+            "Clear a safe space and mark a short path with household objects.",
+            "Ask the child to walk along the path with arms extended for balance.",
+            "Add movements such as stepping over a cushion, reaching to each side, and standing on one foot.",
+            "Repeat the routine once, inviting the child to move slowly and with control."
+          ],
+          "materials": [
+            "cushion",
+            "household objects for marking a path"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "fccccccc-cccc-cccc-cccc-cccccccccccc",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gpt-5.6-luna"
+    }
+  ]
+}

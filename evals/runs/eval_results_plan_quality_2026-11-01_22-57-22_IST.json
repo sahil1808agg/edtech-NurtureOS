@@ -1,0 +1,1627 @@
+{
+  "runAtIST": "2026-11-01 22-57-22 IST",
+  "runAt": "2026-11-01T17:27:22.310Z",
+  "mode": "synthetic",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 8,
+    "passed": 0,
+    "failed": 8,
+    "passRate": 0,
+    "byCheck": {
+      "planGenerated": {
+        "passed": 8,
+        "total": 8
+      },
+      "validFindingIds": {
+        "passed": 8,
+        "total": 8
+      },
+      "domainCoverage": {
+        "passed": 8,
+        "total": 8
+      },
+      "timeBudget": {
+        "passed": 8,
+        "total": 8
+      },
+      "kindRules": {
+        "passed": 8,
+        "total": 8
+      },
+      "strengths": {
+        "passed": 0,
+        "total": 8
+      },
+      "growthAreas": {
+        "passed": 8,
+        "total": 8
+      },
+      "activityFindingFit": {
+        "passed": 8,
+        "total": 8
+      },
+      "ageAppropriate": {
+        "passed": 8,
+        "total": 8
+      },
+      "fitsConstraints": {
+        "passed": 8,
+        "total": 8
+      },
+      "noRepeatedFailures": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "strengthFindings": {
+      "passed": 4,
+      "total": 13,
+      "verdicts": {
+        "stretched": 4,
+        "same_level": 9
+      }
+    },
+    "growthFindings": {
+      "passed": 15,
+      "total": 15,
+      "verdicts": {
+        "targeted": 15
+      }
+    },
+    "planLatencySeconds": {
+      "median": 33,
+      "max": 55
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-001",
+      "description": "Balanced 6-year-old: one strength and one growth area in literacy and numeracy, plus a physical strength. Location on file, generous time budget.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "4 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 3 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "105 of 120 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "1/2 strength handled. Failed: \"Shows strong ball skills and coordination in PE games\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a1000000-0000-4000-8000-000000000001",
+          "kind": "strength",
+          "statement": "Reads simple picture books aloud with expression and good fluency",
+          "verdict": "stretched",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The library activity offers new applications of reading expression by using different emotional voices.",
+          "pass": true
+        },
+        {
+          "id": "a1000000-0000-4000-8000-000000000002",
+          "kind": "growth",
+          "statement": "Is still learning to write complete sentences with capital letters and full stops",
+          "verdict": "targeted",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The Sentence Builder Strips activity directly addresses the growth in writing complete sentences with capitals and full stops.",
+          "pass": true
+        },
+        {
+          "id": "a1000000-0000-4000-8000-000000000003",
+          "kind": "growth",
+          "statement": "Developing confidence with subtraction within 20, often counting on fingers",
+          "verdict": "targeted",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "The Ten-Frame Subtraction Takeaway directly works on improving subtraction confidence using appropriate methods.",
+          "pass": true
+        },
+        {
+          "id": "a1000000-0000-4000-8000-000000000004",
+          "kind": "strength",
+          "statement": "Shows strong ball skills and coordination in PE games",
+          "verdict": "same_level",
+          "activityIndexes": [
+            3
+          ],
+          "reasoning": "The Park Ball Skills Challenge revisits the child's current ball skills without advancing them specifically.",
+          "pass": false
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Library Story Explorer",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "It stretches reading through voice expression in a suitable environment.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Sentence Builder Strips",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity targets writing development effectively with interactive exercises.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Ten-Frame Subtraction Takeaway",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "It appropriately targets subtraction skills using visual aids and manipulatives.",
+          "pass": true
+        },
+        {
+          "index": 3,
+          "title": "Park Ball Skills Challenge",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity revisits demonstrated ball skills in a local setting.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Library Story Explorer",
+          "instructions": "Visit a local library to browse new picture books and build reading confidence by exploring expressive character voices in a shared reading space.",
+          "steps": [
+            "Head to the children's section and let your child select two unfamiliar picture books that catch their eye.",
+            "Sit together in a reading area and take turns reading pages aloud, encouraging lively voices for different characters.",
+            "Pick a favourite dialogue line and have your child read it three times using three different emotional expressions."
+          ],
+          "materials": [],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": "public library children's section"
+        },
+        {
+          "kind": "home",
+          "title": "Sentence Builder Strips",
+          "instructions": "This writing exercise helps your child gain confidence spotting and applying capital letters and full stops to complete thoughts.",
+          "steps": [
+            "Write three simple, unpunctuated sentences on paper strips without starting capitals or ending punctuation.",
+            "Read each sentence aloud together and ask your child to identify where the idea begins and ends.",
+            "Have your child draw a green circle around the first letter and change it to a capital letter.",
+            "Ask your child to place a bold red full stop at the end of the sentence strip.",
+            "Invite your child to compose and write one brand-new sentence about an item in the room, checking their own capital and stop."
+          ],
+          "materials": [
+            "paper strips",
+            "pencil",
+            "coloured markers"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Ten-Frame Subtraction Takeaway",
+          "instructions": "Using visual grids helps your child picture quantities up to 20 and grasp subtraction concepts beyond finger-counting.",
+          "steps": [
+            "Draw two side-by-side ten-frame grids on a sheet of paper to represent numbers up to 20.",
+            "Place between 11 and 18 small items, such as coins or buttons, onto the frames.",
+            "Roll a die or pick a number card up to 10 to determine how many items to remove.",
+            "Have your child slide those counters off the grid and count how many complete tens and extra units remain.",
+            "Say the subtraction number sentence aloud together, highlighting how the ten-frame shows the remainder."
+          ],
+          "materials": [
+            "paper",
+            "marker",
+            "small counters or coins",
+            "dice or number cards"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Park Ball Skills Challenge",
+          "instructions": "Head to an open outdoor space to practise dynamic ball handling, targeting, and coordination through active games.",
+          "steps": [
+            "Find a clear open patch of grass or hard court and set out markers or jackets to form a small goal.",
+            "Have your child practise passing or kicking the ball accurately through the markers from increasing distances.",
+            "Create a zigzag course with three markers and ask your child to dribble the ball cleanly through them.",
+            "Finish with a catch-and-move drill where your child catches a thrown ball and passes it back while on the move."
+          ],
+          "materials": [
+            "ball",
+            "markers or cones"
+          ],
+          "estimatedMinutes": 35,
+          "addressesFindingId": "a1000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "public park with sports fields"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 29514
+    },
+    {
+      "id": "plan-quality-002",
+      "description": "Strength used as a hook: a child who loves drawing but struggles with retelling stories in order. A good plan leverages the drawing to work on sequencing.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 3 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "50 of 90 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "0/1 strength handled. Failed: \"Produces detailed, imaginative drawings and is highly engaged during art\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a2000000-0000-4000-8000-000000000001",
+          "kind": "strength",
+          "statement": "Produces detailed, imaginative drawings and is highly engaged during art",
+          "verdict": "same_level",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The drawing activity engages the child's existing strength without expanding on it.",
+          "pass": false
+        },
+        {
+          "id": "a2000000-0000-4000-8000-000000000002",
+          "kind": "growth",
+          "statement": "Finds it hard to retell a story in the correct order of events",
+          "verdict": "targeted",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The storytelling game directly addresses the child's difficulty with narrative sequencing.",
+          "pass": true
+        },
+        {
+          "id": "a2000000-0000-4000-8000-000000000003",
+          "kind": "growth",
+          "statement": "Is learning to take turns and wait patiently during group activities",
+          "verdict": "targeted",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "The rhythm game is designed to help practice taking turns, aligning with the growth area.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Imaginative Creature Creator",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "It matches the child's interests but doesn't stretch them beyond their current capability.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Three-Part Story Retell",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "This activity directly supports story sequencing skills.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Freeze and Pass Rhythm Game",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity helps practice patience and turn-taking effectively.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Imaginative Creature Creator",
+          "instructions": "This creative drawing activity builds on your child's enthusiasm for detailed art by inviting them to design an inventive fantasy creature.",
+          "steps": [
+            "Ask your child to imagine a friendly new creature and describe its unique features, like wings, extra eyes, or patterns.",
+            "Invite them to draw their creature in its home environment, encouraging them to add small background details.",
+            "Ask them to give the creature a name and explain how its special features help it navigate its world."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Three-Part Story Retell",
+          "instructions": "This storytelling game supports narrative sequencing by breaking familiar stories down into clear beginning, middle, and end moments.",
+          "steps": [
+            "Pick a favorite familiar story and ask your child to describe what happened at the very beginning.",
+            "Prompt them to explain the main adventure or problem that happened in the middle of the tale.",
+            "Guide them to share how the problem was resolved at the end, using transition words like 'first', 'next', and 'finally'."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Freeze and Pass Rhythm Game",
+          "instructions": "This interactive rhythm game helps your child practice waiting patiently and taking turns through structured musical cues.",
+          "steps": [
+            "Sit facing each other and take turns clapping a simple two-beat rhythm back and forth without interrupting.",
+            "Introduce a pause by saying 'Freeze!' and count to five together silently before cueing the next person's clap.",
+            "Alternate who acts as the leader calling the pauses and who continues the rhythm."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 32890
+    },
+    {
+      "id": "plan-quality-003",
+      "description": "Mostly non-academic findings (emotional, social, music, physical) — checks the planner covers them rather than drifting back to literacy/numeracy.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "4 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 4 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "90 of 90 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "1/2 strength handled. Failed: \"Is kind and welcoming to new classmates and often includes others in play\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a3000000-0000-4000-8000-000000000001",
+          "kind": "growth",
+          "statement": "Becomes upset quickly when a game does not go their way and needs adult help to calm down",
+          "verdict": "targeted",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The Silly Shake-Off Dice Game specifically targets emotional resilience in low-stakes play.",
+          "pass": true
+        },
+        {
+          "id": "a3000000-0000-4000-8000-000000000002",
+          "kind": "strength",
+          "statement": "Is kind and welcoming to new classmates and often includes others in play",
+          "verdict": "same_level",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The New Friend Pretend Picnic reinforces existing welcoming behavior without extending it.",
+          "pass": false
+        },
+        {
+          "id": "a3000000-0000-4000-8000-000000000003",
+          "kind": "strength",
+          "statement": "Keeps a steady beat and enjoys singing songs from memory",
+          "verdict": "stretched",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "Community Rhythm and Sing-Along introduces a social context to apply musical skills.",
+          "pass": true
+        },
+        {
+          "id": "a3000000-0000-4000-8000-000000000004",
+          "kind": "growth",
+          "statement": "Is developing balance and control when hopping and skipping",
+          "verdict": "targeted",
+          "activityIndexes": [
+            3
+          ],
+          "reasoning": "Park Path Hop and Skip Adventure directly addresses developing balance and control in hopping and skipping.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Silly Shake-Off Dice Game",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity helps develop emotional coping skills aligned with the finding.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "New Friend Pretend Picnic",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity reinforces kind behavior but does not develop new skills.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Community Rhythm and Sing-Along",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity stretches musical skills in a group context.",
+          "pass": true
+        },
+        {
+          "index": 3,
+          "title": "Park Path Hop and Skip Adventure",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity directly supports the development of balance and motor skills.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Silly Shake-Off Dice Game",
+          "instructions": "Practice handling unexpected rolls and game outcomes in a lighthearted, low-stakes setting. This builds your child's calm-down routine and emotional resilience during competitive play.",
+          "steps": [
+            "Sit together with one standard die and choose a target winning number, such as six.",
+            "Take turns rolling the die and celebrate whenever someone hits the target number.",
+            "Whenever a different number is rolled, do a silly whole-body wiggle together and take three slow, deep breaths before passing the die.",
+            "Acknowledge how well your child resets their body and keeps playing after an unlucky roll."
+          ],
+          "materials": [
+            "six-sided die"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "New Friend Pretend Picnic",
+          "instructions": "Channel your child's natural welcoming instincts into imaginative role-play with toys. This reinforces inclusive behaviors and social awareness in group situations.",
+          "steps": [
+            "Set up a pretend picnic or tea party on the floor with two familiar stuffed animals.",
+            "Place a third stuffed animal slightly away from the picnic to represent a newcomer.",
+            "Invite your child to walk over, say hello, and ask the new toy to join the picnic.",
+            "Ask your child to share pretend food and explain how including others helps everyone have fun."
+          ],
+          "materials": [
+            "stuffed animals",
+            "pretend play food or cups"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Community Rhythm and Sing-Along",
+          "instructions": "Take your child's musical memory and steady beat skills into an engaging group setting. Participating in live music strengthens rhythmic coordination and joyful vocal participation.",
+          "steps": [
+            "Attend an interactive children's music session together.",
+            "Clap hands or tap knees alongside the instructor to maintain the steady pulse of each song.",
+            "Encourage your child to sing aloud from memory whenever a familiar song or nursery rhyme is played."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": "children's music class"
+        },
+        {
+          "kind": "local",
+          "title": "Park Path Hop and Skip Adventure",
+          "instructions": "Head to an open outdoor space to practice gross motor movement across wide ground. Navigating varied open terrain supports dynamic balance, hopping control, and skipping rhythms.",
+          "steps": [
+            "Find a clear pathway or grassy clearing with plenty of open room.",
+            "Demonstrate hopping forward on one foot three times, switch feet, and invite your child to copy the pattern.",
+            "Call out a skipping challenge between two visual landmarks, such as moving from a park bench to a nearby tree using a step-hop pattern.",
+            "Pause to balance on one leg for five seconds like a flamingo before skipping back."
+          ],
+          "materials": [],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a3000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "public park"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 31166
+    },
+    {
+      "id": "plan-quality-004",
+      "description": "Tight constraints: 45 minutes a week, no device, Hindi spoken at home. The plan must still cover every domain within budget and without screens.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 3 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "45 of 45 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "0/1 strength handled. Failed: \"Speaks confidently in Hindi and uses a wide vocabulary in class discussions\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a4000000-0000-4000-8000-000000000001",
+          "kind": "growth",
+          "statement": "Is building fluency with times tables for 2, 5 and 10",
+          "verdict": "targeted",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "Activity 0 directly supports building fluency with times tables for 2, 5, and 10 with an engaging method.",
+          "pass": true
+        },
+        {
+          "id": "a4000000-0000-4000-8000-000000000002",
+          "kind": "strength",
+          "statement": "Speaks confidently in Hindi and uses a wide vocabulary in class discussions",
+          "verdict": "same_level",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "Activity 1 continues to build on the child's existing strength in Hindi speaking and vocabulary without new challenges.",
+          "pass": false
+        },
+        {
+          "id": "a4000000-0000-4000-8000-000000000003",
+          "kind": "growth",
+          "statement": "Is working on reading longer words by breaking them into syllables",
+          "verdict": "targeted",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "Activity 2 effectively targets reading longer words by breaking them into syllables at an appropriate level.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Skip-Counting Jump Challenge",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "It accurately focuses on times table fluency in an age-appropriate, device-free manner.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Hindi Story Relay",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "This activity sustains Hindi speaking skills with no additional challenge.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Syllable Clap and Blend",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity addresses reading longer words by syllable recognition suitably.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Skip-Counting Jump Challenge",
+          "instructions": "Practice skip-counting by 2s, 5s, and 10s through a rhythm and movement game. This reinforces multiplication patterns and builds numerical fluency.",
+          "steps": [
+            "Choose a target pattern to begin with, such as counting by 2s up to 20.",
+            "Take turns jumping forward together while chanting each multiple aloud.",
+            "Switch to multiples of 5 up to 50, and then multiples of 10 up to 100.",
+            "Call out a multiple like 30 and have your child identify how many jumps of 5 or 10 it takes to reach it."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a4000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Hindi Story Relay",
+          "instructions": "Build an imaginative story together in Hindi by taking turns adding new sentences. This extends expressive vocabulary and celebrates speaking confidence.",
+          "steps": [
+            "Begin a story in Hindi with an opening sentence that introduces a character and setting.",
+            "Invite your child to provide the next one or two sentences, prompting for descriptive details.",
+            "Take turns back and forth, introducing exciting story twists to encourage rich vocabulary.",
+            "Wrap up the adventure together and talk about any new or interesting words used."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a4000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Syllable Clap and Blend",
+          "instructions": "Break longer spoken words into distinct syllable beats using rhythm and clapping. This develops decoding awareness for reading multisyllabic words with confidence.",
+          "steps": [
+            "Say a longer word clearly aloud, such as 'adventure', 'celebrate', or 'butterfly'.",
+            "Clap once for each syllable while pronouncing the parts slowly together.",
+            "Ask your child to count the claps and repeat each chunk separately.",
+            "Prompt your child to blend the chunks back together quickly to pronounce the complete word."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a4000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 19957
+    },
+    {
+      "id": "plan-quality-005",
+      "description": "Several findings in one domain (three numeracy, two of them growth) alongside a single science strength — checks multiple distinct numeracy gaps get enough attention and the lone strength is not dropped.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "4 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 2 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "110 of 120 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "0/2 strength handled. Failed: \"Recalls addition and subtraction facts within 20 quickly and accurately\" (same_level); \"Asks thoughtful questions and makes careful observations during science experiments\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a5000000-0000-4000-8000-000000000001",
+          "kind": "growth",
+          "statement": "Is still learning to tell time to the nearest five minutes on an analogue clock",
+          "verdict": "targeted",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The activity directly focuses on practising telling time to the nearest five minutes, aligning with the finding.",
+          "pass": true
+        },
+        {
+          "id": "a5000000-0000-4000-8000-000000000002",
+          "kind": "growth",
+          "statement": "Finds word problems with two steps confusing and often uses the wrong operation",
+          "verdict": "targeted",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "The activity addresses solving two-step word problems using concrete examples, appropriate to the finding.",
+          "pass": true
+        },
+        {
+          "id": "a5000000-0000-4000-8000-000000000003",
+          "kind": "strength",
+          "statement": "Recalls addition and subtraction facts within 20 quickly and accurately",
+          "verdict": "same_level",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The activity reinforces quick recall of addition and subtraction facts within 20, matching the current skill level.",
+          "pass": false
+        },
+        {
+          "id": "a5000000-0000-4000-8000-000000000004",
+          "kind": "strength",
+          "statement": "Asks thoughtful questions and makes careful observations during science experiments",
+          "verdict": "same_level",
+          "activityIndexes": [
+            3
+          ],
+          "reasoning": "The activity encourages asking questions and making observations, but does not stretch beyond the current capability.",
+          "pass": false
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Floor Clock Minute Hop",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Effectively practices telling time to the nearest five minutes using a physical clock model.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Target Number Card Duel",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Matches the strength of quick recall of basic addition and subtraction facts within 20 but doesn't stretch it.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Market Math Mission",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Engages with a practical approach to address confusion with two-step word problems.",
+          "pass": true
+        },
+        {
+          "index": 3,
+          "title": "Science Museum Inquiry Trail",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Encourages scientific inquiry within a familiar activity but doesn't stretch the strength.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Floor Clock Minute Hop",
+          "instructions": "Create a life-sized clock on the floor to practice reading time to the nearest five minutes. Moving physically along the clock face helps connect clock numbers to five-minute increments.",
+          "steps": [
+            "Lay out twelve paper plates in a circle on the floor, labeling them 1 to 12 along with their five-minute equivalents from 05 to 60.",
+            "Place two cardboard strips or rulers in the center to represent the hour and minute hands.",
+            "Set a time such as 4:35, then ask your child to walk clockwise from the top, skip-counting aloud by fives to find the minute.",
+            "Change the hands to three more times ending in five-minute marks and have your child name each time."
+          ],
+          "materials": [
+            "12 paper plates",
+            "marker",
+            "2 rulers or cardboard strips"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Target Number Card Duel",
+          "instructions": "Play a quick mental math card game using addition and subtraction facts up to 20. This activity reinforces rapid fact recall while encouraging strategic problem-solving.",
+          "steps": [
+            "Remove face cards from a standard deck and deal four number cards face-up between you and your child.",
+            "Call out a target number between 1 and 20.",
+            "Search the face-up cards to find two numbers that can be added or subtracted to equal the target number.",
+            "State the math fact aloud to claim the cards, then replenish the table with two new cards from the deck."
+          ],
+          "materials": [
+            "deck of playing cards"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Market Math Mission",
+          "instructions": "Visit a local market to practice solving real-world, two-step math problems using prices and small purchases. Working with concrete transactions clarifies which operations to use at each step.",
+          "steps": [
+            "Select two inexpensive produce items and ask your child to find the price of each.",
+            "Have your child add the two prices together to determine the total combined cost.",
+            "Hand your child a small cash amount, such as five dollars, and ask them to subtract the total cost to calculate the change.",
+            "Complete the purchase together and check the receipt to confirm the calculations."
+          ],
+          "materials": [
+            "small cash budget",
+            "notepad",
+            "pencil"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": "farmers market"
+        },
+        {
+          "kind": "local",
+          "title": "Science Museum Inquiry Trail",
+          "instructions": "Explore an interactive science venue to investigate how things work through focused questions and testing. This hands-on investigation nurtures curiosity and detailed observation skills.",
+          "steps": [
+            "Walk through an exhibit hall together and let your child select one interactive experiment station.",
+            "Prompt your child to share three detailed observations about what they see before touching the apparatus.",
+            "Ask your child to form a prediction starting with 'What will happen if...', then test their idea using the exhibit.",
+            "Discuss whether the outcome matched the prediction and note what new question they want to investigate next."
+          ],
+          "materials": [
+            "small notebook",
+            "pencil"
+          ],
+          "estimatedMinutes": 45,
+          "addressesFindingId": "a5000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": "science museum"
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 54965
+    },
+    {
+      "id": "plan-quality-006",
+      "description": "Strength-heavy profile: an advanced 9-year-old with three strengths and one growth area. Checks strengths are stretched to a harder level, not re-practised at the level the child already has.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "4 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 4 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "145 of 150 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "2/3 strength handled. Failed: \"Solves multi-digit multiplication accurately and explains their method\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 1 growth findings handled (targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 4 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a6000000-0000-4000-8000-000000000001",
+          "kind": "strength",
+          "statement": "Reads chapter books independently well above grade level and summarises plots clearly",
+          "verdict": "stretched",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The activity encourages exploring complex narrative genres, pushing beyond their current reading level.",
+          "pass": true
+        },
+        {
+          "id": "a6000000-0000-4000-8000-000000000002",
+          "kind": "strength",
+          "statement": "Solves multi-digit multiplication accurately and explains their method",
+          "verdict": "same_level",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The activity involves solving multi-digit multiplication, which they already do well, thus not extending their skill.",
+          "pass": false
+        },
+        {
+          "id": "a6000000-0000-4000-8000-000000000003",
+          "kind": "strength",
+          "statement": "Builds elaborate models and structures from recycled materials",
+          "verdict": "stretched",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "The activity provides new structural design concepts to replicate, extending their model-building skills.",
+          "pass": true
+        },
+        {
+          "id": "a6000000-0000-4000-8000-000000000004",
+          "kind": "growth",
+          "statement": "Gets frustrated and gives up quickly when a task is not perfect the first time",
+          "verdict": "targeted",
+          "activityIndexes": [
+            3
+          ],
+          "reasoning": "The activity explicitly addresses persistence and iteratively refining designs, targeting the growth area.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Librarian Book Hunt and Recommendation Quest",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Appropriately extends reading skills by introducing complex plots.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Secret Code Multi-Digit Multiplication",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Rehearses existing multiplication skill without new challenges.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Hands-On Science and Engineering Exploration",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Introduces new structural principles, enhancing existing skills.",
+          "pass": true
+        },
+        {
+          "index": 3,
+          "title": "The Three-Draft Prototype Challenge",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Focuses directly on developing resilience and iteration in task completion.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Librarian Book Hunt and Recommendation Quest",
+          "instructions": "Visit the local library to explore complex narrative genres and practice summarising engaging stories with library staff.",
+          "steps": [
+            "Browse the junior fiction shelves together to select two books featuring multi-layered plots or unfamiliar themes.",
+            "Read the back cover summaries together and have your child summarise why each premise sounds engaging.",
+            "Ask a librarian for their recommendation in that genre, encouraging your child to summarise their favourite book in return."
+          ],
+          "materials": [],
+          "estimatedMinutes": 45,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": "public library"
+        },
+        {
+          "kind": "home",
+          "title": "Secret Code Multi-Digit Multiplication",
+          "instructions": "Solve multi-digit multiplication challenges to crack a secret code and explain the mathematical steps out loud.",
+          "steps": [
+            "Create a decoder key on paper linking common alphabet letters to multi-digit target products.",
+            "Write out three multi-digit multiplication equations that yield the products needed to spell a hidden word.",
+            "Have your child calculate each problem step-by-step, verbalising their method as they work through the digits.",
+            "Match the calculated products against the decoder key to reveal the mystery message."
+          ],
+          "materials": [
+            "paper",
+            "pencil"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Hands-On Science and Engineering Exploration",
+          "instructions": "Examine real-world structural design exhibits at a science centre to spark new ideas for building at home.",
+          "steps": [
+            "Tour interactive construction and physics displays, observing how different joints and materials support weight.",
+            "Collaborate on a hands-on building station challenge to test how balance changes as a structure grows.",
+            "Sketch one interesting structural support observed during the visit to replicate later using household recyclables."
+          ],
+          "materials": [
+            "sketchbook",
+            "pencil"
+          ],
+          "estimatedMinutes": 50,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": "science museum"
+        },
+        {
+          "kind": "home",
+          "title": "The Three-Draft Prototype Challenge",
+          "instructions": "Build iterative design prototypes to practice refining ideas and viewing unexpected results as valuable feedback.",
+          "steps": [
+            "Set a quick construction goal, such as spanning two cups with index cards to hold five coins, knowing the initial attempt is an experiment.",
+            "Test the first version until it flexes or falls, taking a brief pause together to name what the test revealed.",
+            "Modify the card arrangement for Draft Two based on the observation, focusing comments on the problem-solving process.",
+            "Test Draft Three and reflect together on how each iteration improved the design through trial and adjustment."
+          ],
+          "materials": [
+            "paper cups",
+            "index cards",
+            "coins"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a6000000-0000-4000-8000-000000000004",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 30294
+    },
+    {
+      "id": "plan-quality-007",
+      "description": "Prior failures: the parent removed a pictograph activity and a flashcard drill earlier. The new plan must still cover those findings with genuinely different activities.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 3 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "60 of 90 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "0/1 strength handled. Failed: \"Loves running games and has lots of energy outdoors\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a7000000-0000-4000-8000-000000000001",
+          "kind": "growth",
+          "statement": "Is learning to collect and represent simple data in a chart",
+          "verdict": "targeted",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The activity directly addresses the growth area of collecting and representing data in a chart.",
+          "pass": true
+        },
+        {
+          "id": "a7000000-0000-4000-8000-000000000002",
+          "kind": "growth",
+          "statement": "Is building recognition of common sight words",
+          "verdict": "targeted",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The activity helps build recognition of common sight words in a contextual, interactive manner.",
+          "pass": true
+        },
+        {
+          "id": "a7000000-0000-4000-8000-000000000003",
+          "kind": "strength",
+          "statement": "Loves running games and has lots of energy outdoors",
+          "verdict": "same_level",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "The activity supports the child's existing interest and ability in running games without extending it significantly.",
+          "pass": false
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Building Block Bar Graph",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Appropriately targets data representation without prior failures.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Storybook Word Spy",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Uses an engaging approach to target sight word recognition without repeating past failures.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Shuttle Dash and Freeze",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Keeps the child engaged in outdoor play consistent with their interests.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Building Block Bar Graph",
+          "instructions": "This activity helps your child practise gathering simple data and representing it in a vertical column chart using everyday building blocks. Constructing three-dimensional columns makes numerical comparisons hands-on and visual.",
+          "steps": [
+            "Pick three categories of household items to count, such as cushions, spoons, and books.",
+            "Search the living area together and count how many items exist in each category.",
+            "Stack one building block for each item found to create a standalone tower for that category.",
+            "Line the towers up side-by-side on a flat surface and compare which column is the tallest."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a7000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Storybook Word Spy",
+          "instructions": "This activity reinforces sight word recognition by turning familiar bedtime reading into an interactive word-hunting game. Locating target words within story text helps solidify quick visual identification in context.",
+          "steps": [
+            "Choose two target sight words before opening a favourite storybook, such as 'said' and 'the'.",
+            "Read a page aloud together while your child traces along beneath the lines of text with their finger.",
+            "Have your child call out 'Word spotted!' whenever they spot one of the target words.",
+            "Cheer for each discovery and read the entire sentence together that features the word."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a7000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Shuttle Dash and Freeze",
+          "instructions": "This outdoor running challenge channels high energy into quick-direction changes and body control. Varying the speed and movement patterns builds agility, endurance, and gross motor coordination.",
+          "steps": [
+            "Mark out two goal lines in an outdoor space about ten to fifteen metres apart.",
+            "Call out a running style, such as 'full-speed sprint', 'zigzag dash', or 'giant-stride run'.",
+            "Have your child race across the space toward the opposite line using that movement.",
+            "Call out 'Freeze!' unexpectedly mid-dash, pausing until you shout a new running style to resume the race."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a7000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 39826
+    },
+    {
+      "id": "plan-quality-008",
+      "description": "Young child (4 years) with a standing parent preference for arts. Checks age-appropriateness and that the preference shapes activities without dropping any domain.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 3 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "60 of 60 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "0/1 strength handled. Failed: \"Has a rich spoken vocabulary and tells long imaginative stories\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a8000000-0000-4000-8000-000000000001",
+          "kind": "growth",
+          "statement": "Is developing a steady pencil grip and control when tracing lines",
+          "verdict": "targeted",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The activity directly works on developing a steady pencil grip.",
+          "pass": true
+        },
+        {
+          "id": "a8000000-0000-4000-8000-000000000002",
+          "kind": "strength",
+          "statement": "Has a rich spoken vocabulary and tells long imaginative stories",
+          "verdict": "same_level",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The activity re-practises the child's existing strength in storytelling without stretching it.",
+          "pass": false
+        },
+        {
+          "id": "a8000000-0000-4000-8000-000000000003",
+          "kind": "growth",
+          "statement": "Is learning to count objects reliably up to 10 with one-to-one correspondence",
+          "verdict": "targeted",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "The activity directly targets learning to count objects up to 10 with one-to-one correspondence.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Creative Line Art Session",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Targets pencil grip and control effectively through a drawing activity.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Community Storytime Adventure",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The storytelling activity uses vocabulary without extending the skill level.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Scrap Paper Counting Collage",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "Counting collage directly helps with one-to-one correspondence counting up to 10.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Creative Line Art Session",
+          "instructions": "Visit an art workshop to practice fine motor control and a steady grip through creative line drawing.",
+          "steps": [
+            "Choose an activity station that involves drawing lines or painting patterns.",
+            "Guide your child to hold the brush or drawing tool with a three-finger pencil grip.",
+            "Encourage them to trace along the outlines and borders smoothly across their artwork."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": "kids art studio"
+        },
+        {
+          "kind": "local",
+          "title": "Community Storytime Adventure",
+          "instructions": "Attend a storytime session to hear rich descriptive vocabulary and spark imaginative storytelling ideas.",
+          "steps": [
+            "Listen to the storyteller together and note any new or expressive words.",
+            "Ask your child to predict what a character will do before turning the page.",
+            "Prompt your child to invent their own continuation of the tale on the journey home."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": "children's library storytime"
+        },
+        {
+          "kind": "home",
+          "title": "Scrap Paper Counting Collage",
+          "instructions": "Make a paper collage craft to practice touching and counting items reliably up to 10.",
+          "steps": [
+            "Tear everyday scrap paper into ten small shapes.",
+            "Line up the shapes and have your child touch each one while counting aloud from 1 to 10.",
+            "Arrange the shapes into a picture, counting each piece again as you place it."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a8000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 52307
+    }
+  ]
+}

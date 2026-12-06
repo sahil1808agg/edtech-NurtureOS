@@ -1,0 +1,296 @@
+{
+  "runAtIST": "2026-12-06 22-53-09 IST",
+  "runAt": "2026-12-06T17:23:09.472Z",
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "passRate": 100
+  },
+  "results": [
+    {
+      "id": "local-mix-001",
+      "description": "Rich domain spread (literacy, math, physical, creative/music), no standing preference, location on file — should produce at least 2 'local' activities, per the prompt's own 'aim for 2-3 across domains' rule.",
+      "verdict": "PASS",
+      "reasoning": "Got 2 \"local\" activity(ies), within expected range [2, ∞].",
+      "localCount": 2,
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Sound-It-Out Word Cards",
+          "instructions": "Make a small set of tricky-word cards from a book your child is reading and practise sounding them out chunk by chunk so reading aloud feels more confident.",
+          "steps": [
+            "Pick 5 words from a book your child is reading that they haven't met before — longer words with clear chunks work best.",
+            "Write each word in large letters on a card and draw a small slash between its sound chunks (for example 'plan / et').",
+            "Show one card at a time and have your child read it chunk by chunk, then blend the chunks back into the whole word.",
+            "Read aloud the sentence that contains that word so the word lands in context."
+          ],
+          "materials": [
+            "index cards or paper squares",
+            "marker",
+            "a book your child is reading"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "f1111111-1111-1111-1111-111111111111",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Two Ways to Solve It",
+          "instructions": "Run a short round where your child solves the same two-digit problems two different ways, building a toolbox of calculation strategies to choose from.",
+          "steps": [
+            "Write four two-digit problems on paper — two additions and two subtractions, such as 46 + 27 and 83 − 35.",
+            "Ask your child to solve the first one on a hundreds chart or number line, jumping in tens first and then ones.",
+            "For the next problem, ask them to split each number into tens and ones and work with each part separately.",
+            "Compare the two answers together and ask which strategy felt quicker and why."
+          ],
+          "materials": [
+            "paper",
+            "pencil",
+            "hundreds chart or number line"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "f2222222-2222-2222-2222-222222222222",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Playground Balance Circuit",
+          "instructions": "Take a short trip to a nearby park and run a balance-and-coordination circuit on the equipment so your child can practise controlling their body through movement.",
+          "steps": [
+            "Warm up by walking a line or low wall edge heel-to-toe with arms out, three times.",
+            "Practise hopping five times on each foot, then jumping and landing softly on two feet.",
+            "Take turns on the climbing frame or stepping stones, moving slowly and deliberately rather than fast.",
+            "Finish with a freeze game — move around, then freeze and hold a balanced pose for five seconds."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f3333333-3333-3333-3333-333333333333",
+          "resourceId": null,
+          "localQuery": "public park with playground"
+        },
+        {
+          "kind": "local",
+          "title": "One-Sitting Craft Session",
+          "instructions": "Join a short craft session with a set start and finish so your child has a natural endpoint to work toward and a finished piece to bring home.",
+          "steps": [
+            "Before you go, agree with your child on one small finished piece they will make during the session.",
+            "At the start, ask whoever is leading to keep the project to a single sitting with a clear end point.",
+            "Halfway through, pause and point out the parts that are already complete so your child can see their progress.",
+            "If time runs short, help finish the last detail together, then display the finished piece at home."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f4444444-4444-4444-4444-444444444444",
+          "resourceId": null,
+          "localQuery": "children's art and craft class"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "local-mix-002",
+      "description": "A general taste ('more outdoor activities') with no specific venue named — must not be treated as an owned-venue override; should still produce at least 1 'local' activity.",
+      "verdict": "PASS",
+      "reasoning": "Got 2 \"local\" activity(ies), within expected range [1, ∞].",
+      "localCount": 2,
+      "activities": [
+        {
+          "kind": "local",
+          "title": "Park Balance Trail",
+          "instructions": "A short trail of balancing challenges at a nearby outdoor space gives your child real practice holding steady while moving, which is exactly the coordination and balance control they are building.",
+          "steps": [
+            "Head to a nearby park or outdoor space with a path, low wall or line of flat stones.",
+            "Walk the route together once and point out three things to balance along: a kerb, a low log or a painted line.",
+            "Take turns walking each one slowly, arms out, with you close by for support.",
+            "Finish with a game of standing on one leg for a count of five, then swapping legs."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "f5555555-5555-5555-5555-555555555555",
+          "resourceId": null,
+          "localQuery": "public park nature trail"
+        },
+        {
+          "kind": "home",
+          "title": "Sound-Out Stone Hunt",
+          "instructions": "Hiding words around the garden turns sounding out unfamiliar words into an active outdoor game your child will want to repeat.",
+          "steps": [
+            "Write six words your child has not read before on small strips of paper or smooth stones.",
+            "Hide them around the garden, yard or a nearby green space before your child comes out.",
+            "Send them off to find each one, then have them point at each letter and blend the sounds aloud while you listen.",
+            "Once a word is sounded out, clap it out in syllables together and hide it again for another round."
+          ],
+          "materials": [
+            "paper or smooth stones",
+            "marker"
+          ],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "f7777777-7777-7777-7777-777777777777",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Guided Nature Art Session",
+          "instructions": "A short guided art session gives your child a set project with a clear end point, which supports the follow-through they are practising while doing the drawing and craft they already enjoy.",
+          "steps": [
+            "Find a local children's art or nature-craft class and book a single introductory session rather than a long course.",
+            "Before you go, agree with your child that the goal is one finished piece to bring home.",
+            "During the session, sit nearby and gently remind them of the finishing step when they pause.",
+            "On the way home, ask them to show you the part they completed last and tell you how they got there."
+          ],
+          "materials": [],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "f6666666-6666-6666-6666-666666666666",
+          "resourceId": null,
+          "localQuery": "children's nature art class"
+        },
+        {
+          "kind": "home",
+          "title": "Ten-Minute Nature Collage",
+          "instructions": "A deliberately small collage with a timer and a fixed number of pieces lets your child practise carrying a craft idea all the way to a finished picture.",
+          "steps": [
+            "Go outside together and let your child collect exactly four natural items — leaves, petals, twigs or feathers.",
+            "Set a ten-minute timer and lay out one sheet of paper, the glue and the four items only.",
+            "Ask them to arrange the items first, then glue, and stay with them until the timer rings.",
+            "Display the finished collage on the fridge or a wall and name one thing that got done before the timer ran out."
+          ],
+          "materials": [
+            "paper",
+            "glue",
+            "four collected natural items"
+          ],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "f6666666-6666-6666-6666-666666666666",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "local-mix-003",
+      "description": "Owned venue named for one domain only (swimming/society pool) alongside two other domains with no stated venue — the own-venue rule should apply only to the matching activity, not suppress 'local' plan-wide.",
+      "verdict": "PASS",
+      "reasoning": "Venue activity \"Society pool stroke practice\" correctly \"home\"; \"Storytime sound-out practice\" in another domain correctly \"local\" — own-venue rule scoped correctly.",
+      "localCount": 2,
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Society pool stroke practice",
+          "instructions": "Use your society's pool to build swimming stamina and practice basic strokes in short, playful bursts.",
+          "steps": [
+            "Warm up with 5 minutes of kicking at the pool edge using a noodle or the wall.",
+            "Practice bubbles and front and back floats for 5 minutes.",
+            "Try three short widths of freestyle or breaststroke in the shallow end, resting between each."
+          ],
+          "materials": [
+            "swimsuit",
+            "towel",
+            "pool noodle if available"
+          ],
+          "estimatedMinutes": 30,
+          "addressesFindingId": "f8888888-8888-8888-8888-888888888888",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "local",
+          "title": "Storytime sound-out practice",
+          "instructions": "A children's storytime gives your child a low-pressure place to hear new words and try sounding them out aloud.",
+          "steps": [
+            "Before the session, choose one short picture book with two or three words your child may not know.",
+            "During or after the story, pause on those words and sound them out together slowly.",
+            "Ask your child to read one short sentence aloud and praise the attempt, not just the accuracy."
+          ],
+          "materials": [
+            "one short picture book"
+          ],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "f9999999-9999-9999-9999-999999999999",
+          "resourceId": null,
+          "localQuery": "children's library storytime"
+        },
+        {
+          "kind": "local",
+          "title": "Short-finish craft session",
+          "instructions": "A short, guided craft session gives your child a clear finish line and a chance to complete a piece with support.",
+          "steps": [
+            "Choose one small project with a visible end, such as a paper collage or clay figure.",
+            "Work alongside your child and set a 10-minute timer to keep the project moving.",
+            "At the timer, add one final detail together and display the finished piece."
+          ],
+          "materials": [],
+          "estimatedMinutes": 25,
+          "addressesFindingId": "faaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "resourceId": null,
+          "localQuery": "children's art and craft class"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "local-mix-004",
+      "description": "No location on file at all — negative control: must produce exactly 0 'local' activities, so a bug that always reports PASS (e.g. an inverted condition in the eval itself) would still be caught.",
+      "verdict": "PASS",
+      "reasoning": "Got 0 \"local\" activity(ies), within expected range [0, 0].",
+      "localCount": 0,
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Sound-by-Sound Page Read",
+          "instructions": "A short daily read-aloud where your child tackles one page of a book already at home, with you coaching unfamiliar words sound by sound rather than supplying them.",
+          "steps": [
+            "Let your child choose a book from home and open it to a page with a few longer words.",
+            "Have them read the page aloud while you follow along with your finger.",
+            "When they reach an unfamiliar word, cover all but the first two letters and ask them to say those sounds, then uncover the rest one chunk at a time.",
+            "Have them blend the chunks into the whole word, then reread the sentence from the start so it flows.",
+            "Finish by naming one word they worked out themselves and asking how they cracked it."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "fbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Slow-Motion Sound Detective",
+          "instructions": "A no-materials oral game where you say a word stretched out into its sounds and your child blends them back together, building the same sounding-out skill without a book in front of them.",
+          "steps": [
+            "Say a short word very slowly, one sound at a time, such as /s/ /u/ /n/.",
+            "Ask your child to push the sounds back together and say the whole word.",
+            "Move to longer words with blends once they are quick, like /s/ /t/ /o/ /m/ /p/.",
+            "Swap roles and let them stretch a word out for you to solve, deliberately getting one wrong now and then so they can correct you."
+          ],
+          "materials": [],
+          "estimatedMinutes": 10,
+          "addressesFindingId": "fbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Freeze-and-Balance Routine",
+          "instructions": "A short movement routine of held balances and changing directions that builds the coordination and balance control your child is developing in structured movement.",
+          "steps": [
+            "Clear a small space and warm up by marching in place and swinging arms for one minute.",
+            "Call out balances one at a time — stand on one foot, tree pose, tip-toes with arms out — and hold each for a slow count of five.",
+            "Add travelling moves between balances: heel-to-toe walking in a straight line, side-steps, and hopping on one foot.",
+            "Finish with a freeze game where they move freely and must stop instantly and hold a steady balance on your clap.",
+            "Repeat the whole sequence twice and ask which balance felt steadiest today."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "fccccccc-cccc-cccc-cccc-cccccccccccc",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    }
+  ]
+}

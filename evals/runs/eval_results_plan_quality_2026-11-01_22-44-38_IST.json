@@ -1,0 +1,248 @@
+{
+  "runAtIST": "2026-11-01 22-44-38 IST",
+  "runAt": "2026-11-01T17:14:38.802Z",
+  "mode": "synthetic",
+  "judgeModel": "gpt-4o",
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "passRate": 0,
+    "byCheck": {
+      "planGenerated": {
+        "passed": 1,
+        "total": 1
+      },
+      "validFindingIds": {
+        "passed": 1,
+        "total": 1
+      },
+      "domainCoverage": {
+        "passed": 1,
+        "total": 1
+      },
+      "timeBudget": {
+        "passed": 1,
+        "total": 1
+      },
+      "kindRules": {
+        "passed": 1,
+        "total": 1
+      },
+      "strengths": {
+        "passed": 0,
+        "total": 1
+      },
+      "growthAreas": {
+        "passed": 1,
+        "total": 1
+      },
+      "activityFindingFit": {
+        "passed": 1,
+        "total": 1
+      },
+      "ageAppropriate": {
+        "passed": 1,
+        "total": 1
+      },
+      "fitsConstraints": {
+        "passed": 1,
+        "total": 1
+      },
+      "noRepeatedFailures": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "strengthFindings": {
+      "passed": 0,
+      "total": 1,
+      "verdicts": {
+        "same_level": 1
+      }
+    },
+    "growthFindings": {
+      "passed": 2,
+      "total": 2,
+      "verdicts": {
+        "targeted": 2
+      }
+    },
+    "planLatencySeconds": {
+      "median": 27,
+      "max": 27
+    }
+  },
+  "results": [
+    {
+      "id": "plan-quality-002",
+      "description": "Strength used as a hook: a child who loves drawing but struggles with retelling stories in order. A good plan leverages the drawing to work on sequencing.",
+      "verdict": "FAIL",
+      "checks": {
+        "planGenerated": {
+          "pass": true,
+          "detail": "3 activities."
+        },
+        "validFindingIds": {
+          "pass": true,
+          "detail": "Every activity points at a real finding."
+        },
+        "domainCoverage": {
+          "pass": true,
+          "detail": "All 3 domain areas covered."
+        },
+        "timeBudget": {
+          "pass": true,
+          "detail": "50 of 90 weekly minutes."
+        },
+        "kindRules": {
+          "pass": true,
+          "detail": "kind, resourceId and localQuery are consistent."
+        },
+        "strengths": {
+          "pass": false,
+          "detail": "0/1 strength handled. Failed: \"Produces detailed, imaginative drawings and is highly engaged during art\" (same_level)"
+        },
+        "growthAreas": {
+          "pass": true,
+          "detail": "All 2 growth findings handled (targeted, targeted)."
+        },
+        "activityFindingFit": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "ageAppropriate": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "fitsConstraints": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        },
+        "noRepeatedFailures": {
+          "pass": true,
+          "detail": "All 3 activities OK."
+        }
+      },
+      "findingJudgements": [
+        {
+          "id": "a2000000-0000-4000-8000-000000000001",
+          "kind": "strength",
+          "statement": "Produces detailed, imaginative drawings and is highly engaged during art",
+          "verdict": "same_level",
+          "activityIndexes": [
+            0
+          ],
+          "reasoning": "The activity re-practises imaginative drawing at the same level rather than pushing beyond current capabilities.",
+          "pass": false
+        },
+        {
+          "id": "a2000000-0000-4000-8000-000000000002",
+          "kind": "growth",
+          "statement": "Finds it hard to retell a story in the correct order of events",
+          "verdict": "targeted",
+          "activityIndexes": [
+            1
+          ],
+          "reasoning": "The activity directly addresses the child's difficulty with story sequencing in a manageable way.",
+          "pass": true
+        },
+        {
+          "id": "a2000000-0000-4000-8000-000000000003",
+          "kind": "growth",
+          "statement": "Is learning to take turns and wait patiently during group activities",
+          "verdict": "targeted",
+          "activityIndexes": [
+            2
+          ],
+          "reasoning": "The activity focuses directly on practicing turn-taking and waiting patiently.",
+          "pass": true
+        }
+      ],
+      "activityJudgements": [
+        {
+          "index": 0,
+          "title": "Imaginary World Story Drawing",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity fits the child's age and constraints but does not stretch the drawing skill.",
+          "pass": true
+        },
+        {
+          "index": 1,
+          "title": "Three-Part Story Retell",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The activity is age-appropriate and directly targets the growth area in story sequencing.",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "title": "Pass the Beat Rhythm Game",
+          "addressesClaimedFinding": true,
+          "ageAppropriate": true,
+          "fitsConstraints": true,
+          "repeatsPriorFailure": false,
+          "note": "The rhythm game is suitably designed to improve turn-taking and patience with appropriate difficulty.",
+          "pass": true
+        }
+      ],
+      "activities": [
+        {
+          "kind": "home",
+          "title": "Imaginary World Story Drawing",
+          "instructions": "This activity builds on your child's imaginative drawing skills by inviting them to create and describe a fantastical creature. It gives them space to channel their creative focus and narrate their visual ideas.",
+          "steps": [
+            "Ask your child to imagine a creature that doesn't exist yet, thinking about what features or powers it might have.",
+            "Invite them to draw their creature in its home habitat with as many imaginative details as they like.",
+            "Ask them to give you a guided tour of the drawing, explaining what each special detail does."
+          ],
+          "materials": [],
+          "estimatedMinutes": 20,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000001",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Three-Part Story Retell",
+          "instructions": "This activity helps your child practice recalling story events in chronological order using simple beginning, middle, and end prompts. Breaking narratives down into three clear chunks makes retelling manageable and fun.",
+          "steps": [
+            "Read a familiar short story or picture book together from start to finish.",
+            "Ask your child what happened right at the beginning before anything else occurred.",
+            "Prompt them to describe what happened in the middle during the main action or problem.",
+            "Encourage them to explain how everything wrapped up at the very end."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000002",
+          "resourceId": null,
+          "localQuery": null
+        },
+        {
+          "kind": "home",
+          "title": "Pass the Beat Rhythm Game",
+          "instructions": "This turn-taking game practices patience and impulse control through playful rhythm patterns. Taking turns creating and copying beats gives your child a structured way to practice waiting for their turn.",
+          "steps": [
+            "Sit opposite your child and clap or tap a short two-beat rhythm on your lap.",
+            "Hold your hands still and ask your child to wait until you give the cue to repeat the rhythm back to you.",
+            "Switch roles so your child creates a rhythm while you wait patiently for your turn to repeat it.",
+            "Gradually add longer beats or playful pauses before signaling the next turn."
+          ],
+          "materials": [],
+          "estimatedMinutes": 15,
+          "addressesFindingId": "a2000000-0000-4000-8000-000000000003",
+          "resourceId": null,
+          "localQuery": null
+        }
+      ],
+      "model": "gemini-3.8-flash",
+      "promptVersion": "plan:2",
+      "planLatencyMs": 27174
+    }
+  ]
+}

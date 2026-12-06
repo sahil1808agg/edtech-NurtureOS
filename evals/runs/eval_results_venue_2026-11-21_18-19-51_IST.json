@@ -1,0 +1,52 @@
+{
+  "runAtIST": "2026-11-21 18-19-51 IST",
+  "runAt": "2026-11-21T12:49:51.164Z",
+  "summary": {
+    "total": 5,
+    "passed": 0,
+    "failed": 5,
+    "passRate": 0
+  },
+  "results": [
+    {
+      "id": "venue-001",
+      "description": "Family already has a pool in their society — a physical-development finding should become a home activity naming that pool, never a 'local' lookup that could silently swap in an unrelated nearby business.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":503,\"retryable\":true}",
+      "activities": [],
+      "model": "unknown"
+    },
+    {
+      "id": "venue-002",
+      "description": "Family already has tennis courts at their clubhouse — a coordination/physical finding should name that venue directly, not trigger a public-places lookup.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":503,\"retryable\":true}",
+      "activities": [],
+      "model": "unknown"
+    },
+    {
+      "id": "venue-003",
+      "description": "Family is already a member at a specific library — a literacy finding should use that named library as a home-style activity, not a generic local storytime lookup that would resolve to a different branch.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":503,\"retryable\":true}",
+      "activities": [],
+      "model": "unknown"
+    },
+    {
+      "id": "venue-004",
+      "description": "Family already has an enrollment at a specific music school — a creative/music finding should name that school directly rather than a generic nearby-class lookup.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}",
+      "activities": [],
+      "model": "unknown"
+    },
+    {
+      "id": "venue-005",
+      "description": "Family already has a membership at a specific arts center — a creative-arts finding should name that center directly rather than resolving to a different nearby venue.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}",
+      "activities": [],
+      "model": "unknown"
+    }
+  ]
+}

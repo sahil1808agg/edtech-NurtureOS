@@ -1,0 +1,48 @@
+{
+  "runAtIST": "2026-11-21 18-19-51 IST",
+  "runAt": "2026-11-21T12:49:51.244Z",
+  "summary": {
+    "total": 4,
+    "passed": 0,
+    "failed": 4,
+    "passRate": 0
+  },
+  "results": [
+    {
+      "id": "local-mix-001",
+      "description": "Rich domain spread (literacy, math, physical, creative/music), no standing preference, location on file — should produce at least 2 'local' activities, per the prompt's own 'aim for 2-3 across domains' rule.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":503,\"retryable\":true}",
+      "localCount": 0,
+      "activities": [],
+      "model": "unknown"
+    },
+    {
+      "id": "local-mix-002",
+      "description": "A general taste ('more outdoor activities') with no specific venue named — must not be treated as an owned-venue override; should still produce at least 1 'local' activity.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}",
+      "localCount": 0,
+      "activities": [],
+      "model": "unknown"
+    },
+    {
+      "id": "local-mix-003",
+      "description": "Owned venue named for one domain only (swimming/society pool) alongside two other domains with no stated venue — the own-venue rule should apply only to the matching activity, not suppress 'local' plan-wide.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}",
+      "localCount": 0,
+      "activities": [],
+      "model": "unknown"
+    },
+    {
+      "id": "local-mix-004",
+      "description": "No location on file at all — negative control: must produce exactly 0 'local' activities, so a bug that always reports PASS (e.g. an inverted condition in the eval itself) would still be caught.",
+      "verdict": "FAIL",
+      "reasoning": "Plan generation failed: {\"code\":\"PROVIDER_ERROR\",\"status\":429,\"retryable\":true}",
+      "localCount": 0,
+      "activities": [],
+      "model": "unknown"
+    }
+  ]
+}
