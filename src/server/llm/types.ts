@@ -64,3 +64,11 @@ export interface ChatCallResult {
   outputTokens: number;
   model: string;
 }
+
+// Per-call knobs resolved by callChatModel() from LLM_THINKING_<STAGE> /
+// LLM_REQUIRE_TOOL_<STAGE>. thinkingLevel reaches Gemini and OpenRouter; requireToolCall
+// forces the model to call one of its tools (every provider).
+export interface ChatCallOptions {
+  thinkingLevel?: string;
+  requireToolCall?: boolean;
+}

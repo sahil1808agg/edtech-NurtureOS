@@ -1,5 +1,5 @@
 import OpenAI from 'openai';
-import type { LlmMessage, LlmResponse, ChatTurnMessage, ToolDefinitionForModel, ChatCallResult } from '../types.js';
+import type { LlmMessage, LlmResponse, ChatTurnMessage, ToolDefinitionForModel, ChatCallResult, ChatCallOptions } from '../types.js';
 
 type CompatProvider = 'openai' | 'grok' | 'kimi' | 'openrouter';
 
@@ -34,8 +34,18 @@ export async function callOpenAICompat(
   provider: CompatProvider,
   model: string,
   msg: LlmMessage,
+  thinkingLevel?: string,
 ): Promise<LlmResponse> {
   const userContent: OpenAI.Chat.ChatCompletionContentPart[] = [];
+
+  // Native PDF input, same as the Anthropic/Gemini providers. OpenAI and
+  // OpenRouter both take a base64 data URL in a `file` part.
+  if (msg.pdfBuffer) {
+    userContent.push({
+      type: 'file',
+      file: { filename: 'report.pdf', file_data: `data:application/pdf;base64,${msg.pdfBuffer.toString('base64')}` },
+    });
+  }
 
   for (const img of msg.images ?? []) {
     userContent.push({
@@ -53,6 +63,7 @@ export async function callOpenAICompat(
       { role: 'system', content: msg.system },
       { role: 'user', content: userContent },
     ],
+    ...openRouterReasoning(provider, thinkingLevel),
   });
 
   return {
@@ -94,17 +105,28 @@ function toOpenAIMessages(system: string, history: ChatTurnMessage[]): OpenAI.Ch
  * LLM_CHAT_PROVIDER at grok/kimi — see
  * docs/engineering/engineering-doc.md §10 open item 1.
  */
+// OpenRouter takes a unified `reasoning.effort` (minimal|low|medium|high) —
+// the same level names as Gemini's thinkingLevel, so LLM_THINKING_<STAGE>
+// carries straight through. Not part of the OpenAI SDK's types, so it is
+// returned as a loose object and spread into the request body.
+function openRouterReasoning(provider: CompatProvider, thinkingLevel?: string): Record<string, unknown> {
+  return provider === 'openrouter' && thinkingLevel ? { reasoning: { effort: thinkingLevel } } : {};
+}
+
 export async function callOpenAICompatChat(
   provider: CompatProvider,
   model: string,
   system: string,
   history: ChatTurnMessage[],
   tools?: ToolDefinitionForModel[],
+  options: ChatCallOptions = {},
 ): Promise<ChatCallResult> {
   const response = await client(provider).chat.completions.create({
     model,
     messages: toOpenAIMessages(system, history),
     tools: tools?.map(t => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.parameters as Record<string, unknown> } })),
+    ...(options.requireToolCall && tools?.length ? { tool_choice: 'required' as const } : {}),
+    ...openRouterReasoning(provider, options.thinkingLevel),
   });
 
   const message = response.choices[0]?.message;

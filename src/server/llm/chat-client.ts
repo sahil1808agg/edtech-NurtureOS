@@ -1,4 +1,4 @@
-import type { ChatTurnMessage, ToolDefinitionForModel, ChatCallResult } from './types.js';
+import type { ChatTurnMessage, ToolDefinitionForModel, ChatCallResult, ChatCallOptions } from './types.js';
 import { callAnthropicChat } from './providers/anthropic.js';
 import { callGeminiChat } from './providers/gemini.js';
 import { callOpenAICompatChat } from './providers/openai-compat.js';
@@ -49,6 +49,20 @@ function resolveModel(stage: ChatStage, provider: string): string {
 }
 
 /**
+ * Per-stage only, same convention as client.ts's LLM_THINKING_<STAGE>.
+ * LLM_THINKING_<STAGE> reaches Gemini and OpenRouter (ignored by other providers).
+ * LLM_REQUIRE_TOOL_<STAGE>=true forces a tool call, but only on the stage's
+ * first call of a turn (firstCall) — later calls must stay free to compose
+ * the final reply from the tool results.
+ */
+function resolveOptions(stage: ChatStage, firstCall: boolean): ChatCallOptions {
+  return {
+    thinkingLevel: env(`LLM_THINKING_${stage.toUpperCase()}`),
+    requireToolCall: firstCall && env(`LLM_REQUIRE_TOOL_${stage.toUpperCase()}`) === 'true',
+  };
+}
+
+/**
  * Multi-turn chat with tool use. Distinct from callModel() in client.ts,
  * which stays single-shot for the pipeline stages. See
  * docs/engineering/engineering-doc.md §2-§3 for why this call is made inline
@@ -61,9 +75,11 @@ export async function callChatModel(
   tools?: ToolDefinitionForModel[],
   familyId?: string,
   requestId?: string,
+  { firstCall = false }: { firstCall?: boolean } = {},
 ): Promise<ChatCallResult> {
   const provider = resolveProvider(stage);
   const model = resolveModel(stage, provider);
+  const options = resolveOptions(stage, firstCall);
   const started = Date.now();
   // The full history, not just the newest turn: the tool-call loop (orchestrator
   // and each agent's own loop) calls this repeatedly with the history growing each
@@ -72,10 +88,10 @@ export async function callChatModel(
 
   try {
     const result = provider === 'anthropic'
-      ? await callAnthropicChat(model, system, history, tools)
+      ? await callAnthropicChat(model, system, history, tools, options)
       : provider === 'gemini'
-        ? await callGeminiChat(model, system, history, tools)
-        : await callOpenAICompatChat(provider as CompatProvider, model, system, history, tools);
+        ? await callGeminiChat(model, system, history, tools, options)
+        : await callOpenAICompatChat(provider as CompatProvider, model, system, history, tools, options);
 
     await logLlmRequest({
       stage, provider, model: result.model, promptVersion: versionTag(stage), familyId, requestId,

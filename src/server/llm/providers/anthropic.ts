@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import type { LlmMessage, LlmResponse, ChatTurnMessage, ToolDefinitionForModel, ChatCallResult } from '../types.js';
+import type { LlmMessage, LlmResponse, ChatTurnMessage, ToolDefinitionForModel, ChatCallResult, ChatCallOptions } from '../types.js';
 
 let _client: Anthropic | null = null;
 
@@ -75,6 +75,7 @@ export async function callAnthropicChat(
   system: string,
   history: ChatTurnMessage[],
   tools?: ToolDefinitionForModel[],
+  options: ChatCallOptions = {},
 ): Promise<ChatCallResult> {
   const response = await client().messages.create({
     model,
@@ -82,6 +83,7 @@ export async function callAnthropicChat(
     system,
     messages: history.map(toAnthropicMessage),
     tools: tools?.map(t => ({ name: t.name, description: t.description, input_schema: t.parameters as Anthropic.Messages.Tool.InputSchema })),
+    ...(options.requireToolCall && tools?.length ? { tool_choice: { type: 'any' as const } } : {}),
   });
 
   const toolCalls = response.content

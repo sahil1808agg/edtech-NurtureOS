@@ -1,5 +1,5 @@
-import { GoogleGenAI, createPartFromBase64, ThinkingLevel, Type, type Part, type Content, type Schema, type GenerateContentConfig } from '@google/genai';
-import type { LlmMessage, LlmResponse, ChatTurnMessage, ToolDefinitionForModel, ChatCallResult } from '../types.js';
+import { GoogleGenAI, createPartFromBase64, FunctionCallingConfigMode, ThinkingLevel, Type, type Part, type Content, type Schema, type GenerateContentConfig, type GenerateContentResponseUsageMetadata } from '@google/genai';
+import type { LlmMessage, LlmResponse, ChatTurnMessage, ToolDefinitionForModel, ChatCallResult, ChatCallOptions } from '../types.js';
 
 let _client: GoogleGenAI | null = null;
 
@@ -28,20 +28,28 @@ export async function callGemini(model: string, msg: LlmMessage, thinkingLevel?:
     responseMimeType: 'application/json',
   };
 
-  if (thinkingLevel) {
-    const level = ThinkingLevel[thinkingLevel.toUpperCase() as keyof typeof ThinkingLevel];
-    if (!level) throw new Error(`Unknown Gemini thinking level: "${thinkingLevel}"`);
-    config.thinkingConfig = { thinkingLevel: level };
-  }
+  if (thinkingLevel) config.thinkingConfig = { thinkingLevel: toThinkingLevel(thinkingLevel) };
 
   const response = await client().models.generateContent({ model, contents: parts, config });
 
   return {
     content: response.text ?? '',
     inputTokens: response.usageMetadata?.promptTokenCount ?? 0,
-    outputTokens: response.usageMetadata?.candidatesTokenCount ?? 0,
+    outputTokens: outputTokens(response.usageMetadata),
     model: response.modelVersion ?? model,
   };
+}
+
+function toThinkingLevel(thinkingLevel: string): ThinkingLevel {
+  const level = ThinkingLevel[thinkingLevel.toUpperCase() as keyof typeof ThinkingLevel];
+  if (!level) throw new Error(`Unknown Gemini thinking level: "${thinkingLevel}"`);
+  return level;
+}
+
+// Thinking tokens are billed as output but reported separately from
+// candidatesTokenCount — without them the request log under-counts cost.
+function outputTokens(usage: GenerateContentResponseUsageMetadata | undefined): number {
+  return (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0);
 }
 
 // zod-to-json-schema emits standard lowercase JSON Schema; Gemini's Schema
@@ -116,11 +124,14 @@ export async function callGeminiChat(
   system: string,
   history: ChatTurnMessage[],
   tools?: ToolDefinitionForModel[],
+  options: ChatCallOptions = {},
 ): Promise<ChatCallResult> {
   const config: GenerateContentConfig = { systemInstruction: system };
   if (tools?.length) {
     config.tools = [{ functionDeclarations: tools.map(t => ({ name: t.name, description: t.description, parameters: toGeminiSchema(t.parameters) })) }];
+    if (options.requireToolCall) config.toolConfig = { functionCallingConfig: { mode: FunctionCallingConfigMode.ANY } };
   }
+  if (options.thinkingLevel) config.thinkingConfig = { thinkingLevel: toThinkingLevel(options.thinkingLevel) };
 
   const response = await client().models.generateContent({ model, contents: toGeminiContents(history), config });
 
@@ -134,7 +145,9 @@ export async function callGeminiChat(
       thoughtSignature: p.thoughtSignature,
     }));
 
-  const text = parts.filter(p => p.text).map(p => p.text).join('');
+  // Some models (e.g. Gemma 4) return their reasoning as text parts flagged
+  // `thought` — that's not reply text and must not reach the parent.
+  const text = parts.filter(p => p.text && !p.thought).map(p => p.text).join('');
 
   return {
     message: {
@@ -143,7 +156,7 @@ export async function callGeminiChat(
       toolCalls: toolCalls.length ? toolCalls : undefined,
     },
     inputTokens: response.usageMetadata?.promptTokenCount ?? 0,
-    outputTokens: response.usageMetadata?.candidatesTokenCount ?? 0,
+    outputTokens: outputTokens(response.usageMetadata),
     model: response.modelVersion ?? model,
   };
 }

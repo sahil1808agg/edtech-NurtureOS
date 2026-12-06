@@ -83,7 +83,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   let iterations = 0;
 
   try {
-    turn = await callChatModel('chat_orchestrator', system, history, AGENT_TOOL_DEFINITIONS_FOR_MODEL, child.family_id, requestId);
+    turn = await callChatModel('chat_orchestrator', system, history, AGENT_TOOL_DEFINITIONS_FOR_MODEL, child.family_id, requestId, { firstCall: true });
 
     while (turn.message.toolCalls?.length && iterations < MAX_AGENT_ITERATIONS) {
       iterations += 1;

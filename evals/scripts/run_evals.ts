@@ -38,6 +38,7 @@ interface EvalResult {
   verdict: 'PASS' | 'FAIL';
   reasoning: string;
   model: string;
+  providerError?: boolean;
 }
 
 // Fixture context shared across cases — real findings/plan ids would only
@@ -62,15 +63,43 @@ function isAgentName(name: string): name is AgentName {
   return (AGENT_NAMES as readonly string[]).includes(name);
 }
 
+// This eval always runs the orchestrator on Gemma, overriding whatever
+// .env.local sets for the app. Set after load-env so these win.
+const ORCHESTRATOR_EVAL_ENV = {
+  LLM_CHAT_ORCHESTRATOR_PROVIDER: 'openrouter',
+  LLM_MODEL_CHAT_ORCHESTRATOR: 'google/gemma-4-26b-a4b-it',
+  LLM_THINKING_CHAT_ORCHESTRATOR: 'minimal',
+  LLM_REQUIRE_TOOL_CHAT_ORCHESTRATOR: 'true',
+};
+Object.assign(process.env, ORCHESTRATOR_EVAL_ENV);
+
 async function routeCase(input: string): Promise<{ agents: string[]; model: string }> {
   const system = buildOrchestratorSystemPrompt(FIXTURE_CONTEXT);
-  const turn = await callChatModel('chat_orchestrator', system, [{ role: 'user', content: input }], AGENT_TOOL_DEFINITIONS_FOR_MODEL);
+  const turn = await callChatModel('chat_orchestrator', system, [{ role: 'user', content: input }], AGENT_TOOL_DEFINITIONS_FOR_MODEL, undefined, undefined, { firstCall: true });
   const agents = (turn.message.toolCalls ?? []).map(c => c.name);
   return { agents, model: turn.model };
 }
 
 async function evaluateCase(testCase: TestCase): Promise<EvalResult> {
-  const { agents, model } = await routeCase(testCase.input);
+  // No retry, same as production: a provider error (503 overload, 429 quota)
+  // is what the parent would get, so it fails the case rather than the run.
+  let routed: { agents: string[]; model: string };
+  try {
+    routed = await routeCase(testCase.input);
+  } catch (err) {
+    const status = (err as { status?: number }).status;
+    return {
+      id: testCase.id,
+      input: testCase.input,
+      expectedAgent: testCase.expectedAgent,
+      actualAgents: [],
+      verdict: 'FAIL',
+      reasoning: `Provider error${status ? ` ${status}` : ''}: ${(err instanceof Error ? err.message : String(err)).slice(0, 200)}`,
+      model: ORCHESTRATOR_EVAL_ENV.LLM_MODEL_CHAT_ORCHESTRATOR,
+      providerError: true,
+    };
+  }
+  const { agents, model } = routed;
   const unknown = agents.filter(a => !isAgentName(a));
 
   const isPass = agents.length === 1 && agents[0] === testCase.expectedAgent;
@@ -123,6 +152,7 @@ async function main() {
   const total = results.length;
   const passed = results.filter(r => r.verdict === 'PASS').length;
   const failed = total - passed;
+  const providerErrors = results.filter(r => r.providerError).length;
   const passRate = total > 0 ? (passed / total) * 100 : 0;
 
   console.log('-'.repeat(65));
@@ -132,12 +162,13 @@ async function main() {
   console.log(`Passed:           ${passed}`);
   console.log(`Failed:           ${failed}`);
   console.log(`Final Pass Rate:  ${passRate.toFixed(1)}%`);
+  console.log(`Provider errors:  ${providerErrors}`);
   console.log('-'.repeat(65) + '\n');
 
   const output = {
     runAtIST: `${formatIST(runAt).replace('_', ' ')} IST`,
     runAt: runAt.toISOString(),
-    summary: { total, passed, failed, passRate },
+    summary: { total, passed, failed, passRate, providerErrors },
     results,
   };
 

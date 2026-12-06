@@ -45,6 +45,10 @@ const PRICING: Record<string, Record<string, TokenPricing>> = {
   openrouter: {
     'openai/gpt-4o': { input: 2.5, output: 10 },
     'openai/gpt-4o-mini': { input: 0.15, output: 0.6 },
+    'amazon/nova-micro-v1': { input: 0.035, output: 0.14 },
+    'mistralai/ministral-3b-2512': { input: 0.1, output: 0.1 },
+    'meta/muse-ember': { input: 0.1, output: 0.5 },
+    'deepseek/deepseek-v4.1-flash-1017': { input: 0.02, output: 0.2 },
   },
 };
 

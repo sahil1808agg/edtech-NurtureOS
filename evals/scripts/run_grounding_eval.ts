@@ -91,8 +91,9 @@ async function judge(testCase: TestCase, response: string): Promise<JudgeVerdict
     `EXPECTED BEHAVIOR:\n${testCase.expectedBehavior}`,
   ].join('\n\n');
 
+  const judgeProvider = (process.env.LLM_GROUNDING_JUDGE_PROVIDER || 'openai') as Parameters<typeof callOpenAICompat>[0];
   const judgeModel = process.env.LLM_MODEL_GROUNDING_JUDGE || 'gpt-4o-mini';
-  const result = await callOpenAICompat('openai', judgeModel, { system, user });
+  const result = await callOpenAICompat(judgeProvider, judgeModel, { system, user });
 
   try {
     const parsed = JSON.parse(result.content) as { verdict?: string; reasoning?: string };

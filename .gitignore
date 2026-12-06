@@ -36,3 +36,7 @@ Thumbs.db
 npm-debug.log*
 yarn-error.log*
 *.log
+
+# Plan-quality eval run against real children's findings (--real)
+evals/runs/*plan_quality_real*
+evals/results/*plan_quality_real*

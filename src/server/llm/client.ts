@@ -89,8 +89,8 @@ function resolveModel(stage: PromptKey, provider: string): string {
   );
 }
 
-// Per-stage only (e.g. LLM_THINKING_PLAN=high) — currently a Gemini-specific knob
-// (thinkingConfig.thinkingLevel); left unset, the model's own default applies.
+// Per-stage only (e.g. LLM_THINKING_PLAN=high) — Gemini's thinkingConfig.thinkingLevel,
+// or OpenRouter's reasoning.effort; left unset, the model's own default applies.
 function resolveThinkingLevel(stage: PromptKey): string | undefined {
   return env(`LLM_THINKING_${stage.toUpperCase()}`);
 }
@@ -100,7 +100,7 @@ async function dispatch(stage: PromptKey, msg: LlmMessage): Promise<LlmResponse>
   const model = resolveModel(stage, provider);
   if (provider === 'anthropic') return callAnthropic(model, msg);
   if (provider === 'gemini') return callGemini(model, msg, resolveThinkingLevel(stage));
-  return callOpenAICompat(provider as CompatProvider, model, msg);
+  return callOpenAICompat(provider as CompatProvider, model, msg, resolveThinkingLevel(stage));
 }
 
 export async function callModel<T>(
