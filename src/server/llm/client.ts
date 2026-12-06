@@ -8,7 +8,7 @@ import { callGemini } from './providers/gemini.js';
 import { callOpenAICompat } from './providers/openai-compat.js';
 import { logLlmRequest } from '../db/llm-request-log.js';
 
-type CompatProvider = 'openai' | 'grok' | 'kimi';
+type CompatProvider = 'openai' | 'grok' | 'kimi' | 'openrouter';
 
 // Fallback tier per stage — used only when a stage has no LLM_<STAGE>_PROVIDER/_MODEL override.
 const STAGE_TIER: Record<PromptKey, ModelTier> = {
@@ -54,6 +54,8 @@ const DEFAULT_MODELS: Record<string, Record<ModelTier, string>> = {
   openai:    { vision: 'gpt-4o',          reasoning: 'gpt-4o',          small: 'gpt-4o-mini' },
   grok:      { vision: 'grok-2-vision-1212', reasoning: 'grok-3',       small: 'grok-3-mini' },
   kimi:      { vision: 'moonshot-v1-128k', reasoning: 'moonshot-v1-128k', small: 'moonshot-v1-8k' },
+  // OpenRouter model ids are vendor-prefixed slugs (see openrouter.ai/models).
+  openrouter: { vision: 'openai/gpt-4o', reasoning: 'openai/gpt-4o', small: 'openai/gpt-4o-mini' },
 };
 
 // A declared-but-blank env var (`LLM_MODEL_VISION=`) must fall through like an

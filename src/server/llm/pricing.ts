@@ -40,6 +40,12 @@ const PRICING: Record<string, Record<string, TokenPricing>> = {
     'moonshot-v1-128k': { input: 2, output: 2 },
     'moonshot-v1-8k': { input: 0.2, output: 0.2 },
   },
+  // OpenRouter passes through the underlying provider's list price. Any other
+  // slug picked via LLM_MODEL_* logs a null cost until it's added here.
+  openrouter: {
+    'openai/gpt-4o': { input: 2.5, output: 10 },
+    'openai/gpt-4o-mini': { input: 0.15, output: 0.6 },
+  },
 };
 
 /**

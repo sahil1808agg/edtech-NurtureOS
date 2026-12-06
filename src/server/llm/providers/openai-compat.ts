@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 import type { LlmMessage, LlmResponse, ChatTurnMessage, ToolDefinitionForModel, ChatCallResult } from '../types.js';
 
-type CompatProvider = 'openai' | 'grok' | 'kimi';
+type CompatProvider = 'openai' | 'grok' | 'kimi' | 'openrouter';
 
 let clients: Partial<Record<CompatProvider, OpenAI>> = {};
 
@@ -19,6 +19,10 @@ function client(provider: CompatProvider): OpenAI {
       kimi: {
         apiKey: process.env.KIMI_API_KEY,
         baseURL: process.env.KIMI_BASE_URL ?? 'https://api.moonshot.cn/v1',
+      },
+      openrouter: {
+        apiKey: process.env.OPENROUTER_API_KEY,
+        baseURL: process.env.OPENROUTER_BASE_URL ?? 'https://openrouter.ai/api/v1',
       },
     };
     clients[provider] = new OpenAI(configs[provider]);

@@ -5,7 +5,7 @@ import { callOpenAICompatChat } from './providers/openai-compat.js';
 import { logLlmRequest } from '../db/llm-request-log.js';
 import { versionTag } from '../prompts/version.js';
 
-type CompatProvider = 'openai' | 'grok' | 'kimi';
+type CompatProvider = 'openai' | 'grok' | 'kimi' | 'openrouter';
 
 /**
  * The four conversational stages, each its own reasoning-tier model call —
@@ -26,6 +26,7 @@ const DEFAULT_MODELS: Record<string, string> = {
   openai: 'gpt-4o',
   grok: 'grok-3',
   kimi: 'moonshot-v1-128k',
+  openrouter: 'openai/gpt-4o',
 };
 
 function env(key: string): string | undefined {

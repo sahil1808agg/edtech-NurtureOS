@@ -1,5 +1,5 @@
 export type ModelTier = 'vision' | 'reasoning' | 'small';
-export type Provider = 'anthropic' | 'gemini' | 'openai' | 'grok' | 'kimi';
+export type Provider = 'anthropic' | 'gemini' | 'openai' | 'grok' | 'kimi' | 'openrouter';
 
 export interface LlmMessage {
   system: string;
