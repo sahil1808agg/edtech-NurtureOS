@@ -18,6 +18,7 @@ const STAGE_TIER: Record<PromptKey, ModelTier> = {
   corroborate: 'small',
   plan: 'reasoning',
   goals: 'reasoning',
+  cycle: 'reasoning',
   schedule: 'reasoning',
   checkin: 'small',
   // None of the four chat stages ever call dispatch() below — they go through
@@ -66,9 +67,9 @@ function env(key: string): string | undefined {
 }
 
 // A stage that replaces another inherits its per-stage settings until it has
-// its own: goals took over plan's job (docs/specs/09-goals-and-cycles.md), so
-// it runs on whatever LLM_PLAN_* picks unless LLM_GOALS_* is set.
-const STAGE_FALLBACK: Partial<Record<PromptKey, PromptKey>> = { goals: 'plan' };
+// its own: goals and cycles took over plan's job (docs/specs/09-goals-and-cycles.md),
+// so they run on whatever LLM_PLAN_* picks unless LLM_GOALS_* / LLM_CYCLE_* is set.
+const STAGE_FALLBACK: Partial<Record<PromptKey, PromptKey>> = { goals: 'plan', cycle: 'plan' };
 
 function stageEnv(stage: PromptKey, key: (s: string) => string): string | undefined {
   const fallback = STAGE_FALLBACK[stage];

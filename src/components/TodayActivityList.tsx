@@ -9,6 +9,8 @@ export interface TodayActivity {
   estimatedMinutes: number | null;
   /** Today's entry in the schedule — done items stay listed with a tick; skipped ones are filtered out by the caller. */
   dayStatus?: 'todo' | 'done' | 'skipped';
+  /** "goal" for an activity from a goal's cycle — its actions go to /api/goal-activities. */
+  source?: 'plan' | 'goal';
 }
 
 /**
@@ -61,7 +63,7 @@ export function TodayActivityList({
           {a.dayStatus === 'done' ? (
             <p className="mt-3 text-xs text-[var(--muted)]">Done for today</p>
           ) : (
-            <TodayActivityActions activityId={a.id} childId={childId} />
+            <TodayActivityActions activityId={a.id} childId={childId} source={a.source} />
           )}
         </li>
       ))}

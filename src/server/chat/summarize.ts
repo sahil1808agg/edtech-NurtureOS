@@ -102,6 +102,36 @@ export function buildGoalsSummaryForChat(
     ...active.map(line),
     ...(upcoming.length ? ['', '**Coming up later** — these start as the ones above settle in', ...upcoming.map(line)] : []),
     '',
-    'Each goal has a few activities that get harder as things improve. Ask me about any of them, or to change one.',
+    "Each goal has a few activities that get harder as things improve. When you're ready, I can build a plan for the next few weeks from the goals you're working on now.",
+  ].join('\n');
+}
+
+const shortDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** The message cycles.start posts once a child's plan (a cycle per active goal) is ready — docs/specs/09-goals-and-cycles.md, flow 2. */
+export function buildCyclesSummaryForChat(
+  cycles: Array<{
+    goalTitle: string;
+    area: FindingArea;
+    startDate: string;
+    endDate: string;
+    focus: string;
+    checkpoint: string;
+    activities: Array<{ title: string; timesPerWeek: number; kind: string }>;
+  }>,
+): string {
+  const sections = cycles.flatMap(c => [
+    `**${FINDING_AREA_LABEL[c.area]} — ${c.goalTitle}** (${shortDate(c.startDate)} – ${shortDate(c.endDate)})`,
+    `Focus: ${c.focus}`,
+    ...c.activities.map(a => `- ${a.title} — ${a.kind === 'local' ? 'an outing, once a week' : `${a.timesPerWeek}× a week`}`),
+    `At the end: ${c.checkpoint}`,
+    '',
+  ]);
+  return [
+    "Here's the plan for the goals you're working on now:",
+    '',
+    ...sections,
+    "Each day's share is on the Today tab. When a goal's cycle ends, I'll check in on how it went before planning the next one.",
   ].join('\n');
 }

@@ -44,6 +44,10 @@ export interface ChildJourney {
    * this means "ready to create a plan", not "a plan is on its way".
    */
   readyForPlan: boolean;
+  /** The child has long-term goals (docs/specs/09-goals-and-cycles.md) — from then on the old plan is hidden. */
+  hasGoals: boolean;
+  /** At least one goal has a cycle running — what "plan ready" means for a child on goals. */
+  hasActiveCycles: boolean;
 }
 
 const isReady = (s: string) => s === 'approved' || s === 'published';
@@ -69,12 +73,20 @@ export async function loadChildJourney(db: SupabaseClient, childId: string, fami
       .order('cycle_no', { ascending: false }),
     db.from('children').select('plan_error').eq('id', childId).eq('family_id', familyId).maybeSingle(),
   ]);
+  const [{ count: goalCount }, { count: cycleCount }] = await Promise.all([
+    db.from('child_goals').select('id', { count: 'exact', head: true }).eq('child_id', childId),
+    db.from('goal_cycles').select('id', { count: 'exact', head: true }).eq('child_id', childId).eq('status', 'active'),
+  ]);
+  const hasGoals = (goalCount ?? 0) > 0;
+  const hasActiveCycles = (cycleCount ?? 0) > 0;
 
   const reportList = (reports ?? []) as JourneyReport[];
   const planList = (plans ?? []) as JourneyPlan[];
-  const shownPlan =
-    planList.find((p) => isReady(p.status)) ?? planList.find((p) => p.status !== 'rejected') ?? null;
-  const planReady = shownPlan !== null && isReady(shownPlan.status);
+  // A child on goals has no old plan to show — their plan is the goals' cycles.
+  const shownPlan = hasGoals
+    ? null
+    : planList.find((p) => isReady(p.status)) ?? planList.find((p) => p.status !== 'rejected') ?? null;
+  const planReady = hasGoals ? hasActiveCycles : shownPlan !== null && isReady(shownPlan.status);
   const hasPublishedReport = reportList.some((r) => r.status === 'published');
   const planError = (child?.plan_error as string | null | undefined) ?? null;
 
@@ -86,6 +98,8 @@ export async function loadChildJourney(db: SupabaseClient, childId: string, fami
     reportInProgress: reportList.some((r) => REPORT_IN_PROGRESS.includes(r.status)),
     hasPublishedReport,
     planError,
-    readyForPlan: hasPublishedReport && !shownPlan && !planError,
+    readyForPlan: !hasGoals && hasPublishedReport && !shownPlan && !planError,
+    hasGoals,
+    hasActiveCycles,
   };
 }

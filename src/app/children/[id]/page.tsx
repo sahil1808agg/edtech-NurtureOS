@@ -31,6 +31,7 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
 
     let planDetail = '';
     if (journey.planError) planDetail = journey.planError;
+    else if (journey.hasGoals) planDetail = 'Your long-term goals are set. Build a plan for the next few weeks from them on the Report & plan tab.';
     else if (journey.readyForPlan) planDetail = 'Your report is ready. Create a plan from it on the Report & plan tab, or ask for one in chat.';
     else if (latest) planDetail = `${REPORT_STAGE[latest.status] ?? 'Working on it'}. Once the report is ready, you can create a plan from it.`;
 
@@ -92,7 +93,11 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
       {finished ? (
         <div className="mt-3 rounded-lg border border-[var(--border)] p-4">
           <p className="text-sm font-medium">This plan has finished.</p>
-          <p className="mt-1 text-sm text-[var(--muted)]">Ready for the next two weeks? Build a new plan from the latest report.</p>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            {schedule?.source === 'goals'
+              ? 'Ready for the next few weeks? Plan the next cycle for your goals.'
+              : 'Ready for the next two weeks? Build a new plan from the latest report.'}
+          </p>
           <Link href={planTab} className="mt-3 inline-block rounded bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white">
             Get a new plan
           </Link>

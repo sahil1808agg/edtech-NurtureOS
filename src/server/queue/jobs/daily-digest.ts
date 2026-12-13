@@ -2,6 +2,7 @@ import type { PgBoss } from 'pg-boss';
 import { serviceClient } from '../../../lib/db/clients.js';
 import { getChild, getCurrentPlan } from '../../db/plans.js';
 import { getTodaysRemainingActivities } from '../../db/schedule.js';
+import { childHasGoals } from '../../db/goals.js';
 import { getFamilyProfile, getParentEmail } from '../../db/profiles.js';
 import { signActionToken, actionTokenExpiry } from '../../email/action-token.js';
 import { buildDailyDigestEmail } from '../../email/daily-digest-template.js';
@@ -50,6 +51,12 @@ export async function registerDailyDigestWorker(boss: PgBoss): Promise<void> {
 }
 
 async function sendDigestForChild(childId: string, appUrl: string): Promise<void> {
+  // Paused for children on goals (docs/specs/09-goals-and-cycles.md): the
+  // digest's Done / Not today / Remove links only understand old plan
+  // activities (api/email/activity-action), so a goal activity's link would
+  // fail. Re-enable once those links handle goal activities.
+  if (await childHasGoals(childId)) return;
+
   const plan = await getCurrentPlan(childId);
   const ready = plan?.status === 'approved' || plan?.status === 'published';
   if (!plan || !ready) return;

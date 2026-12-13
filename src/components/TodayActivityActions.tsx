@@ -13,15 +13,21 @@ type Action = 'done' | 'snooze' | 'remove';
  * (the same POST RequestPlan.tsx makes), since a removed activity leaves its
  * finding uncovered. A 409 there just means a regeneration is already in
  * flight, not a failure.
+ *
+ * A goal activity (source "goal", docs/specs/09-goals-and-cycles.md) goes to
+ * /api/goal-activities/[id] instead, and Remove there refills that goal's
+ * cycle and reschedules on the server — no plan regeneration.
  */
 export function TodayActivityActions({
   activityId,
   childId,
   mode = 'today',
+  source = 'plan',
 }: {
   activityId: string;
   childId: string;
   mode?: 'today' | 'plan';
+  source?: 'plan' | 'goal';
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState<Action | null>(null);
@@ -29,7 +35,7 @@ export function TodayActivityActions({
   const [removedNote, setRemovedNote] = useState<string | null>(null);
 
   async function patch(body: Record<string, unknown>) {
-    const res = await fetch(`/api/plan-activities/${activityId}`, {
+    const res = await fetch(`/api/${source === 'goal' ? 'goal-activities' : 'plan-activities'}/${activityId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -70,6 +76,12 @@ export function TodayActivityActions({
     setBusy('remove');
     setError(null);
     try {
+      if (source === 'goal') {
+        await patch({ removed: true });
+        setRemovedNote('Removed — the rest of this goal’s plan has been adjusted.');
+        return;
+      }
+
       await patch({ declined: true });
 
       const res = await fetch(`/api/children/${childId}/plan`, { method: 'POST' });

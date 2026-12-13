@@ -3,7 +3,10 @@
 **Status:** approved 2026-12-13. Build step 1 (migration 0022 + `src/server/db/goals.ts`) done.
 Step 2 (goals prompt + `goals.generate` job, create mode) and weekly capacity
 (`src/server/goals/capacity.ts`) done; goals eval 8/8 (`npm run eval:goals`).
-Not yet wired to the UI or chat (steps 4 and 8) — `requestGoalsGeneration()` is the entry point.
+Step 3 (cycle prompt + `cycles.start` job + code-only schedule) and the core of step 4 (Today and the
+Report & plan tab read from cycles; Done / Not today / Remove on goal activities) done. Goals and plan
+are offered as buttons in chat and on the Report & plan tab; chat can't start them by typing yet (step 8).
+The daily email digest is paused for children on goals until its action links handle goal activities.
 
 Replaces the single "2-week plan" with two layers: **goals** (what the child
 works on over months or years, each with a bank of activities) and **cycles**
@@ -134,7 +137,9 @@ New prompt `src/server/prompts/goals.ts` replaces `plan.ts` for this step:
   goals. How many goals may be `active` is computed in code from weekly
   capacity (below) and passed in as `maxActiveGoals`; the model picks which
   ones, and marks the rest `upcoming`.
-- Then starts cycle 1 for every `active` goal (flow 2), in the same job.
+- Cycle 1 is **not** started here (changed 2026-12-13): the goals summary in
+  chat and the Report & plan tab offer "Build a plan", which runs flow 2 on
+  request.
 
 ### 2. Start a cycle (per goal)
 
@@ -154,8 +159,10 @@ starting the same day (keeps first setup to two calls total):
 cycle, rolling window": schedule from today to the earliest cycle end (max
 30 days), honouring each activity's `times_per_week`, the weekly budget,
 weekend-only outings, 1–3 activities a day. Re-run whenever a cycle starts or
-an activity is removed. The existing deterministic `fallbackSchedule` becomes
-the default path where possible, so most reschedules cost no model call.
+an activity is removed. Built entirely in code (`src/server/goals/schedule.ts`,
+`src/server/db/goal-schedule.ts`) — no model call: the cycle already says how
+often each activity happens. A session is squeezed onto a day over its minutes
+only when no day in that week has room, rather than dropped.
 
 ### 4. Cycle ends (per goal, staggered) — no model call
 
@@ -288,9 +295,10 @@ Decision 3.)
 
 ## Decisions
 
-1. **Next cycle: on request** (decided 2026-12-13). Cycle end is recorded and
-   announced in code; the next cycle's model call only runs when the parent
-   asks. Revisit automatic starts once results are in.
+1. **Cycles only on request** (decided 2026-12-13). The first cycle too: after
+   goals are set, the parent is prompted to "Build a plan". Cycle end is
+   recorded and announced in code; the next cycle's model call only runs when
+   the parent asks. Revisit automatic starts once results are in.
 2. **Active goals and cycle load: sized to the child's week** (decided
    2026-12-13) — see "Weekly capacity". The age table and minimum doses are
    starting values to tune after real use.

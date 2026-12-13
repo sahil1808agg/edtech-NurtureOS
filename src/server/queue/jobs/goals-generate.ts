@@ -60,10 +60,10 @@ export async function registerGoalsGenerateWorker(boss: PgBoss): Promise<void> {
   });
 }
 
-async function postToChat(childId: string, content: string): Promise<void> {
+async function postToChat(childId: string, content: string, toolResults?: unknown): Promise<void> {
   const conversation = await getConversationByChild(childId);
   if (!conversation) return;
-  await appendMessage({ conversationId: conversation.id, familyId: conversation.familyId, role: 'assistant', content, status: 'complete' });
+  await appendMessage({ conversationId: conversation.id, familyId: conversation.familyId, role: 'assistant', content, status: 'complete', toolResults });
 }
 
 export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
@@ -140,5 +140,6 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
   });
   const saved = await saveGoals(goalSetId, child.familyId, childId, resolved);
 
-  await postToChat(childId, buildGoalsSummaryForChat(saved));
+  // actions: the "Build a plan" next step under the goals message (ChatThread → POST /api/children/[id]/cycles).
+  await postToChat(childId, buildGoalsSummaryForChat(saved), { actions: ['build_plan'] });
 }

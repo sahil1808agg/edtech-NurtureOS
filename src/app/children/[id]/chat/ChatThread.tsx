@@ -190,8 +190,10 @@ function findReportEvidence(toolResults: unknown): EvidenceReport | null {
 // pipeline (e.g. report-analyse.ts puts "set_goals" on the findings message).
 // Unknown values are ignored, so the server can add actions before the UI
 // knows them.
-type MessageAction = 'set_goals';
-const ACTION_LABEL: Record<MessageAction, string> = { set_goals: 'Set long-term goals' };
+type MessageAction = 'set_goals' | 'build_plan';
+const ACTION_LABEL: Record<MessageAction, string> = { set_goals: 'Set long-term goals', build_plan: 'Build a plan' };
+// Each action's route — both start their job directly, no chat model call.
+const ACTION_ROUTE: Record<MessageAction, string> = { set_goals: 'goals', build_plan: 'cycles' };
 
 function findActions(toolResults: unknown): MessageAction[] {
   if (!toolResults || typeof toolResults !== 'object') return [];
@@ -612,10 +614,10 @@ export function ChatThread({
     setActionBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/children/${childId}/goals`, {
+      const res = await fetch(`/api/children/${childId}/${ACTION_ROUTE[action]}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fromChat: true, action }),
+        body: JSON.stringify({ fromChat: true }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) setError(body.error ?? `Request failed (${res.status})`);

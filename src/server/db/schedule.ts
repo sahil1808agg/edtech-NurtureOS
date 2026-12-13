@@ -1,6 +1,9 @@
 import { serviceClient } from '../../lib/db/clients.js';
 import { buildPlanSchedule, SCHEDULE_DAYS } from '../pipeline/plan-schedule.js';
 import { getCurrentPlan, getFamilyConstraints, type CurrentPlanActivity } from './plans.js';
+import { todayISODate, addDays } from './dates.js';
+import { childHasGoals } from './goals.js';
+import { getGoalScheduleForDay } from './goal-schedule.js';
 
 // The day-by-day schedule behind Today (migration 0020, plan_activity_days).
 // Dates are plain calendar dates compared against the server's UTC date —
@@ -9,15 +12,8 @@ import { getCurrentPlan, getFamilyConstraints, type CurrentPlanActivity } from '
 
 export type DayStatus = 'todo' | 'done' | 'skipped';
 
-export function todayISODate(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-export function addDays(isoDate: string, n: number): string {
-  const d = new Date(`${isoDate}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-}
+// Re-exported so existing callers keep importing them from here.
+export { todayISODate, addDays } from './dates.js';
 
 /**
  * Writes the day-by-day schedule for a plan whose activities are already
@@ -79,10 +75,15 @@ export async function createScheduleForPlan(planId: string, requestId?: string, 
 
 export interface ScheduledActivity extends CurrentPlanActivity {
   dayStatus: DayStatus;
+  /** Which table the id belongs to: an old plan's plan_activities, or a goal's goal_activities (migration 0022). */
+  source?: 'plan' | 'goal';
 }
 
 export interface TodaySchedule {
+  /** The plan's id — or, for a child on goals, the first running cycle's (empty when none is running). */
   planId: string;
+  /** "goals" once the child has goals (docs/specs/09-goals-and-cycles.md) — the old plan is then hidden. */
+  source: 'plan' | 'goals';
   /** Today's activities (not removed), including ones already ticked off today. */
   activities: ScheduledActivity[];
   /** First and last scheduled day of the plan, or null when it has no schedule. */
@@ -97,6 +98,9 @@ export interface TodaySchedule {
  * check the plan is ready first.
  */
 export async function getScheduleForDay(childId: string, date = todayISODate()): Promise<TodaySchedule | null> {
+  // A child on goals is scheduled from their cycles; the old plan is hidden.
+  if (await childHasGoals(childId)) return getGoalScheduleForDay(childId, date);
+
   const plan = await getCurrentPlan(childId);
   if (!plan) return null;
 
@@ -113,6 +117,7 @@ export async function getScheduleForDay(childId: string, date = todayISODate()):
 
   return {
     planId: plan.planId,
+    source: 'plan',
     activities: plan.activities
       .filter(a => !a.declined && statusByActivity.has(a.id))
       .map(a => ({ ...a, dayStatus: statusByActivity.get(a.id)! })),

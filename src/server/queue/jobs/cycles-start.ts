@@ -1,0 +1,171 @@
+import type { PgBoss, JobWithMetadata } from 'pg-boss';
+import { runCycles } from '../../pipeline/cycle.js';
+import { getChild, ageMonthsFromDob, getFamilyConstraints, getParentWeeklyMinutes } from '../../db/plans.js';
+import { getGoals, getActiveCycles, getLatestCycle, createCycle, type Goal } from '../../db/goals.js';
+import { rescheduleGoals } from '../../db/goal-schedule.js';
+import { todayISODate } from '../../db/schedule.js';
+import { getConversationByChild } from '../../db/conversations.js';
+import { appendMessage } from '../../db/messages.js';
+import { weeklyCapacity, goalShareMinutes, cycleMinuteBounds } from '../../goals/capacity.js';
+import { fitCycle } from '../../goals/cycle-fit.js';
+import { buildCyclesSummaryForChat } from '../../chat/summarize.js';
+
+/**
+ * Builds the plan from a child's goals: one cycle for every active goal that
+ * isn't running one, then the day-by-day schedule — flows 2 and 3 of
+ * docs/specs/09-goals-and-cycles.md. Only queued on request (the "Build a
+ * plan" button, requestCyclesStart), never automatically. One model call
+ * for all goals starting together; the weekly-time bounds and the days are
+ * then settled in code. A rerun only starts cycles still missing, so a retry
+ * after a partial failure doesn't double up.
+ */
+export const QUEUE = 'cycles.start';
+
+const QUEUE_OPTIONS = {
+  retryLimit: 2,
+  retryDelay: 15,
+  expireInSeconds: 600,
+};
+
+export async function createCyclesStartQueue(boss: PgBoss): Promise<void> {
+  await boss.createQueue(QUEUE, QUEUE_OPTIONS);
+  await boss.updateQueue(QUEUE, QUEUE_OPTIONS);
+}
+
+export interface CyclesStartJobData {
+  childId: string;
+  requestId?: string;
+}
+
+const CYCLES_FAILURE_MESSAGE = 'We couldn’t build the plan just now. Your goals are unchanged — try again in a little while.';
+
+export async function registerCyclesStartWorker(boss: PgBoss): Promise<void> {
+  await boss.work(QUEUE, { localConcurrency: 2, includeMetadata: true }, async ([job]: JobWithMetadata<CyclesStartJobData>[]) => {
+    try {
+      await startCycles(job.data);
+    } catch (err) {
+      if (job.retryCount >= job.retryLimit) await postToChat(job.data.childId, CYCLES_FAILURE_MESSAGE).catch(() => {});
+      throw err;
+    }
+  });
+}
+
+async function postToChat(childId: string, content: string): Promise<void> {
+  const conversation = await getConversationByChild(childId);
+  if (!conversation) return;
+  await appendMessage({ conversationId: conversation.id, familyId: conversation.familyId, role: 'assistant', content, status: 'complete' });
+}
+
+/** Goals that are active but have no running cycle — what a "Build a plan" request starts. */
+export async function goalsNeedingCycles(childId: string): Promise<Goal[]> {
+  const [goals, running] = await Promise.all([getGoals(childId, { statuses: ['active'] }), getActiveCycles(childId)]);
+  const busy = new Set(running.map(c => c.goalId));
+  return goals.filter(g => !busy.has(g.id) && g.activities.some(a => a.status === 'active'));
+}
+
+export async function startCycles(data: CyclesStartJobData): Promise<void> {
+  const { childId, requestId } = data;
+  const toStart = await goalsNeedingCycles(childId);
+  if (toStart.length === 0) {
+    console.warn(`[cycles.start] child ${childId} has no active goal without a running cycle — nothing to start`);
+    return;
+  }
+
+  const child = await getChild(childId);
+  const [constraints, parentWeeklyMinutes, activeGoals] = await Promise.all([
+    getFamilyConstraints(child.familyId),
+    getParentWeeklyMinutes(child.familyId),
+    getGoals(childId, { statuses: ['active'] }),
+  ]);
+  const childAgeMonths = ageMonthsFromDob(child.dob);
+  const capacity = weeklyCapacity(childAgeMonths, parentWeeklyMinutes);
+  const share = goalShareMinutes(capacity, activeGoals.length);
+
+  const inputs = await Promise.all(
+    toStart.map(async goal => {
+      const previous = await getLatestCycle(goal.id);
+      const bank = goal.activities.filter(a => a.status === 'active');
+      return {
+        goal,
+        bank,
+        bounds: cycleMinuteBounds(goal.area, share),
+        cycleNo: (previous?.cycleNo ?? 0) + 1,
+        previousOutcome:
+          previous?.status === 'completed' && previous.outcome
+            ? {
+                focus: previous.focus,
+                activities: previous.outcome.activities.map(({ title, scheduled, done, skipped }) => ({ title, scheduled, done, skipped })),
+                parentNotes: previous.outcome.parentNotes,
+                checkpointAnswer: previous.outcome.checkpointAnswer,
+              }
+            : null,
+      };
+    }),
+  );
+
+  const result = await runCycles(
+    {
+      childAgeMonths,
+      constraints: { otherConstraints: constraints.otherConstraints },
+      goals: inputs.map(i => ({
+        goalId: i.goal.id,
+        title: i.goal.title,
+        area: i.goal.area,
+        successSignal: i.goal.successSignal,
+        cycleDays: i.goal.cycleDays,
+        cycleNo: i.cycleNo,
+        previousOutcome: i.previousOutcome,
+        bank: i.bank.map(a => ({ id: a.id, level: a.level, kind: a.kind, title: a.title, instructions: a.instructions, estimatedMinutes: a.estimatedMinutes })),
+        minutesPerWeek: i.bounds,
+      })),
+    },
+    child.familyId,
+    requestId,
+  );
+
+  if (!result.ok) {
+    if (result.error.code === 'PROVIDER_ERROR' && result.error.retryable) {
+      throw new Error(`provider error ${result.error.status}, retrying`);
+    }
+    throw new Error(`cycle planning failed for child ${childId}: ${JSON.stringify(result.error)}`);
+  }
+
+  const startDate = todayISODate();
+  const started = [];
+  for (const i of inputs) {
+    // A goal the model skipped still gets a cycle: its goal as the focus and
+    // fitCycle's pick from the bottom of its bank.
+    const plan = result.value.cycles.find(c => c.goalId === i.goal.id);
+    const activities = fitCycle(plan?.activities ?? [], i.bank, i.bounds).map(s => ({ goalActivityId: s.activityId, timesPerWeek: s.timesPerWeek }));
+    const cycle = await createCycle({
+      goal: i.goal,
+      startDate,
+      focus: plan?.focus ?? i.goal.title,
+      checkpoint: plan?.checkpoint ?? i.goal.successSignal,
+      activities,
+      modelDeployment: result.meta.modelDeployment,
+      promptVersion: result.meta.promptVersion,
+    });
+    started.push({ goal: i.goal, cycle, bank: i.bank });
+  }
+
+  await rescheduleGoals(childId, startDate);
+
+  await postToChat(
+    childId,
+    buildCyclesSummaryForChat(
+      started.map(({ goal, cycle, bank }) => ({
+        goalTitle: goal.title,
+        area: goal.area,
+        startDate: cycle.startDate,
+        endDate: cycle.endDate,
+        focus: cycle.focus,
+        checkpoint: cycle.checkpoint,
+        activities: cycle.activities.map(a => {
+          const act = bank.find(b => b.id === a.goalActivityId)!;
+          return { title: act.title, timesPerWeek: a.timesPerWeek, kind: act.kind };
+        }),
+      })),
+    ),
+  );
+}

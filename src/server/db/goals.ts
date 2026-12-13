@@ -1,6 +1,6 @@
 import { serviceClient } from '../../lib/db/clients.js';
 import type { FindingArea } from '../../lib/finding-areas.js';
-import { addDays } from './schedule.js';
+import { addDays } from './dates.js';
 
 // Long-term goals and short-term cycles (migration 0022). See
 // docs/specs/09-goals-and-cycles.md. Every write here runs as the service
@@ -500,6 +500,18 @@ export async function getCyclesEndedBefore(today: string): Promise<GoalCycle[]> 
 
   if (error) throw new Error(`fetching cycles ended before ${today}: ${error.message}`);
   return ((data ?? []) as CycleRowDb[]).map(cycleFromRow);
+}
+
+/** Replaces a running cycle's activities — used when one is removed and the cycle is refilled (goal-schedule.ts). */
+export async function setCycleActivities(cycle: Pick<GoalCycle, 'id' | 'familyId'>, activities: CycleActivity[]): Promise<void> {
+  const admin = serviceClient();
+  const { error: clearError } = await admin.from('cycle_activities').delete().eq('cycle_id', cycle.id);
+  if (clearError) throw new Error(`clearing activities of cycle ${cycle.id}: ${clearError.message}`);
+  if (activities.length === 0) return;
+  const { error } = await admin.from('cycle_activities').insert(
+    activities.map(a => ({ cycle_id: cycle.id, goal_activity_id: a.goalActivityId, family_id: cycle.familyId, times_per_week: a.timesPerWeek })),
+  );
+  if (error) throw new Error(`saving activities of cycle ${cycle.id}: ${error.message}`);
 }
 
 /** Closes a cycle with what happened in it. Only an active cycle is touched, so a repeat call is a no-op. */

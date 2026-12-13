@@ -6,7 +6,7 @@ import { getPlanScheduleByActivity, todayISODate } from '../../../../server/db/s
 import { TodayActivityActions } from '../../../../components/TodayActivityActions';
 import { AutoRefresh } from '../../../../components/AutoRefresh';
 import { RequestPlan } from '../RequestPlan';
-import { SetGoals } from '../SetGoals';
+import { NextStepCard } from '../NextStepCard';
 import { UploadForm } from './UploadForm';
 import { loadChildJourney, REPORT_STAGE } from '../journey';
 import { groupFindingsByArea, FINDING_AREA_LABEL, isFindingArea } from '../../../../lib/finding-areas';
@@ -93,43 +93,125 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
     });
   const planRange = allDays.length ? `${shortDate(allDays[0])} – ${shortDate(allDays[allDays.length - 1])}` : null;
 
-  // Long-term goals (docs/specs/09-goals-and-cycles.md). Before there are
-  // any, the "What next?" card offers to set them once the report has
-  // findings; after, a plain list of what's being worked on now and later.
-  const { data: goals } = await db
-    .from('child_goals')
-    .select('id, title, area, status')
-    .eq('child_id', id)
-    .in('status', ['active', 'upcoming'])
-    .order('position');
+  // Long-term goals and their plan (docs/specs/09-goals-and-cycles.md). No
+  // goals yet: once the report has findings, offer to set them. Goals set:
+  // each active goal with its running cycle (focus, dates, activities,
+  // sessions done), "Build a plan" for active goals without one, and the
+  // goals coming up later. Read through the RLS client, so only this
+  // family's rows come back.
+  const [{ data: goals }, { data: cycles }, { data: goalActivities }] = await Promise.all([
+    db.from('child_goals').select('id, title, area, status').eq('child_id', id).in('status', ['active', 'upcoming']).order('position'),
+    db
+      .from('goal_cycles')
+      .select('id, goal_id, start_date, end_date, focus, checkpoint, cycle_activities(goal_activity_id, times_per_week)')
+      .eq('child_id', id)
+      .eq('status', 'active'),
+    db.from('goal_activities').select('id, title, instructions, kind, estimated_minutes, status').eq('child_id', id),
+  ]);
+  const cycleIds = (cycles ?? []).map((c) => c.id);
+  const { data: goalDays } = cycleIds.length
+    ? await db.from('plan_activity_days').select('goal_activity_id, status').in('cycle_id', cycleIds)
+    : { data: [] };
 
-  const goalList = (label: string, list: NonNullable<typeof goals>) =>
-    list.length === 0 ? null : (
-      <div className="mt-3">
-        <p className="mb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">{label}</p>
-        <ul className="space-y-1.5">
-          {list.map((g) => (
-            <li key={g.id} className="text-sm">
-              <span className="mr-2 text-xs text-[var(--muted)]">{isFindingArea(g.area) ? FINDING_AREA_LABEL[g.area] : 'Other'}</span>
-              {g.title}
-            </li>
-          ))}
-        </ul>
-      </div>
+  const activityById = new Map((goalActivities ?? []).map((a) => [a.id, a]));
+  const cycleByGoal = new Map((cycles ?? []).map((c) => [c.goal_id, c]));
+  const areaLabel = (area: string) => (isFindingArea(area) ? FINDING_AREA_LABEL[area] : 'Other');
+  const activeGoals = (goals ?? []).filter((g) => g.status === 'active');
+  const upcomingGoals = (goals ?? []).filter((g) => g.status === 'upcoming');
+  const goalsWithoutPlan = activeGoals.filter((g) => !cycleByGoal.has(g.id));
+
+  const goalCard = (g: (typeof activeGoals)[number]) => {
+    const cycle = cycleByGoal.get(g.id);
+    return (
+      <li key={g.id} className="rounded-lg border border-[var(--border)] p-4">
+        <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">{areaLabel(g.area)}</p>
+        <h3 className="mt-0.5 text-sm font-medium">{g.title}</h3>
+        {!cycle ? (
+          <p className="mt-1 text-xs text-[var(--muted)]">No plan for this goal yet.</p>
+        ) : (
+          <>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              {shortDate(cycle.start_date)} – {shortDate(cycle.end_date)} · Focus: {cycle.focus}
+            </p>
+            <ul className="mt-3 space-y-3">
+              {(cycle.cycle_activities ?? []).map((ca) => {
+                const a = activityById.get(ca.goal_activity_id);
+                if (!a || a.status !== 'active') return null;
+                const days = (goalDays ?? []).filter((d) => d.goal_activity_id === a.id);
+                const done = days.filter((d) => d.status === 'done').length;
+                return (
+                  <li key={a.id} className="border-t border-[var(--border)] pt-3">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="text-sm">{a.title}</p>
+                      {a.estimated_minutes != null && <span className="shrink-0 text-xs text-[var(--muted)]">~{a.estimated_minutes} min</span>}
+                    </div>
+                    <p className="mt-1 text-xs text-[var(--muted)]">{a.instructions}</p>
+                    <p className="mt-1 text-xs text-[var(--muted)]">
+                      {a.kind === 'local' ? 'An outing, once a week' : `${ca.times_per_week}× a week`} · done {done} of {days.length}
+                    </p>
+                    <TodayActivityActions activityId={a.id} childId={id} mode="plan" source="goal" />
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-3 text-xs">
+              <span className="text-[var(--muted)]">At the end, check:</span> {cycle.checkpoint}
+            </p>
+          </>
+        )}
+      </li>
     );
+  };
 
   const goalsSection =
     goals && goals.length > 0 ? (
       <section>
-        <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">Long-term goals</h2>
-        <div className="mt-3 rounded-lg border border-[var(--border)] p-4">
-          {goalList('Working on now', goals.filter((g) => g.status === 'active'))}
-          {goalList('Coming up later', goals.filter((g) => g.status === 'upcoming'))}
-        </div>
+        <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">
+          {cycleIds.length ? 'Your plan' : 'Long-term goals'}
+        </h2>
+        {cycleIds.length > 0 && (
+          <p className="mt-1 text-xs text-[var(--muted)]">
+            Each goal’s activities for its current cycle. Each day’s share is on the{' '}
+            <Link href={`/children/${id}`} className="underline">Today</Link> tab.
+          </p>
+        )}
+        {goalsWithoutPlan.length > 0 && (
+          <NextStepCard
+            childId={id}
+            endpoint="cycles"
+            title="Build a plan"
+            description={`Plan the next few weeks for ${
+              goalsWithoutPlan.length === activeGoals.length ? 'the goals you’re working on now' : 'the goals without a plan yet'
+            } — a few activities each, sized to the time your child has in a week.`}
+            buttonLabel="Build a plan"
+            queuedText="Building the plan — this takes a minute or two. It’ll appear here."
+          />
+        )}
+        <ul className="mt-3 space-y-3">{activeGoals.map(goalCard)}</ul>
+        {upcomingGoals.length > 0 && (
+          <div className="mt-4">
+            <p className="mb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">Coming up later</p>
+            <ul className="space-y-1.5">
+              {upcomingGoals.map((g) => (
+                <li key={g.id} className="text-sm">
+                  <span className="mr-2 text-xs text-[var(--muted)]">{areaLabel(g.area)}</span>
+                  {g.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     ) : allFindingIds.length > 0 ? (
       <section>
-        <SetGoals childId={id} findingCount={usableCount} />
+        <NextStepCard
+          childId={id}
+          endpoint="goals"
+          title="What next?"
+          description={`Turn the ${usableCount} finding${usableCount === 1 ? '' : 's'} from the report into long-term goals — what to work on over the coming months, each with activities that build up step by step.`}
+          buttonLabel="Set long-term goals"
+          queuedText="Setting up long-term goals — this takes a minute or two. They’ll appear here."
+        />
       </section>
     ) : null;
 
@@ -323,7 +405,14 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   return (
     <main className="max-w-3xl space-y-10">
       <AutoRefresh active={journey.reportInProgress} />
-      {planReady ? (
+      {journey.hasGoals ? (
+        // On goals, the goals' cycles are the plan — the old plan (and its
+        // "Create a plan" card) is hidden.
+        <>
+          {goalsSection}
+          {reportsSection}
+        </>
+      ) : planReady ? (
         <>
           {planSection}
           {reportsSection}
