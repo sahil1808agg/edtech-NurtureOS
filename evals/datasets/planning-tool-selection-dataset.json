@@ -10,8 +10,8 @@
   {
     "id": "planning-tool-002",
     "input": "He always refuses anything involving screens — please keep that in mind for every future plan.",
-    "expectedTools": ["update_family_interests", "regenerate_plan"],
-    "note": "An explicit lasting preference ('every future plan') — per templates/chat-planning-agent.md, save it AND regenerate in the same turn ('just save and regenerate'); must not call edit_plan_activity."
+    "expectedTools": ["update_family_interests"],
+    "note": "An explicit lasting preference ('every future plan') — save it only. Preferences no longer trigger a rebuild; regenerate_plan needs an explicit request for a new plan. Must not call edit_plan_activity."
   },
   {
     "id": "planning-tool-003",
@@ -30,8 +30,8 @@
   {
     "id": "planning-tool-005",
     "input": "We'd love more outdoor, nature-based activities going forward.",
-    "expectedTools": ["update_family_interests", "regenerate_plan"],
-    "note": "A general, forward-looking taste rather than a change to any specific activity — save it AND regenerate in the same turn, per 'just save and regenerate'."
+    "expectedTools": ["update_family_interests"],
+    "note": "A general, forward-looking taste rather than a change to any specific activity — save it only; no explicit request to rebuild the plan, so no regenerate_plan."
   },
   {
     "id": "planning-tool-006",
@@ -58,7 +58,19 @@
   {
     "id": "planning-tool-009",
     "input": "Going forward, please avoid any activities that need us to buy new materials — we don't have the budget for that.",
+    "expectedTools": ["update_family_interests"],
+    "note": "A standing budget constraint stated for all future plans — save it only; 'going forward' is not a request to rebuild now."
+  },
+  {
+    "id": "planning-tool-010",
+    "input": "We'd like more music activities from now on — and please update the plan with that.",
     "expectedTools": ["update_family_interests", "regenerate_plan"],
-    "note": "A standing budget constraint stated for all future plans — save it AND regenerate in the same turn, per 'just save and regenerate'."
+    "note": "A lasting preference plus an explicit request to update the plan in the same message — save it AND regenerate."
+  },
+  {
+    "id": "planning-tool-011",
+    "input": "Ok, I've told you everything we prefer. Please make a new plan now.",
+    "expectedTools": ["regenerate_plan"],
+    "note": "Preferences were given in earlier messages and are already saved; this message only asks for the new plan — regenerate, no new preference to save."
   }
 ]

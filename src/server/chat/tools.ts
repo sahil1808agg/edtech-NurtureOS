@@ -83,9 +83,9 @@ const TOOL_DESCRIPTIONS: Record<ToolName, string> = {
   exclude_finding: 'Drop a finding from the active set; it stops being used for plans.',
   restore_finding: 'Bring a previously excluded finding back into the active set.',
   edit_plan_activity: "Change an activity's title/instructions, or mark it declined or completed.",
-  regenerate_plan: "Re-run plan generation for the child's current active findings.",
+  regenerate_plan: "Re-run plan generation for the child's current active findings. Only when the parent explicitly asks for a new or updated plan — never just because a preference was saved.",
   update_family_interests:
-    "Replace the family's saved standing preferences with the FULL consolidated list — not just the newest one. Merge any preference that overlaps with an existing one into a single clean entry instead of listing near-duplicates side by side, carry forward every other preference that should still hold, and drop any the parent has since contradicted. Persists across every future plan regeneration. Call separately from regenerate_plan.",
+    "Replace the family's saved standing preferences with the FULL consolidated list — not just the newest one. Merge any preference that overlaps with an existing one into a single clean entry instead of listing near-duplicates side by side, carry forward every other preference that should still hold, and drop any the parent has since contradicted. Persists across every future plan regeneration. Does not rebuild the plan — only call regenerate_plan as well if the parent explicitly asked for an updated plan.",
   request_report_reanalysis: 'Re-run finding analysis for a report. Queues the work; does not block the reply.',
   find_nearby_resources:
     "Look up real nearby places/classes/activities (e.g. swimming classes, library storytime) near the child's home, via Google Places. Falls back gracefully if there's no location on file or the lookup fails.",
