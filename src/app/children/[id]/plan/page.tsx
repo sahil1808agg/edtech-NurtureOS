@@ -8,6 +8,7 @@ import { AutoRefresh } from '../../../../components/AutoRefresh';
 import { RequestPlan } from '../RequestPlan';
 import { UploadForm } from './UploadForm';
 import { loadChildJourney, REPORT_STAGE } from '../journey';
+import { groupFindingsByArea, FINDING_AREA_LABEL } from '../../../../lib/finding-areas';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,12 +45,12 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   const { data: findings } = setIds.length
     ? await db
         .from('findings')
-        .select('id, kind, statement, finding_set_id')
+        .select('id, kind, area, statement, finding_set_id')
         .in('finding_set_id', setIds)
         .eq('excluded', false)
     : { data: [] };
 
-  type FindingRow = { id: string; kind: string; statement: string; finding_set_id: string };
+  type FindingRow = { id: string; kind: string; area: string | null; statement: string; finding_set_id: string };
   const findingsBySet = new Map<string, FindingRow[]>();
   for (const f of findings ?? []) {
     const list = findingsBySet.get(f.finding_set_id) ?? [];
@@ -128,14 +129,26 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
                   )}
 
                   {list.length > 0 && (
-                    <ul className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3">
-                      {list.map((f) => (
-                        <li key={f.id} className="text-xs">
-                          <span className="mr-2 text-[var(--muted)]">{f.kind === 'strength' ? 'Strength' : 'Developing'}</span>
-                          <Link href={`/findings/${f.id}`} className="underline decoration-dotted">{f.statement}</Link>
-                        </li>
+                    <div className="mt-3 space-y-3 border-t border-[var(--border)] pt-3">
+                      {groupFindingsByArea(list).map(({ area, findings: group }) => (
+                        <div key={area ?? 'none'}>
+                          {/* Findings saved before areas existed have none — no heading for those. */}
+                          {area && (
+                            <p className="mb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
+                              {FINDING_AREA_LABEL[area]}
+                            </p>
+                          )}
+                          <ul className="space-y-1.5">
+                            {group.map((f) => (
+                              <li key={f.id} className="text-xs">
+                                <span className="mr-2 text-[var(--muted)]">{f.kind === 'strength' ? 'Strength' : 'Developing'}</span>
+                                <Link href={`/findings/${f.id}`} className="underline decoration-dotted">{f.statement}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   )}
                 </li>
               );

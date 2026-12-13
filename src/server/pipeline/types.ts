@@ -3,6 +3,8 @@
  * See docs/engineering/low-level-design.md §1.
  */
 
+import type { FindingArea } from "../../lib/finding-areas.js";
+
 export interface SourceRef {
   page: number;
   table?: number;
@@ -56,6 +58,7 @@ export interface NarrativeRow {
 /** Output of Analyse. Not yet a finding — it has not passed the gates. */
 export interface CandidateClaim {
   kind: "strength" | "growth";
+  area: FindingArea;
   statement: string;
   citedObservationIds: string[];
   /** logged for evaluation, never shown to a parent */

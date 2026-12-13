@@ -47,7 +47,13 @@ export async function getNarratives(reportId: string): Promise<NarrativeRow[]> {
  * a plan is a bigger commitment than a chat answer. See
  * docs/specs/08-orchestrator-chat.md.
  */
-export async function getFindingsForChat(childId: string): Promise<TargetFinding[]> {
+export interface ChatFinding extends TargetFinding {
+  kind: 'strength' | 'growth';
+  /** Null for findings saved before areas existed (migration 0021). */
+  area: string | null;
+}
+
+export async function getFindingsForChat(childId: string): Promise<ChatFinding[]> {
   const { data: findingSet } = await serviceClient()
     .from('finding_sets')
     .select('id')
@@ -61,7 +67,7 @@ export async function getFindingsForChat(childId: string): Promise<TargetFinding
 
   const { data: findings, error } = await serviceClient()
     .from('findings')
-    .select('id, statement')
+    .select('id, statement, kind, area')
     .eq('finding_set_id', findingSet.id)
     .eq('excluded', false)
     .neq('corroboration_status', 'conflicting')
@@ -79,7 +85,7 @@ export async function getFindingsForChat(childId: string): Promise<TargetFinding
 
   return (findings ?? [])
     .filter(f => !rejectedIds.has(f.id))
-    .map(f => ({ id: f.id, statement: f.statement }));
+    .map(f => ({ id: f.id, statement: f.statement, kind: f.kind, area: f.area }));
 }
 
 export interface ReportForChat {
@@ -194,6 +200,7 @@ export async function saveFinding(input: SaveFindingInput): Promise<void> {
       finding_set_id: input.findingSetId,
       family_id: input.familyId,
       kind: input.claim.kind,
+      area: input.claim.area,
       statement: input.claim.statement,
       corroboration_status: input.corroboration.verdict,
       corroboration_quote: input.corroboration.quote,

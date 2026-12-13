@@ -43,6 +43,7 @@ function obs(
 function claim(ids: string[]): CandidateClaim {
   return {
     kind: "growth",
+    area: "other",
     statement: "test claim",
     citedObservationIds: ids,
     reasoning: "because",

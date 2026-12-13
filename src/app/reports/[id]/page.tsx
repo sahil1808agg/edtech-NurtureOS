@@ -6,6 +6,7 @@ import { HONESTY_PATH } from '../../../server/gates/sufficiency';
 import { SourceViewer } from '../../../components/SourceViewer';
 import { ReviewActions } from '../../review/[id]/ReviewActions';
 import { EditableFinding } from './EditableFinding';
+import { groupFindingsByArea, FINDING_AREA_LABEL } from '../../../lib/finding-areas';
 
 export const dynamic = 'force-dynamic';
 
@@ -130,7 +131,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
 
   const { data: findings } = await db
     .from('findings')
-    .select('id, kind, statement, original_statement, excluded, corroboration_status, corroboration_quote, position')
+    .select('id, kind, area, statement, original_statement, excluded, corroboration_status, corroboration_quote, position')
     .eq('finding_set_id', findingSet.id)
     .order('position');
 
@@ -171,6 +172,18 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
   const shown = (findings ?? []).filter((f) => canReview || !f.excluded);
   const strengths = shown.filter((f) => f.kind === 'strength');
   const growth = shown.filter((f) => f.kind === 'growth');
+
+  // One section per area (reading & writing, maths, …), each finding tagged
+  // strength/developing. Findings saved before areas existed have none, so a
+  // set made entirely of those keeps the old strengths/developing split.
+  const byArea = groupFindingsByArea(shown);
+  const groupedByArea = byArea.some((g) => g.area !== null);
+  const sections = groupedByArea
+    ? byArea.map((g) => ({ title: g.area ? FINDING_AREA_LABEL[g.area] : 'Other', items: g.findings }))
+    : [
+        { title: 'Strengths', items: strengths },
+        { title: 'Still developing', items: growth },
+      ];
 
   const firstPage = (() => {
     const pages = (observations ?? [])
@@ -215,10 +228,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
         <div>
-      {[
-        { title: 'Strengths', items: strengths },
-        { title: 'Still developing', items: growth },
-      ].map(({ title, items }) =>
+      {sections.map(({ title, items }) =>
         items.length === 0 ? null : (
           <section key={title} className="mt-8">
             <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">{title}</h2>
@@ -235,6 +245,15 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
                     id={`finding-${f.id}`}
                     className="scroll-mt-6 rounded-lg border border-[var(--border)] p-5 target:border-[var(--accent)]"
                   >
+                    {groupedByArea && (
+                      <p
+                        className={`mb-2 text-[10px] font-medium uppercase tracking-wide ${
+                          f.kind === 'strength' ? 'text-[var(--accent)]' : 'text-[var(--muted)]'
+                        }`}
+                      >
+                        {f.kind === 'strength' ? 'Strength' : 'Developing'}
+                      </p>
+                    )}
                     {canReview ? (
                       <EditableFinding
                         findingId={f.id}

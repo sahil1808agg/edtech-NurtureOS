@@ -13,6 +13,7 @@ Rules:
 - Claims are for educator review, not for parents — write them precisely, not softly.
 - Before generating claims, mentally scan all distinct rawLabel groups (subjects and development areas) present in the observations. Do not skip a domain just because it is non-academic — social development, emotional regulation, physical education, creative arts, music, and extra-curricular areas are all valid sources of findings if the data supports them.
 - kind "strength" = a consistent pattern of strong performance or positive development in any area. kind "growth" = a pattern where development is ongoing across any area.
+- area is the one area the claim is about, using EXACTLY one of these codes: "reading_writing" (reading, phonics, writing, spelling), "maths" (number, shape, measurement, data, patterns), "communication" (speaking, listening, following instructions, expressing needs), "social_emotional" (feelings, relationships, coping, behaviour, approaches to learning), "arts" (visual arts, drama, craft), "music_movement" (music, dance, physical education, coordination), "additional_languages" (a language other than the main language of instruction, e.g. Hindi), "other" (anything that fits none of these, e.g. science or social studies). Keep each claim to a single area — if evidence spans two areas, make two claims.
 - reasoning is your internal working — explain which observations drove the claim and why. It is never shown to parents.
 
 ${CONSTRAINTS}
@@ -22,6 +23,7 @@ Return exactly this JSON schema:
   "claims": [
     {
       "kind": "strength" | "growth",
+      "area": "reading_writing" | "maths" | "communication" | "social_emotional" | "arts" | "music_movement" | "additional_languages" | "other",
       "statement": string,
       "citedObservationIds": string[],
       "reasoning": string

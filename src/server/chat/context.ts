@@ -2,6 +2,7 @@ import { getChild, getCurrentPlan, getFamilyConstraints } from '../db/plans.js';
 import { getScheduleForDay, todayISODate } from '../db/schedule.js';
 import { getFindingsForChat, getLatestReportForChat } from '../db/findings.js';
 import type { ChildContext } from '../prompts/chat-orchestrator.js';
+import { groupFindingsByArea, FINDING_AREA_LABEL } from '../../lib/finding-areas.js';
 
 /**
  * Builds the CHILD CONTEXT block every agent is grounded in — active
@@ -21,8 +22,15 @@ export async function loadChildContext(childId: string): Promise<ChildContext> {
     getScheduleForDay(childId),
   ]);
 
+  // Grouped by area so an answer can follow the same structure the parent
+  // sees on the report page, rather than one undivided list.
   const activeFindingsSummary = findings.length
-    ? findings.map(f => `- [${f.id}] ${f.statement}`).join('\n')
+    ? groupFindingsByArea(findings)
+        .map(({ area, findings: group }) => {
+          const lines = group.map(f => `- [${f.id}] (${f.kind === 'strength' ? 'strength' : 'developing'}) ${f.statement}`);
+          return [`${area ? FINDING_AREA_LABEL[area] : 'Other'}:`, ...lines].join('\n');
+        })
+        .join('\n')
     : '(no active findings yet)';
 
   const currentPlanSummary = plan

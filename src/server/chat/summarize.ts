@@ -5,19 +5,26 @@
  * src/server/queue/jobs/report-analyse.ts.
  */
 
+import { groupFindingsByArea, FINDING_AREA_LABEL, type FindingArea } from '../../lib/finding-areas.js';
+
 export function buildFindingsSummaryForChat(
-  findings: { kind: 'strength' | 'growth'; statement: string }[],
+  findings: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[],
   honestyPath: boolean,
 ): string {
   if (honestyPath || findings.length === 0) {
     return "I've looked at that report, but there wasn't enough in it to stand behind a finding yet — happy to look again with a clearer copy or a different term's report.";
   }
 
-  const lines = findings.map(f => `- ${f.kind === 'strength' ? 'Strength' : 'Developing'}: ${f.statement}`);
+  // One bold heading per area, matching the grouping on the report page.
+  const sections = groupFindingsByArea(findings).flatMap(({ area, findings: group }) => [
+    `**${area ? FINDING_AREA_LABEL[area] : 'Other'}**`,
+    ...group.map(f => `- ${f.kind === 'strength' ? 'Strength' : 'Developing'}: ${f.statement}`),
+    '',
+  ]);
   return [
     `I've been through that report — here's what stood out:`,
-    ...lines,
     '',
+    ...sections,
     "I'm putting together a home-activity plan from these now — you can see the report in full, or ask me about any of them here.",
   ].join('\n');
 }

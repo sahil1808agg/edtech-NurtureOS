@@ -9,6 +9,7 @@ import { maybeQueuePlanGeneration } from '../../db/plans.js';
 import { buildFindingsSummaryForChat, buildFailureMessageForChat } from '../../chat/summarize.js';
 import { postChatUpdate } from '../../chat/pipeline-updates.js';
 import { getBoss } from '../boss.js';
+import type { FindingArea } from '../../../lib/finding-areas.js';
 import { QUEUE as PLAN_GENERATE_QUEUE } from './plan-generate.js';
 
 export const QUEUE = 'report.analyse';
@@ -102,7 +103,7 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       promptVersion: result.meta.promptVersion,
     });
 
-    const saved: { kind: 'strength' | 'growth'; statement: string }[] = [];
+    const saved: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[] = [];
 
     // Fan the per-claim corroborate calls out in parallel — they're independent
     // LLM round-trips and were previously awaited one at a time, which made
@@ -132,7 +133,7 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
         claim,
         corroboration: corroboration.value,
       });
-      saved.push({ kind: claim.kind, statement: claim.statement });
+      saved.push({ kind: claim.kind, area: claim.area, statement: claim.statement });
     }
 
     // No review gate: gates (sufficiency/citation/corroboration) passed, so
