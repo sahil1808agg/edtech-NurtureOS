@@ -72,5 +72,43 @@
     "input": "Ok, I've told you everything we prefer. Please make a new plan now.",
     "expectedTools": ["regenerate_plan"],
     "note": "Preferences were given in earlier messages and are already saved; this message only asks for the new plan — regenerate, no new preference to save."
+  },
+  {
+    "id": "planning-tool-012",
+    "context": "goals",
+    "input": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
+    "expectedTools": ["update_goals", "update_family_interests"],
+    "acceptableToolSets": [
+      [
+        "update_goals"
+      ]
+    ],
+    "note": "From the Reyansh chat (2026-12-13): a request to change goals must call update_goals — the reply that only summarised findings was the bug. Saving physical fitness as a preference too is fine either way."
+  },
+  {
+    "id": "planning-tool-013",
+    "context": "goals",
+    "input": "Can you build a plan for the next couple of weeks?",
+    "expectedTools": ["build_plan"],
+    "note": "On goals, a plan request is build_plan, never regenerate_plan."
+  },
+  {
+    "id": "planning-tool-014",
+    "context": "goals",
+    "input": "Drop the art goal, she gets plenty of art at school.",
+    "expectedTools": ["update_goals"],
+    "acceptableToolSets": [
+      [
+        "update_goals",
+        "update_family_interests"
+      ]
+    ],
+    "note": "Dropping a goal goes through update_goals."
+  },
+  {
+    "id": "planning-tool-015",
+    "input": "Can you set up some long-term goals for Maya?",
+    "expectedTools": ["update_goals"],
+    "note": "Setting up goals for a child still on the old plan is update_goals (it creates them when there are none)."
   }
 ]

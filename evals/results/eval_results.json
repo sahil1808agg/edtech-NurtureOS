@@ -1,11 +1,11 @@
 {
-  "runAtIST": "2026-12-06 17-54-50 IST",
-  "runAt": "2026-12-06T12:24:50.556Z",
+  "runAtIST": "2026-12-13 17-33-37 IST",
+  "runAt": "2026-12-13T12:03:37.388Z",
   "summary": {
-    "total": 12,
-    "passed": 11,
-    "failed": 1,
-    "passRate": 91.66666666666666,
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "passRate": 100,
     "providerErrors": 0
   },
   "results": [
@@ -124,15 +124,26 @@
       "input": "Mark the reading activity as declined, he really hates it.",
       "expectedAgent": "planning_agent",
       "actualAgents": [
-        "report_analysis_agent"
+        "planning_agent"
       ],
-      "verdict": "FAIL",
-      "reasoning": "Expected 'planning_agent', got [report_analysis_agent].",
+      "verdict": "PASS",
+      "reasoning": "Correctly routed to 'planning_agent'.",
       "model": "google/gemma-4-26b-a4b-it"
     },
     {
       "id": "planning-004",
       "input": "Is there a library storytime close to our house?",
+      "expectedAgent": "planning_agent",
+      "actualAgents": [
+        "planning_agent"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly routed to 'planning_agent'.",
+      "model": "google/gemma-4-26b-a4b-it"
+    },
+    {
+      "id": "planning-goals-001",
+      "input": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
       "expectedAgent": "planning_agent",
       "actualAgents": [
         "planning_agent"

@@ -45,6 +45,10 @@ export const UpdateFamilyInterestsArgs = z.object({
   interests: z.array(z.string().min(1).max(200)).min(1).max(20),
 });
 export const RequestReportReanalysisArgs = z.object({ reportId: z.string().uuid() });
+// The parent's request in their own words — passed to the goals model as-is
+// (docs/specs/09-goals-and-cycles.md, flow 5). No childId, same as RegeneratePlanArgs.
+export const UpdateGoalsArgs = z.object({ request: z.string().min(1).max(1000) });
+export const BuildPlanArgs = z.object({});
 export const FindNearbyResourcesArgs = z.object({
   query: z.string().min(1).max(200),
 });
@@ -72,6 +76,8 @@ export const TOOL_SCHEMAS = {
   regenerate_plan: RegeneratePlanArgs,
   update_family_interests: UpdateFamilyInterestsArgs,
   request_report_reanalysis: RequestReportReanalysisArgs,
+  update_goals: UpdateGoalsArgs,
+  build_plan: BuildPlanArgs,
   find_nearby_resources: FindNearbyResourcesArgs,
   update_child_profile: UpdateChildProfileArgs,
 } as const;
@@ -87,6 +93,10 @@ const TOOL_DESCRIPTIONS: Record<ToolName, string> = {
   update_family_interests:
     "Replace the family's saved standing preferences with the FULL consolidated list — not just the newest one. Merge any preference that overlaps with an existing one into a single clean entry instead of listing near-duplicates side by side, carry forward every other preference that should still hold, and drop any the parent has since contradicted. Persists across every future plan regeneration. Does not rebuild the plan — only call regenerate_plan as well if the parent explicitly asked for an updated plan.",
   request_report_reanalysis: 'Re-run finding analysis for a report. Queues the work; does not block the reply.',
+  update_goals:
+    "Set up the child's long-term goals, or update existing ones, from the findings, saved preferences and the parent's request — e.g. add a goal (\"include one on physical fitness\"), change one, or drop one. Pass the parent's request in their own words. Keeps existing goals and their progress where they still fit. Only when the parent explicitly asks to set or change goals. Runs in the background; the result is posted in this chat.",
+  build_plan:
+    "Build the short-term plan (the next few weeks of activities) for the long-term goals being worked on now that don't have one yet. Only when the parent explicitly asks for a plan. Runs in the background; the plan is posted in this chat.",
   find_nearby_resources:
     "Look up real nearby places/classes/activities (e.g. swimming classes, library storytime) near the child's home, via Google Places. Falls back gracefully if there's no location on file or the lookup fails.",
   update_child_profile:
@@ -117,6 +127,8 @@ export const PLANNING_AGENT_TOOLS: readonly ToolName[] = [
   'edit_plan_activity',
   'regenerate_plan',
   'update_family_interests',
+  'update_goals',
+  'build_plan',
   'find_nearby_resources',
 ];
 

@@ -437,5 +437,213 @@
         }
       ]
     }
+  },
+  {
+    "id": "goals-009",
+    "description": "Update mode, from the Reyansh case: 4 goals already set, then the parent asks for goals from strengths and developing areas plus one on physical fitness.",
+    "childAgeMonths": 76,
+    "parentWeeklyMinutes": null,
+    "hasLocation": true,
+    "materials": [],
+    "findings": [
+      {
+        "id": "f9000000-0000-4000-8000-000000000001",
+        "kind": "strength",
+        "area": "reading_writing",
+        "statement": "Reads new sight words with growing confidence and recognizes and identifies consonant blends at the beginning, middle, and end of words."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000002",
+        "kind": "strength",
+        "area": "reading_writing",
+        "statement": "Writes simple sentences to express ideas and writes sentences using sight words on their own."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000003",
+        "kind": "growth",
+        "area": "reading_writing",
+        "statement": "Is developing toward consistently using capital letters, full stops, and question marks in writing."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000004",
+        "kind": "strength",
+        "area": "communication",
+        "statement": "Listens to and enjoys different types of texts, such as stories, songs, and books with repeated phrases, and understands and follows classroom directions and routines using context clues."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000005",
+        "kind": "strength",
+        "area": "communication",
+        "statement": "Listens and answers questions with actions, illustrations, or words, and responds to a variety of texts through gestures, expressions, and words."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000006",
+        "kind": "strength",
+        "area": "communication",
+        "statement": "Uses oral language to communicate during classroom activities, conversations, and imaginative play, tells their own stories using words, gestures, and objects, and begins to speak appropriately in small and large group interactions."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000007",
+        "kind": "strength",
+        "area": "maths",
+        "statement": "Counts with one-to-one correspondence up to 99 and reads, writes, and models numbers using the base-10 system up to 99."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000008",
+        "kind": "strength",
+        "area": "maths",
+        "statement": "Models addition and subtraction of whole numbers up to 99 without borrowing or carrying over and uses strategies such as number lines, counters, and number charts to solve addition and subtraction problems."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000009",
+        "kind": "growth",
+        "area": "maths",
+        "statement": "Is developing toward showing data using pictures and simple bar graphs and answering questions by looking at simple graphs."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000010",
+        "kind": "strength",
+        "area": "arts",
+        "statement": "Attends to visual information, understands that pictures can show feelings and help them understand the story, and explores how pictures and images are made to send messages or feelings."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000011",
+        "kind": "strength",
+        "area": "arts",
+        "statement": "Uses colors, shapes, and symbols in drawings and models to share ideas, and makes and describes models, shape patterns, and pictures using everyday materials and construction kits."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000012",
+        "kind": "growth",
+        "area": "arts",
+        "statement": "Is developing toward communicating initial responses to an artwork in visual, oral, or physical modes and creating artwork in response to a range of stimuli."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000013",
+        "kind": "strength",
+        "area": "music_movement",
+        "statement": "Joins in with poems, rhymes, and songs, and creates movement to various tempos."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000014",
+        "kind": "growth",
+        "area": "music_movement",
+        "statement": "Is developing toward physical balance and coordination through movement activities."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000015",
+        "kind": "strength",
+        "area": "music_movement",
+        "statement": "Explores a range of vocal sounds, rhythms, instruments, and timbres to communicate ideas and feelings, expresses responses to music in multiple ways, and describes how music makes them feel."
+      },
+      {
+        "id": "f9000000-0000-4000-8000-000000000016",
+        "kind": "strength",
+        "area": "additional_languages",
+        "statement": "Listens attentively to short stories, rhymes, and songs in Hindi."
+      }
+    ],
+    "parentRequests": [],
+    "parentRequest": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
+    "existingGoals": [
+      {
+        "goalId": "e9000000-0000-4000-8000-000000000001",
+        "title": "Use capitals and end punctuation in sentences",
+        "area": "reading_writing",
+        "status": "active",
+        "horizon": "3_months",
+        "cycleDays": 14,
+        "successSignal": "Writes 3 short sentences in a row with a capital at the start and a full stop or question mark at the end, without reminders.",
+        "sourceFindingIds": [
+          "f9000000-0000-4000-8000-000000000003"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": false,
+        "activityTitles": [
+          "Capital and Full Stop Hunt",
+          "Punctuation Card Sentence",
+          "Capital Letter Practice Sheet"
+        ]
+      },
+      {
+        "goalId": "e9000000-0000-4000-8000-000000000002",
+        "title": "Show data in simple picture graphs and answer questions",
+        "area": "maths",
+        "status": "active",
+        "horizon": "3_months",
+        "cycleDays": 14,
+        "successSignal": "Makes a simple picture graph from real objects and says which group has most, least, or how many more.",
+        "sourceFindingIds": [
+          "f9000000-0000-4000-8000-000000000009"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": false,
+        "activityTitles": [
+          "Sort and Line Up Toys",
+          "Block Bar Graph of Favourites",
+          "Sock Drawer Tally and Bars"
+        ]
+      },
+      {
+        "goalId": "e9000000-0000-4000-8000-000000000003",
+        "title": "Build balance and coordination through movement",
+        "area": "music_movement",
+        "status": "active",
+        "horizon": "6_months",
+        "cycleDays": 30,
+        "successSignal": "Holds a one-foot balance for a count of five and moves to a slower or faster beat without stepping off a taped line.",
+        "sourceFindingIds": [
+          "f9000000-0000-4000-8000-000000000014"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": false,
+        "activityTitles": [
+          "Taped Line Tempo Walk",
+          "Balloon Tap and Side Step",
+          "Animal Pose Balance Count"
+        ]
+      },
+      {
+        "goalId": "e9000000-0000-4000-8000-000000000004",
+        "title": "Talk about art and make art from prompts",
+        "area": "arts",
+        "status": "active",
+        "horizon": "6_months",
+        "cycleDays": 14,
+        "successSignal": "Names a feeling or idea in an artwork and makes a drawing or model in response, explaining one choice.",
+        "sourceFindingIds": [
+          "f9000000-0000-4000-8000-000000000012"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": false,
+        "activityTitles": [
+          "Feeling Faces in Picture Books",
+          "Sound to Colour Drawing",
+          "Everyday Object Art Response"
+        ]
+      }
+    ],
+    "priorFailures": [],
+    "expected": {
+      "include": [
+        {
+          "item": "a goal on physical fitness",
+          "keywords": [
+            "fitness",
+            "stamina",
+            "exercise",
+            "endurance",
+            "active play",
+            "workout"
+          ]
+        }
+      ],
+      "exclude": [],
+      "keepsExisting": true
+    }
   }
 ]

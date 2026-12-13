@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runGoals, type GoalsGoal } from '../../src/server/pipeline/goals.js';
+import type { ExistingGoalInput } from '../../src/server/prompts/goals.js';
 import { buildOtherConstraints } from '../../src/server/db/plans.js';
 import { weeklyCapacity, maxActiveGoals } from '../../src/server/goals/capacity.js';
 import { callOpenAICompat } from '../../src/server/llm/providers/openai-compat.js';
@@ -20,6 +21,9 @@ import type { FindingArea } from '../../src/lib/finding-areas.js';
  *
  * Checks, all binary:
  * - growthCovered: every growth finding is in some goal's sourceFindingIds.
+ * - strengthGoal / strengthGoalActive: with strength findings, some goal
+ *   builds on one — and, when 2+ goals can be active, an active one does.
+ * - keepsExisting (update cases): no existing goal retired unasked.
  * - activeWithinLimit: 1..maxActiveGoals goals marked active by the model
  *   (before the code's own fitActiveGoals, so this measures the prompt).
  * - banksSized: every goal has 2–4 activities.
@@ -52,7 +56,15 @@ interface TestCase {
   findings: Array<{ id: string; kind: 'strength' | 'growth'; area: FindingArea; statement: string }>;
   parentRequests: string[];
   priorFailures: Array<{ title: string; instructions: string; reason: string }>;
-  expected: { include: ExpectedItem[]; exclude: ExpectedItem[] };
+  /** Update mode: goals the child already has, and what the parent asked for in chat. */
+  existingGoals?: ExistingGoalInput[];
+  parentRequest?: string;
+  expected: {
+    include: ExpectedItem[];
+    exclude: ExpectedItem[];
+    /** Update mode: no existing goal may be retired. */
+    keepsExisting?: boolean;
+  };
 }
 
 interface Check {
@@ -94,11 +106,21 @@ function parseArgs(argv: string[]) {
 // Structural checks
 // ---------------------------------------------------------------------------
 
-function structureChecks(tc: TestCase, goals: GoalsGoal[], maxActive: number): Record<string, Check> {
-  const covered = new Set(goals.flatMap(g => g.sourceFindingIds));
+function structureChecks(tc: TestCase, goals: GoalsGoal[], retiredGoalIds: string[], maxActive: number): Record<string, Check> {
+  // In update mode, existing goals the model didn't return are kept as they
+  // were, so they count toward coverage too.
+  const returned = new Set(goals.map(g => g.existingGoalId).filter(Boolean));
+  const untouched = (tc.existingGoals ?? []).filter(g => !returned.has(g.goalId) && !retiredGoalIds.includes(g.goalId));
+  const covered = new Set([...goals.flatMap(g => g.sourceFindingIds), ...untouched.flatMap(g => g.sourceFindingIds)]);
   const missing = tc.findings.filter(f => f.kind === 'growth' && !covered.has(f.id));
+  const strengthIds = new Set(tc.findings.filter(f => f.kind === 'strength').map(f => f.id));
+  const strengthGoals = [
+    ...goals.filter(g => g.sourceFindingIds.some(id => strengthIds.has(id))).map(g => ({ title: g.title, active: g.status === 'active' })),
+    ...untouched.filter(g => g.sourceFindingIds.some(id => strengthIds.has(id))).map(g => ({ title: g.title, active: g.status === 'active' })),
+  ];
   const active = goals.filter(g => g.status === 'active').length;
-  const badBanks = goals.filter(g => g.activities.length < 2 || g.activities.length > 4);
+  // An existing goal returned with no new activities keeps its bank — only new goals' banks are sized.
+  const badBanks = goals.filter(g => !g.existingGoalId && (g.activities.length < 2 || g.activities.length > 4));
   const badCycles = goals.filter(
     g => (SKILL_AREAS.includes(g.area) && g.cycleDays > 21) || (g.area === 'music_movement' && g.cycleDays < 21),
   );
@@ -119,6 +141,21 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], maxActive: number): R
       ? { pass: false, detail: badCycles.map(g => `"${g.title}" (${g.area}) every ${g.cycleDays} days`).join('; ') }
       : { pass: true, detail: goals.map(g => `${g.area} ${g.cycleDays}d`).join(', ') },
   };
+  if (strengthIds.size > 0) {
+    checks.strengthGoal = strengthGoals.length
+      ? { pass: true, detail: `Built on a strength: ${strengthGoals.map(g => `"${g.title}"`).join(', ')}.` }
+      : { pass: false, detail: `${strengthIds.size} strength finding(s), but no goal builds on one.` };
+    if (maxActive >= 2) {
+      checks.strengthGoalActive = strengthGoals.some(g => g.active)
+        ? { pass: true, detail: 'A strength-based goal is active.' }
+        : { pass: false, detail: 'No strength-based goal among the active ones.' };
+    }
+  }
+  if (tc.expected.keepsExisting) {
+    checks.keepsExisting = retiredGoalIds.length
+      ? { pass: false, detail: `Retired ${retiredGoalIds.length} existing goal(s) the parent didn't ask to drop.` }
+      : { pass: true, detail: `Kept all ${tc.existingGoals?.length ?? 0} existing goals.` };
+  }
   if (!tc.hasLocation) {
     checks.noLocalWithoutLocation = outings.length
       ? { pass: false, detail: `Outings without a location: ${outings.join(', ')}.` }
@@ -202,6 +239,8 @@ async function evaluateCase(tc: TestCase): Promise<EvalResult> {
     resourceCandidates: [],
     priorFailures: tc.priorFailures,
     hasLocation: tc.hasLocation,
+    existingGoals: tc.existingGoals,
+    parentRequest: tc.parentRequest ?? null,
   });
   const latencyMs = Date.now() - started;
 
@@ -221,7 +260,7 @@ async function evaluateCase(tc: TestCase): Promise<EvalResult> {
   }
 
   const goals = result.value.goals;
-  const checks = { ...structureChecks(tc, goals, maxActive), ...(await requestChecks(tc, goals)) };
+  const checks = { ...structureChecks(tc, goals, result.value.retiredGoalIds, maxActive), ...(await requestChecks(tc, goals)) };
   return {
     id: tc.id,
     description: tc.description,

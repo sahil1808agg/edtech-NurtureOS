@@ -44,6 +44,10 @@ interface TestCase {
    * an omitted declined as "leave it as-is," not "set it to false".
    */
   expectedDeclined?: boolean;
+  /** Other tool sets that also count as correct (e.g. saving a preference alongside update_goals is fine either way). */
+  acceptableToolSets?: ToolName[][];
+  /** "goals": the child is on long-term goals (docs/specs/09-goals-and-cycles.md) — GOALS_FIXTURE_CONTEXT. Default: the old-plan fixture. */
+  context?: 'plan' | 'goals';
   note: string;
 }
 
@@ -75,6 +79,21 @@ const FIXTURE_CONTEXT: ChildContext = {
   report: null,
 };
 
+// The same child on long-term goals: Current plan is the goals block
+// chat/context.ts builds for a child on goals.
+const GOALS_FIXTURE_CONTEXT: ChildContext = {
+  ...FIXTURE_CONTEXT,
+  currentPlanSummary: [
+    'The plan is built from long-term goals; each goal working on now runs a short cycle of activities.',
+    '- Goal [g1111111-1111-1111-1111-111111111111] Reading & writing: Sound out unfamiliar words confidently (success looks like: reads a new page aloud, sounding out tricky words without help)',
+    '    current cycle 2026-12-13 to 2026-12-26, focus: Blending three-letter words; check at the end: Does she blend new three-letter words on her own?',
+    '    - [a3333333-3333-3333-3333-333333333333] Word blending game — 3× a week, ~10 min: Blend sounds into words with letter cards.',
+    '- Goal [g2222222-2222-2222-2222-222222222222] Arts: Draw and talk about her pictures (success looks like: describes what she drew and why)',
+    '    current cycle 2026-12-13 to 2026-12-26, focus: Describing colours and shapes; check at the end: Does she describe her drawing unprompted?',
+    '    - [a4444444-4444-4444-4444-444444444444] Picture talk — 2× a week, ~10 min: Draw, then describe the picture.',
+  ].join('\n'),
+};
+
 function sameSet(a: string[], b: string[]): boolean {
   if (a.length !== b.length) return false;
   const sortedA = [...a].sort();
@@ -83,7 +102,7 @@ function sameSet(a: string[], b: string[]): boolean {
 }
 
 async function evaluateCase(testCase: TestCase): Promise<EvalResult> {
-  const system = buildPlanningAgentSystemPrompt(FIXTURE_CONTEXT);
+  const system = buildPlanningAgentSystemPrompt(testCase.context === 'goals' ? GOALS_FIXTURE_CONTEXT : FIXTURE_CONTEXT);
   const turn = await callChatModel('chat_planning_agent', system, [{ role: 'user', content: testCase.input }], PLANNING_AGENT_TOOL_DEFINITIONS_FOR_MODEL);
   const calls = turn.message.toolCalls ?? [];
   const actualTools = calls.map(c => c.name);
@@ -91,7 +110,7 @@ async function evaluateCase(testCase: TestCase): Promise<EvalResult> {
   let verdict: 'PASS' | 'FAIL' = 'PASS';
   let reasoning: string;
 
-  if (!sameSet(actualTools, testCase.expectedTools)) {
+  if (![testCase.expectedTools, ...(testCase.acceptableToolSets ?? [])].some(set => sameSet(actualTools, set))) {
     verdict = 'FAIL';
     reasoning = `Expected tool(s) [${testCase.expectedTools.join(', ')}] but got [${actualTools.length ? actualTools.join(', ') : '(none)'}].`;
   } else if (testCase.expectedActivityId !== undefined || testCase.expectedDeclined !== undefined) {

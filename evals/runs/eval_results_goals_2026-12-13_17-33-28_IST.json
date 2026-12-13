@@ -1,0 +1,127 @@
+{
+  "ranAt": "2026-12-13T12:03:28.962Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-009",
+      "description": "Update mode, from the Reyansh case: 4 goals already set, then the parent asks for goals from strengths and developing areas plus one on physical fitness.",
+      "verdict": "PASS",
+      "checks": {
+        "growthCovered": {
+          "pass": true,
+          "detail": "All growth findings covered by 4 goal(s)."
+        },
+        "activeWithinLimit": {
+          "pass": true,
+          "detail": "4 active of 4 goal(s); limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 1, 0, 0, 0."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "music_movement 30d, reading_writing 14d, maths 14d, arts 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Create detailed art about feelings and stories\"."
+        },
+        "strengthGoalActive": {
+          "pass": true,
+          "detail": "A strength-based goal is active."
+        },
+        "keepsExisting": {
+          "pass": true,
+          "detail": "Kept all 4 existing goals."
+        },
+        "include: a goal on physical fitness": {
+          "pass": true,
+          "detail": "In \"Build physical fitness, balance and coordination\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000003",
+          "title": "Build physical fitness, balance and coordination",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Keeps moving through a 10-minute active play session and completes 5 star jumps and 5 squat-and-stands with steady form.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000014"
+          ],
+          "sourcePreference": "physical fitness",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Star Jump and Squat Circuit",
+              "instructions": "Move through star jumps and squat-and-stands in short rounds to build stamina and leg strength.",
+              "steps": [
+                "Do 5 star jumps.",
+                "Do 5 squat-and-stands.",
+                "Rest for 30 seconds and repeat the round twice."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000001",
+          "title": "Use capitals and end punctuation in sentences",
+          "area": "reading_writing",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Writes 3 short sentences in a row with a capital at the start and a full stop or question mark at the end, without reminders.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": []
+        },
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000002",
+          "title": "Show data in simple picture graphs and answer questions",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Makes a simple picture graph from real objects and says which group has most, least, or how many more.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000009"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": []
+        },
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000004",
+          "title": "Create detailed art about feelings and stories",
+          "area": "arts",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Names a feeling or idea in an artwork and makes a drawing or model in response, explaining one colour or shape choice.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000010",
+            "f9000000-0000-4000-8000-000000000011",
+            "f9000000-0000-4000-8000-000000000012"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": []
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:3",
+      "latencyMs": 49163
+    }
+  ]
+}

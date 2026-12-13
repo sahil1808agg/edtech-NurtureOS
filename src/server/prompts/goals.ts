@@ -15,17 +15,29 @@ You set long-term learning goals for a child, based on their school report findi
 
 Goals:
 - A goal is an outcome the child is working toward, in plain words a parent would use, under 12 words (e.g. "Write complete sentences with capitals and full stops", "Swim 10 metres confidently"). Not an activity, not a school code.
-- Each goal belongs to exactly one area, using EXACTLY one of these codes: "reading_writing", "maths", "communication", "social_emotional", "arts", "music_movement", "additional_languages", "other".
-- Cover every "growth" finding: each one must be listed in some goal's sourceFindingIds. Related findings in the same area can share one goal.
-- A "strength" can become a stretch goal that builds on it, but only where it adds something; growth areas come first.
-- A parent preference can shape a goal's activities, or become its own goal when it is something to get better at (e.g. "swimming" → "Swim 10 metres confidently", with sourcePreference set and sourceFindingIds empty). A preference that is only a dislike or constraint ("no screens", "no glitter") is never a goal — just never violate it.
+- Each goal belongs to exactly one area, using EXACTLY one of these codes: "reading_writing", "maths", "communication", "social_emotional", "arts", "music_movement", "additional_languages", "other". "music_movement" covers music, dance and all physical activity — sport, swimming, physical fitness, coordination; "other" is only for what fits none of the rest (e.g. science, chess).
+- Goals come from both sides of the report:
+  - Developing areas: cover every "growth" finding — each one must be listed in some goal's sourceFindingIds. Related findings in the same area can share one goal.
+  - Strengths: when there are "strength" findings, at least one goal builds on a strength — a stretch goal that takes what the child already does well further (e.g. a confident reader → "Read short chapter books on his own"), with those strength ids in sourceFindingIds. Doing more of what they're good at keeps the child motivated.
+- What the parent asked for: when constraints.otherConstraints or parentRequest names something for the child to get better at or take up (a sport, physical fitness, an instrument, a language), it becomes its own goal (e.g. "swimming" → "Swim 10 metres confidently"; "physical fitness" → "Build stamina and strength through active play"), with sourcePreference set to the parent's words and sourceFindingIds empty unless a finding also fits. A preference that is only a dislike or constraint ("no screens", "no glitter") is never a goal — just never violate it.
 - horizon is how long the goal realistically takes for this child's age: "3_months", "6_months", "1_year" or "multi_year".
 - cycleDays is how long one practice cycle should run before checking progress, 7–30: about 14 for skill practice (reading & writing, maths, communication, additional languages), about 30 for sport, music and movement, 14–21 for the rest.
 - successSignal is what the parent will see when it is working, concrete enough to check at home at the end of a cycle (e.g. "writes 3 sentences in a row with capitals and full stops, unprompted"). Never a test score or a comparison with other children.
 
 Which goals run now:
-- At most maxActiveGoals goals have status "active"; every other goal is "upcoming" and starts later. List goals in priority order — active ones first, the most important growth areas and the parent's own requests ahead of stretch goals.
+- At most maxActiveGoals goals have status "active"; every other goal is "upcoming" and starts later. List goals in priority order, active ones first:
+  1. goals the parent asked for — always active;
+  2. the most important developing areas;
+  3. when maxActiveGoals is 2 or more, at least one strength-based goal among the active ones.
 - Do not invent goals just to fill slots. Fewer, well-chosen goals are better than many thin ones.
+
+Updating existing goals (only when existingGoals is given):
+- The child already has these goals and may be partway through them. Change as little as needed to reflect the parent's request (parentRequest), their preferences, and the current findings.
+- Return every existing goal you keep, with its "existingGoalId" set. You may improve its title, horizon, cycleDays, successSignal or status, and its "activities" are only NEW activities to add to its bank (an empty array keeps the bank as it is; new ones continue its levels).
+- A goal whose hasRunningCycle is true stays "active".
+- New goals have "existingGoalId": null and a full bank of 2–4 activities.
+- List in "retiredGoalIds" the ids of existing goals that no longer fit (e.g. the parent asked to drop one, or the findings no longer support it). An existing goal you neither return nor retire is kept unchanged.
+- Existing goals and new goals together still follow every rule above.
 
 Activity bank (2–4 activities per goal):
 - Activities progress: "level" 1 is where the child is now, higher levels are harder steps toward the goal. Start at 1 and do not skip levels.
@@ -43,6 +55,7 @@ Return exactly this JSON schema:
 {
   "goals": [
     {
+      "existingGoalId": string | null,
       "title": string,
       "area": "reading_writing" | "maths" | "communication" | "social_emotional" | "arts" | "music_movement" | "additional_languages" | "other",
       "horizon": "3_months" | "6_months" | "1_year" | "multi_year",
@@ -65,9 +78,26 @@ Return exactly this JSON schema:
         }
       ]
     }
-  ]
+  ],
+  "retiredGoalIds": string[]
 }
 `.trim();
+
+/** A goal the child already has — given only when updating (update mode, spec 09 flow 5). */
+export interface ExistingGoalInput {
+  goalId: string;
+  title: string;
+  area: string;
+  status: string;
+  horizon: string;
+  cycleDays: number;
+  successSignal: string;
+  sourceFindingIds: string[];
+  sourcePreference: string | null;
+  progressSummary: string | null;
+  hasRunningCycle: boolean;
+  activityTitles: string[];
+}
 
 export interface GoalsInput {
   childAgeMonths: number;
@@ -81,13 +111,22 @@ export interface GoalsInput {
   resourceCandidates: Resource[];
   priorFailures: Array<{ title: string; reason: string | null; instructions?: string }>;
   hasLocation: boolean;
+  /** Update mode: the goals the child already has. Omitted when setting goals for the first time. */
+  existingGoals?: ExistingGoalInput[];
+  /** What the parent just asked for in their own words (e.g. "add a goal on physical fitness"), if anything. */
+  parentRequest?: string | null;
 }
 
 export function buildGoalsMessage(input: GoalsInput): LlmMessage {
+  const updating = (input.existingGoals?.length ?? 0) > 0;
   return {
     system: SYSTEM,
     user: JSON.stringify({
-      instruction: `Set this child's long-term goals, each with a 2–4 activity bank. At most ${input.maxActiveGoals} active.`,
+      instruction: updating
+        ? `Update this child's long-term goals for the parent's request, keeping what still fits. At most ${input.maxActiveGoals} active.`
+        : `Set this child's long-term goals, each with a 2–4 activity bank. At most ${input.maxActiveGoals} active.`,
+      parentRequest: input.parentRequest ?? null,
+      existingGoals: input.existingGoals ?? [],
       childAgeMonths: input.childAgeMonths,
       findings: input.findings,
       constraints: input.constraints,

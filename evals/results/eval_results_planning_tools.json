@@ -1,9 +1,9 @@
 {
-  "runAtIST": "2026-12-13 14-53-22 IST",
-  "runAt": "2026-12-13T09:23:22.544Z",
+  "runAtIST": "2026-12-13 17-29-53 IST",
+  "runAt": "2026-12-13T11:59:53.136Z",
   "summary": {
-    "total": 11,
-    "passed": 11,
+    "total": 15,
+    "passed": 15,
     "failed": 0,
     "passRate": 100
   },
@@ -151,6 +151,60 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [regenerate_plan].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-012",
+      "input": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
+      "expectedTools": [
+        "update_goals",
+        "update_family_interests"
+      ],
+      "actualTools": [
+        "update_goals",
+        "update_family_interests"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [update_goals, update_family_interests].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-013",
+      "input": "Can you build a plan for the next couple of weeks?",
+      "expectedTools": [
+        "build_plan"
+      ],
+      "actualTools": [
+        "build_plan"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [build_plan].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-014",
+      "input": "Drop the art goal, she gets plenty of art at school.",
+      "expectedTools": [
+        "update_goals"
+      ],
+      "actualTools": [
+        "update_goals"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [update_goals].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-015",
+      "input": "Can you set up some long-term goals for Maya?",
+      "expectedTools": [
+        "update_goals"
+      ],
+      "actualTools": [
+        "update_goals"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [update_goals].",
       "model": "deepseek/deepseek-v4.1-flash-1017"
     }
   ]

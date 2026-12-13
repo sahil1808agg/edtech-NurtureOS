@@ -58,5 +58,10 @@
     "id": "planning-004",
     "input": "Is there a library storytime close to our house?",
     "expectedAgent": "planning_agent"
+  },
+  {
+    "id": "planning-goals-001",
+    "input": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
+    "expectedAgent": "planning_agent"
   }
 ]

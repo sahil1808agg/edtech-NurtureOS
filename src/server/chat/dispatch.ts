@@ -10,6 +10,7 @@ import {
   RequestReportReanalysisArgs,
   FindNearbyResourcesArgs,
   UpdateChildProfileArgs,
+  UpdateGoalsArgs,
 } from './tools.js';
 import { getFindingForEdit, updateFinding } from '../db/findings.js';
 import {
@@ -21,6 +22,9 @@ import {
 } from '../db/plans.js';
 import { getChildProfile, updateChildProfile as saveChildProfile } from '../db/children.js';
 import { enqueue } from '../queue/enqueue.js';
+import { requestGoalsGeneration } from '../pipeline/request-goals-generation.js';
+import { requestCyclesStart } from '../pipeline/request-cycles-start.js';
+import { childHasGoals } from '../db/goals.js';
 import { searchNearbyPlaces, geocodeAddress } from '../places/google-places.js';
 import type { PlanGenerateJobData, PlanGenerateAudit } from '../queue/jobs/plan-generate.js';
 
@@ -88,6 +92,10 @@ export async function dispatchTool(name: string, rawArgs: unknown, ctx: ToolDisp
       return requestReportReanalysis(parsed.data as ReturnType<(typeof RequestReportReanalysisArgs)['parse']>, ctx);
     case 'regenerate_plan':
       return regeneratePlan(ctx);
+    case 'update_goals':
+      return updateGoals(parsed.data as ReturnType<(typeof UpdateGoalsArgs)['parse']>, ctx);
+    case 'build_plan':
+      return buildPlan(ctx);
     case 'update_family_interests':
       return updateFamilyInterests(parsed.data as ReturnType<(typeof UpdateFamilyInterestsArgs)['parse']>, ctx);
     case 'find_nearby_resources':
@@ -109,6 +117,16 @@ export async function dispatchTool(name: string, rawArgs: unknown, ctx: ToolDisp
  * planId — `audit` below is what it needs to attribute it to this turn.
  */
 async function regeneratePlan(ctx: ToolDispatchContext): Promise<ToolDispatchResult> {
+  // A child on goals has no old-style plan to regenerate — it's hidden
+  // everywhere (docs/specs/09-goals-and-cycles.md).
+  if (await childHasGoals(ctx.childId)) {
+    return {
+      ok: false,
+      summary: '',
+      error: { code: 'ON_GOALS', message: 'this child is on long-term goals — use update_goals to change the goals, or build_plan to plan the next few weeks for them' },
+    };
+  }
+
   const targetFindings = await getTargetFindings(ctx.childId);
   if (targetFindings.length === 0) {
     return { ok: false, summary: '', error: { code: 'NOTHING_TO_PLAN', message: "there's nothing to plan from yet — no published findings" } };
@@ -145,6 +163,35 @@ async function regeneratePlan(ctx: ToolDispatchContext): Promise<ToolDispatchRes
     summary:
       'Started building a new two-week plan in the background. It usually takes a minute or two, and the plan will be posted in this chat automatically when ready. The plan does not exist yet — do not describe or list any activities; just tell the parent it is on its way.',
     after: { jobId },
+  };
+}
+
+/**
+ * Sets up or updates the child's long-term goals in the background
+ * (goals.generate, spec 09 flows 1 and 5), passing the parent's request
+ * through as-is. Same entry point as the "Set long-term goals" button, but
+ * allowed to update an existing set.
+ */
+async function updateGoals(args: { request: string }, ctx: ToolDispatchContext): Promise<ToolDispatchResult> {
+  const result = await requestGoalsGeneration(ctx.childId, { allowUpdate: true, parentRequest: args.request });
+  if (!result.ok) return { ok: false, summary: '', error: { code: 'NOT_STARTED', message: result.error } };
+
+  await writeAudit(ctx, 'update_goals', 'child', ctx.childId, null, { request: args.request, mode: result.mode });
+  return {
+    ok: true,
+    summary: `Started ${result.mode === 'update' ? 'updating the goals' : 'setting up long-term goals'} in the background for: "${args.request}". The result is posted in this chat by itself in a minute or two — do not describe any goals now; tell the parent it's on its way.`,
+  };
+}
+
+/** Builds the plan (a cycle per active goal without one) in the background — cycles.start, spec 09 flow 2. */
+async function buildPlan(ctx: ToolDispatchContext): Promise<ToolDispatchResult> {
+  const result = await requestCyclesStart(ctx.childId);
+  if (!result.ok) return { ok: false, summary: '', error: { code: 'NOT_STARTED', message: result.error } };
+
+  await writeAudit(ctx, 'build_plan', 'child', ctx.childId, null, { requested: true });
+  return {
+    ok: true,
+    summary: 'Started building the plan for the goals being worked on now. It is posted in this chat by itself shortly — do not describe any activities now; tell the parent it is on its way.',
   };
 }
 

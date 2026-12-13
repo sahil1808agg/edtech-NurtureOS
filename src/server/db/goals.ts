@@ -263,7 +263,7 @@ export interface NewGoal {
  * save the goals just inserted are deleted again rather than left without a
  * bank.
  */
-export async function saveGoals(goalSetId: string, familyId: string, childId: string, goals: NewGoal[]): Promise<Goal[]> {
+export async function saveGoals(goalSetId: string, familyId: string, childId: string, goals: NewGoal[], firstPosition = 1): Promise<Goal[]> {
   const admin = serviceClient();
   const { data: goalRows, error: goalError } = await admin
     .from('child_goals')
@@ -280,7 +280,7 @@ export async function saveGoals(goalSetId: string, familyId: string, childId: st
         source_finding_ids: g.sourceFindingIds,
         source_preference: g.sourcePreference,
         status: g.status,
-        position: i + 1,
+        position: firstPosition + i,
       })),
     )
     .select(GOAL_COLUMNS)

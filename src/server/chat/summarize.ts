@@ -106,6 +106,36 @@ export function buildGoalsSummaryForChat(
   ].join('\n');
 }
 
+/** The message goals.generate posts after updating existing goals (spec 09, flow 5) — what changed, then where things stand. */
+export function buildGoalsUpdateSummaryForChat(update: {
+  added: Array<{ title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }>;
+  changedTitles: string[];
+  retired: Array<{ title: string }>;
+  goals: Array<{ title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }>;
+  /** True when an active goal has no plan yet — the message then offers to build one. */
+  planOffered: boolean;
+}): string {
+  const line = (g: (typeof update.goals)[number]) =>
+    `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
+  const changes = [
+    ...update.added.map(g => `- Added: ${g.title}${g.status === 'upcoming' ? ' (coming up later)' : ''}`),
+    ...update.changedTitles.map(t => `- Updated: ${t}`),
+    ...update.retired.map(g => `- Retired: ${g.title}`),
+  ];
+  const active = update.goals.filter(g => g.status === 'active');
+  const upcoming = update.goals.filter(g => g.status === 'upcoming');
+
+  return [
+    changes.length ? "I've updated the goals:" : 'The goals already cover that, so nothing needed to change.',
+    ...changes,
+    '',
+    '**Working on now**',
+    ...active.map(line),
+    ...(upcoming.length ? ['', '**Coming up later**', ...upcoming.map(line)] : []),
+    ...(update.planOffered ? ['', "A goal you're working on now doesn't have a plan yet — I can build one for the next few weeks."] : []),
+  ].join('\n');
+}
+
 const shortDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 

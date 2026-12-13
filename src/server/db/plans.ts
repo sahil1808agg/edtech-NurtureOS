@@ -113,10 +113,14 @@ export async function setFamilyInterests(familyId: string, interests: string[]):
       return true;
     });
 
+  // Upsert, not update: most families have no family_constraints row (only
+  // the sign-up function creates one, and not every family came through it),
+  // and an update on a missing row matches nothing and reports no error — so
+  // preferences were silently dropped for them. Only interests is written;
+  // the other columns keep their defaults (or existing values).
   const { error } = await serviceClient()
     .from('family_constraints')
-    .update({ interests: cleaned, updated_at: new Date().toISOString() })
-    .eq('family_id', familyId);
+    .upsert({ family_id: familyId, interests: cleaned, updated_at: new Date().toISOString() }, { onConflict: 'family_id' });
   if (error) throw new Error(`saving family interests for ${familyId}: ${error.message}`);
   return cleaned;
 }
