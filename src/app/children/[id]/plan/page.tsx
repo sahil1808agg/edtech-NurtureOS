@@ -6,9 +6,10 @@ import { getPlanScheduleByActivity, todayISODate } from '../../../../server/db/s
 import { TodayActivityActions } from '../../../../components/TodayActivityActions';
 import { AutoRefresh } from '../../../../components/AutoRefresh';
 import { RequestPlan } from '../RequestPlan';
+import { SetGoals } from '../SetGoals';
 import { UploadForm } from './UploadForm';
 import { loadChildJourney, REPORT_STAGE } from '../journey';
-import { groupFindingsByArea, FINDING_AREA_LABEL } from '../../../../lib/finding-areas';
+import { groupFindingsByArea, FINDING_AREA_LABEL, isFindingArea } from '../../../../lib/finding-areas';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +30,8 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   const { reports, plans, shownPlan, planReady } = journey;
 
   // Findings live under a report, so they are listed by the report that
-  // produced them rather than as a separate pile.
+  // produced them rather than as a separate pile (only the latest report is
+  // listed — see shownReports below).
   const publishedReportIds = reports.filter((r) => r.status === 'published').map((r) => r.id);
   const { data: sets } = publishedReportIds.length
     ? await db
@@ -91,10 +93,60 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
     });
   const planRange = allDays.length ? `${shortDate(allDays[0])} – ${shortDate(allDays[allDays.length - 1])}` : null;
 
+  // Long-term goals (docs/specs/09-goals-and-cycles.md). Before there are
+  // any, the "What next?" card offers to set them once the report has
+  // findings; after, a plain list of what's being worked on now and later.
+  const { data: goals } = await db
+    .from('child_goals')
+    .select('id, title, area, status')
+    .eq('child_id', id)
+    .in('status', ['active', 'upcoming'])
+    .order('position');
+
+  const goalList = (label: string, list: NonNullable<typeof goals>) =>
+    list.length === 0 ? null : (
+      <div className="mt-3">
+        <p className="mb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">{label}</p>
+        <ul className="space-y-1.5">
+          {list.map((g) => (
+            <li key={g.id} className="text-sm">
+              <span className="mr-2 text-xs text-[var(--muted)]">{isFindingArea(g.area) ? FINDING_AREA_LABEL[g.area] : 'Other'}</span>
+              {g.title}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+
+  const goalsSection =
+    goals && goals.length > 0 ? (
+      <section>
+        <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">Long-term goals</h2>
+        <div className="mt-3 rounded-lg border border-[var(--border)] p-4">
+          {goalList('Working on now', goals.filter((g) => g.status === 'active'))}
+          {goalList('Coming up later', goals.filter((g) => g.status === 'upcoming'))}
+        </div>
+      </section>
+    ) : allFindingIds.length > 0 ? (
+      <section>
+        <SetGoals childId={id} findingCount={usableCount} />
+      </section>
+    ) : null;
+
+  // Only the latest report is shown — older ones (and their findings) are
+  // superseded, and chat, goals and plans all work from the latest published
+  // set anyway. While the newest upload is still being read, or failed, the
+  // latest published report stays visible under it so its findings don't
+  // disappear mid-upload. Older reports aren't deleted; /reports/[id] still
+  // opens them.
+  const latestPublished = reports.find((r) => r.status === 'published');
+  const shownReports =
+    reports.length === 0 ? [] : [reports[0], ...(latestPublished && latestPublished.id !== reports[0].id ? [latestPublished] : [])];
+
   const reportsSection = (
     <section>
       <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">
-        {reports.length > 1 ? 'Reports' : 'Report'}
+        {shownReports.length > 1 ? 'Reports' : 'Report'}
       </h2>
 
       {reports.length === 0 ? (
@@ -111,7 +163,7 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
       ) : (
         <>
           <ul className="mt-3 space-y-3">
-            {reports.map((r) => {
+            {shownReports.map((r) => {
               const set = setByReport.get(r.id);
               const list = set ? findingsBySet.get(set.id) ?? [] : [];
               return (
@@ -275,10 +327,12 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
         <>
           {planSection}
           {reportsSection}
+          {goalsSection}
         </>
       ) : (
         <>
           {reportsSection}
+          {goalsSection}
           {planSection}
         </>
       )}

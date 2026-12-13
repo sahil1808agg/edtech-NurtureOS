@@ -26,7 +26,7 @@ export function buildFindingsSummaryForChat(
     `I've been through that report — here's what stood out:`,
     '',
     ...sections,
-    "Ask me about any of these here, or open the report to see where each one comes from. When you'd like a home-activity plan built from them, just ask.",
+    "Ask me about any of these here, or open the report to see where each one comes from. When you're ready, I can turn them into long-term goals for the months ahead.",
   ].join('\n');
 }
 

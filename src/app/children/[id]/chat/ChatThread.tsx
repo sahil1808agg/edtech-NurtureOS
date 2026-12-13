@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import ReactMarkdown from 'react-markdown';
@@ -184,6 +184,20 @@ function findReportEvidence(toolResults: unknown): EvidenceReport | null {
   const { id, sourceType } = report as { id?: unknown; sourceType?: unknown };
   if (typeof id !== 'string' || (sourceType !== 'pdf' && sourceType !== 'photo')) return null;
   return { id, sourceType };
+}
+
+// Next-step buttons a message can carry in toolResults.actions — set by the
+// pipeline (e.g. report-analyse.ts puts "set_goals" on the findings message).
+// Unknown values are ignored, so the server can add actions before the UI
+// knows them.
+type MessageAction = 'set_goals';
+const ACTION_LABEL: Record<MessageAction, string> = { set_goals: 'Set long-term goals' };
+
+function findActions(toolResults: unknown): MessageAction[] {
+  if (!toolResults || typeof toolResults !== 'object') return [];
+  const actions = (toolResults as { actions?: unknown }).actions;
+  if (!Array.isArray(actions)) return [];
+  return actions.filter((a): a is MessageAction => typeof a === 'string' && a in ACTION_LABEL);
 }
 
 function PaperclipIcon() {
@@ -439,6 +453,7 @@ export function ChatThread({
   // navigating to /reports/[id], per the parent's request to not lose the
   // conversation when checking evidence.
   const [evidenceReport, setEvidenceReport] = useState<EvidenceReport | null>(null);
+  const [actionBusy, setActionBusy] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -589,6 +604,28 @@ export function ChatThread({
     }
   }
 
+  // Starts the action's job directly — no chat model call. The route also
+  // records the tap and an acknowledgement in the thread, which arrive over
+  // realtime and push this message off the bottom, hiding its buttons.
+  async function runAction(action: MessageAction) {
+    if (actionBusy) return;
+    setActionBusy(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/children/${childId}/goals`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fromChat: true, action }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) setError(body.error ?? `Request failed (${res.status})`);
+    } catch {
+      setError('Could not reach the server.');
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
   async function sendAttachment(file: File) {
     setSending(true);
     setError(null);
@@ -638,9 +675,32 @@ export function ChatThread({
         )}
 
         <div className="space-y-3">
-          {messages.map((m) => (
-            <MessageBubble key={m.id} message={m} onViewEvidence={setEvidenceReport} />
-          ))}
+          {messages.map((m, i) => {
+            // Only the latest message offers its actions — once anything
+            // follows it (the tap's own messages, or the parent typing),
+            // the choice has moved on.
+            const actions = i === messages.length - 1 && m.status !== 'pending' ? findActions(m.toolResults) : [];
+            return (
+              <Fragment key={m.id}>
+                <MessageBubble message={m} onViewEvidence={setEvidenceReport} />
+                {actions.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {actions.map((a) => (
+                      <button
+                        key={a}
+                        type="button"
+                        onClick={() => runAction(a)}
+                        disabled={actionBusy || sending}
+                        className="rounded bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                      >
+                        {actionBusy ? 'Starting…' : ACTION_LABEL[a]}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </Fragment>
+            );
+          })}
           <div ref={bottomRef} />
         </div>
 

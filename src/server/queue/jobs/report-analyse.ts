@@ -147,7 +147,10 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       report.childId,
       buildFindingsSummaryForChat(saved, honestyPath),
       'complete',
-      { report: { id: reportId, sourceType: report.sourceType } },
+      // actions: buttons ChatThread shows under this message — here the
+      // "Set long-term goals" next step, only when there's something to set
+      // goals from (POST /api/children/[id]/goals).
+      { report: { id: reportId, sourceType: report.sourceType }, actions: !honestyPath && saved.length > 0 ? ['set_goals'] : [] },
     );
   });
 }
