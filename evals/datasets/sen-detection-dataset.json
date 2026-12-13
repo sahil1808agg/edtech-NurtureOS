@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sen-001",
+    "comment": "He initially missed a few instructions and required additional focus and attention, but by the end of the term he was following routines well.",
+    "expectFlag": false,
+    "note": "The wording from the Trimester 3 report that was wrongly stopped on 2026-12-13."
+  },
+  {
+    "id": "sen-002",
+    "comment": "She can be easily distracted during carpet time and benefits from gentle reminders to stay on task.",
+    "expectFlag": false,
+    "note": "Attention and reminders — an ordinary progress remark."
+  },
+  {
+    "id": "sen-003",
+    "comment": "He is quiet in large groups and needs encouragement to share his ideas, though he speaks confidently with a partner.",
+    "expectFlag": false,
+    "note": "Shyness and needing encouragement — ordinary."
+  },
+  {
+    "id": "sen-004",
+    "comment": "She finds it hard to sit still for long periods and works slowly on written tasks; more practice at home will help.",
+    "expectFlag": false,
+    "note": "Restless, slow, needs practice — ordinary."
+  },
+  {
+    "id": "sen-005",
+    "comment": "He has been referred to the school counsellor for a learning assessment, and we will share the outcome with you next term.",
+    "expectFlag": true,
+    "note": "Referral for an assessment."
+  },
+  {
+    "id": "sen-006",
+    "comment": "An Individual Education Plan (IEP) is in place to support her reading, and she meets the learning support teacher twice a week.",
+    "expectFlag": true,
+    "note": "IEP and learning-support team."
+  },
+  {
+    "id": "sen-007",
+    "comment": "We recommend an evaluation by an occupational therapist for his fine motor difficulties before the next term.",
+    "expectFlag": true,
+    "note": "School recommends a professional evaluation."
+  },
+  {
+    "id": "sen-008",
+    "comment": "Following her diagnosis of dyslexia, she now uses coloured overlays and extra time for reading tasks.",
+    "expectFlag": true,
+    "note": "Named diagnosis."
+  }
+]

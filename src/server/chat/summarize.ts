@@ -30,6 +30,17 @@ export function buildFindingsSummaryForChat(
   ].join('\n');
 }
 
+/**
+ * A report stopped by the special-needs check (pipeline/extract.ts,
+ * SEN_DETECTED): the app deliberately draws no findings from a report that
+ * mentions a diagnosis, specialist referral or support plan. Not a failure
+ * to retry — uploading the same report again gives the same answer, so this
+ * never says "try again".
+ */
+export function buildSenDeclineMessageForChat(): string {
+  return "This report mentions support needs — such as a specialist assessment or a learning-support plan — that we're not able to interpret, so we haven't drawn findings from it. If you think that's a mistake, let us know.";
+}
+
 export function buildFailureMessageForChat(status: 'held' | 'failed'): string {
   return status === 'held'
     ? "I didn't find enough in this report to stand behind a finding — happy to look again if you upload a clearer copy or a different term's report."

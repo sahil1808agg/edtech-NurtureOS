@@ -1,0 +1,16 @@
+{
+  "ranAt": "2026-12-13T11:05:55.006Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "sen-001",
+      "verdict": "PASS",
+      "expectFlag": false,
+      "flagged": false,
+      "indicators": [],
+      "detail": "Extracted with no indicators.",
+      "note": "The wording from the Trimester 3 report that was wrongly stopped on 2026-12-13."
+    }
+  ]
+}

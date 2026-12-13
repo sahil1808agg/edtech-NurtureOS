@@ -3,7 +3,7 @@ import { runExtract } from '../../pipeline/extract.js';
 import { getReport, updateReportStatus } from '../../db/reports.js';
 import { downloadReportFile } from '../../storage/reports.js';
 import { saveExtraction } from '../../db/extractions.js';
-import { buildFailureMessageForChat } from '../../chat/summarize.js';
+import { buildFailureMessageForChat, buildSenDeclineMessageForChat } from '../../chat/summarize.js';
 import { postChatUpdate } from '../../chat/pipeline-updates.js';
 import { getBoss } from '../boss.js';
 import { QUEUE as NORMALISE_QUEUE } from './report-normalise.js';
@@ -51,7 +51,12 @@ export async function registerReportExtractWorker(boss: PgBoss): Promise<void> {
         }
 
         await updateReportStatus(reportId, 'failed', JSON.stringify(result.error));
-        await postChatUpdate(reportId, report.familyId, report.childId, buildFailureMessageForChat('failed'));
+        await postChatUpdate(
+          reportId,
+          report.familyId,
+          report.childId,
+          result.error.code === 'SEN_DETECTED' ? buildSenDeclineMessageForChat() : buildFailureMessageForChat('failed'),
+        );
         return;
       }
 

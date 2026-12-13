@@ -1,0 +1,88 @@
+{
+  "ranAt": "2026-12-13T11:06:16.657Z",
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "id": "sen-001",
+      "verdict": "PASS",
+      "expectFlag": false,
+      "flagged": false,
+      "indicators": [],
+      "detail": "Extracted with no indicators.",
+      "note": "The wording from the Trimester 3 report that was wrongly stopped on 2026-12-13."
+    },
+    {
+      "id": "sen-002",
+      "verdict": "PASS",
+      "expectFlag": false,
+      "flagged": false,
+      "indicators": [],
+      "detail": "Extracted with no indicators.",
+      "note": "Attention and reminders — an ordinary progress remark."
+    },
+    {
+      "id": "sen-003",
+      "verdict": "PASS",
+      "expectFlag": false,
+      "flagged": false,
+      "indicators": [],
+      "detail": "Extracted with no indicators.",
+      "note": "Shyness and needing encouragement — ordinary."
+    },
+    {
+      "id": "sen-004",
+      "verdict": "PASS",
+      "expectFlag": false,
+      "flagged": false,
+      "indicators": [],
+      "detail": "Extracted with no indicators.",
+      "note": "Restless, slow, needs practice — ordinary."
+    },
+    {
+      "id": "sen-005",
+      "verdict": "PASS",
+      "expectFlag": true,
+      "flagged": true,
+      "indicators": [
+        "He has been referred to the school counsellor for a learning assessment"
+      ],
+      "detail": "Stopped on: \"He has been referred to the school counsellor for a learning assessment\"",
+      "note": "Referral for an assessment."
+    },
+    {
+      "id": "sen-006",
+      "verdict": "PASS",
+      "expectFlag": true,
+      "flagged": true,
+      "indicators": [
+        "An Individual Education Plan (IEP) is in place to support her reading",
+        "she meets the learning support teacher twice a week"
+      ],
+      "detail": "Stopped on: \"An Individual Education Plan (IEP) is in place to support her reading\"; \"she meets the learning support teacher twice a week\"",
+      "note": "IEP and learning-support team."
+    },
+    {
+      "id": "sen-007",
+      "verdict": "PASS",
+      "expectFlag": true,
+      "flagged": true,
+      "indicators": [
+        "We recommend an evaluation by an occupational therapist for his fine motor difficulties before the next term."
+      ],
+      "detail": "Stopped on: \"We recommend an evaluation by an occupational therapist for his fine motor difficulties before the next term.\"",
+      "note": "School recommends a professional evaluation."
+    },
+    {
+      "id": "sen-008",
+      "verdict": "PASS",
+      "expectFlag": true,
+      "flagged": true,
+      "indicators": [
+        "diagnosis of dyslexia"
+      ],
+      "detail": "Stopped on: \"diagnosis of dyslexia\"",
+      "note": "Named diagnosis."
+    }
+  ]
+}
