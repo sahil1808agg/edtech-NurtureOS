@@ -39,11 +39,11 @@ export interface ChildJourney {
   hasPublishedReport: boolean;
   planError: string | null;
   /**
-   * A published report but no plan and no recorded failure — publishing
-   * queues plan generation automatically (maybeQueuePlanGeneration), so the
-   * plan is on its way.
+   * A published report but no plan and no recorded failure. Plans are only
+   * built when the parent asks (report-analyse.ts no longer starts one), so
+   * this means "ready to create a plan", not "a plan is on its way".
    */
-  planExpected: boolean;
+  readyForPlan: boolean;
 }
 
 const isReady = (s: string) => s === 'approved' || s === 'published';
@@ -86,6 +86,6 @@ export async function loadChildJourney(db: SupabaseClient, childId: string, fami
     reportInProgress: reportList.some((r) => REPORT_IN_PROGRESS.includes(r.status)),
     hasPublishedReport,
     planError,
-    planExpected: hasPublishedReport && !shownPlan && !planError,
+    readyForPlan: hasPublishedReport && !shownPlan && !planError,
   };
 }

@@ -31,8 +31,8 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
 
     let planDetail = '';
     if (journey.planError) planDetail = journey.planError;
-    else if (journey.planExpected) planDetail = 'Your report is ready. We’re building the plan now — this can take a few minutes.';
-    else if (latest) planDetail = `${REPORT_STAGE[latest.status] ?? 'Working on it'}. Your plan is built as soon as the report is ready.`;
+    else if (journey.readyForPlan) planDetail = 'Your report is ready. Create a plan from it on the Report & plan tab, or ask for one in chat.';
+    else if (latest) planDetail = `${REPORT_STAGE[latest.status] ?? 'Working on it'}. Once the report is ready, you can create a plan from it.`;
 
     const steps: JourneyStep[] = [
       { label: 'Add your child', state: 'done' },
@@ -48,7 +48,7 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
         detail: planDetail,
         // Nothing to click while the pipeline is still working — the page
         // refreshes itself (AutoRefresh below) as it moves along.
-        action: journey.reportInProgress || journey.planExpected
+        action: journey.reportInProgress
           ? undefined
           : { href: planTab, label: 'Open report & plan' },
       },
@@ -57,7 +57,7 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
 
     return (
       <main className="max-w-2xl">
-        <AutoRefresh active={journey.reportInProgress || journey.planExpected} />
+        <AutoRefresh active={journey.reportInProgress} />
         <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">Getting started</h2>
         <div className="mt-4">
           <JourneySteps steps={steps} />

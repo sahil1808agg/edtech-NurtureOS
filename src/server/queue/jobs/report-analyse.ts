@@ -5,12 +5,9 @@ import { citationGate } from '../../gates/citation.js';
 import { sufficiencyGate, type SufficiencyThresholds, DEFAULT_SUFFICIENCY } from '../../gates/sufficiency.js';
 import { getReport, updateReportStatus } from '../../db/reports.js';
 import { getObservations, getNarratives, createFindingSet, publishFindingSet, saveFinding } from '../../db/findings.js';
-import { maybeQueuePlanGeneration } from '../../db/plans.js';
 import { buildFindingsSummaryForChat, buildFailureMessageForChat } from '../../chat/summarize.js';
 import { postChatUpdate } from '../../chat/pipeline-updates.js';
-import { getBoss } from '../boss.js';
 import type { FindingArea } from '../../../lib/finding-areas.js';
-import { QUEUE as PLAN_GENERATE_QUEUE } from './plan-generate.js';
 
 export const QUEUE = 'report.analyse';
 
@@ -138,18 +135,11 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
 
     // No review gate: gates (sufficiency/citation/corroboration) passed, so
     // the set publishes immediately rather than waiting on a parent/ops
-    // decision. A plan starts right behind it, same as the old manual
-    // "approve" used to trigger — unless there's nothing usable to plan from
-    // (honesty path, or every candidate claim failed corroboration).
+    // decision. No plan is started here — a plan is only built when the
+    // parent asks for one (the "Create a plan" button or chat), so a new or
+    // re-analysed report never replaces a plan they're partway through.
     await publishFindingSet(findingSetId);
     await updateReportStatus(reportId, 'published');
-
-    if (saved.length > 0) {
-      await maybeQueuePlanGeneration(report.childId, requestId, async (queue, data, options) => {
-        const boss = await getBoss();
-        return boss.send(queue, data, options);
-      });
-    }
 
     await postChatUpdate(
       reportId,

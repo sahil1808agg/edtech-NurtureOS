@@ -181,19 +181,15 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
         <p className="mt-3 rounded-lg border border-[var(--border)] p-3 text-sm" role="status">{journey.planError}</p>
       )}
 
-      {journey.planExpected && (
-        <p className="mt-3 rounded-lg border border-[var(--border)] p-4 text-sm">
-          Building your plan from the report — this can take a few minutes. It will appear here.
-        </p>
-      )}
-
-      {!shownPlan && !journey.planExpected && !journey.planError && (
+      {!shownPlan && !journey.planError && (
         <p className="mt-3 text-sm text-[var(--muted)]">
           {reports.length === 0
-            ? 'Your plan is built from the report once it’s uploaded and read.'
+            ? 'Once a report is uploaded and read, you can create a plan from it.'
             : journey.reportInProgress
-              ? 'Your plan is built as soon as the report is ready.'
-              : 'There’s nothing in the reports so far to build a plan from.'}
+              ? 'Once the report is ready, you can create a plan from it.'
+              : allFindingIds.length > 0
+                ? 'Your report is ready — create a plan from it below, or ask for one in chat.'
+                : 'There’s nothing in the reports so far to build a plan from.'}
         </p>
       )}
 
@@ -260,7 +256,7 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
         </p>
       )}
 
-      {allFindingIds.length > 0 && !planInFlight && !journey.planExpected && (
+      {allFindingIds.length > 0 && !planInFlight && (
         <RequestPlan
           childId={id}
           usableFindings={usableCount}
@@ -274,7 +270,7 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
 
   return (
     <main className="max-w-3xl space-y-10">
-      <AutoRefresh active={journey.reportInProgress || journey.planExpected} />
+      <AutoRefresh active={journey.reportInProgress} />
       {planReady ? (
         <>
           {planSection}
