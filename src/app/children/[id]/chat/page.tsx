@@ -33,7 +33,14 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
   // only sees what's said from here on. Older messages stay stored and can be
   // pulled in with "Load earlier messages".
   const sessionStartedAt = new Date().toISOString();
-  const earlier = await listMessages(conversation.id, { before: sessionStartedAt, limit: 1 });
+
+  // Exception: a report still being processed carries into the new session
+  // (its upload chip and "working on it" placeholder), so refreshing mid-
+  // upload doesn't hide the result that's about to arrive.
+  const recent = await listMessages(conversation.id, { limit: 20 });
+  const pendingReportIds = new Set(recent.filter((m) => m.status === 'pending' && m.attachmentReportId).map((m) => m.attachmentReportId));
+  const inFlight = recent.filter((m) => m.status === 'pending' || (m.attachmentReportId && pendingReportIds.has(m.attachmentReportId)));
+  const earlier = await listMessages(conversation.id, { before: sessionStartedAt, limit: inFlight.length + 1 });
 
   return (
     <main>
@@ -41,7 +48,8 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
         childId={child.id}
         conversationId={conversation.id}
         sessionStartedAt={sessionStartedAt}
-        initialHasEarlier={earlier.length > 0}
+        initialMessages={inFlight}
+        initialHasEarlier={earlier.length > inFlight.length}
       />
     </main>
   );

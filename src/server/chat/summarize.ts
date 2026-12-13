@@ -89,21 +89,30 @@ const HORIZON_LABEL: Record<GoalHorizon, string> = {
 /** The message goals.generate posts once a child's goals are saved — see docs/specs/09-goals-and-cycles.md. */
 export function buildGoalsSummaryForChat(
   goals: { title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }[],
+  uncoveredAreas: FindingArea[] = [],
 ): string {
   const line = (g: (typeof goals)[number]) =>
     `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
-  const active = goals.filter(g => g.status === 'active');
-  const upcoming = goals.filter(g => g.status === 'upcoming');
 
   return [
-    `I've set up ${goals.length === 1 ? 'a long-term goal' : `${goals.length} long-term goals`} from the report and what you've told me.`,
+    `I've set up ${goals.length === 1 ? 'a long-term goal' : `${goals.length} long-term goals`} from the report and what you've told me — as many as fit the time in a week:`,
     '',
-    '**Working on now**',
-    ...active.map(line),
-    ...(upcoming.length ? ['', '**Coming up later** — these start as the ones above settle in', ...upcoming.map(line)] : []),
+    ...goals.map(line),
+    ...uncoveredNote(uncoveredAreas),
     '',
-    "Each goal has a few activities that get harder as things improve. When you're ready, I can build a plan for the next few weeks from the goals you're working on now.",
+    "Each goal has a few activities that get harder as things improve. When you're ready, I can build a plan for the next few weeks from these goals.",
   ].join('\n');
+}
+
+/**
+ * Developing areas left without a goal because only as many goals as fit the
+ * week are set (docs/specs/09-goals-and-cycles.md) — said plainly so the
+ * parent knows they're not forgotten.
+ */
+function uncoveredNote(areas: FindingArea[]): string[] {
+  if (areas.length === 0) return [];
+  const names = areas.map(a => FINDING_AREA_LABEL[a]).join(', ');
+  return ['', `${names} ${areas.length === 1 ? "doesn't" : "don't"} have a goal yet — one is added when a goal above is achieved, or ask me to swap one in.`];
 }
 
 /** The message goals.generate posts after updating existing goals (spec 09, flow 5) — what changed, then where things stand. */
@@ -112,27 +121,26 @@ export function buildGoalsUpdateSummaryForChat(update: {
   changedTitles: string[];
   retired: Array<{ title: string }>;
   goals: Array<{ title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }>;
-  /** True when an active goal has no plan yet — the message then offers to build one. */
+  /** True when a goal has no plan yet — the message then offers to build one. */
   planOffered: boolean;
+  uncoveredAreas?: FindingArea[];
 }): string {
   const line = (g: (typeof update.goals)[number]) =>
     `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
   const changes = [
-    ...update.added.map(g => `- Added: ${g.title}${g.status === 'upcoming' ? ' (coming up later)' : ''}`),
+    ...update.added.map(g => `- Added: ${g.title}`),
     ...update.changedTitles.map(t => `- Updated: ${t}`),
-    ...update.retired.map(g => `- Retired: ${g.title}`),
+    ...update.retired.map(g => `- Dropped: ${g.title}`),
   ];
-  const active = update.goals.filter(g => g.status === 'active');
-  const upcoming = update.goals.filter(g => g.status === 'upcoming');
 
   return [
     changes.length ? "I've updated the goals:" : 'The goals already cover that, so nothing needed to change.',
     ...changes,
     '',
-    '**Working on now**',
-    ...active.map(line),
-    ...(upcoming.length ? ['', '**Coming up later**', ...upcoming.map(line)] : []),
-    ...(update.planOffered ? ['', "A goal you're working on now doesn't have a plan yet — I can build one for the next few weeks."] : []),
+    '**Long-term goals**',
+    ...update.goals.map(line),
+    ...uncoveredNote(update.uncoveredAreas ?? []),
+    ...(update.planOffered ? ['', "A goal doesn't have a plan yet — I can build one for the next few weeks."] : []),
   ].join('\n');
 }
 

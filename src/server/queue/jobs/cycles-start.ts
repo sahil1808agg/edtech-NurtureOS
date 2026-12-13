@@ -7,7 +7,7 @@ import { todayISODate } from '../../db/schedule.js';
 import { getConversationByChild } from '../../db/conversations.js';
 import { appendMessage } from '../../db/messages.js';
 import { weeklyCapacity, goalShareMinutes, cycleMinuteBounds } from '../../goals/capacity.js';
-import { fitCycle } from '../../goals/cycle-fit.js';
+import { fitCycle, balanceOutings, MAX_OUTINGS_PER_WEEK } from '../../goals/cycle-fit.js';
 import { buildCyclesSummaryForChat } from '../../chat/summarize.js';
 
 /**
@@ -130,13 +130,26 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
     throw new Error(`cycle planning failed for child ${childId}: ${JSON.stringify(result.error)}`);
   }
 
+  // A goal the model skipped still gets a cycle: its goal as the focus and
+  // fitCycle's pick from the bottom of its bank. Then outings are settled
+  // across goals (balanceOutings) — counting any already in running cycles
+  // toward the weekly cap.
+  const plans = inputs.map(i => result.value.cycles.find(c => c.goalId === i.goal.id));
+  const fittedAll = inputs.map((i, n) => fitCycle(plans[n]?.activities ?? [], i.bank, i.bounds));
+  const runningOutings = (await getActiveCycles(childId)).reduce(
+    (count, c) => count + c.activities.filter(a => activeGoals.some(g => g.activities.some(x => x.id === a.goalActivityId && x.kind === 'local'))).length,
+    0,
+  );
+  const balanced = balanceOutings(
+    inputs.map((i, n) => ({ bank: i.bank, selection: fittedAll[n] })),
+    Math.max(0, MAX_OUTINGS_PER_WEEK - runningOutings),
+  );
+
   const startDate = todayISODate();
   const started = [];
-  for (const i of inputs) {
-    // A goal the model skipped still gets a cycle: its goal as the focus and
-    // fitCycle's pick from the bottom of its bank.
-    const plan = result.value.cycles.find(c => c.goalId === i.goal.id);
-    const activities = fitCycle(plan?.activities ?? [], i.bank, i.bounds).map(s => ({ goalActivityId: s.activityId, timesPerWeek: s.timesPerWeek }));
+  for (const [n, i] of inputs.entries()) {
+    const plan = plans[n];
+    const activities = balanced[n].map(s => ({ goalActivityId: s.activityId, timesPerWeek: s.timesPerWeek }));
     const cycle = await createCycle({
       goal: i.goal,
       startDate,

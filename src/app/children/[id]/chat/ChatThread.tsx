@@ -190,10 +190,14 @@ function findReportEvidence(toolResults: unknown): EvidenceReport | null {
 // pipeline (e.g. report-analyse.ts puts "set_goals" on the findings message).
 // Unknown values are ignored, so the server can add actions before the UI
 // knows them.
-type MessageAction = 'set_goals' | 'build_plan';
-const ACTION_LABEL: Record<MessageAction, string> = { set_goals: 'Set long-term goals', build_plan: 'Build a plan' };
+type MessageAction = 'set_goals' | 'update_goals' | 'build_plan';
+const ACTION_LABEL: Record<MessageAction, string> = {
+  set_goals: 'Set long-term goals',
+  update_goals: 'Update goals from this report',
+  build_plan: 'Build a plan',
+};
 // Each action's route — both start their job directly, no chat model call.
-const ACTION_ROUTE: Record<MessageAction, string> = { set_goals: 'goals', build_plan: 'cycles' };
+const ACTION_ROUTE: Record<MessageAction, string> = { set_goals: 'goals', update_goals: 'goals', build_plan: 'cycles' };
 
 function findActions(toolResults: unknown): MessageAction[] {
   if (!toolResults || typeof toolResults !== 'object') return [];
@@ -436,16 +440,19 @@ export function ChatThread({
   childId,
   conversationId,
   sessionStartedAt,
+  initialMessages = [],
   initialHasEarlier,
 }: {
   childId: string;
   conversationId: string;
   /** When this visit began — the thread opens empty and the model only sees messages from here on. */
   sessionStartedAt: string;
+  /** Messages carried into the fresh session — a report still being processed (see the chat page). */
+  initialMessages?: ChatMessage[];
   /** True when messages from earlier visits exist to load. */
   initialHasEarlier: boolean;
 }) {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [hasEarlier, setHasEarlier] = useState(initialHasEarlier);
   const [loadingEarlier, setLoadingEarlier] = useState(false);
   const [draft, setDraft] = useState('');
@@ -456,6 +463,9 @@ export function ChatThread({
   // conversation when checking evidence.
   const [evidenceReport, setEvidenceReport] = useState<EvidenceReport | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
+  // Shown under the buttons, not at the top of the thread, so a refusal is
+  // seen where the parent just tapped.
+  const [actionError, setActionError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -502,6 +512,36 @@ export function ChatThread({
       supabase.removeChannel(channel);
     };
   }, [conversationId]);
+
+  // Fallback for realtime: a "working on it" placeholder (a report being
+  // read, a pipeline update) is swapped for its result by a realtime UPDATE,
+  // and if that push is missed — the socket dropped while the tab sat idle,
+  // or the server restarted — the placeholder would spin forever. So while
+  // any real message is still pending, also ask the server every few
+  // seconds and take what it has: newer versions of messages already shown,
+  // plus anything new from this session.
+  const hasPending = messages.some((m) => m.status === 'pending' && !isTempId(m.id));
+  useEffect(() => {
+    if (!hasPending) return;
+    const timer = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/children/${childId}/chat`);
+        if (!res.ok) return;
+        const body = await res.json().catch(() => ({}));
+        const fresh: ChatMessage[] = body.messages ?? [];
+        setMessages((prev) => {
+          let next = prev;
+          for (const m of fresh) {
+            if (prev.some((p) => p.id === m.id) || m.createdAt >= sessionStartedAt) next = upsertMessage(next, m);
+          }
+          return next;
+        });
+      } catch {
+        // Offline for a moment — the next tick tries again.
+      }
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [hasPending, childId, sessionStartedAt]);
 
   // Keyed on the last message, not the count, so loading earlier messages
   // (which prepends) doesn't yank the parent back down to the bottom.
@@ -612,7 +652,7 @@ export function ChatThread({
   async function runAction(action: MessageAction) {
     if (actionBusy) return;
     setActionBusy(true);
-    setError(null);
+    setActionError(null);
     try {
       const res = await fetch(`/api/children/${childId}/${ACTION_ROUTE[action]}`, {
         method: 'POST',
@@ -620,9 +660,9 @@ export function ChatThread({
         body: JSON.stringify({ fromChat: true }),
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) setError(body.error ?? `Request failed (${res.status})`);
+      if (!res.ok) setActionError(body.error ?? `Request failed (${res.status})`);
     } catch {
-      setError('Could not reach the server.');
+      setActionError('Could not reach the server.');
     } finally {
       setActionBusy(false);
     }
@@ -698,6 +738,7 @@ export function ChatThread({
                         {actionBusy ? 'Starting…' : ACTION_LABEL[a]}
                       </button>
                     ))}
+                    {actionError && <p className="w-full text-xs text-red-600" role="alert">{actionError}</p>}
                   </div>
                 )}
               </Fragment>

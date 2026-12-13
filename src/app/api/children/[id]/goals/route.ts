@@ -35,17 +35,31 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!child) return NextResponse.json({ error: 'Child not found' }, { status: 404 });
 
   const body = await request.json().catch(() => null);
-  const result = await requestGoalsGeneration(childId);
+  // A child who already has goals gets them updated from the latest
+  // findings rather than refused — a new report's findings message (or an
+  // older "Set long-term goals" button) lands here once goals exist.
+  const result = await requestGoalsGeneration(childId, {
+    allowUpdate: true,
+    parentRequest: 'Update the goals to reflect the latest report.',
+  });
   if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
 
   if (body?.fromChat === true) {
+    const updating = result.mode === 'update';
     const conversation = await getOrCreateConversation(childId, child.family_id);
-    await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Set long-term goals' });
+    await appendMessage({
+      conversationId: conversation.id,
+      familyId: child.family_id,
+      role: 'user',
+      content: updating ? 'Update goals from this report' : 'Set long-term goals',
+    });
     await appendMessage({
       conversationId: conversation.id,
       familyId: child.family_id,
       role: 'assistant',
-      content: "On it — I'm turning these findings into long-term goals. They'll appear here in a minute or two.",
+      content: updating
+        ? "On it — I'm updating the goals from the latest report, keeping what still fits. They'll appear here in a minute or two."
+        : "On it — I'm turning these findings into long-term goals. They'll appear here in a minute or two.",
     });
   }
 

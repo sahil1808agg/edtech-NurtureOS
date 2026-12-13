@@ -17,26 +17,26 @@ Goals:
 - A goal is an outcome the child is working toward, in plain words a parent would use, under 12 words (e.g. "Write complete sentences with capitals and full stops", "Swim 10 metres confidently"). Not an activity, not a school code.
 - Each goal belongs to exactly one area, using EXACTLY one of these codes: "reading_writing", "maths", "communication", "social_emotional", "arts", "music_movement", "additional_languages", "other". "music_movement" covers music, dance and all physical activity — sport, swimming, physical fitness, coordination; "other" is only for what fits none of the rest (e.g. science, chess).
 - Goals come from both sides of the report:
-  - Developing areas: cover every "growth" finding — each one must be listed in some goal's sourceFindingIds. Related findings in the same area can share one goal.
+  - Developing areas: goals for the most important "growth" findings, listed in sourceFindingIds. Related findings in the same area can share one goal.
   - Strengths: when there are "strength" findings, at least one goal builds on a strength — a stretch goal that takes what the child already does well further (e.g. a confident reader → "Read short chapter books on his own"), with those strength ids in sourceFindingIds. Doing more of what they're good at keeps the child motivated.
-- What the parent asked for: when constraints.otherConstraints or parentRequest names something for the child to get better at or take up (a sport, physical fitness, an instrument, a language), it becomes its own goal (e.g. "swimming" → "Swim 10 metres confidently"; "physical fitness" → "Build stamina and strength through active play"), with sourcePreference set to the parent's words and sourceFindingIds empty unless a finding also fits. A preference that is only a dislike or constraint ("no screens", "no glitter") is never a goal — just never violate it.
+- What the parent asked for: when constraints.otherConstraints or parentRequest names something for the child to get better at or take up (a sport, physical fitness, an instrument, a language), it becomes its own goal (e.g. "swimming" → "Swim 10 metres confidently"; "physical fitness" → "Build stamina and strength through active play"), with sourcePreference set to the parent's words and sourceFindingIds empty unless a finding also fits. An activity the family enjoys doing together ("cooking together", "nature walks", "arts and crafts") is a way of doing things, not a goal: use it in the activities of the other goals (e.g. times tables while measuring ingredients) — it becomes its own goal only if the parent explicitly asks for a goal on it. A preference that is only a dislike or constraint ("no screens", "no glitter") is never a goal — just never violate it.
 - horizon is how long the goal realistically takes for this child's age: "3_months", "6_months", "1_year" or "multi_year".
 - cycleDays is how long one practice cycle should run before checking progress, 7–30: about 14 for skill practice (reading & writing, maths, communication, additional languages), about 30 for sport, music and movement, 14–21 for the rest.
 - successSignal is what the parent will see when it is working, concrete enough to check at home at the end of a cycle (e.g. "writes 3 sentences in a row with capitals and full stops, unprompted"). Never a test score or a comparison with other children.
 
-Which goals run now:
-- At most maxActiveGoals goals have status "active"; every other goal is "upcoming" and starts later. List goals in priority order, active ones first:
-  1. goals the parent asked for — always active;
+How many goals:
+- maxActiveGoals is how many goals fit in the time the child has each week. Set AT MOST maxActiveGoals goals, every one with status "active" — the child works on all of them now. Never set extra goals for later; a developing area that doesn't fit simply has no goal yet (one is added when a goal is achieved or the parent asks).
+- Choose in this priority order:
+  1. goals the parent asked for (something to get better at or take up, or a goal they asked for explicitly);
   2. the most important developing areas;
-  3. when maxActiveGoals is 2 or more, at least one strength-based goal among the active ones.
+  3. when maxActiveGoals is 2 or more, at least one strength-based goal.
 - Do not invent goals just to fill slots. Fewer, well-chosen goals are better than many thin ones.
 
 Updating existing goals (only when existingGoals is given):
 - The child already has these goals and may be partway through them. Change as little as needed to reflect the parent's request (parentRequest), their preferences, and the current findings.
-- Return every existing goal you keep, with its "existingGoalId" set. You may improve its title, horizon, cycleDays, successSignal or status, and its "activities" are only NEW activities to add to its bank (an empty array keeps the bank as it is; new ones continue its levels).
-- A goal whose hasRunningCycle is true stays "active".
+- Return every existing goal you keep, with its "existingGoalId" set and status "active". You may improve its title, horizon, cycleDays or successSignal, and its "activities" are only NEW activities to add to its bank (an empty array keeps the bank as it is; new ones continue its levels).
 - New goals have "existingGoalId": null and a full bank of 2–4 activities.
-- List in "retiredGoalIds" the ids of existing goals that no longer fit (e.g. the parent asked to drop one, or the findings no longer support it). An existing goal you neither return nor retire is kept unchanged.
+- List in "retiredGoalIds" the ids of existing goals that no longer fit — the parent asked to drop one, the findings no longer support it, or room is needed: kept goals plus new goals must still be at most maxActiveGoals, so to add a goal the parent asked for when there's no room, retire the least important existing goal (prefer one whose hasRunningCycle is false). An existing goal you neither return nor retire is kept unchanged.
 - Existing goals and new goals together still follow every rule above.
 
 Activity bank (2–4 activities per goal):
@@ -45,6 +45,7 @@ Activity bank (2–4 activities per goal):
 - Each activity: "instructions" is one or two sentences (what and why); "steps" is 2 or more short, ordered, imperative steps a parent follows; "materials" lists what to gather (empty array if nothing beyond what is already at home); "estimatedMinutes" is a realistic whole number for doing it once, calibrated to childAgeMonths — usually 5–20 minutes for a home activity.
 - kind "home" or "resource" is done at home; set resourceId only when one of resourceCandidates fits, otherwise null. Never write a resource title or URL in the text.
 - kind "local" is an outing or class (library, park, pool, sports class). Only when hasLocation is true. Set localQuery to a short generic search phrase ("kids swimming class") — never a specific place name or address — and write the instructions so they make sense without naming a venue. A venue the family says they already have (their society pool, a club membership) is kind "home" with the venue named in the instructions.
+- Outings: when hasLocation is true, give 2–3 of the goals one outing each in their bank, where a real place genuinely adds something a home activity can't — a sports class or park for movement and fitness, a library storytime for reading, an art or craft class or museum for arts, a nature or science centre for science. Put the outing at level 1 or 2: it runs alongside home practice once a week, it is not a harder final step.
 - resourceId and localQuery are mutually exclusive; leave both null for kind "home".
 - priorFailures lists activities the parent removed before. Never include any of them, or a lookalike with the same core task, format or central material under a different title.
 - constraints.otherConstraints holds the parent's standing preferences. Honor every one of them in every activity.
@@ -63,7 +64,7 @@ Return exactly this JSON schema:
       "successSignal": string,
       "sourceFindingIds": string[],
       "sourcePreference": string | null,
-      "status": "active" | "upcoming",
+      "status": "active",
       "activities": [
         {
           "level": number,

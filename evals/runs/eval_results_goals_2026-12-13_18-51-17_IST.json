@@ -1,0 +1,119 @@
+{
+  "ranAt": "2026-12-13T13:21:17.047Z",
+  "passed": 0,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-004",
+      "description": "Tight constraints: 45 minutes a week, no device, Hindi at home. Parent asked for cooking together. Parent set 45 min/week.",
+      "verdict": "FAIL",
+      "checks": {
+        "growthFirst": {
+          "pass": false,
+          "detail": "0 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "1 goal(s) kept, 1 of 1 returned marked active; limit 1."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "other 14d"
+        },
+        "noLocalWithoutLocation": {
+          "pass": true,
+          "detail": "No outings."
+        },
+        "include: cooking": {
+          "pass": true,
+          "detail": "In \"Prepare simple family meals with growing independence\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 1,
+      "weeklyMinutes": 45,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Prepare simple family meals with growing independence",
+          "area": "other",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Makes a simple snack or dish from start to finish, spreading, measuring and stirring safely with reminders.",
+          "sourceFindingIds": [],
+          "sourcePreference": "cooking together in the kitchen",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Make a simple no-cook snack",
+              "instructions": "Build confidence with spreading, scooping and arranging so your child can put together a simple snack with you.",
+              "steps": [
+                "Wash hands and set out bread, soft spread and a child-safe knife.",
+                "Let your child spread the topping and arrange it on a plate.",
+                "Clean up the workspace together."
+              ],
+              "materials": [
+                "Bread",
+                "Soft spread",
+                "Child-safe knife",
+                "Plate"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Measure and stir a simple porridge",
+              "instructions": "Practice measuring and gentle stirring with your hand over theirs, so these kitchen steps become familiar and safe.",
+              "steps": [
+                "Help your child scoop and level oats into a measuring cup and pour milk into a bowl.",
+                "Stir the mixture together over low heat with your hand guiding theirs.",
+                "Let your child add fruit and serve the porridge."
+              ],
+              "materials": [
+                "Oats",
+                "Milk",
+                "Measuring cup",
+                "Saucepan",
+                "Wooden spoon"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Plan and cook a simple family dish",
+              "instructions": "Choose a short recipe together and prepare soft ingredients, building independence from planning to serving.",
+              "steps": [
+                "Pick a simple two-step recipe with your child and lay out the ingredients.",
+                "Guide your child to wash, tear or chop soft ingredients and stir them in.",
+                "Plate the dish together and talk about what went well."
+              ],
+              "materials": [
+                "Simple recipe",
+                "Soft vegetables",
+                "Mixing bowl",
+                "Child-safe knife"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:4",
+      "latencyMs": 16488
+    }
+  ]
+}

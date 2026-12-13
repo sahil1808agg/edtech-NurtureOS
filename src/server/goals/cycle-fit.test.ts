@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fitCycle, homeMinutesPerWeek, type BankActivity } from './cycle-fit.js';
+import { fitCycle, homeMinutesPerWeek, balanceOutings, type BankActivity } from './cycle-fit.js';
 
 const bank: BankActivity[] = [
   { id: 'a', kind: 'home', level: 1, estimatedMinutes: 10 },
@@ -50,5 +50,28 @@ describe('fitCycle', () => {
   it('keeps one activity even when a single session is over the max', () => {
     const fitted = fitCycle([{ activityId: 'c', timesPerWeek: 2 }], bank, { min: 5, max: 10 });
     expect(fitted).toEqual([{ activityId: 'c', timesPerWeek: 1 }]);
+  });
+});
+
+describe('balanceOutings', () => {
+  const withOuting = (id: string): BankActivity[] => [
+    { id: `${id}-home`, kind: 'home', level: 1, estimatedMinutes: 10 },
+    { id: `${id}-out`, kind: 'local', level: 3, estimatedMinutes: 45 },
+  ];
+  const homeOnly = (id: string) => [{ activityId: `${id}-home`, timesPerWeek: 3 }];
+
+  it('adds a goal’s outing once a week when the model skipped it', () => {
+    const [a] = balanceOutings([{ bank: withOuting('a'), selection: homeOnly('a') }]);
+    expect(a).toEqual([{ activityId: 'a-home', timesPerWeek: 3 }, { activityId: 'a-out', timesPerWeek: 1 }]);
+  });
+
+  it('caps outings across goals, first goals first', () => {
+    const out = balanceOutings(['a', 'b', 'c'].map(id => ({ bank: withOuting(id), selection: homeOnly(id) })));
+    expect(out.map(s => s.some(x => x.activityId.endsWith('-out')))).toEqual([true, true, false]);
+  });
+
+  it('leaves a goal without an outing as it is', () => {
+    const bank: BankActivity[] = [{ id: 'h', kind: 'home', level: 1, estimatedMinutes: 10 }];
+    expect(balanceOutings([{ bank, selection: [{ activityId: 'h', timesPerWeek: 2 }] }])).toEqual([[{ activityId: 'h', timesPerWeek: 2 }]]);
   });
 });

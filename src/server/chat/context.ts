@@ -95,13 +95,12 @@ function todaySummaryFor(today: TodaySchedule | null, hasPlan: boolean): string 
 
 /**
  * Goals and their running cycles, compact: each active goal with its cycle's
- * focus, dates and activities (times a week), then the goals coming up later.
+ * focus, dates and activities (times a week). Only as many goals as fit
+ * the week exist, all active (docs/specs/09-goals-and-cycles.md).
  * Bank activities not in a cycle are left out to keep the prompt short.
  */
 async function buildGoalsPlanSummary(childId: string): Promise<string> {
-  const [goals, cycles] = await Promise.all([getGoals(childId, { statuses: ['active', 'upcoming'] }), getActiveCycles(childId)]);
-  const active = goals.filter(g => g.status === 'active');
-  const upcoming = goals.filter(g => g.status === 'upcoming');
+  const [active, cycles] = await Promise.all([getGoals(childId, { statuses: ['active'] }), getActiveCycles(childId)]);
 
   const lines = active.map(g => {
     const cycle = cycles.find(c => c.goalId === g.id);
@@ -115,8 +114,7 @@ async function buildGoalsPlanSummary(childId: string): Promise<string> {
   });
 
   return [
-    'The plan is built from long-term goals; each goal working on now runs a short cycle of activities.',
-    ...(lines.length ? lines : ['(no goals being worked on now)']),
-    ...(upcoming.length ? ['Coming up later:', ...upcoming.map(g => `- ${FINDING_AREA_LABEL[g.area]}: ${g.title}`)] : []),
+    'The plan is built from long-term goals — as many as fit the week; each runs a short cycle of activities.',
+    ...(lines.length ? lines : ['(no goals yet)']),
   ].join('\n');
 }

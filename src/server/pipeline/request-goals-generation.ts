@@ -34,7 +34,7 @@ export async function requestGoalsGeneration(
     throw err;
   }
 
-  const existing = await getGoals(childId, { statuses: ['active', 'upcoming'] });
+  const existing = await getGoals(childId, { statuses: ['active'] });
   if (existing.length > 0 && !opts.allowUpdate) {
     return { ok: false, status: 409, error: 'This child already has goals.' };
   }

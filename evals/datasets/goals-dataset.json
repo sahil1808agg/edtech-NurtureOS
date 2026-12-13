@@ -440,7 +440,7 @@
   },
   {
     "id": "goals-009",
-    "description": "Update mode, from the Reyansh case: 4 goals already set, then the parent asks for goals from strengths and developing areas plus one on physical fitness.",
+    "description": "Update mode, from the Reyansh case: 4 goals already set (the most that fit his week), then the parent asks for goals from strengths and developing areas plus one on physical fitness — fitness must be added within the limit, by merging or by dropping a lower-priority goal.",
     "childAgeMonths": 76,
     "parentWeeklyMinutes": null,
     "hasLocation": true,
@@ -643,7 +643,7 @@
         }
       ],
       "exclude": [],
-      "keepsExisting": true
+      "keepsExisting": false
     }
   }
 ]

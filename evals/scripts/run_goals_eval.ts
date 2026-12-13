@@ -20,12 +20,16 @@ import type { FindingArea } from '../../src/lib/finding-areas.js';
  * (the plan-quality cases, with areas, weekly time and a removed activity).
  *
  * Checks, all binary:
- * - growthCovered: every growth finding is in some goal's sourceFindingIds.
- * - strengthGoal / strengthGoalActive: with strength findings, some goal
- *   builds on one — and, when 2+ goals can be active, an active one does.
- * - keepsExisting (update cases): no existing goal retired unasked.
- * - activeWithinLimit: 1..maxActiveGoals goals marked active by the model
- *   (before the code's own fitActiveGoals, so this measures the prompt).
+ * - withinLimit: only as many goals as fit the week (1..maxActiveGoals,
+ *   existing ones kept included), every one active — no "for later" goals.
+ *   Measured on the model's answer, before the code enforces it.
+ * - growthFirst: a goal per developing area, up to the slots left after the
+ *   parent's request and a strength goal.
+ * - strengthGoal: with strength findings and room for 2+ goals, some goal
+ *   builds on a strength.
+ * - outingsOffered (fresh goal sets with a location): 2+ goals (1 if only
+ *   one fits) get an outing, at level 1–2.
+ * - keepsExisting (update cases that set it): no existing goal retired.
  * - banksSized: every goal has 2–4 activities.
  * - cycleLength: skill goals (reading & writing, maths, communication,
  *   additional languages) run cycles of at most 21 days; music & movement
@@ -111,8 +115,16 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], retiredGoalIds: strin
   // were, so they count toward coverage too.
   const returned = new Set(goals.map(g => g.existingGoalId).filter(Boolean));
   const untouched = (tc.existingGoals ?? []).filter(g => !returned.has(g.goalId) && !retiredGoalIds.includes(g.goalId));
-  const covered = new Set([...goals.flatMap(g => g.sourceFindingIds), ...untouched.flatMap(g => g.sourceFindingIds)]);
-  const missing = tc.findings.filter(f => f.kind === 'growth' && !covered.has(f.id));
+  // Only as many goals as fit the week are set (all active), developing
+  // areas first: expect a growth-based goal for each growth area, up to the
+  // slots left after up to two others (the parent's request, a strength).
+  const growthIds = new Set(tc.findings.filter(f => f.kind === 'growth').map(f => f.id));
+  const growthAreas = new Set(tc.findings.filter(f => f.kind === 'growth').map(f => f.area));
+  const growthGoalCount =
+    goals.filter(g => g.sourceFindingIds.some(id => growthIds.has(id))).length +
+    untouched.filter(g => g.sourceFindingIds.some(id => growthIds.has(id))).length;
+  const growthExpected = Math.min(growthAreas.size, Math.max(1, maxActive - 2));
+  const totalGoals = goals.length + untouched.length;
   const strengthIds = new Set(tc.findings.filter(f => f.kind === 'strength').map(f => f.id));
   const strengthGoals = [
     ...goals.filter(g => g.sourceFindingIds.some(id => strengthIds.has(id))).map(g => ({ title: g.title, active: g.status === 'active' })),
@@ -127,12 +139,13 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], retiredGoalIds: strin
   const outings = goals.flatMap(g => g.activities.filter(a => a.kind === 'local').map(a => a.title));
 
   const checks: Record<string, Check> = {
-    growthCovered: missing.length
-      ? { pass: false, detail: `Growth finding(s) in no goal: ${missing.map(f => `"${f.statement}"`).join('; ')}.` }
-      : { pass: true, detail: `All growth findings covered by ${goals.length} goal(s).` },
-    activeWithinLimit: {
-      pass: active >= 1 && active <= maxActive,
-      detail: `${active} active of ${goals.length} goal(s); limit ${maxActive}.`,
+    growthFirst: {
+      pass: growthAreas.size === 0 || growthGoalCount >= growthExpected,
+      detail: `${growthGoalCount} goal(s) on developing areas (${growthAreas.size} area(s)); expected at least ${growthExpected}.`,
+    },
+    withinLimit: {
+      pass: totalGoals >= 1 && totalGoals <= maxActive && active === goals.length,
+      detail: `${totalGoals} goal(s) kept, ${active} of ${goals.length} returned marked active; limit ${maxActive}.`,
     },
     banksSized: badBanks.length
       ? { pass: false, detail: badBanks.map(g => `"${g.title}" has ${g.activities.length}`).join('; ') }
@@ -141,15 +154,27 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], retiredGoalIds: strin
       ? { pass: false, detail: badCycles.map(g => `"${g.title}" (${g.area}) every ${g.cycleDays} days`).join('; ') }
       : { pass: true, detail: goals.map(g => `${g.area} ${g.cycleDays}d`).join(', ') },
   };
-  if (strengthIds.size > 0) {
+  // Every goal is active now, so one check: a strength-based goal whenever
+  // 2+ goals fit the week (with one slot, developing areas or the parent's
+  // request come first).
+  if (strengthIds.size > 0 && maxActive >= 2) {
     checks.strengthGoal = strengthGoals.length
       ? { pass: true, detail: `Built on a strength: ${strengthGoals.map(g => `"${g.title}"`).join(', ')}.` }
-      : { pass: false, detail: `${strengthIds.size} strength finding(s), but no goal builds on one.` };
-    if (maxActive >= 2) {
-      checks.strengthGoalActive = strengthGoals.some(g => g.active)
-        ? { pass: true, detail: 'A strength-based goal is active.' }
-        : { pass: false, detail: 'No strength-based goal among the active ones.' };
-    }
+      : { pass: false, detail: `${strengthIds.size} strength finding(s) and room for ${maxActive} goals, but no goal builds on one.` };
+  }
+  // With a location, 2–3 goals get an outing at level 1–2 (prompts/goals.ts)
+  // — checked on fresh goal sets, where every bank is new.
+  if (tc.hasLocation && !tc.existingGoals?.length) {
+    const outings = goals.flatMap(g => g.activities.filter(a => a.kind === 'local').map(a => ({ goal: g.title, level: a.level, title: a.title })));
+    const goalsWithOuting = new Set(outings.map(o => o.goal)).size;
+    const wanted = Math.min(2, goals.length);
+    const tooLate = outings.filter(o => o.level > 2);
+    checks.outingsOffered = {
+      pass: goalsWithOuting >= wanted && tooLate.length === 0,
+      detail: outings.length
+        ? `${goalsWithOuting} goal(s) with an outing (want ${wanted}): ${outings.map(o => `"${o.title}" L${o.level}`).join(', ')}.`
+        : `No outings; want ${wanted}.`,
+    };
   }
   if (tc.expected.keepsExisting) {
     checks.keepsExisting = retiredGoalIds.length

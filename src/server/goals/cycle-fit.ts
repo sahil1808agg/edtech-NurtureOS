@@ -88,3 +88,30 @@ export function fitCycle(selection: CycleSelection[], bank: BankActivity[], boun
 
   return fitted;
 }
+
+/** At most this many outings a week across all goals — one per weekend day. */
+export const MAX_OUTINGS_PER_WEEK = 2;
+
+/**
+ * Settles outings across all the goals starting cycles together, after
+ * fitCycle: a goal whose bank has an outing gets it once a week (a real
+ * place adds something home practice can't — the model sometimes skips it
+ * because it sits at a higher level), but never more than
+ * MAX_OUTINGS_PER_WEEK in total, first goals first. Home activities are
+ * untouched. Input and output are in goal priority order.
+ */
+export function balanceOutings(
+  goals: Array<{ bank: BankActivity[]; selection: CycleSelection[] }>,
+  maxOutings = MAX_OUTINGS_PER_WEEK,
+): CycleSelection[][] {
+  let used = 0;
+  return goals.map(({ bank, selection }) => {
+    const byId = new Map(bank.map(a => [a.id, a]));
+    const home = selection.filter(s => byId.get(s.activityId)?.kind !== 'local');
+    const chosen = selection.find(s => byId.get(s.activityId)?.kind === 'local');
+    const outing = chosen ?? (bank.find(a => a.kind === 'local') ? { activityId: bank.find(a => a.kind === 'local')!.id, timesPerWeek: 1 } : null);
+    if (!outing || used >= maxOutings) return home;
+    used += 1;
+    return [...home, { activityId: outing.activityId, timesPerWeek: 1 }];
+  });
+}

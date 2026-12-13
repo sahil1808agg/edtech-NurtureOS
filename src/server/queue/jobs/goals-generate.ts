@@ -12,7 +12,7 @@ import {
 import { getFindingsForChat } from '../../db/findings.js';
 import { createGoalSet, saveGoals, getGoals, getActiveCycles, updateGoal, addGoalActivities, completeCycle, type Goal, type GoalStatus } from '../../db/goals.js';
 import { rescheduleGoals } from '../../db/goal-schedule.js';
-import type { FindingArea } from '../../../lib/finding-areas.js';
+import { isFindingArea, type FindingArea } from '../../../lib/finding-areas.js';
 import { getConversationByChild } from '../../db/conversations.js';
 import { appendMessage } from '../../db/messages.js';
 import { weeklyCapacity, maxActiveGoals, fitActiveGoals } from '../../goals/capacity.js';
@@ -75,7 +75,7 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
 
   // Goals the child is working on or will work on — achieved and retired
   // ones are history. Any of these means update mode (spec 09, flow 5).
-  const existing = await getGoals(childId, { statuses: ['active', 'upcoming'] });
+  const existing = await getGoals(childId, { statuses: ['active'] });
   const running = existing.length ? await getActiveCycles(childId) : [];
   const runningByGoal = new Map(running.map(c => [c.goalId, c]));
 
@@ -135,19 +135,26 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
   const returned = new Set(result.value.goals.map(g => g.existingGoalId).filter(Boolean));
   const untouched = existing.filter(g => !returned.has(g.id) && !retiredGoalIds.includes(g.id));
 
-  // Which goals are active: a goal mid-cycle stays active whatever the
-  // model says (it's listed first so the limit counts it); then the model's
-  // goals in its priority order; then existing goals it didn't mention.
-  // fitActiveGoals enforces maxActiveGoals and each goal's minimum dose.
+  // Only as many goals as fit the week are kept, and all of them are active
+  // (no "for later" goals — decided 2026-12-13). Priority: a goal mid-cycle
+  // first (it's kept whatever the limit says), then the model's goals in its
+  // order, then existing goals it didn't mention. fitActiveGoals enforces
+  // maxActiveGoals and each goal's minimum dose; anything it leaves out is
+  // dropped — a new goal isn't saved, an existing one is retired.
   type Slot = { area: FindingArea; status: string; ref: { kind: 'model'; goal: GoalsGoal } | { kind: 'untouched'; goal: Goal } };
   const runningFirst = (s: Slot) => (runningByGoal.has(s.ref.kind === 'model' ? s.ref.goal.existingGoalId ?? '' : s.ref.goal.id) ? 0 : 1);
   const slots: Slot[] = [
-    ...result.value.goals.map(g => ({ area: g.area, status: g.status as string, ref: { kind: 'model' as const, goal: g } })),
-    ...untouched.map(g => ({ area: g.area, status: g.status as string, ref: { kind: 'untouched' as const, goal: g } })),
-  ]
-    .map(s => (runningFirst(s) === 0 ? { ...s, status: 'active' } : s))
-    .sort((a, b) => runningFirst(a) - runningFirst(b));
+    ...result.value.goals.map(g => ({ area: g.area, status: 'active', ref: { kind: 'model' as const, goal: g } })),
+    ...untouched.map(g => ({ area: g.area, status: 'active', ref: { kind: 'untouched' as const, goal: g } })),
+  ].sort((a, b) => runningFirst(a) - runningFirst(b));
   const fitted = fitActiveGoals(slots, capacity).map(s => (runningFirst(s) === 0 ? { ...s, status: 'active' } : s));
+  const keep = fitted.filter(s => s.status === 'active');
+  const existingGoalOf = (s: Slot): Goal | undefined =>
+    s.ref.kind === 'untouched' ? s.ref.goal : existing.find(e => e.id === (s.ref.goal as GoalsGoal).existingGoalId);
+  const overLimit = fitted
+    .filter(s => s.status !== 'active')
+    .map(existingGoalOf)
+    .filter((g): g is Goal => g !== undefined);
 
   // Outings resolve to real nearby places (or fall back to home) the same
   // way plan activities do. The search phrase is kept on the activity so a
@@ -168,8 +175,8 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
 
   const added: Goal[] = [];
   const changed: string[] = [];
-  for (const slot of fitted) {
-    const status = slot.status as GoalStatus;
+  for (const slot of keep) {
+    const status: GoalStatus = 'active';
     if (slot.ref.kind === 'untouched') {
       if (slot.ref.goal.status !== status) await updateGoal(slot.ref.goal.id, { status });
       continue;
@@ -192,7 +199,7 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
 
   // Retiring a goal mid-cycle closes its cycle, and the schedule is rebuilt
   // without it.
-  const retired = existing.filter(g => retiredGoalIds.includes(g.id));
+  const retired = [...existing.filter(g => retiredGoalIds.includes(g.id)), ...overLimit];
   for (const g of retired) {
     await updateGoal(g.id, { status: 'retired' });
     const cycle = runningByGoal.get(g.id);
@@ -202,16 +209,23 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
 
   // actions: the "Build a plan" next step (ChatThread → POST /api/children/[id]/cycles)
   // — offered while an active goal has no plan running.
-  const now = await getGoals(childId, { statuses: ['active', 'upcoming'] });
-  const needsPlan = now.some(g => g.status === 'active' && !runningByGoal.has(g.id));
+  const now = await getGoals(childId, { statuses: ['active'] });
+  const needsPlan = now.some(g => !runningByGoal.has(g.id));
   const toolResults = needsPlan ? { actions: ['build_plan'] } : undefined;
 
+  // Developing areas with no goal (they didn't fit this week) — named in the
+  // message so the parent knows they're not forgotten.
+  const goalAreas = new Set(now.map(g => g.area));
+  const uncoveredAreas = [...new Set(findings.filter(f => f.kind === 'growth' && isFindingArea(f.area)).map(f => f.area as FindingArea))].filter(
+    a => !goalAreas.has(a),
+  );
+
   if (existing.length === 0) {
-    await postToChat(childId, buildGoalsSummaryForChat(now), toolResults);
+    await postToChat(childId, buildGoalsSummaryForChat(now, uncoveredAreas), toolResults);
   } else {
     await postToChat(
       childId,
-      buildGoalsUpdateSummaryForChat({ added, changedTitles: changed, retired, goals: now, planOffered: needsPlan }),
+      buildGoalsUpdateSummaryForChat({ added, changedTitles: changed, retired, goals: now, planOffered: needsPlan, uncoveredAreas }),
       toolResults,
     );
   }

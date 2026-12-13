@@ -302,13 +302,21 @@ Decision 3.)
 2. **Active goals and cycle load: sized to the child's week** (decided
    2026-12-13) — see "Weekly capacity". The age table and minimum doses are
    starting values to tune after real use.
+3. **No "upcoming" goals** (decided 2026-12-13, replaces the `upcoming`
+   status described above): a list of long-term goals that also had "coming
+   up later" ones read as two kinds of goal. Only as many goals as fit the
+   week are set, all active; developing areas that don't fit get no goal yet
+   (named in chat and on the Report & plan tab) and come back when a goal is
+   achieved or the parent asks. Adding a requested goal at the limit retires
+   the least important existing one. Migration 0023 retired goals already
+   saved as upcoming.
 
 Still open:
 
-3. **Existing plans:** leave them until the parent sets up goals
+4. **Existing plans:** leave them until the parent sets up goals
    (recommended), or convert each existing activity into a one-activity goal
    in code (no model call, but thin goals).
-4. **Checkpoint question at cycle end:** ask the parent in chat (recommended,
+5. **Checkpoint question at cycle end:** ask the parent in chat (recommended,
    optional to answer), or judge progress only from done/skipped counts.
 
 ## Build order

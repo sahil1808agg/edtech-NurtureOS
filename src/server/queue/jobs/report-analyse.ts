@@ -7,6 +7,7 @@ import { getReport, updateReportStatus } from '../../db/reports.js';
 import { getObservations, getNarratives, createFindingSet, publishFindingSet, saveFinding } from '../../db/findings.js';
 import { buildFindingsSummaryForChat, buildFailureMessageForChat } from '../../chat/summarize.js';
 import { postChatUpdate } from '../../chat/pipeline-updates.js';
+import { childHasGoals } from '../../db/goals.js';
 import type { FindingArea } from '../../../lib/finding-areas.js';
 
 export const QUEUE = 'report.analyse';
@@ -147,10 +148,14 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       report.childId,
       buildFindingsSummaryForChat(saved, honestyPath),
       'complete',
-      // actions: buttons ChatThread shows under this message — here the
-      // "Set long-term goals" next step, only when there's something to set
-      // goals from (POST /api/children/[id]/goals).
-      { report: { id: reportId, sourceType: report.sourceType }, actions: !honestyPath && saved.length > 0 ? ['set_goals'] : [] },
+      // actions: buttons ChatThread shows under this message — the goals
+      // next step (POST /api/children/[id]/goals), only when there's
+      // something to set goals from: "Set long-term goals" the first time,
+      // "Update goals from this report" once the child has goals.
+      {
+        report: { id: reportId, sourceType: report.sourceType },
+        actions: !honestyPath && saved.length > 0 ? [(await childHasGoals(report.childId)) ? 'update_goals' : 'set_goals'] : [],
+      },
     );
   });
 }

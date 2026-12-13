@@ -100,7 +100,7 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   // goals coming up later. Read through the RLS client, so only this
   // family's rows come back.
   const [{ data: goals }, { data: cycles }, { data: goalActivities }] = await Promise.all([
-    db.from('child_goals').select('id, title, area, status').eq('child_id', id).in('status', ['active', 'upcoming']).order('position'),
+    db.from('child_goals').select('id, title, area, status').eq('child_id', id).eq('status', 'active').order('position'),
     db
       .from('goal_cycles')
       .select('id, goal_id, start_date, end_date, focus, checkpoint, cycle_activities(goal_activity_id, times_per_week)')
@@ -117,7 +117,12 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   const cycleByGoal = new Map((cycles ?? []).map((c) => [c.goal_id, c]));
   const areaLabel = (area: string) => (isFindingArea(area) ? FINDING_AREA_LABEL[area] : 'Other');
   const activeGoals = (goals ?? []).filter((g) => g.status === 'active');
-  const upcomingGoals = (goals ?? []).filter((g) => g.status === 'upcoming');
+  // Only as many goals as fit the week are set; developing areas left without
+  // one are named, so the parent knows they're not forgotten.
+  const goalAreas = new Set(activeGoals.map((g) => g.area));
+  const uncoveredAreas = [...new Set((findings ?? []).filter((f) => f.finding_set_id === latestSetId && f.kind === 'growth').map((f) => f.area))]
+    .filter((a): a is string => typeof a === 'string' && !goalAreas.has(a))
+    .map(areaLabel);
   const goalsWithoutPlan = activeGoals.filter((g) => !cycleByGoal.has(g.id));
 
   const goalCard = (g: (typeof activeGoals)[number]) => {
@@ -181,25 +186,19 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
             endpoint="cycles"
             title="Build a plan"
             description={`Plan the next few weeks for ${
-              goalsWithoutPlan.length === activeGoals.length ? 'the goals you’re working on now' : 'the goals without a plan yet'
+              goalsWithoutPlan.length === activeGoals.length ? 'your goals' : 'the goals without a plan yet'
             } — a few activities each, sized to the time your child has in a week.`}
             buttonLabel="Build a plan"
             queuedText="Building the plan — this takes a minute or two. It’ll appear here."
           />
         )}
         <ul className="mt-3 space-y-3">{activeGoals.map(goalCard)}</ul>
-        {upcomingGoals.length > 0 && (
-          <div className="mt-4">
-            <p className="mb-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">Coming up later</p>
-            <ul className="space-y-1.5">
-              {upcomingGoals.map((g) => (
-                <li key={g.id} className="text-sm">
-                  <span className="mr-2 text-xs text-[var(--muted)]">{areaLabel(g.area)}</span>
-                  {g.title}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {uncoveredAreas.length > 0 && (
+          <p className="mt-3 text-xs text-[var(--muted)]">
+            {uncoveredAreas.join(', ')} {uncoveredAreas.length === 1 ? 'doesn’t' : 'don’t'} have a goal yet — these goals are
+            what fits in a week. One is added when a goal is achieved, or{' '}
+            <Link href={`/children/${id}/chat`} className="underline">ask in chat</Link> to swap one in.
+          </p>
         )}
       </section>
     ) : allFindingIds.length > 0 ? (

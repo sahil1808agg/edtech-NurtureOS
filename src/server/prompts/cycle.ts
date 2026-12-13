@@ -18,7 +18,7 @@ For each goal:
 - activities: choose 1–3 activities from that goal's bank only, by their exact id, each with timesPerWeek (1–7).
   - With no previousOutcome (the first cycle), start from the lowest levels.
   - With a previousOutcome, build on it: if most sessions were done, move up a level; if few were done, keep the same level and make it lighter; never repeat a removed activity.
-  - kind "local" (an outing) is at most once a week.
+  - If the goal's bank has an outing (kind "local"), include it once a week alongside the home activities, whatever its level — a real place adds something home practice can't. Outings are at most once a week.
 - The home activities you choose for a goal (estimatedMinutes × timesPerWeek, not counting outings) must add up to between minutesPerWeek.min and minutesPerWeek.max. Spreading practice over several short sessions works better than one long one.
 - constraints.otherConstraints holds the parent's standing preferences — honor them.
 
