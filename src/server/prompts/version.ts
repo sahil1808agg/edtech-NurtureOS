@@ -8,6 +8,9 @@ export const PROMPT_VERSIONS = {
   analyse:     process.env.PROMPT_VERSION_ANALYSE     ?? '3',
   corroborate: process.env.PROMPT_VERSION_CORROBORATE ?? '1',
   plan:        process.env.PROMPT_VERSION_PLAN        ?? '7',
+  // Long-term goals with activity banks — replaces plan for children on
+  // goals (docs/specs/09-goals-and-cycles.md).
+  goals:       process.env.PROMPT_VERSION_GOALS       ?? '2',
   schedule:    process.env.PROMPT_VERSION_SCHEDULE    ?? '1',
   checkin:     process.env.PROMPT_VERSION_CHECKIN     ?? '2',
   // chatroute/chat are retired — replaced by the orchestrator + 3 agents

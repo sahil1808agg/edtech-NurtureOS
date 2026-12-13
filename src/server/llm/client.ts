@@ -17,6 +17,7 @@ const STAGE_TIER: Record<PromptKey, ModelTier> = {
   analyse: 'reasoning',
   corroborate: 'small',
   plan: 'reasoning',
+  goals: 'reasoning',
   schedule: 'reasoning',
   checkin: 'small',
   // None of the four chat stages ever call dispatch() below — they go through
@@ -64,6 +65,16 @@ function env(key: string): string | undefined {
   return process.env[key] || undefined;
 }
 
+// A stage that replaces another inherits its per-stage settings until it has
+// its own: goals took over plan's job (docs/specs/09-goals-and-cycles.md), so
+// it runs on whatever LLM_PLAN_* picks unless LLM_GOALS_* is set.
+const STAGE_FALLBACK: Partial<Record<PromptKey, PromptKey>> = { goals: 'plan' };
+
+function stageEnv(stage: PromptKey, key: (s: string) => string): string | undefined {
+  const fallback = STAGE_FALLBACK[stage];
+  return env(key(stage.toUpperCase())) ?? (fallback ? env(key(fallback.toUpperCase())) : undefined);
+}
+
 /**
  * Resolution order per stage: LLM_<STAGE>_PROVIDER/_MODEL overrides the
  * shared tier default (LLM_<TIER>_PROVIDER/_MODEL), which overrides the
@@ -73,7 +84,7 @@ function env(key: string): string | undefined {
 function resolveProvider(stage: PromptKey): string {
   const tier = STAGE_TIER[stage];
   return (
-    env(`LLM_${stage.toUpperCase()}_PROVIDER`) ??
+    stageEnv(stage, s => `LLM_${s}_PROVIDER`) ??
     env(TIER_ENV[tier]) ??
     DEFAULT_PROVIDER[tier]
   );
@@ -82,7 +93,7 @@ function resolveProvider(stage: PromptKey): string {
 function resolveModel(stage: PromptKey, provider: string): string {
   const tier = STAGE_TIER[stage];
   return (
-    env(`LLM_MODEL_${stage.toUpperCase()}`) ??
+    stageEnv(stage, s => `LLM_MODEL_${s}`) ??
     env(TIER_MODEL_ENV[tier]) ??
     DEFAULT_MODELS[provider]?.[tier] ??
     'gpt-4o'
@@ -92,7 +103,7 @@ function resolveModel(stage: PromptKey, provider: string): string {
 // Per-stage only (e.g. LLM_THINKING_PLAN=high) — Gemini's thinkingConfig.thinkingLevel,
 // or OpenRouter's reasoning.effort; left unset, the model's own default applies.
 function resolveThinkingLevel(stage: PromptKey): string | undefined {
-  return env(`LLM_THINKING_${stage.toUpperCase()}`);
+  return stageEnv(stage, s => `LLM_THINKING_${s}`);
 }
 
 async function dispatch(stage: PromptKey, msg: LlmMessage): Promise<LlmResponse> {

@@ -1,6 +1,9 @@
     # Spec 09 — Long-term goals and short-term cycles
 
 **Status:** approved 2026-12-13. Build step 1 (migration 0022 + `src/server/db/goals.ts`) done.
+Step 2 (goals prompt + `goals.generate` job, create mode) and weekly capacity
+(`src/server/goals/capacity.ts`) done; goals eval 8/8 (`npm run eval:goals`).
+Not yet wired to the UI or chat (steps 4 and 8) — `requestGoalsGeneration()` is the entry point.
 
 Replaces the single "2-week plan" with two layers: **goals** (what the child
 works on over months or years, each with a bank of activities) and **cycles**

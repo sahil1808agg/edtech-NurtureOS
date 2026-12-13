@@ -6,6 +6,7 @@
  */
 
 import { groupFindingsByArea, FINDING_AREA_LABEL, type FindingArea } from '../../lib/finding-areas.js';
+import type { GoalHorizon } from '../db/goals.js';
 
 export function buildFindingsSummaryForChat(
   findings: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[],
@@ -65,4 +66,31 @@ export function buildPlanSummaryForChat(
     list.length ? [`${label}:`, ...list.map(describe)] : [];
 
   return ["Here's an updated plan:", ...section('At home', home), ...section('Outside', outside)].join('\n');
+}
+
+const HORIZON_LABEL: Record<GoalHorizon, string> = {
+  '3_months': 'about 3 months',
+  '6_months': 'about 6 months',
+  '1_year': 'about a year',
+  multi_year: 'a few years',
+};
+
+/** The message goals.generate posts once a child's goals are saved — see docs/specs/09-goals-and-cycles.md. */
+export function buildGoalsSummaryForChat(
+  goals: { title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }[],
+): string {
+  const line = (g: (typeof goals)[number]) =>
+    `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
+  const active = goals.filter(g => g.status === 'active');
+  const upcoming = goals.filter(g => g.status === 'upcoming');
+
+  return [
+    `I've set up ${goals.length === 1 ? 'a long-term goal' : `${goals.length} long-term goals`} from the report and what you've told me.`,
+    '',
+    '**Working on now**',
+    ...active.map(line),
+    ...(upcoming.length ? ['', '**Coming up later** — these start as the ones above settle in', ...upcoming.map(line)] : []),
+    '',
+    'Each goal has a few activities that get harder as things improve. Ask me about any of them, or to change one.',
+  ].join('\n');
 }

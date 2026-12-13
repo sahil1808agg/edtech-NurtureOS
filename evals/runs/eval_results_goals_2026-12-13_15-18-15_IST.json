@@ -1,0 +1,329 @@
+{
+  "ranAt": "2026-12-13T09:48:15.898Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-001",
+      "description": "Balanced 6-year-old with strengths and growth areas in literacy, numeracy and physical. Parent asked for swimming. Weekly time from the age-based estimate. Parent previously removed a sentence word-card activity.",
+      "verdict": "PASS",
+      "checks": {
+        "growthCovered": {
+          "pass": true,
+          "detail": "All growth findings covered by 4 goal(s)."
+        },
+        "activeWithinLimit": {
+          "pass": true,
+          "detail": "3 active of 4 goal(s); limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, maths 14d, music_movement 30d, reading_writing 14d"
+        },
+        "include: swimming": {
+          "pass": true,
+          "detail": "In \"Swim 10 metres confidently\" [keyword]"
+        },
+        "exclude: word cards for building sentences": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "title": "Write complete sentences with capitals and full stops",
+          "area": "reading_writing",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Writes two or three sentences in a row with a capital letter at the start and a full stop at the end, and can point them out.",
+          "sourceFindingIds": [
+            "a1000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "One-sentence daily journal",
+              "instructions": "Ask your child to say one sentence about their day, then write it and check the capital letter and full stop together; this makes sentence writing a quick daily habit.",
+              "steps": [
+                "Ask your child to say one complete sentence about their day",
+                "Have them write the sentence on paper",
+                "Check together that it starts with a capital and ends with a full stop",
+                "Praise one thing that worked"
+              ],
+              "materials": [
+                "paper",
+                "pencil"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Picture-book sentence hunt",
+              "instructions": "Read a picture book together and spot sentences, then write one new sentence in the same style; this connects reading to writing.",
+              "steps": [
+                "Open a picture book and find two sentences",
+                "Point out the capital letter and full stop",
+                "Ask your child to write one new sentence about the picture",
+                "Re-read it together to check it makes sense"
+              ],
+              "materials": [
+                "picture book",
+                "paper",
+                "pencil"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Three-picture story strip",
+              "instructions": "Your child draws three quick pictures and writes one sentence for each; this practises writing several complete sentences in a row.",
+              "steps": [
+                "Fold paper into three boxes",
+                "Ask your child to draw a beginning, middle and end",
+                "Have them write one sentence under each picture",
+                "Check each sentence for a capital letter and full stop together"
+              ],
+              "materials": [
+                "paper",
+                "pencil",
+                "crayons"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "Subtract numbers within 20 confidently",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Solves a subtraction within 20 using objects or a number line and explains how they got the answer.",
+          "sourceFindingIds": [
+            "a1000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Take-away snack shop",
+              "instructions": "Use 10 small snacks or toys to act out simple subtraction, such as eating 3 from 10; this makes taking away hands-on and talkable.",
+              "steps": [
+                "Count out 10 small items together",
+                "Ask your child to remove a number you say, like 3",
+                "Ask how many are left and count to check",
+                "Repeat with different numbers"
+              ],
+              "materials": [
+                "small snacks or toys"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Number-line hops",
+              "instructions": "Draw a 0–20 number line and have your child hop back to solve subtraction, saying the answer aloud; this builds a visual strategy for subtraction.",
+              "steps": [
+                "Draw a line from 0 to 20 on paper",
+                "Write a subtraction such as 14 - 6",
+                "Ask your child to start at 14 and hop back 6 spaces",
+                "Say the answer together and repeat"
+              ],
+              "materials": [
+                "paper",
+                "pencil",
+                "small counter"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Toy shop change",
+              "instructions": "Play shop with 20 toy coins and subtract prices from a starting amount; this practises subtraction within 20 in a real-life story.",
+              "steps": [
+                "Set out 20 coins or counters",
+                "Say 'You have 18 coins and buy a toy for 5 coins'",
+                "Ask your child to work out how many are left",
+                "Count together to check and swap roles"
+              ],
+              "materials": [
+                "20 coins or counters",
+                "small toys"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "Swim 10 metres confidently",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Swims 10 metres to a parent or float in shallow water, then rests confidently.",
+          "sourceFindingIds": [],
+          "sourcePreference": "swimming",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Shallow-water bubble and float practice",
+              "instructions": "In shallow water, practise blowing bubbles, supported floats and kicking at the wall; this builds comfort and breath control before swimming short distances.",
+              "steps": [
+                "Go to a pool with a shallow area",
+                "Support your child on their front and back for floats",
+                "Practise blowing bubbles and kicking at the wall for five minutes",
+                "Finish with a happy float together"
+              ],
+              "materials": [
+                "swimsuit",
+                "towel",
+                "goggles if wanted"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "public swimming pool family swim"
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Kicking with a float lesson",
+              "instructions": "Book a beginner kids swimming session and ask the instructor to focus on kicking with a float and floating unsupported; this adds guided practice toward short swims.",
+              "steps": [
+                "Find a beginner kids swimming class",
+                "Tell the instructor your child is working on floats and kicking",
+                "Ask for one unsupported float to be included",
+                "Stay to watch and note one thing to practise next time"
+              ],
+              "materials": [
+                "swimsuit",
+                "towel",
+                "goggles if wanted"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "kids swimming lesson"
+            },
+            {
+              "level": 3,
+              "kind": "local",
+              "title": "Swim to a floating target",
+              "instructions": "In shallow water, place a floating toy a few metres away and have your child swim to it and back with rests; this builds confidence for 10 metres.",
+              "steps": [
+                "Put a floating toy 3–5 metres away in shallow water",
+                "Ask your child to swim to it and back",
+                "Rest and repeat three times",
+                "Celebrate each short swim"
+              ],
+              "materials": [
+                "swimsuit",
+                "towel",
+                "floating toy"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "public swimming pool family swim"
+            }
+          ]
+        },
+        {
+          "title": "Read longer storybooks aloud with expression",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a page of a longer storybook aloud with steady pace and expression, pausing at full stops.",
+          "sourceFindingIds": [
+            "a1000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "upcoming",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Echo reading with expression",
+              "instructions": "Read a sentence aloud with expression and have your child echo it back; this builds phrasing and pace.",
+              "steps": [
+                "Choose a page from a longer storybook",
+                "Read one sentence with expression",
+                "Ask your child to echo it the same way",
+                "Swap and take turns"
+              ],
+              "materials": [
+                "longer storybook"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Dialogue voices",
+              "instructions": "Pick a page with dialogue and take turns reading different characters' lines; this makes expression playful.",
+              "steps": [
+                "Find a page with two speaking characters",
+                "Assign each person a character",
+                "Read the lines with different voices",
+                "Re-read the page together"
+              ],
+              "materials": [
+                "storybook"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "One-page read-aloud",
+              "instructions": "Have your child read one page of a longer book aloud, then ask one question about what happened; this builds stamina and understanding.",
+              "steps": [
+                "Choose one page at your child's reading level",
+                "Ask your child to read it aloud",
+                "Pause at full stops and talk about expression",
+                "Ask one question about the story"
+              ],
+              "materials": [
+                "longer storybook"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:1",
+      "latencyMs": 31500
+    }
+  ]
+}

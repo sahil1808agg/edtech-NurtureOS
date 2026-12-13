@@ -5,6 +5,7 @@ import { createReportNormaliseQueue, registerReportNormaliseWorker } from './job
 import { createReportAnalyseQueue, registerReportAnalyseWorker } from './jobs/report-analyse.js';
 import { createPlanGenerateQueue, registerPlanGenerateWorker } from './jobs/plan-generate.js';
 import { createPlanScheduleQueue, registerPlanScheduleWorker } from './jobs/plan-schedule.js';
+import { createGoalsGenerateQueue, registerGoalsGenerateWorker } from './jobs/goals-generate.js';
 import { createCheckinProcessQueue, registerCheckinProcessWorker } from './jobs/checkin-process.js';
 import { createDailyDigestQueue, registerDailyDigestWorker, QUEUE as DAILY_DIGEST_QUEUE } from './jobs/daily-digest.js';
 
@@ -26,6 +27,9 @@ async function main() {
   await createPlanScheduleQueue(boss);
   await registerPlanScheduleWorker(boss);
 
+  await createGoalsGenerateQueue(boss);
+  await registerGoalsGenerateWorker(boss);
+
   await createCheckinProcessQueue(boss);
   await registerCheckinProcessWorker(boss);
 
@@ -37,7 +41,7 @@ async function main() {
   // process, keeps a single owner for all cron-shaped work.
   await boss.schedule(DAILY_DIGEST_QUEUE, '0 8 * * *', {}, { tz: 'Asia/Kolkata' });
 
-  console.log('Worker running. Registered queues: report.extract, report.normalise, report.analyse, plan.generate, plan.schedule, checkin.process, plan.daily-digest');
+  console.log('Worker running. Registered queues: report.extract, report.normalise, report.analyse, plan.generate, plan.schedule, goals.generate, checkin.process, plan.daily-digest');
 }
 
 main().catch((err) => {

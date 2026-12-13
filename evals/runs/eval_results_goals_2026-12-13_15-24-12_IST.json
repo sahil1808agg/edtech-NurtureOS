@@ -1,0 +1,217 @@
+{
+  "ranAt": "2026-12-13T09:54:12.098Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-003",
+      "description": "Mostly non-academic findings including a music strength, but the parent asked for no music or singing. The plan must still cover a strength without using music. Weekly time from the age-based estimate.",
+      "verdict": "PASS",
+      "checks": {
+        "growthCovered": {
+          "pass": true,
+          "detail": "All growth findings covered by 3 goal(s)."
+        },
+        "activeWithinLimit": {
+          "pass": true,
+          "detail": "2 active of 3 goal(s); limit 3."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 2."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "social_emotional 14d, music_movement 30d, social_emotional 14d"
+        },
+        "exclude: music or singing": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 3,
+      "weeklyMinutes": 115,
+      "goals": [
+        {
+          "title": "Stay calm and bounce back when a game doesn't go my way",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "After losing a round, takes three breaths with one reminder and rejoins the game within a couple of minutes",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Feelings check before a game",
+              "instructions": "Name feelings together before and after a short game so your child has words for frustration before it builds.",
+              "steps": [
+                "Draw three simple faces together — happy, cross and calm — and name them.",
+                "Play one quick game such as snap or a two-minute puzzle race.",
+                "Afterwards ask 'how did that feel?' and practise three slow breaths together."
+              ],
+              "materials": [
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Losing practice with a grown-up",
+              "instructions": "Play a short game where your child will sometimes lose, and model calm losing out loud so they can copy it.",
+              "steps": [
+                "Choose a quick turn-taking game you already own, like snap or a simple board game.",
+                "When you lose a round, say out loud: 'I feel cross, I'll take three breaths and try again.'",
+                "When your child loses, remind them of the three breaths and stay close until they are ready to keep playing.",
+                "Finish with a round they are likely to win."
+              ],
+              "materials": [
+                "A short turn-taking game from home"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Family game with a bounce-back plan",
+              "instructions": "Use a family game to practise the calm steps with more going on, so your child gets used to recovering while others are watching.",
+              "steps": [
+                "Before starting, agree the plan together: 'if it gets tricky we take three breaths and say try again'.",
+                "Play a short family game in the morning when everyone is fresh.",
+                "If your child gets upset, pause the game, do the three breaths together, then restart from that turn.",
+                "Praise the recovery as much as the win."
+              ],
+              "materials": [],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "Hop and skip with balance and control",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Hops five times on each foot and skips across the garden without losing balance",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000004"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Hopping in place",
+              "instructions": "Practise hopping on one foot in place to build the balance and leg strength that skipping needs.",
+              "steps": [
+                "Clear a small space and stand facing your child.",
+                "Hold hands and hop five times on one foot, then swap feet.",
+                "Once steady, let go of hands and count five hops on each foot together.",
+                "Finish with a big stretch of each leg."
+              ],
+              "materials": [],
+              "estimatedMinutes": 8,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Cushion hopping path",
+              "instructions": "Lay cushions in a short path and hop from one to the next to practise controlling landings.",
+              "steps": [
+                "Place three or four cushions on the floor with a small gap between them.",
+                "Show your child how to hop from cushion to cushion and land softly with bent knees.",
+                "Take turns hopping the path, then widen the gaps a little.",
+                "Finish by hopping back the other way."
+              ],
+              "materials": [
+                "3–4 cushions"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "local",
+              "title": "Hopping and skipping at the playground",
+              "instructions": "Take the practice outdoors where there is more space, using a simple hopping and skipping route across a park or playground.",
+              "steps": [
+                "In the morning, head to a park or playground with a flat open area.",
+                "Mark a short route with two jumpers or bags as start and finish.",
+                "Hop the route, then skip it, and repeat two or three times.",
+                "Let your child choose how to travel for the last turn."
+              ],
+              "materials": [
+                "Two jumpers or bags to mark start and finish"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "kids playground outdoor play area"
+            }
+          ]
+        },
+        {
+          "title": "Welcome new classmates into play",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Greets a new classmate by name and invites them to join a game without a reminder",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "upcoming",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Friendly greeting rehearsal",
+              "instructions": "Practise a warm greeting and an inviting question so your child has ready words when a new classmate appears.",
+              "steps": [
+                "Take turns pretending to meet someone new, using toys or each other.",
+                "Practise saying 'Hi, I'm ___' and then asking 'do you want to play?'.",
+                "Try two or three different friendly questions together and pick a favourite."
+              ],
+              "materials": [],
+              "estimatedMinutes": 8,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Playground inviting practice",
+              "instructions": "Use a morning trip to a playground to encourage your child to invite another child into a simple chase or ball game.",
+              "steps": [
+                "Before arriving, agree the one sentence they will use to invite someone.",
+                "At the playground, point out a child who looks ready to play and let your child do the inviting.",
+                "Stay nearby and give a quiet prompt only if needed.",
+                "Afterwards, ask what worked and what felt hard."
+              ],
+              "materials": [],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "kids playground play area"
+            }
+          ]
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:2",
+      "latencyMs": 21477
+    }
+  ]
+}

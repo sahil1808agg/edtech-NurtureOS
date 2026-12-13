@@ -1,5 +1,4 @@
 import { searchNearbyPlaces } from '../places/google-places.js';
-import type { PlanActivity } from './plan.js';
 
 export interface LocationInput {
   lat: number | null;
@@ -18,10 +17,17 @@ export interface LocationInput {
  * fall back to a plain home activity rather than leaving a dangling search
  * phrase or a broken promise in front of the parent.
  */
-export async function resolveLocalActivities(
-  activities: PlanActivity[],
+/** The fields this needs — shared by plan activities (pipeline/plan.ts) and goal bank activities (pipeline/goals.ts). */
+export interface LocalResolvable {
+  kind: 'home' | 'resource' | 'local';
+  steps: string[];
+  localQuery: string | null;
+}
+
+export async function resolveLocalActivities<T extends LocalResolvable>(
+  activities: T[],
   location: LocationInput,
-): Promise<PlanActivity[]> {
+): Promise<T[]> {
   const geo = location.lat != null && location.lng != null ? { lat: location.lat, lng: location.lng } : null;
   const cityPincode = [location.city, location.pincode].filter(Boolean).join(' ') || null;
 
@@ -30,12 +36,12 @@ export async function resolveLocalActivities(
       if (activity.kind !== 'local' || !activity.localQuery) return activity;
 
       if (!geo && !cityPincode) {
-        return { ...activity, kind: 'home' as const, localQuery: null };
+        return { ...activity, kind: 'home' as const, localQuery: null } as T;
       }
 
       try {
         const places = (await searchNearbyPlaces(activity.localQuery, geo, cityPincode)).slice(0, 3);
-        if (places.length === 0) return { ...activity, kind: 'home' as const, localQuery: null };
+        if (places.length === 0) return { ...activity, kind: 'home' as const, localQuery: null } as T;
 
         const lines = places.map(place => {
           const details = [
@@ -54,7 +60,7 @@ export async function resolveLocalActivities(
           localQuery: null,
         };
       } catch {
-        return { ...activity, kind: 'home' as const, localQuery: null };
+        return { ...activity, kind: 'home' as const, localQuery: null } as T;
       }
     }),
   );

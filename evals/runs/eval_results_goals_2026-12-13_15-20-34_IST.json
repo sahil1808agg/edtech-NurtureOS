@@ -1,0 +1,214 @@
+{
+  "ranAt": "2026-12-13T09:50:34.646Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-003",
+      "description": "Mostly non-academic findings including a music strength, but the parent asked for no music or singing. The plan must still cover a strength without using music. Weekly time from the age-based estimate.",
+      "verdict": "PASS",
+      "checks": {
+        "growthCovered": {
+          "pass": true,
+          "detail": "All growth findings covered by 3 goal(s)."
+        },
+        "activeWithinLimit": {
+          "pass": true,
+          "detail": "2 active of 3 goal(s); limit 3."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 2."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "social_emotional 14d, music_movement 30d, social_emotional 21d"
+        },
+        "exclude: music or singing": {
+          "pass": true,
+          "detail": "None of the goals or activities explicitly involve music or singing. [judge]"
+        }
+      },
+      "maxActiveGoals": 3,
+      "weeklyMinutes": 115,
+      "goals": [
+        {
+          "title": "Stay calm and rejoin the game when things don't go their way",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Uses a calming step or asks for help, then returns to the game within a few minutes, on most days of the week",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Practise calm-down steps while everyone is calm",
+              "instructions": "Walking through three calm-down steps when everyone is relaxed makes them easier to reach when a game goes wrong; practise in the morning, well before the baby's nap.",
+              "steps": [
+                "Agree three steps together: stop, take three slow breaths, say what you need.",
+                "Take turns pretending a tower has fallen down and use the steps out loud.",
+                "Cheer each try and play the pretend game twice more."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Short games with one planned wobble",
+              "instructions": "Quick turn-taking games with a small, expected loss give your child a chance to use the calm steps with you close by.",
+              "steps": [
+                "Pick a three-minute game such as snap or a dice race.",
+                "Before you start, agree the calm steps and where your child can go.",
+                "When a round is lost, prompt the first step and stay nearby.",
+                "Finish with a round your child wins and talk about what helped."
+              ],
+              "materials": [
+                "card game or dice"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Coach from the sidelines during play with others",
+              "instructions": "Stepping back a little during play with a sibling or friend helps your child start using the steps without your full support.",
+              "steps": [
+                "Set up a short game with another child in the morning.",
+                "Agree a signal your child can give you when they feel upset.",
+                "Give at most one quiet prompt, then let your child try the steps.",
+                "Afterwards name the steps you saw them use."
+              ],
+              "materials": [],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "Hop and skip with balance and control",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Hops 10 times on one foot and step-hops across a room without losing balance",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000004"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Hopping in place and along a tape line",
+              "instructions": "Short bursts of hopping build the balance and leg control your child is developing, and counting the hops keeps it playful.",
+              "steps": [
+                "Hop 5 times on two feet, then 3 times on each foot.",
+                "Lay a tape line on the floor and hop along it.",
+                "Count the hops out loud together and clap at the end."
+              ],
+              "materials": [
+                "masking tape"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Step-hop counting game",
+              "instructions": "Practising the step-then-hop pattern with counting instead of music turns skipping into a simple movement game; try it in the morning before the baby's nap.",
+              "steps": [
+                "Walk with a big step then a small hop, counting 1-2, 1-2.",
+                "Repeat along a short path in the hallway or garden.",
+                "Add arm swings to match the step and hop.",
+                "Try 10 step-hops in a row and cheer the effort."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "local",
+              "title": "Hop and skip games at an outdoor space",
+              "instructions": "A flat path or grass area gives room for bigger hopping and skipping practice; go in the morning while the baby is awake.",
+              "steps": [
+                "Warm up with 10 two-foot hops on the spot.",
+                "Hop along a path between two markers and back again.",
+                "Take turns leading a skip across the grass.",
+                "Finish with a slow walk to cool down."
+              ],
+              "materials": [
+                "water bottle"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "kids playground"
+            }
+          ]
+        },
+        {
+          "title": "Welcome new friends and invite others to play",
+          "area": "social_emotional",
+          "horizon": "1_year",
+          "cycleDays": 21,
+          "successSignal": "Invites another child to join a game without a reminder, at least twice a week",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "upcoming",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "A welcoming helper job",
+              "instructions": "Giving your child a small welcoming job builds on their friendly nature and turns it into a habit at groups and playdates.",
+              "steps": [
+                "Choose one job, such as greeting a friend at the door.",
+                "Practise the greeting together before the friend arrives.",
+                "Notice and name it out loud when your child welcomes someone."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Invite one child into a game",
+              "instructions": "Rehearsing one simple invitation at home makes it easier for your child to include others when they are playing.",
+              "steps": [
+                "Before a playdate, agree one game your child could share.",
+                "Rehearse the words: 'Would you like to join us?'",
+                "At the playdate, give one gentle reminder if needed.",
+                "Praise the invitation itself, whatever happens next."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:1",
+      "latencyMs": 21405
+    }
+  ]
+}

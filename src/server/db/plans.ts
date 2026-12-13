@@ -64,6 +64,23 @@ export async function getFamilyConstraints(familyId: string): Promise<FamilyCons
   };
 }
 
+/**
+ * The weekly time the parent has actually set, or null — unlike
+ * getFamilyConstraints(), which falls back to 60 for the old plan flow.
+ * Weekly capacity (goals/capacity.ts) needs to know "not set" so it can use
+ * the age-based estimate instead (migration 0022).
+ */
+export async function getParentWeeklyMinutes(familyId: string): Promise<number | null> {
+  const { data, error } = await serviceClient()
+    .from('family_constraints')
+    .select('weekly_minutes')
+    .eq('family_id', familyId)
+    .maybeSingle();
+
+  if (error) throw new Error(`fetching weekly minutes for family ${familyId}: ${error.message}`);
+  return data?.weekly_minutes ?? null;
+}
+
 /** Pure half of getFamilyConstraints(), exported so the plan-quality eval phrases parent requests exactly as production does. */
 export function buildOtherConstraints(interests: string[], materials: string[]): string | null {
   return [
