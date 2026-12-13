@@ -10,7 +10,7 @@ const bank: BankActivity[] = [
 
 describe('fitCycle', () => {
   it('keeps a selection already inside the bounds', () => {
-    const sel = [{ activityId: 'a', timesPerWeek: 3 }];
+    const sel = [{ activityId: 'a', timesPerWeek: 2 }, { activityId: 'b', timesPerWeek: 1 }];
     expect(fitCycle(sel, bank, { min: 25, max: 40 })).toEqual(sel);
   });
 
@@ -20,7 +20,8 @@ describe('fitCycle', () => {
       bank,
       { min: 25, max: 40 },
     );
-    expect(fitted).toEqual([{ activityId: 'a', timesPerWeek: 3 }]);
+    // a once each from the input; the repeated a then shares a session with b (variety).
+    expect(fitted).toEqual([{ activityId: 'a', timesPerWeek: 2 }, { activityId: 'b', timesPerWeek: 1 }]);
   });
 
   it('trims repeats, then the costliest activity, when over the max', () => {
@@ -39,7 +40,7 @@ describe('fitCycle', () => {
   it('keeps an outing at once a week and outside the home minutes', () => {
     const fitted = fitCycle([{ activityId: 'out', timesPerWeek: 3 }, { activityId: 'a', timesPerWeek: 3 }], bank, { min: 25, max: 40 });
     expect(fitted.find(s => s.activityId === 'out')?.timesPerWeek).toBe(1);
-    expect(homeMinutesPerWeek(fitted, bank)).toBe(30);
+    expect(homeMinutesPerWeek(fitted, bank)).toBe(35); // a ×2 + b ×1
   });
 
   it('adds a home activity when only an outing was chosen', () => {
@@ -73,5 +74,17 @@ describe('balanceOutings', () => {
   it('leaves a goal without an outing as it is', () => {
     const bank: BankActivity[] = [{ id: 'h', kind: 'home', level: 1, estimatedMinutes: 10 }];
     expect(balanceOutings([{ bank, selection: [{ activityId: 'h', timesPerWeek: 2 }] }])).toEqual([[{ activityId: 'h', timesPerWeek: 2 }]]);
+  });
+});
+
+describe('fitCycle variety', () => {
+  it('splits one repeated home activity with the next level', () => {
+    const fitted = fitCycle([{ activityId: 'a', timesPerWeek: 3 }], bank, { min: 25, max: 40 });
+    expect(fitted).toEqual([{ activityId: 'a', timesPerWeek: 2 }, { activityId: 'b', timesPerWeek: 1 }]);
+  });
+
+  it('keeps a single activity when swapping a session would pass the max', () => {
+    const fitted = fitCycle([{ activityId: 'a', timesPerWeek: 3 }], bank, { min: 25, max: 30 });
+    expect(fitted).toEqual([{ activityId: 'a', timesPerWeek: 3 }]);
   });
 });

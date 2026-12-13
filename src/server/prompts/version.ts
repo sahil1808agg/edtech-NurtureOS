@@ -12,7 +12,7 @@ export const PROMPT_VERSIONS = {
   // goals (docs/specs/09-goals-and-cycles.md).
   goals:       process.env.PROMPT_VERSION_GOALS       ?? '5',
   // One short-term cycle per goal (same spec, flow 2).
-  cycle:       process.env.PROMPT_VERSION_CYCLE       ?? '2',
+  cycle:       process.env.PROMPT_VERSION_CYCLE       ?? '3',
   schedule:    process.env.PROMPT_VERSION_SCHEDULE    ?? '1',
   checkin:     process.env.PROMPT_VERSION_CHECKIN     ?? '2',
   // chatroute/chat are retired — replaced by the orchestrator + 3 agents

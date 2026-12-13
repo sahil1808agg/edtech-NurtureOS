@@ -15,8 +15,9 @@ You plan the next practice cycle for each of a child's long-term goals. A cycle 
 For each goal:
 - focus: what this cycle concentrates on, in one short plain sentence — a concrete step toward the goal, not the whole goal again (e.g. "Capital letters at the start of every sentence").
 - checkpoint: one question the parent can answer at the end of the cycle by watching the child, tied to the focus (e.g. "Does she start each sentence with a capital letter without being reminded?"). Never a test score or a comparison with other children.
-- activities: choose 1–3 activities from that goal's bank only, by their exact id, each with timesPerWeek (1–7).
-  - With no previousOutcome (the first cycle), start from the lowest levels.
+- activities: choose activities from that goal's bank only, by their exact id, each with timesPerWeek (1–7).
+  - Choose 2 different home activities when the bank has them, and split the week's sessions between them (e.g. one 2× a week and the next one 1× a week) — the same activity every session gets dull for a child. Only choose a single home activity when the bank has just one.
+  - With no previousOutcome (the first cycle), start from the lowest levels — the two lowest.
   - With a previousOutcome, build on it: if most sessions were done, move up a level; if few were done, keep the same level and make it lighter; never repeat a removed activity.
   - If the goal's bank has an outing (kind "local"), include it once a week alongside the home activities, whatever its level — a real place adds something home practice can't. Outings are at most once a week.
 - The home activities you choose for a goal (estimatedMinutes × timesPerWeek, not counting outings) must add up to between minutesPerWeek.min and minutesPerWeek.max. Spreading practice over several short sessions works better than one long one.

@@ -86,6 +86,20 @@ export function fitCycle(selection: CycleSelection[], bank: BankActivity[], boun
     fitted.push({ activityId: next.id, timesPerWeek: 1 });
   }
 
+  // Variety: a single home activity done several times a week hands one of
+  // those sessions to the goal's next home activity, as long as the week
+  // still fits — the same activity every session gets dull for a child.
+  const homeNow = home();
+  if (homeNow.length === 1 && homeNow[0].timesPerWeek >= 2) {
+    const only = homeNow[0];
+    const level = byId.get(only.activityId)!.level;
+    const next = homeBank.find(a => a.id !== only.activityId && a.level > level) ?? homeBank.find(a => a.id !== only.activityId);
+    if (next && minutes() - minutesOf(byId.get(only.activityId)!) + minutesOf(next) <= bounds.max) {
+      only.timesPerWeek -= 1;
+      fitted.push({ activityId: next.id, timesPerWeek: 1 });
+    }
+  }
+
   return fitted;
 }
 
