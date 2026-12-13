@@ -17,7 +17,7 @@ import { renderPromptTemplate } from './load-template.js';
 
 function buildStatusBlock(statusNote: string | null): string {
   if (!statusNote) return '';
-  return `\nSTATUS NOTE — there is nothing to ground a reports/findings answer on yet: ${statusNote}\nSay this plainly rather than guessing or inventing findings. Still answer anything else the parent asked using what IS in CHILD CONTEXT (e.g. an existing plan).\n`;
+  return `\nSTATUS NOTE — there is nothing to ground a reports/findings answer on yet: ${statusNote}\nSay this plainly rather than guessing or inventing findings.\n`;
 }
 
 export function buildReportAgentSystemPrompt(ctx: ChildContext, statusNote: string | null): string {
@@ -25,6 +25,5 @@ export function buildReportAgentSystemPrompt(ctx: ChildContext, statusNote: stri
     childName: ctx.childName,
     statusBlock: buildStatusBlock(statusNote),
     activeFindingsSummary: ctx.activeFindingsSummary,
-    currentPlanSummary: ctx.currentPlanSummary,
   });
 }
