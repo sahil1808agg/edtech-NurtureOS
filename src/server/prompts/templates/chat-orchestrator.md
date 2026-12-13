@@ -26,3 +26,6 @@ Active findings:
 
 Current plan:
 {{currentPlanSummary}}
+
+Standing preferences (saved by the parent — keep them in mind when answering):
+{{standingPreferences}}

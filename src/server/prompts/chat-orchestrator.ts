@@ -30,5 +30,6 @@ export function buildOrchestratorSystemPrompt(ctx: ChildContext): string {
     childName: ctx.childName,
     activeFindingsSummary: ctx.activeFindingsSummary,
     currentPlanSummary: ctx.currentPlanSummary,
+    standingPreferences: ctx.standingPreferences,
   });
 }

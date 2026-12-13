@@ -97,14 +97,23 @@ export async function appendMessage(input: AppendMessageInput): Promise<ChatMess
 export const MESSAGE_PAGE_SIZE = 50;
 
 /**
- * The latest `limit` messages (before `before`, if given), oldest first.
+ * How many recent messages (3 exchanges) the orchestrator replays as history.
+ * Enough for short-range references ("yes, do that", "why?"); everything
+ * else — findings, plan, preferences — is rebuilt fresh into the system
+ * prompt each turn (chat/context.ts), so older turns would only repeat it,
+ * possibly stale.
+ */
+export const CHAT_HISTORY_LIMIT = 6;
+
+/**
+ * The latest `limit` messages (before `before` / from `since`, if given), oldest first.
  * Fetched newest-first and reversed: ordering ascending with a limit
  * returned the conversation's *first* 50, so past 50 messages the thread
  * and the chat model's history both lost everything recent.
  */
 export async function listMessages(
   conversationId: string,
-  opts: { before?: string; limit?: number } = {},
+  opts: { before?: string; since?: string; limit?: number } = {},
 ): Promise<ChatMessageRow[]> {
   let query = serviceClient()
     .from('messages')
@@ -114,6 +123,7 @@ export async function listMessages(
     .limit(opts.limit ?? MESSAGE_PAGE_SIZE);
 
   if (opts.before) query = query.lt('created_at', opts.before);
+  if (opts.since) query = query.gte('created_at', opts.since);
 
   const { data, error } = await query;
   if (error) throw new Error(`listing messages for conversation ${conversationId}: ${error.message}`);

@@ -419,16 +419,17 @@ function MessageBody({ message, onViewEvidence }: { message: ChatMessage; onView
 export function ChatThread({
   childId,
   conversationId,
-  initialMessages,
+  sessionStartedAt,
   initialHasEarlier,
 }: {
   childId: string;
   conversationId: string;
-  initialMessages: ChatMessage[];
-  /** The page holds only the latest messages — true when older ones may exist to load. */
+  /** When this visit began — the thread opens empty and the model only sees messages from here on. */
+  sessionStartedAt: string;
+  /** True when messages from earlier visits exist to load. */
   initialHasEarlier: boolean;
 }) {
-  const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [hasEarlier, setHasEarlier] = useState(initialHasEarlier);
   const [loadingEarlier, setLoadingEarlier] = useState(false);
   const [draft, setDraft] = useState('');
@@ -493,13 +494,15 @@ export function ChatThread({
   }, [lastMessageId]);
 
   async function loadEarlier() {
+    if (loadingEarlier) return;
+    // Before the oldest message shown, or the session start if nothing older is shown yet.
     const oldest = messages.find((m) => !m.id.startsWith('temp-'));
-    if (!oldest || loadingEarlier) return;
+    const before = oldest && oldest.createdAt < sessionStartedAt ? oldest.createdAt : sessionStartedAt;
 
     setLoadingEarlier(true);
     setError(null);
     try {
-      const res = await fetch(`/api/children/${childId}/chat?before=${encodeURIComponent(oldest.createdAt)}`);
+      const res = await fetch(`/api/children/${childId}/chat?before=${encodeURIComponent(before)}`);
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(body.error ?? `Could not load earlier messages (${res.status})`);
@@ -559,7 +562,7 @@ export function ChatThread({
       const res = await fetch(`/api/children/${childId}/chat/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content }),
+        body: JSON.stringify({ content, since: sessionStartedAt }),
       });
       const body = await res.json().catch(() => ({}));
 
@@ -628,6 +631,10 @@ export function ChatThread({
               {loadingEarlier ? 'Loading…' : 'Load earlier messages'}
             </button>
           </div>
+        )}
+
+        {messages.length === 0 && (
+          <p className="py-8 text-center text-sm text-[var(--muted)]">Ask about a report, or ask to update the plan.</p>
         )}
 
         <div className="space-y-3">

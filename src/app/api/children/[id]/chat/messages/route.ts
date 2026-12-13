@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../../../../lib/db/server';
 import { getOrCreateConversation } from '../../../../../../server/db/conversations';
-import { appendMessage, listMessages } from '../../../../../../server/db/messages';
+import { appendMessage, listMessages, CHAT_HISTORY_LIMIT } from '../../../../../../server/db/messages';
 import { callChatModel } from '../../../../../../server/llm/chat-client';
 import { versionTag } from '../../../../../../server/prompts/version';
 import { buildOrchestratorSystemPrompt } from '../../../../../../server/prompts/chat-orchestrator';
@@ -49,8 +49,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const content = typeof body?.content === 'string' ? body.content.trim() : '';
   if (!content) return NextResponse.json({ error: 'content is required' }, { status: 400 });
 
+  // The thread's session start (see the chat page) — only this visit's
+  // messages are replayed to the model, so each visit starts fresh.
+  const since = typeof body?.since === 'string' && !Number.isNaN(Date.parse(body.since)) ? body.since : undefined;
+
   const conversation = await getOrCreateConversation(childId, child.family_id);
-  const priorMessages = await listMessages(conversation.id, {});
+  const priorMessages = await listMessages(conversation.id, { since, limit: CHAT_HISTORY_LIMIT });
 
   const userMessage = await appendMessage({
     conversationId: conversation.id,

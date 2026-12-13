@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { routeClient, currentUser } from '../../../../lib/db/server';
 import { getOrCreateConversation } from '../../../../server/db/conversations';
-import { listMessages, MESSAGE_PAGE_SIZE } from '../../../../server/db/messages';
+import { listMessages } from '../../../../server/db/messages';
 import { ChatThread } from './ChatThread';
 
 export const dynamic = 'force-dynamic';
@@ -29,15 +29,19 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
   if (!child) return <main><p className="text-sm">Child not found.</p></main>;
 
   const conversation = await getOrCreateConversation(child.id, child.family_id);
-  const messages = await listMessages(conversation.id, {});
+  // Every visit starts a fresh session: the thread opens empty and the model
+  // only sees what's said from here on. Older messages stay stored and can be
+  // pulled in with "Load earlier messages".
+  const sessionStartedAt = new Date().toISOString();
+  const earlier = await listMessages(conversation.id, { before: sessionStartedAt, limit: 1 });
 
   return (
     <main>
       <ChatThread
         childId={child.id}
         conversationId={conversation.id}
-        initialMessages={messages}
-        initialHasEarlier={messages.length === MESSAGE_PAGE_SIZE}
+        sessionStartedAt={sessionStartedAt}
+        initialHasEarlier={earlier.length > 0}
       />
     </main>
   );
