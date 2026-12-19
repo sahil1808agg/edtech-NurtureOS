@@ -1,0 +1,64 @@
+[
+  {
+    "id": "age4-nursery-ib",
+    "description": "4-year-old in IB PYP nursery, no preferences",
+    "childAgeMonths": 50,
+    "grade": "EYP2",
+    "board": "IB",
+    "city": "Mumbai",
+    "preferences": null,
+    "excludeTitles": [],
+    "expectedKeywords": []
+  },
+  {
+    "id": "age7-grade2-cbse",
+    "description": "7-year-old in CBSE Grade 2, no preferences",
+    "childAgeMonths": 88,
+    "grade": "Grade 2",
+    "board": "CBSE",
+    "city": "Delhi",
+    "preferences": null,
+    "excludeTitles": [],
+    "expectedKeywords": []
+  },
+  {
+    "id": "age11-year6-caie",
+    "description": "11-year-old in Cambridge Year 6, no location",
+    "childAgeMonths": 134,
+    "grade": "Year 6",
+    "board": "CAIE",
+    "city": null,
+    "preferences": null,
+    "excludeTitles": [],
+    "expectedKeywords": []
+  },
+  {
+    "id": "age6-no-board-swimming",
+    "description": "6-year-old, board unknown, parent wants swimming",
+    "childAgeMonths": 75,
+    "grade": "Grade 1",
+    "board": null,
+    "city": "Bengaluru",
+    "preferences": "Parent wants: learn swimming",
+    "excludeTitles": [],
+    "expectedKeywords": ["swim"]
+  },
+  {
+    "id": "age7-different-goals",
+    "description": "Suggest different goals — none may repeat earlier titles",
+    "childAgeMonths": 88,
+    "grade": "Grade 2",
+    "board": "CBSE",
+    "city": "Delhi",
+    "preferences": null,
+    "excludeTitles": [
+      "Read short stories fluently on his own",
+      "Add and subtract numbers up to 100",
+      "Write simple sentences with capitals and full stops",
+      "Take turns and share during play",
+      "Draw and colour with control",
+      "Hop, skip and catch a ball confidently"
+    ],
+    "expectedKeywords": []
+  }
+]

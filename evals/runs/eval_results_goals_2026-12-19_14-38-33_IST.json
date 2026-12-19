@@ -1,0 +1,246 @@
+{
+  "ranAt": "2026-12-19T09:08:33.856Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "chosen-no-report",
+      "description": "Goals first: 2 suggestions ticked + 1 parent goal, no report",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "0 goal(s) on developing areas (0 area(s)); expected at least 0."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "3 goal(s) kept, 3 of 3 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, social_emotional 21d, music_movement 30d"
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Library sentence hunt\" L2, \"Weekly beginner swimming class\" L1."
+        },
+        "chosen": {
+          "pass": true,
+          "detail": "3 goal(s) for 3 chosen."
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Read short sentences fluently",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "reads a short sentence aloud in one smooth go, pausing only at the full stop",
+          "sourceFindingIds": [],
+          "sourcePreference": "Read short sentences fluently",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Sentence echo with a pointer",
+              "instructions": "Read a short sentence aloud while the child points to each word, then have the child read it back to you; this builds smooth word-by-word reading.",
+              "steps": [
+                "Write or choose three short sentences with familiar words.",
+                "Read each sentence once, sliding a finger under the words.",
+                "Ask the child to read the same sentence back, helping only if needed."
+              ],
+              "materials": [
+                "three short sentences on paper or cards"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Library sentence hunt",
+              "instructions": "At the children's library, choose a book with short sentences and take turns reading one sentence each; the quiet book setting gives real reading practice.",
+              "steps": [
+                "Visit the children's section and let the child pick a book with short sentences.",
+                "Read one sentence aloud together, then have the child read the next one.",
+                "Praise smooth reading and choose one sentence to read again before leaving."
+              ],
+              "materials": [
+                "library card if needed"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "children's library reading"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Punctuation pause practice",
+              "instructions": "Child reads a set of short sentences and pauses at full stops, building fluency and attention to punctuation.",
+              "steps": [
+                "Write four short sentences, each ending with a full stop.",
+                "Read the first one together, exaggerating the pause at the full stop.",
+                "Ask the child to read all four, pausing at each full stop."
+              ],
+              "materials": [
+                "four short sentences on paper",
+                "pencil"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "typical"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Take turns and share during play",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "waits for a turn and offers a toy or role to a playmate during a short game, with at most one reminder",
+          "sourceFindingIds": [],
+          "sourcePreference": "Take turns and share during play",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "My-turn, your-turn board game",
+              "instructions": "Play a simple game where turns alternate clearly; naming each turn out loud makes waiting and sharing predictable.",
+              "steps": [
+                "Choose a simple board game or card game with one turn at a time.",
+                "Say 'my turn' and 'your turn' as you play each round.",
+                "Pause before the child's turn and wait for them to ask or signal."
+              ],
+              "materials": [
+                "simple board game or deck of cards"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Share-the-toy timer",
+              "instructions": "Use a timer to practice offering a favorite toy back and forth; the short, clear turns make sharing feel manageable.",
+              "steps": [
+                "Set a timer for one minute.",
+                "Give the child the toy for one minute, then ask them to hand it to you.",
+                "Swap roles and celebrate each smooth handover."
+              ],
+              "materials": [
+                "favorite toy",
+                "timer"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Stuffed-animal turn-taking story",
+              "instructions": "Act out a short playground story with toys waiting for a turn on a slide; this lets the child practice sharing and waiting in pretend play.",
+              "steps": [
+                "Set up a toy slide or cushion as the playground.",
+                "Have two toys ask for turns, and let the child decide who goes first.",
+                "Prompt the child to say 'your turn' and 'my turn' as the toys play."
+              ],
+              "materials": [
+                "two stuffed animals",
+                "cushion or toy slide"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "typical"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Learn to swim",
+          "area": "music_movement",
+          "horizon": "1_year",
+          "cycleDays": 30,
+          "successSignal": "swims a short distance unaided with face in the water, then reaches the side safely",
+          "sourceFindingIds": [],
+          "sourcePreference": "learn to swim",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly beginner swimming class",
+              "instructions": "A beginner class gives regular, supervised water practice with floats, breathing and safe entry; keep the focus on comfort and small steps.",
+              "steps": [
+                "Find a local beginner swimming class for children.",
+                "Tell the instructor the child is starting with water confidence and breathing.",
+                "Practice one small skill from class at home or in the bath before the next session."
+              ],
+              "materials": [
+                "swimsuit",
+                "towel",
+                "goggles if the child likes them"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "kids swimming class"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Bubble-blowing breath practice",
+              "instructions": "Practice blowing bubbles out through the mouth in a bowl or bath; this builds the exhale used in swimming.",
+              "steps": [
+                "Fill a bowl with shallow water or use the bath.",
+                "Show the child how to take a breath and blow slowly into the water.",
+                "Count three slow bubble blows together."
+              ],
+              "materials": [
+                "bowl of shallow water or bath"
+              ],
+              "estimatedMinutes": 8,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Bathtub kick and float",
+              "instructions": "With hands supporting the child, practice gentle kicking and a short float on the back or front in the bath; this builds water confidence and leg action.",
+              "steps": [
+                "Support the child under the chest or back in shallow bath water.",
+                "Ask for ten gentle kicks while the child holds the side.",
+                "Let the child float briefly with your support, then stand safely."
+              ],
+              "materials": [
+                "bath with shallow water",
+                "non-slip mat"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 45410
+    }
+  ]
+}

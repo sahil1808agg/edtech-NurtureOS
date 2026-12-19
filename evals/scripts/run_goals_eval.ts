@@ -35,6 +35,10 @@ import type { FindingArea } from '../../src/lib/finding-areas.js';
  *   additional languages) run cycles of at most 21 days; music & movement
  *   goals at least 21.
  * - noLocalWithoutLocation: no outing when the child has no location.
+ * - chosen (goals-first cases, docs/specs/10-goals-first.md): exactly one
+ *   goal per goal the parent picked, in order, each title keeping its key
+ *   word, the parent's area kept (or the expected one for a goal they wrote),
+ *   and origin typical/parent.
  * - one check per expected include / exclude item, as in the plan-quality
  *   eval: keywords where conclusive (an include that matches, an exclude that
  *   doesn't), otherwise a yes/no judge — e.g. "no painting" matches the
@@ -63,11 +67,21 @@ interface TestCase {
   /** Update mode: goals the child already has, and what the parent asked for in chat. */
   existingGoals?: ExistingGoalInput[];
   parentRequest?: string;
+  /** Goals-first: what the parent picked on goal setup, with a key word its title must keep. */
+  chosenGoals?: Array<{ title: string; area: FindingArea | null; origin: 'typical' | 'parent'; keyword: string; expectedArea?: FindingArea }>;
   expected: {
     include: ExpectedItem[];
     exclude: ExpectedItem[];
     /** Update mode: no existing goal may be retired. */
     keepsExisting?: boolean;
+    /** Overrides how many goals on developing areas growthFirst expects. */
+    minGrowthGoals?: number;
+    /** Update mode: these existing goals may not be retired (e.g. one serving a standing preference). */
+    keepsGoalIds?: string[];
+    /** Some goal title must match one of the keywords (e.g. the parent's named competition). */
+    titleIncludes?: ExpectedItem[];
+    /** No goal title may match any of the keywords (e.g. a wish that should shape goals, not be one). */
+    titleExcludes?: ExpectedItem[];
   };
 }
 
@@ -123,7 +137,9 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], retiredGoalIds: strin
   const growthGoalCount =
     goals.filter(g => g.sourceFindingIds.some(id => growthIds.has(id))).length +
     untouched.filter(g => g.sourceFindingIds.some(id => growthIds.has(id))).length;
-  const growthExpected = Math.min(growthAreas.size, Math.max(1, maxActive - 2));
+  // A case can lower this when the parent's requests and standing preferences
+  // already take more than two slots (minGrowthGoals).
+  const growthExpected = tc.expected.minGrowthGoals ?? Math.min(growthAreas.size, Math.max(1, maxActive - 2));
   const totalGoals = goals.length + untouched.length;
   const strengthIds = new Set(tc.findings.filter(f => f.kind === 'strength').map(f => f.id));
   const strengthGoals = [
@@ -157,7 +173,8 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], retiredGoalIds: strin
   // Every goal is active now, so one check: a strength-based goal whenever
   // 2+ goals fit the week (with one slot, developing areas or the parent's
   // request come first).
-  if (strengthIds.size > 0 && maxActive >= 2) {
+  // Not when the parent picked the goals (chosen mode) — they set exactly those.
+  if (strengthIds.size > 0 && maxActive >= 2 && !tc.chosenGoals?.length) {
     checks.strengthGoal = strengthGoals.length
       ? { pass: true, detail: `Built on a strength: ${strengthGoals.map(g => `"${g.title}"`).join(', ')}.` }
       : { pass: false, detail: `${strengthIds.size} strength finding(s) and room for ${maxActive} goals, but no goal builds on one.` };
@@ -180,6 +197,39 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], retiredGoalIds: strin
     checks.keepsExisting = retiredGoalIds.length
       ? { pass: false, detail: `Retired ${retiredGoalIds.length} existing goal(s) the parent didn't ask to drop.` }
       : { pass: true, detail: `Kept all ${tc.existingGoals?.length ?? 0} existing goals.` };
+  }
+  if (tc.expected.keepsGoalIds?.length) {
+    const lost = tc.expected.keepsGoalIds.filter(id => retiredGoalIds.includes(id));
+    checks.keepsGoalIds = lost.length
+      ? { pass: false, detail: `Retired ${lost.map(id => `"${tc.existingGoals?.find(g => g.goalId === id)?.title ?? id}"`).join(', ')}.` }
+      : { pass: true, detail: `Kept ${tc.expected.keepsGoalIds.join(', ')}.` };
+  }
+  // Titles of every goal the child ends up with: returned ones plus existing ones left untouched.
+  const allTitles = [...goals.map(g => g.title), ...untouched.map(g => g.title)];
+  const titleHit = (keywords: string[]) => allTitles.filter(t => keywords.some(k => new RegExp(`\\b${escapeRegExp(k)}`, 'i').test(t)));
+  for (const e of tc.expected.titleIncludes ?? []) {
+    const hit = titleHit(e.keywords);
+    checks[`title has: ${e.item}`] = hit.length ? { pass: true, detail: `"${hit.join('", "')}"` } : { pass: false, detail: `Titles: ${allTitles.join(' | ')}` };
+  }
+  for (const e of tc.expected.titleExcludes ?? []) {
+    const hit = titleHit(e.keywords);
+    checks[`no title: ${e.item}`] = hit.length ? { pass: false, detail: `"${hit.join('", "')}"` } : { pass: true, detail: 'None.' };
+  }
+  if (tc.chosenGoals?.length) {
+    const wrong = tc.chosenGoals.flatMap((c, i) => {
+      const g = goals[i];
+      if (!g) return [`no goal for "${c.title}"`];
+      const area = c.area ?? c.expectedArea;
+      return [
+        ...(new RegExp(`\\b${escapeRegExp(c.keyword)}`, 'i').test(g.title) ? [] : [`"${g.title}" lost "${c.keyword}"`]),
+        ...(area && g.area !== area ? [`"${g.title}" is ${g.area}, want ${area}`] : []),
+        ...(g.origin === c.origin ? [] : [`"${g.title}" origin ${g.origin}, want ${c.origin}`]),
+      ];
+    });
+    checks.chosen = {
+      pass: goals.length === tc.chosenGoals.length && wrong.length === 0,
+      detail: wrong.length ? wrong.join('; ') : `${goals.length} goal(s) for ${tc.chosenGoals.length} chosen.`,
+    };
   }
   if (!tc.hasLocation) {
     checks.noLocalWithoutLocation = outings.length
@@ -266,6 +316,7 @@ async function evaluateCase(tc: TestCase): Promise<EvalResult> {
     hasLocation: tc.hasLocation,
     existingGoals: tc.existingGoals,
     parentRequest: tc.parentRequest ?? null,
+    chosenGoals: tc.chosenGoals?.map(c => ({ title: c.title, area: c.area, origin: c.origin })),
   });
   const latencyMs = Date.now() - started;
 

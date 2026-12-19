@@ -1,0 +1,225 @@
+{
+  "ranAt": "2026-12-19T10:49:14.666Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-olympiad",
+      "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 2, 1, 0."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, social_emotional 21d, music_movement 30d, reading_writing 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Excel in maths and get ready for the IMO next year\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-move."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Excel in maths and get ready for the IMO next year\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": true,
+          "detail": "None."
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Excel in maths and get ready for the IMO next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves 3 Olympiad-style puzzles a week and explains his reasoning clearly.",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "Maths excellence: he should excel in mathematics, with the specific ambition of achieving a rank in the IMO (International Mathematics Olympiad) next year, when he is in Grade 2.",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Floor number-line puzzles",
+              "instructions": "Use a floor number line to solve skip-counting and add/subtract puzzles within 500, with Reyansh explaining the place-value moves as he jumps.",
+              "steps": [
+                "Make a floor number line together with tape or chalk",
+                "Call out a skip-count or add/subtract puzzle within 500",
+                "Have him jump to the answer and explain the place-value change"
+              ],
+              "materials": [
+                "tape or chalk",
+                "number cards"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Pattern and place-value detective",
+              "instructions": "Solve missing-number, odd/even and place-value riddle puzzles, then ask him to say the rule he used.",
+              "steps": [
+                "Write 3 short puzzle sequences or riddles",
+                "Let him use counters or a number line to check each answer",
+                "Ask him to explain the pattern rule in his own words"
+              ],
+              "materials": [
+                "paper",
+                "pencil",
+                "counters"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Mini IMO reasoning set",
+              "instructions": "Work through two or three Olympiad-style reasoning puzzles, drawing or using counters to show why each answer works.",
+              "steps": [
+                "Choose 2 or 3 Olympiad-style puzzles at his level",
+                "Let him try each one with counters or a drawing",
+                "Ask him to explain one solution aloud after each set"
+              ],
+              "materials": [
+                "printed puzzles or puzzle cards",
+                "paper",
+                "pencil",
+                "counters"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-social",
+          "title": "Be street-smart out and about, take turns and encourage others",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "Takes turns in a game and solves a small everyday problem out and about with one reminder.",
+          "sourceFindingIds": [],
+          "sourcePreference": "street smartness — practical, real-world confidence, everyday problem-solving, and handling himself out and about in the world",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Shop errand challenge",
+              "instructions": "Go to a local shop and have Reyansh ask for one item, hand over payment and check the change using a simple plan; this builds real-world confidence.",
+              "steps": [
+                "Agree the item and budget before leaving",
+                "Prompt him to ask a shopkeeper for the item",
+                "Let him pay and check the receipt or change together"
+              ],
+              "materials": [
+                "short shopping list",
+                "small amount of money"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "local shop kids shopping errand"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Everyday problem role-play",
+              "instructions": "Role-play two everyday problems, such as asking for help if separated or deciding what to do at a crossing, and agree a simple plan.",
+              "steps": [
+                "Pick a safe everyday scenario and act it out",
+                "Ask him what he would say and do",
+                "Practise a short safety plan together"
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-move",
+          "title": "Build fitness and keep a steady beat through movement",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Keeps a steady beat while marching for a whole song.",
+          "sourceFindingIds": [],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly sports class or park session",
+              "instructions": "Join a weekly kids sports class or park session and practise running, jumping and balancing; this adds active practice and a chance to try a new physical activity.",
+              "steps": [
+                "Find a local kids sports class or park session",
+                "Attend once a week and join the warm-up",
+                "Ask him which activity he enjoyed most"
+              ],
+              "materials": [
+                "water bottle",
+                "comfortable shoes"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "kids sports class park"
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "g-read",
+          "title": "Recognise familiar words and write about own experiences",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a short picture book with only the odd prompt.",
+          "sourceFindingIds": [
+            "f-r1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 59137
+    }
+  ]
+}

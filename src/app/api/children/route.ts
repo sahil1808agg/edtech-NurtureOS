@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../lib/db/server';
 import { serviceClient } from '../../../lib/db/clients';
+import { isBoard } from '../../../lib/boards';
 
 export const runtime = 'nodejs';
 
@@ -29,6 +30,10 @@ export async function POST(request: Request) {
   const lng = typeof body?.lng === 'number' ? body.lng : null;
   const placeId = typeof body?.placeId === 'string' && body.placeId.trim() ? body.placeId.trim() : null;
   const consentGiven = body?.consent === true;
+  const board = body?.board ?? null;
+  if (board !== null && !isBoard(board)) {
+    return NextResponse.json({ error: 'Pick a school board from the list.' }, { status: 400 });
+  }
 
   if (address && (lat == null || lng == null)) {
     return NextResponse.json({ error: 'That location could not be resolved — pick it from the dropdown again.' }, { status: 400 });
@@ -53,7 +58,7 @@ export async function POST(request: Request) {
 
   const { data: child, error: childError } = await admin
     .from('children')
-    .insert({ family_id: user.familyId, first_name: firstName, dob, grade, address, lat, lng, place_id: placeId })
+    .insert({ family_id: user.familyId, first_name: firstName, dob, grade, board, address, lat, lng, place_id: placeId })
     .select('id')
     .single();
 

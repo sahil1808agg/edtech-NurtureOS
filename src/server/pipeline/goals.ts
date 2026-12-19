@@ -3,7 +3,7 @@ import { callModel } from '../llm/client.js';
 import { buildGoalsMessage, type GoalsInput as PromptInput } from '../prompts/goals.js';
 import { isFindingArea, type FindingArea } from '../../lib/finding-areas.js';
 import type { StageResult } from './types.js';
-import type { GoalHorizon } from '../db/goals.js';
+import type { GoalHorizon, GoalOrigin } from '../db/goals.js';
 
 export interface GoalsActivity {
   level: number;
@@ -29,6 +29,8 @@ export interface GoalsGoal {
   sourceFindingIds: string[];
   sourcePreference: string | null;
   status: 'active' | 'upcoming';
+  /** Where the goal came from: one the parent chose (chosenGoals), else built from findings/preferences. */
+  origin: GoalOrigin;
   /** For a new goal, its whole bank; for an existing goal, only activities to add to its bank. */
   activities: GoalsActivity[];
 }
@@ -91,6 +93,8 @@ const MAX_ADDED = 2;
  * least one), and each bank is ordered by level, cut to size and renumbered
  * 1..n. In update mode, existingGoalId and retiredGoalIds are kept only for
  * goals that really exist, and a new goal with no activities is dropped.
+ * With chosenGoals, goals past the chosen count are ignored, and each keeps
+ * its entry's area (when given) and origin.
  * Which goals end up active is settled afterwards (fitActiveGoals, and the
  * job keeps goals with a running cycle active).
  */
@@ -103,8 +107,14 @@ export async function runGoals(input: GoalsInput, familyId?: string, requestId?:
   const titleKey = (t: string) => t.trim().toLowerCase();
   const usedTitles = new Set((input.existingGoals ?? []).flatMap(g => g.activityTitles.map(titleKey)));
 
+  // Chosen goals come back one per entry, in order (prompts/goals.ts) — so
+  // the index says which entry a goal answers, and the parent's area wins.
+  const chosen = input.chosenGoals ?? [];
   const goals: GoalsGoal[] = [];
-  for (const g of result.value.goals) {
+  for (const [i, g] of result.value.goals.entries()) {
+    if (chosen.length && i >= chosen.length) break;
+    const pick = chosen[i];
+    const area = pick?.area && isFindingArea(pick.area) ? pick.area : isFindingArea(g.area) ? g.area : 'other';
     const existingGoalId = g.existingGoalId && existingIds.has(g.existingGoalId) ? g.existingGoalId : null;
     const fresh = g.activities.filter(a => !usedTitles.has(titleKey(a.title)));
     const activities = fresh.length || existingGoalId ? fresh : g.activities;
@@ -113,11 +123,13 @@ export async function runGoals(input: GoalsInput, familyId?: string, requestId?:
     goals.push({
       ...g,
       existingGoalId,
-      area: isFindingArea(g.area) ? g.area : 'other',
+      area,
+      // A goal from the parent's own words (chat, preferences) is theirs even
+      // when findings also fit it; only goals with no parent source are 'report'.
+      origin: pick?.origin ?? (g.sourcePreference ? 'parent' : 'report'),
       cycleDays: Math.min(30, Math.max(7, Math.round(g.cycleDays))),
       sourceFindingIds: g.sourceFindingIds.filter(id => findingIds.has(id)),
-      activities: [...activities]
-        .sort((a, b) => a.level - b.level)
+      activities: placeOuting([...activities].sort((a, b) => a.level - b.level))
         .slice(0, existingGoalId ? MAX_ADDED : MAX_BANK)
         .map((a, i) => ({ ...a, level: i + 1 })),
     });
@@ -127,4 +139,24 @@ export async function runGoals(input: GoalsInput, familyId?: string, requestId?:
   const retiredGoalIds = (result.value.retiredGoalIds ?? []).filter(id => existingIds.has(id) && !kept.has(id));
 
   return { ...result, value: { goals, retiredGoalIds } };
+}
+
+/**
+ * An outing runs alongside home practice once a week, so a bank holds at
+ * most one, at level 1 or 2 (prompts/goals.ts). Extra outings are dropped
+ * while the bank keeps 2 activities, and an outing ordered past level 2 is
+ * moved up to level 2. Takes the bank in level order.
+ */
+export function placeOuting(bank: GoalsActivity[]): GoalsActivity[] {
+  let out = [...bank];
+  let seen = false;
+  out = out.filter(a => {
+    if (a.kind !== 'local') return true;
+    if (!seen) return (seen = true);
+    return false;
+  });
+  if (out.length < 2) out = bank;
+  const at = out.findIndex(a => a.kind === 'local');
+  if (at > 1) out.splice(1, 0, ...out.splice(at, 1));
+  return out;
 }

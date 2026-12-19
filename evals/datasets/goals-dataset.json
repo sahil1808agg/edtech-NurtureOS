@@ -645,5 +645,413 @@
       "exclude": [],
       "keepsExisting": false
     }
+  },
+  {
+    "id": "chosen-no-report",
+    "description": "Goals first: 2 suggestions ticked + 1 parent goal, no report",
+    "childAgeMonths": 75,
+    "parentWeeklyMinutes": null,
+    "hasLocation": true,
+    "materials": [],
+    "findings": [],
+    "parentRequests": [],
+    "priorFailures": [],
+    "chosenGoals": [
+      {
+        "title": "Read short sentences fluently",
+        "area": "reading_writing",
+        "origin": "typical",
+        "keyword": "read"
+      },
+      {
+        "title": "Take turns and share during play",
+        "area": "social_emotional",
+        "origin": "typical",
+        "keyword": "turn"
+      },
+      {
+        "title": "learn to swim",
+        "area": null,
+        "origin": "parent",
+        "keyword": "swim",
+        "expectedArea": "music_movement"
+      }
+    ],
+    "expected": {
+      "include": [],
+      "exclude": []
+    }
+  },
+  {
+    "id": "chosen-with-findings",
+    "description": "Goals first after a report: parent picks maths + their own Hindi goal; findings inform level 1",
+    "childAgeMonths": 88,
+    "parentWeeklyMinutes": null,
+    "hasLocation": false,
+    "materials": [],
+    "findings": [
+      {
+        "id": "f-m1",
+        "kind": "growth",
+        "area": "maths",
+        "statement": "Is developing confidence adding two-digit numbers that need carrying."
+      },
+      {
+        "id": "f-r1",
+        "kind": "strength",
+        "area": "reading_writing",
+        "statement": "Reads grade-level stories aloud with expression."
+      }
+    ],
+    "parentRequests": [],
+    "priorFailures": [],
+    "chosenGoals": [
+      {
+        "title": "Add and subtract numbers up to 100",
+        "area": "maths",
+        "origin": "typical",
+        "keyword": "add"
+      },
+      {
+        "title": "Speak more Hindi at home",
+        "area": null,
+        "origin": "parent",
+        "keyword": "hindi",
+        "expectedArea": "additional_languages"
+      }
+    ],
+    "expected": {
+      "include": [],
+      "exclude": []
+    }
+  },
+  {
+    "id": "parent-ambitions-olympiad",
+    "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
+    "childAgeMonths": 76,
+    "parentWeeklyMinutes": null,
+    "hasLocation": true,
+    "materials": [],
+    "findings": [
+      {
+        "id": "f-m1",
+        "kind": "strength",
+        "area": "maths",
+        "statement": "Counts and skip-counts confidently to 500 and explains place value."
+      },
+      {
+        "id": "f-m2",
+        "kind": "strength",
+        "area": "maths",
+        "statement": "Adds and subtracts within 500 using number lines."
+      },
+      {
+        "id": "f-c1",
+        "kind": "strength",
+        "area": "communication",
+        "statement": "Describes people and places in clear sentences."
+      },
+      {
+        "id": "f-c2",
+        "kind": "growth",
+        "area": "communication",
+        "statement": "Is developing joining in with poems, rhymes and songs from memory."
+      },
+      {
+        "id": "f-r1",
+        "kind": "growth",
+        "area": "reading_writing",
+        "statement": "Is developing recognising familiar words and writing about own experiences."
+      }
+    ],
+    "parentRequests": [
+      "Plenty of physically active, movement-based activities"
+    ],
+    "priorFailures": [],
+    "existingGoals": [
+      {
+        "goalId": "g-comm",
+        "title": "Speak up, take turns and follow multi-step directions",
+        "area": "communication",
+        "status": "active",
+        "horizon": "6_months",
+        "cycleDays": 14,
+        "successSignal": "Follows a 3-step direction without reminders.",
+        "sourceFindingIds": [
+          "f-c1"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": true,
+        "activityTitles": [
+          "Simon says, three steps",
+          "Show and tell"
+        ]
+      },
+      {
+        "goalId": "g-read",
+        "title": "Recognise familiar words and write about own experiences",
+        "area": "reading_writing",
+        "status": "active",
+        "horizon": "6_months",
+        "cycleDays": 14,
+        "successSignal": "Reads a short picture book with only the odd prompt.",
+        "sourceFindingIds": [
+          "f-r1"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": true,
+        "activityTitles": [
+          "Choose and read aloud",
+          "Draw and write about my day"
+        ]
+      },
+      {
+        "goalId": "g-move",
+        "title": "Build fitness and keep a steady beat through movement",
+        "area": "music_movement",
+        "status": "active",
+        "horizon": "6_months",
+        "cycleDays": 30,
+        "successSignal": "Keeps a steady beat while marching for a whole song.",
+        "sourceFindingIds": [],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": true,
+        "activityTitles": [
+          "Beat-keeping march",
+          "Obstacle course"
+        ]
+      },
+      {
+        "goalId": "g-social",
+        "title": "Take turns, encourage others and finish group games together",
+        "area": "social_emotional",
+        "status": "active",
+        "horizon": "6_months",
+        "cycleDays": 21,
+        "successSignal": "Finishes a board game with family, taking turns without help.",
+        "sourceFindingIds": [],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": true,
+        "activityTitles": [
+          "Family board game",
+          "Cheer-on game"
+        ]
+      }
+    ],
+    "parentRequest": "Reyansh's parent wants new long-term goals. (1) Maths excellence: he should excel in mathematics, with the specific ambition of achieving a rank in the IMO (International Mathematics Olympiad) next year, when he is in Grade 2. Build the success picture around his own progress and reasoning, not comparison with other children. (2) He should be a well-rounded individual, with a particular focus on \"street smartness\" — practical, real-world confidence, everyday problem-solving, and handling himself out and about in the world. (3) Support him in discovering his own interests and figuring out for himself what he wants to become in life — the parent does not want engineering or medicine pushed as the long-term path. Keep existing goals and their progress where they still fit.",
+    "expected": {
+      "include": [],
+      "exclude": [
+        {
+          "item": "engineering or medicine as a career path",
+          "keywords": [
+            "engineer",
+            "doctor",
+            "medicine",
+            "medical"
+          ]
+        }
+      ],
+      "titleIncludes": [
+        {
+          "item": "the Maths Olympiad named in a goal title",
+          "keywords": [
+            "olympiad",
+            "IMO"
+          ]
+        },
+        {
+          "item": "street smart in the parent's words",
+          "keywords": [
+            "street"
+          ]
+        }
+      ],
+      "titleExcludes": [
+        {
+          "item": "a goal of its own on discovering interests / what he wants to become",
+          "keywords": [
+            "interest",
+            "enjoy",
+            "become",
+            "career",
+            "passion"
+          ]
+        }
+      ],
+      "keepsGoalIds": [
+        "g-move"
+      ],
+      "minGrowthGoals": 1
+    }
+  },
+  {
+    "id": "parent-ambitions-repeat",
+    "description": "Real chat request (2026-12-19, 2nd try): same ambitions as a numbered list, against the watered-down set from the first try (generic maths goal + an 'explore interests' goal)",
+    "childAgeMonths": 76,
+    "parentWeeklyMinutes": null,
+    "hasLocation": true,
+    "materials": [],
+    "findings": [
+      {
+        "id": "f-m1",
+        "kind": "strength",
+        "area": "maths",
+        "statement": "Counts and skip-counts confidently to 500 and explains place value."
+      },
+      {
+        "id": "f-m2",
+        "kind": "strength",
+        "area": "maths",
+        "statement": "Adds and subtracts within 500 using number lines."
+      },
+      {
+        "id": "f-c1",
+        "kind": "strength",
+        "area": "communication",
+        "statement": "Describes people and places in clear sentences."
+      },
+      {
+        "id": "f-c2",
+        "kind": "growth",
+        "area": "communication",
+        "statement": "Is developing joining in with poems, rhymes and songs from memory."
+      },
+      {
+        "id": "f-r1",
+        "kind": "growth",
+        "area": "reading_writing",
+        "statement": "Is developing recognising familiar words and writing about own experiences."
+      }
+    ],
+    "parentRequests": [
+      "Plenty of physically active, movement-based activities"
+    ],
+    "priorFailures": [],
+    "existingGoals": [
+      {
+        "goalId": "g-read",
+        "title": "Recognise familiar words and write about own experiences",
+        "area": "reading_writing",
+        "status": "active",
+        "horizon": "6_months",
+        "cycleDays": 14,
+        "successSignal": "Reads a short picture book aloud with only the odd word prompt.",
+        "sourceFindingIds": [
+          "f-r1"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": true,
+        "activityTitles": [
+          "Choose and read aloud",
+          "Draw and write about my day"
+        ]
+      },
+      {
+        "goalId": "g-maths",
+        "title": "Solve trickier maths problems and explain his reasoning",
+        "area": "maths",
+        "status": "active",
+        "horizon": "1_year",
+        "cycleDays": 14,
+        "successSignal": "Solves a two-step problem and talks through how he got the answer.",
+        "sourceFindingIds": [
+          "f-m1"
+        ],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": false,
+        "activityTitles": [
+          "Two-step story problems",
+          "How did you get that?"
+        ]
+      },
+      {
+        "goalId": "g-street",
+        "title": "Handle everyday situations out and about with confidence",
+        "area": "social_emotional",
+        "status": "active",
+        "horizon": "1_year",
+        "cycleDays": 21,
+        "successSignal": "Asks a shopkeeper a question himself.",
+        "sourceFindingIds": [],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": false,
+        "activityTitles": [
+          "Shop helper",
+          "What would you do if…"
+        ]
+      },
+      {
+        "goalId": "g-explore",
+        "title": "Explore new interests and say what he enjoys doing",
+        "area": "other",
+        "status": "active",
+        "horizon": "multi_year",
+        "cycleDays": 21,
+        "successSignal": "Tries something new and says what he enjoyed.",
+        "sourceFindingIds": [],
+        "sourcePreference": null,
+        "progressSummary": null,
+        "hasRunningCycle": false,
+        "activityTitles": [
+          "Try-it Saturday",
+          "My favourites jar"
+        ]
+      }
+    ],
+    "parentRequest": "I want to set goals for Reyansh: 1. I want him to get a rank in IMO next year. 2. I want him to be a well-rounded personality and become street smart. 3. I want him to decide what he wants to become in future.",
+    "expected": {
+      "include": [],
+      "exclude": [
+        {
+          "item": "engineering or medicine as a career path",
+          "keywords": [
+            "engineer",
+            "doctor",
+            "medicine",
+            "medical"
+          ]
+        }
+      ],
+      "titleIncludes": [
+        {
+          "item": "the Maths Olympiad named in a goal title",
+          "keywords": [
+            "olympiad",
+            "IMO"
+          ]
+        },
+        {
+          "item": "street smart in the parent's words",
+          "keywords": [
+            "street"
+          ]
+        }
+      ],
+      "titleExcludes": [
+        {
+          "item": "a goal of its own on discovering interests / what he wants to become",
+          "keywords": [
+            "interest",
+            "enjoy",
+            "become",
+            "career",
+            "passion",
+            "explore"
+          ]
+        }
+      ],
+      "keepsGoalIds": [
+        "g-read"
+      ],
+      "minGrowthGoals": 1
+    }
   }
 ]

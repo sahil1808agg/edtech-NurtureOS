@@ -18,6 +18,7 @@ const STAGE_TIER: Record<PromptKey, ModelTier> = {
   corroborate: 'small',
   plan: 'reasoning',
   goals: 'reasoning',
+  goal_suggestions: 'reasoning',
   cycle: 'reasoning',
   schedule: 'reasoning',
   checkin: 'small',
@@ -69,7 +70,8 @@ function env(key: string): string | undefined {
 // A stage that replaces another inherits its per-stage settings until it has
 // its own: goals and cycles took over plan's job (docs/specs/09-goals-and-cycles.md),
 // so they run on whatever LLM_PLAN_* picks unless LLM_GOALS_* / LLM_CYCLE_* is set.
-const STAGE_FALLBACK: Partial<Record<PromptKey, PromptKey>> = { goals: 'plan', cycle: 'plan' };
+// Goal suggestions (docs/specs/10-goals-first.md) follow plan the same way.
+const STAGE_FALLBACK: Partial<Record<PromptKey, PromptKey>> = { goals: 'plan', cycle: 'plan', goal_suggestions: 'plan' };
 
 function stageEnv(stage: PromptKey, key: (s: string) => string): string | undefined {
   const fallback = STAGE_FALLBACK[stage];

@@ -1,0 +1,255 @@
+{
+  "ranAt": "2026-12-19T12:03:46.528Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-repeat",
+      "description": "Real chat request (2026-12-19, 2nd try): same ambitions as a numbered list, against the watered-down set from the first try (generic maths goal + an 'explore interests' goal)",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 2, 2, 1, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, social_emotional 21d, reading_writing 14d, communication 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Get ready for the IMO Maths Olympiad next year\", \"Describe people and places in richer, clearer sentences\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-read."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Get ready for the IMO Maths Olympiad next year\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": true,
+          "detail": "None."
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": "g-maths",
+          "title": "Get ready for the IMO Maths Olympiad next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves three Olympiad-style puzzles a week and explains the rule he used.",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "I want him to get a rank in IMO next year.",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Olympiad-style pattern puzzles",
+              "instructions": "Picture and number patterns are the heart of Olympiad-style questions, and solving one a day builds the reasoning they ask for.",
+              "steps": [
+                "Pick one pattern puzzle from a workbook or printout.",
+                "Give him three minutes to work it out on his own.",
+                "Ask him to explain the rule he spotted before you check the answer together."
+              ],
+              "materials": [
+                "Olympiad-style puzzle book or printed puzzles",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Number-line hops for tricky problems",
+              "instructions": "Acting out counting and jumping problems on a floor number line turns Olympiad-style number puzzles into movement he can see and check.",
+              "steps": [
+                "Tape or chalk a number line from 0 to 30 on the floor.",
+                "Read a puzzle such as 'start at 7, jump 5 three times — where do you land?'",
+                "Have him hop the answer, then write the number sentence down."
+              ],
+              "materials": [
+                "Masking tape or chalk",
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-street",
+          "title": "Be street smart and handle everyday situations confidently",
+          "area": "social_emotional",
+          "horizon": "1_year",
+          "cycleDays": 21,
+          "successSignal": "Asks a shopkeeper a question and pays for a small item himself, unprompted.",
+          "sourceFindingIds": [],
+          "sourcePreference": "become street smart",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Market errand: ask, choose and pay",
+              "instructions": "A weekly trip to a local market gives him real practice greeting a stallholder, asking a question and paying himself.",
+              "steps": [
+                "Agree on one small item he will buy before you set off.",
+                "Prompt him to greet the stallholder and ask the price.",
+                "Let him hand over the money and say thank you, then tell you one thing he did well."
+              ],
+              "materials": [
+                "A small amount of money"
+              ],
+              "estimatedMinutes": 40,
+              "resourceId": null,
+              "localQuery": "local market"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Phone call to a relative",
+              "instructions": "A short phone call practises greeting, asking and answering when he cannot see the other person's face.",
+              "steps": [
+                "Choose a relative and agree a time for the call.",
+                "Help him write two questions on a card beforehand.",
+                "Let him make the call, then ask him one thing he learned."
+              ],
+              "materials": [
+                "Phone",
+                "Card with two questions"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-read",
+          "title": "Recognise familiar words and write about own experiences",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a short picture book aloud with only the odd word prompt.",
+          "sourceFindingIds": [
+            "f-r1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Read a page, then act it out",
+              "instructions": "Acting out what he has just read links the words to action and keeps him moving while he practises reading.",
+              "steps": [
+                "He reads one page aloud to you.",
+                "He acts out what happened on that page.",
+                "Ask him to reread the one sentence that tells you why the character did that."
+              ],
+              "materials": [
+                "A picture book or early reader"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Describe people and places in richer, clearer sentences",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Describes a person or place in four sentences in a row, adding a detail you did not ask for.",
+          "sourceFindingIds": [
+            "f-c1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Describe a photo in four sentences",
+              "instructions": "A family photo gives him plenty to describe and stretches his clear sentences with extra detail.",
+              "steps": [
+                "Choose a photo that has people and a place in it.",
+                "He says three sentences about it, then you ask for one more detail.",
+                "He repeats all four sentences in a row."
+              ],
+              "materials": [
+                "A few family photos"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Park describing walk",
+              "instructions": "A local park gives real people and places to describe, with walking and movement built into the trip.",
+              "steps": [
+                "Walk to a bench and pick a safe person or place to describe.",
+                "Take turns: he says three sentences, then you add one.",
+                "On the way home, ask him to describe the route in order."
+              ],
+              "materials": [],
+              "estimatedMinutes": 40,
+              "resourceId": null,
+              "localQuery": "local park"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Guess the place",
+              "instructions": "Describing a place without naming it pushes him to choose precise details instead of labels.",
+              "steps": [
+                "He secretly picks a place the family knows well.",
+                "He gives three clues about what it looks like and what happens there.",
+                "You guess, then swap roles and talk about which clues helped most."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 402184
+    }
+  ]
+}

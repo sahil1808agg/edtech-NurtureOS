@@ -1,0 +1,258 @@
+{
+  "ranAt": "2026-12-19T12:10:11.429Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-olympiad",
+      "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "2 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 2, 3, 1, 1."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "communication 14d, maths 14d, reading_writing 14d, music_movement 30d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Be street smart and handle everyday situations confidently\", \"Get ready for the IMO Maths Olympiad next year\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-move."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Get ready for the IMO Maths Olympiad next year\""
+        },
+        "title has: street smart in the parent's words": {
+          "pass": true,
+          "detail": "\"Be street smart and handle everyday situations confidently\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": true,
+          "detail": "None."
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": "g-comm",
+          "title": "Be street smart and handle everyday situations confidently",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Runs a small errand on his own — asks, pays and says thank you — and can explain what he would do if he got separated from you.",
+          "sourceFindingIds": [
+            "f-c1",
+            "f-c2"
+          ],
+          "sourcePreference": "street smartness — practical, real-world confidence, everyday problem-solving, and handling himself out and about in the world",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Rhyme it to remember it",
+              "instructions": "Chanting important details as rhymes builds on the memory he already shows for poems and songs, so key safety information sticks.",
+              "steps": [
+                "Turn your home address and one parent's phone number into a short chant together.",
+                "Chant it together on the way to school or while doing chores.",
+                "Ask him to say it back from memory at odd moments, then try just the number.",
+                "Add one new safe detail each week, such as a neighbour's name or the way home."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Ask and pay at the shop",
+              "instructions": "Running one small errand himself turns everyday talking and money handling into real-world confidence.",
+              "steps": [
+                "Choose one small item he can find, ask for and pay for.",
+                "Practise the sentence first: 'Excuse me, where are the ...?'",
+                "Let him ask, pay and say thank you while you stand a few steps back.",
+                "On the way home, ask what felt easy and what he would say differently next time."
+              ],
+              "materials": [
+                "Small amount of cash",
+                "Short shopping list"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Get ready for the IMO Maths Olympiad next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves three Olympiad-style puzzles a week and explains his reasoning out loud.",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "he should excel in mathematics, with the specific ambition of achieving a rank in the IMO (International Mathematics Olympiad) next year, when he is in Grade 2",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Daily Olympiad puzzle",
+              "instructions": "One short reasoning puzzle a day builds the habits Olympiad questions ask for: noticing patterns, checking and explaining.",
+              "steps": [
+                "Pick one short puzzle: a pattern to continue, a 'how many ways' question or a tricky sequence.",
+                "Let him try with counters or a number line before you offer a hint.",
+                "Ask him to explain why his answer makes sense before moving on.",
+                "Keep it to one puzzle per day so it stays fun."
+              ],
+              "materials": [
+                "Puzzle book or printed puzzle sheets",
+                "Counters",
+                "Pencil and paper"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Two-step number stories",
+              "instructions": "Word problems with two steps push him to plan before calculating, which is how Olympiad-style questions are built.",
+              "steps": [
+                "Make up a two-step story using numbers within 500, e.g. 'There were 250 seats; 120 people sat down; 40 more came.'",
+                "Ask him to say what the question is asking before he starts.",
+                "Let him draw a number line or picture to work it out.",
+                "Finish with a 'what if' twist on the same problem to stretch it."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Number line"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Design a puzzle for me",
+              "instructions": "Inventing puzzles makes him think about the hidden rule, which is at the heart of Olympiad-style reasoning.",
+              "steps": [
+                "Ask him to invent a pattern or number puzzle with one hidden rule.",
+                "Have him write it down and check it has exactly one good answer.",
+                "Solve it while he plays the teacher and explains the trick.",
+                "Try a harder version where the rule changes halfway through."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Counters"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-read",
+          "title": "Recognise familiar words and write about own experiences",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a short picture book with only the odd prompt.",
+          "sourceFindingIds": [
+            "f-r1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Library storytime visit",
+              "instructions": "A weekly storytime adds a shared, fun reason to be around words and books, and sends him home with books he chose himself.",
+              "steps": [
+                "Find a local storytime or children's session at the library.",
+                "Go once a week and let him choose two books to borrow himself.",
+                "Read one of them together the same evening.",
+                "Ask him to point out words he recognises on the cover and pages."
+              ],
+              "materials": [
+                "Library card",
+                "Book bag"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids library storytime"
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "g-move",
+          "title": "Build fitness and keep a steady beat through movement",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Keeps a steady beat while marching for a whole song.",
+          "sourceFindingIds": [],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly kids' sports or swim class",
+              "instructions": "One coached session a week gives him structured, energetic practice and a coach's tip to work on at home.",
+              "steps": [
+                "Book a weekly class that involves running, jumping or swimming.",
+                "Arrive early so he can warm up with a few laps of the hall or pool.",
+                "Ask the coach what to practise at home this week.",
+                "Repeat that one thing at home twice before the next class."
+              ],
+              "materials": [
+                "Sportswear or swimsuit",
+                "Water bottle"
+              ],
+              "estimatedMinutes": 60,
+              "resourceId": null,
+              "localQuery": "kids swimming class"
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 42800
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "ranAt": "2026-12-19T10:41:38.839Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-olympiad",
+      "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 2, 0, 0."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, social_emotional 21d, reading_writing 14d, music_movement 30d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Excel in maths and get ready for the IMO next year\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-move."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Excel in maths and get ready for the IMO next year\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": true,
+          "detail": "None."
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Excel in maths and get ready for the IMO next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves three Olympiad-style puzzles a week and explains his reasoning clearly",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "Maths excellence: he should excel in mathematics, with the ambition of achieving a rank in the IMO next year, in Grade 2",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Place-value reasoning puzzles",
+              "instructions": "Build and break numbers up to 500 with digit cards and ask him to explain why each digit sits where it does — this turns his confident counting and place value into the reasoning Olympiad-style questions need.",
+              "steps": [
+                "Lay out digit cards and ask him to make the largest number he can under 500.",
+                "Ask him to say what each digit is worth and why.",
+                "Swap two digits and ask what changed and by how much."
+              ],
+              "materials": [
+                "Digit cards or squares of paper",
+                "Pencil and paper"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly maths puzzle club",
+              "instructions": "A weekly small-group maths session gives him fresh puzzles to reason through with other children, which stretches him further than home practice alone.",
+              "steps": [
+                "Find a local weekly maths club or puzzle group for his age.",
+                "Send him along with one puzzle he wants to ask about.",
+                "Afterwards, ask him to explain one problem he solved and how he solved it."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids maths club"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Olympiad-style puzzle of the day",
+              "instructions": "Give him one Olympiad-style puzzle three times a week — patterns, number lines, simple logic — and have him draw or talk through his reasoning before answering.",
+              "steps": [
+                "Read the puzzle aloud and let him restate it in his own words.",
+                "Let him try with a number line or a drawing before he answers.",
+                "Ask 'how did you know?' and praise clear reasoning even when the answer is off."
+              ],
+              "materials": [
+                "Olympiad-style puzzle book or printed puzzles",
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-social",
+          "title": "Handle everyday situations with confidence",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "Handles a small real errand — asking, paying and saying thank you — with just a word of encouragement",
+          "sourceFindingIds": [],
+          "sourcePreference": "Well-rounded, with a particular focus on street smartness: practical, real-world confidence, everyday problem-solving and handling himself out and about",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "What would you do? scenario cards",
+              "instructions": "Talk through everyday what-ifs — can't find Mum in the market, the shop has no change, a friend won't share — so he practises thinking on his feet.",
+              "steps": [
+                "Write three short what-if situations on slips of paper.",
+                "Read one aloud and ask what he would do first, next, and who he would tell.",
+                "Act out his best answer together."
+              ],
+              "materials": [
+                "Slips of paper",
+                "Pen"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly out-and-about practice",
+              "instructions": "Once a week he does the talking in a real setting — asking for an item, paying, or asking directions — while you step back and let him try.",
+              "steps": [
+                "Find a local weekly class or regular outing where he speaks to staff himself.",
+                "Agree beforehand what he will ask for or pay for.",
+                "Afterwards, ask him which part he handled without your help."
+              ],
+              "materials": [
+                "A little pocket money in coins"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids practical life skills class"
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-read",
+          "title": "Recognise familiar words and write about own experiences",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a short picture book with only the odd prompt.",
+          "sourceFindingIds": [
+            "f-r1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "g-move",
+          "title": "Build fitness and keep a steady beat through movement",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Keeps a steady beat while marching for a whole song.",
+          "sourceFindingIds": [],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 49659
+    }
+  ]
+}

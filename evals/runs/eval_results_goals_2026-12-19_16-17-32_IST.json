@@ -1,0 +1,199 @@
+{
+  "ranAt": "2026-12-19T10:47:32.759Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-olympiad",
+      "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 0, 0, 2."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, reading_writing 14d, music_movement 30d, social_emotional 21d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Excel in maths and prepare for the IMO\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-move."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Excel in maths and prepare for the IMO\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": true,
+          "detail": "None."
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Excel in maths and prepare for the IMO",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves a new reasoning puzzle independently and explains the strategy aloud.",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "Maths excellence, with the specific ambition of achieving a rank in the IMO next year, when he is in Grade 2.",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Place-value mystery puzzles",
+              "instructions": "Use number cards and place-value prompts to solve missing-number puzzles, then explain why each answer works.",
+              "steps": [
+                "Lay out number cards up to 500.",
+                "Read a puzzle such as 'I have 3 hundreds, 4 tens and 7 ones. What am I?'",
+                "Ask him to solve it and say how he knows."
+              ],
+              "materials": [
+                "Number cards or paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Maths puzzle club",
+              "instructions": "Join a weekly maths games session to try puzzles and practise explaining his reasoning aloud.",
+              "steps": [
+                "Find a local session that welcomes his age group.",
+                "Before each session, choose one puzzle to talk through afterwards.",
+                "Afterwards, ask him to explain one puzzle he solved."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids maths club"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Skip-count pattern detective",
+              "instructions": "Find and continue skip-count patterns on a chart, then explain the rule he used.",
+              "steps": [
+                "Choose a skip-count by 2, 5 or 10.",
+                "Mark the numbers on a hundreds chart.",
+                "Ask him to spot the pattern and predict the next three numbers."
+              ],
+              "materials": [
+                "Hundreds chart to 500",
+                "Coloured pencil"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-read",
+          "title": "Recognise familiar words and write about own experiences",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a short picture book with only the odd prompt.",
+          "sourceFindingIds": [
+            "f-r1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "g-move",
+          "title": "Build fitness and keep a steady beat through movement",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Keeps a steady beat while marching for a whole song.",
+          "sourceFindingIds": [],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "g-social",
+          "title": "Handle everyday situations with confidence and common sense",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "Asks for help or pays for an item in a shop with one reminder.",
+          "sourceFindingIds": [],
+          "sourcePreference": "particular focus on 'street smartness' — practical, real-world confidence, everyday problem-solving, and handling himself out and about in the world",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Ask and pay at the shop",
+              "instructions": "Practise a small real-world errand: choose an item, ask a shop assistant for help, and pay.",
+              "steps": [
+                "Choose one low-cost item to buy.",
+                "Prompt him to greet the assistant and ask for the item.",
+                "Let him hand over the money and say thank you."
+              ],
+              "materials": [
+                "Small amount of money"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "local shop"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Plan a simple outing",
+              "instructions": "Let him plan a short walk or bus trip: what to take, which way to go, and what to do if he needs help.",
+              "steps": [
+                "Name the destination together.",
+                "Ask him to list what he needs to take.",
+                "Walk the route and let him point out safe places to ask for help."
+              ],
+              "materials": [],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 90437
+    }
+  ]
+}

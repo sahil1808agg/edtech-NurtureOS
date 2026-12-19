@@ -1,6 +1,6 @@
     # Spec 09 — Long-term goals and short-term cycles
 
-**Status:** approved 2026-12-13. Build step 1 (migration 0022 + `src/server/db/goals.ts`) done.
+**Status:** approved 2026-12-13. Goals-first onboarding (suggested + own goals before any report) is spec 10. Build step 1 (migration 0022 + `src/server/db/goals.ts`) done.
 Step 2 (goals prompt + `goals.generate` job, create mode) and weekly capacity
 (`src/server/goals/capacity.ts`) done; goals eval 8/8 (`npm run eval:goals`).
 Step 3 (cycle prompt + `cycles.start` job + code-only schedule) and the core of step 4 (Today and the

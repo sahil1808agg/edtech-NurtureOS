@@ -2,14 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-
-export const BOARD_LABEL: Record<string, string> = {
-  IB: 'IB',
-  CBSE: 'CBSE',
-  CAIE: 'Cambridge (CAIE)',
-  CISCE: 'ICSE / ISC (CISCE)',
-  STATE: 'State board',
-};
+import { BOARD_LABEL, isBoard } from '../../../../lib/boards';
 
 export interface ChildDetails {
   id: string;
@@ -91,7 +84,7 @@ export function EditChildDetails({ child }: { child: ChildDetails }) {
       ['Name', child.firstName],
       ['Date of birth', dobLabel],
       ['Class or grade', child.grade],
-      ['School board', child.board ? BOARD_LABEL[child.board] ?? child.board : 'Not set'],
+      ['School board', isBoard(child.board) ? BOARD_LABEL[child.board] : child.board ?? 'Not set'],
     ];
     return (
       <div className="mt-3">

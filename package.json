@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n next,worker -c blue,magenta \"npm:dev:next\" \"npm:worker\"",
+    "dev": "concurrently -n next,worker -c blue,magenta \"npm:dev:next\" \"npm:worker:dev\"",
     "dev:next": "next dev",
     "build": "next build",
     "start": "next start",
@@ -16,6 +16,7 @@
     "test:rls": "node scripts/test-rls.mjs",
     "smoke:queue": "node scripts/smoke-queue.mjs",
     "worker": "tsx src/server/queue/worker.ts",
+    "worker:dev": "tsx watch src/server/queue/worker.ts",
     "worker:stop": "node scripts/stop-workers.mjs",
     "enqueue": "node scripts/enqueue.mjs",
     "make:ops": "node scripts/make-ops-user.mjs",
@@ -28,6 +29,7 @@
     "eval:local-mix": "tsx evals/scripts/run_local_mix_eval.ts",
     "eval:plan-quality": "tsx evals/scripts/run_plan_quality_eval.ts",
     "eval:goals": "tsx evals/scripts/run_goals_eval.ts",
+    "eval:goal-suggestions": "tsx evals/scripts/run_goal_suggestions_eval.ts",
     "eval:sen": "tsx evals/scripts/run_sen_eval.ts"
   },
   "dependencies": {

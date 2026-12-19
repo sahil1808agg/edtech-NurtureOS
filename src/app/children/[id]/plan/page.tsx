@@ -10,14 +10,15 @@ import { NextStepCard } from '../NextStepCard';
 import { UploadForm } from './UploadForm';
 import { loadChildJourney, REPORT_STAGE } from '../journey';
 import { groupFindingsByArea, FINDING_AREA_LABEL, isFindingArea } from '../../../../lib/finding-areas';
+import { goalEvidence, GOAL_EVIDENCE_LABEL, type GoalEvidenceStatus } from '../../../../server/goals/goal-evidence';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * Report & plan tab — the middle of the parent journey: upload a report, see
- * what it found, and get (and adjust) the plan built from it. Shows the plan
- * first once there is one; until then the report is the step in hand, so it
- * leads.
+ * Report & plan tab — the middle of the parent journey: the child's goals and
+ * the plan built from them, with an optional report showing strengths and
+ * gaps against each goal (docs/specs/10-goals-first.md). Goals lead; a child
+ * still on an old plan (from before goals) sees that plan first.
  */
 export default async function ReportAndPlanPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -94,7 +95,8 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   const planRange = allDays.length ? `${shortDate(allDays[0])} – ${shortDate(allDays[allDays.length - 1])}` : null;
 
   // Long-term goals and their plan (docs/specs/09-goals-and-cycles.md). No
-  // goals yet: once the report has findings, offer to set them. Goals set:
+  // goals yet: link to goal setup, and offer to set them from the report's
+  // findings if there are any. Goals set:
   // each active goal with its running cycle (focus, dates, activities,
   // sessions done), "Build a plan" for active goals without one, and the
   // goals coming up later. Read through the RLS client, so only this
@@ -119,100 +121,166 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   const activeGoals = (goals ?? []).filter((g) => g.status === 'active');
   // Only as many goals as fit the week are set; developing areas left without
   // one are named, so the parent knows they're not forgotten.
-  const goalAreas = new Set(activeGoals.map((g) => g.area));
-  const uncoveredAreas = [...new Set((findings ?? []).filter((f) => f.finding_set_id === latestSetId && f.kind === 'growth').map((f) => f.area))]
-    .filter((a): a is string => typeof a === 'string' && !goalAreas.has(a))
-    .map(areaLabel);
+  // Strengths and gaps against each goal (docs/specs/10-goals-first.md §6):
+  // the latest report's findings, minus any the parent said don't match,
+  // matched to goals by area.
+  const rejectedIds = new Set((responses ?? []).filter((r) => r.response === 'doesnt_match').map((r) => r.finding_id));
+  const reportFindings = (findings ?? []).filter((f) => f.finding_set_id === latestSetId && !rejectedIds.has(f.id));
+  const evidence = goalEvidence(activeGoals, reportFindings);
+  const uncoveredAreas = evidence.uncoveredGrowthAreas.map(areaLabel);
   const goalsWithoutPlan = activeGoals.filter((g) => !cycleByGoal.has(g.id));
 
-  const goalCard = (g: (typeof activeGoals)[number]) => {
+  const chipClass: Record<GoalEvidenceStatus, string> = {
+    needs_work: 'border-[var(--accent)] text-[var(--accent)]',
+    going_well: 'border-[var(--border)] text-[var(--foreground)]',
+    no_evidence: 'border-[var(--border)] text-[var(--muted)]',
+  };
+
+  // The goals themselves, as one list — what the child is working towards
+  // over the coming months. Once a report is in, each shows what it says
+  // about the goal. Their activities are in the plan section below.
+  const goalRow = (g: (typeof activeGoals)[number]) => {
     const cycle = cycleByGoal.get(g.id);
+    const ev = latestSetId ? evidence.byGoal.get(g.id) : undefined;
+    return (
+      <li key={g.id} className="p-4">
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">{areaLabel(g.area)}</p>
+          {ev && (
+            <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${chipClass[ev.status]}`}>
+              {GOAL_EVIDENCE_LABEL[ev.status]}
+            </span>
+          )}
+        </div>
+        <h3 className="mt-0.5 text-sm font-medium">{g.title}</h3>
+        <p className="mt-1 text-xs text-[var(--muted)]">
+          {cycle ? `Current cycle: ${shortDate(cycle.start_date)} – ${shortDate(cycle.end_date)}` : 'No plan for this goal yet.'}
+        </p>
+        {ev && ev.strengths.length + ev.growth.length > 0 && (
+          <ul className="mt-2 space-y-1">
+            {[...ev.growth, ...ev.strengths].map((f) => (
+              <li key={f.id} className="text-xs">
+                <span className="mr-2 text-[var(--muted)]">{f.kind === 'strength' ? 'Strength' : 'Developing'}</span>
+                <Link href={`/findings/${f.id}`} className="underline decoration-dotted">{f.statement}</Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    );
+  };
+
+  // One goal's share of the plan: its current cycle's focus and activities.
+  const goalPlanCard = (g: (typeof activeGoals)[number]) => {
+    const cycle = cycleByGoal.get(g.id);
+    if (!cycle) return null;
     return (
       <li key={g.id} className="rounded-lg border border-[var(--border)] p-4">
-        <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">{areaLabel(g.area)}</p>
+        <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">Goal · {areaLabel(g.area)}</p>
         <h3 className="mt-0.5 text-sm font-medium">{g.title}</h3>
-        {!cycle ? (
-          <p className="mt-1 text-xs text-[var(--muted)]">No plan for this goal yet.</p>
-        ) : (
-          <>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              {shortDate(cycle.start_date)} – {shortDate(cycle.end_date)} · Focus: {cycle.focus}
-            </p>
-            <ul className="mt-3 space-y-3">
-              {(cycle.cycle_activities ?? []).map((ca) => {
-                const a = activityById.get(ca.goal_activity_id);
-                if (!a || a.status !== 'active') return null;
-                const days = (goalDays ?? []).filter((d) => d.goal_activity_id === a.id);
-                const done = days.filter((d) => d.status === 'done').length;
-                return (
-                  <li key={a.id} className="border-t border-[var(--border)] pt-3">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <p className="text-sm">{a.title}</p>
-                      {a.estimated_minutes != null && <span className="shrink-0 text-xs text-[var(--muted)]">~{a.estimated_minutes} min</span>}
-                    </div>
-                    <p className="mt-1 text-xs text-[var(--muted)]">{a.instructions}</p>
-                    <p className="mt-1 text-xs text-[var(--muted)]">
-                      {a.kind === 'local' ? 'An outing, once a week' : `${ca.times_per_week}× a week`} · done {done} of {days.length}
-                    </p>
-                    <TodayActivityActions activityId={a.id} childId={id} mode="plan" source="goal" />
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="mt-3 text-xs">
-              <span className="text-[var(--muted)]">At the end, check:</span> {cycle.checkpoint}
-            </p>
-          </>
-        )}
+        <p className="mt-1 text-xs text-[var(--muted)]">
+          {shortDate(cycle.start_date)} – {shortDate(cycle.end_date)} · Focus: {cycle.focus}
+        </p>
+        <ul className="mt-3 space-y-3">
+          {(cycle.cycle_activities ?? []).map((ca) => {
+            const a = activityById.get(ca.goal_activity_id);
+            if (!a || a.status !== 'active') return null;
+            const days = (goalDays ?? []).filter((d) => d.goal_activity_id === a.id);
+            const done = days.filter((d) => d.status === 'done').length;
+            return (
+              <li key={a.id} className="border-t border-[var(--border)] pt-3">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="text-sm">{a.title}</p>
+                  {a.estimated_minutes != null && <span className="shrink-0 text-xs text-[var(--muted)]">~{a.estimated_minutes} min</span>}
+                </div>
+                <p className="mt-1 text-xs text-[var(--muted)]">{a.instructions}</p>
+                <p className="mt-1 text-xs text-[var(--muted)]">
+                  {a.kind === 'local' ? 'An outing, once a week' : `${ca.times_per_week}× a week`} · done {done} of {days.length}
+                </p>
+                <TodayActivityActions activityId={a.id} childId={id} mode="plan" source="goal" />
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-3 text-xs">
+          <span className="text-[var(--muted)]">At the end, check:</span> {cycle.checkpoint}
+        </p>
       </li>
     );
   };
 
   const goalsSection =
     goals && goals.length > 0 ? (
-      <section>
-        <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">
-          {cycleIds.length ? 'Your plan' : 'Long-term goals'}
-        </h2>
-        {cycleIds.length > 0 && (
+      <>
+        <section>
+          <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">Long-term goals</h2>
           <p className="mt-1 text-xs text-[var(--muted)]">
-            Each goal’s activities for its current cycle. Each day’s share is on the{' '}
-            <Link href={`/children/${id}`} className="underline">Today</Link> tab.
+            What your child is working towards over the coming months.
+            {latestSetId ? ' Each shows what the latest report says about it.' : ''}
           </p>
+          <ul className="mt-3 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
+            {activeGoals.map(goalRow)}
+          </ul>
+          {uncoveredAreas.length > 0 && (
+            <p className="mt-3 text-xs text-[var(--muted)]">
+              The report shows {uncoveredAreas.join(', ')} still developing, but no goal covers{' '}
+              {uncoveredAreas.length === 1 ? 'it' : 'them'} yet — these goals are what fits in a week. One is added when a goal is
+              achieved, or <Link href={`/children/${id}/chat`} className="underline">ask in chat</Link> to swap one in.
+            </p>
+          )}
+          {goalsWithoutPlan.length > 0 && (
+            <NextStepCard
+              childId={id}
+              endpoint="cycles"
+              title="Build a plan"
+              description={`Plan the next few weeks for ${
+                goalsWithoutPlan.length === activeGoals.length ? 'your goals' : 'the goals without a plan yet'
+              } — a few activities each, sized to the time your child has in a week.`}
+              buttonLabel="Build a plan"
+              queuedText="Building the plan — this takes a minute or two. It’ll appear here."
+            />
+          )}
+        </section>
+
+        {cycleIds.length > 0 && (
+          <section>
+            <h2 className="text-sm font-medium uppercase tracking-wide text-[var(--muted)]">This cycle’s plan</h2>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              Each goal’s activities for its current cycle. Each day’s share is on the{' '}
+              <Link href={`/children/${id}`} className="underline">Today</Link> tab.
+            </p>
+            <ul className="mt-3 space-y-3">{activeGoals.map(goalPlanCard)}</ul>
+          </section>
         )}
-        {goalsWithoutPlan.length > 0 && (
+      </>
+    ) : (
+      <section>
+        <div className="rounded-lg border border-[var(--accent)] p-5">
+          <p className="text-sm font-medium">Set goals</p>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            Choose what your child works towards — from goals that suit their age and class, or your own. A plan is built
+            from them; a report is optional.
+          </p>
+          <Link
+            href={`/children/${id}/goals/setup`}
+            className="mt-4 inline-block rounded bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
+          >
+            Set goals
+          </Link>
+        </div>
+        {/* Report uploaded before goals: they can also come straight from its findings. */}
+        {allFindingIds.length > 0 && (
           <NextStepCard
             childId={id}
-            endpoint="cycles"
-            title="Build a plan"
-            description={`Plan the next few weeks for ${
-              goalsWithoutPlan.length === activeGoals.length ? 'your goals' : 'the goals without a plan yet'
-            } — a few activities each, sized to the time your child has in a week.`}
-            buttonLabel="Build a plan"
-            queuedText="Building the plan — this takes a minute or two. It’ll appear here."
+            endpoint="goals"
+            title="Or set them from the report"
+            description={`Turn the ${usableCount} finding${usableCount === 1 ? '' : 's'} from the report into long-term goals — what to work on over the coming months, each with activities that build up step by step.`}
+            buttonLabel="Set goals from the report"
+            queuedText="Setting up long-term goals — this takes a minute or two. They’ll appear here."
           />
         )}
-        <ul className="mt-3 space-y-3">{activeGoals.map(goalCard)}</ul>
-        {uncoveredAreas.length > 0 && (
-          <p className="mt-3 text-xs text-[var(--muted)]">
-            {uncoveredAreas.join(', ')} {uncoveredAreas.length === 1 ? 'doesn’t' : 'don’t'} have a goal yet — these goals are
-            what fits in a week. One is added when a goal is achieved, or{' '}
-            <Link href={`/children/${id}/chat`} className="underline">ask in chat</Link> to swap one in.
-          </p>
-        )}
       </section>
-    ) : allFindingIds.length > 0 ? (
-      <section>
-        <NextStepCard
-          childId={id}
-          endpoint="goals"
-          title="What next?"
-          description={`Turn the ${usableCount} finding${usableCount === 1 ? '' : 's'} from the report into long-term goals — what to work on over the coming months, each with activities that build up step by step.`}
-          buttonLabel="Set long-term goals"
-          queuedText="Setting up long-term goals — this takes a minute or two. They’ll appear here."
-        />
-      </section>
-    ) : null;
+    );
 
   // Only the latest report is shown — older ones (and their findings) are
   // superseded, and chat, goals and plans all work from the latest published
@@ -235,7 +303,7 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
           <p className="text-sm font-medium">Upload a school report</p>
           <p className="mt-1 text-sm text-[var(--muted)]">
             We read it, pull out what was actually assessed, and turn it into a few findings — each
-            traceable to where it came from. Your plan is built from those.
+            traceable to where it came from. We show strengths and gaps against your goals, and your next plan uses them.
           </p>
           <div className="mt-4">
             <UploadForm childId={id} />
@@ -418,10 +486,12 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
           {goalsSection}
         </>
       ) : (
+        // Goals come first (docs/specs/10-goals-first.md); the old plan
+        // section only shows for a child who already has an old plan.
         <>
-          {reportsSection}
           {goalsSection}
-          {planSection}
+          {reportsSection}
+          {shownPlan && planSection}
         </>
       )}
     </main>

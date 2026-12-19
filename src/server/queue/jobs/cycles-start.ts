@@ -9,6 +9,8 @@ import { appendMessage } from '../../db/messages.js';
 import { weeklyCapacity, goalShareMinutes, cycleMinuteBounds } from '../../goals/capacity.js';
 import { fitCycle, balanceOutings, MAX_OUTINGS_PER_WEEK } from '../../goals/cycle-fit.js';
 import { buildCyclesSummaryForChat } from '../../chat/summarize.js';
+import { getFindingsForChat } from '../../db/findings.js';
+import { goalEvidence } from '../../goals/goal-evidence.js';
 
 /**
  * Builds the plan from a child's goals: one cycle for every active goal that
@@ -72,11 +74,15 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
   }
 
   const child = await getChild(childId);
-  const [constraints, parentWeeklyMinutes, activeGoals] = await Promise.all([
+  const [constraints, parentWeeklyMinutes, activeGoals, findings] = await Promise.all([
     getFamilyConstraints(child.familyId),
     getParentWeeklyMinutes(child.familyId),
     getGoals(childId, { statuses: ['active'] }),
+    getFindingsForChat(childId),
   ]);
+  // What the latest report says about each goal, matched by area — the plan
+  // aims at the gaps and stretches from the strengths (docs/specs/10-goals-first.md §7).
+  const evidence = goalEvidence(toStart, findings).byGoal;
   const childAgeMonths = ageMonthsFromDob(child.dob);
   const capacity = weeklyCapacity(childAgeMonths, parentWeeklyMinutes);
   const share = goalShareMinutes(capacity, activeGoals.length);
@@ -117,6 +123,7 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
         previousOutcome: i.previousOutcome,
         bank: i.bank.map(a => ({ id: a.id, level: a.level, kind: a.kind, title: a.title, instructions: a.instructions, estimatedMinutes: a.estimatedMinutes })),
         minutesPerWeek: i.bounds,
+        findings: [...(evidence.get(i.goal.id)?.growth ?? []), ...(evidence.get(i.goal.id)?.strengths ?? [])].map(f => ({ kind: f.kind, statement: f.statement })),
       })),
     },
     child.familyId,

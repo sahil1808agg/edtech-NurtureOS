@@ -93,8 +93,25 @@ export async function appendMessage(input: AppendMessageInput): Promise<ChatMess
   return fromRow(data);
 }
 
-/** Default page size for listMessages — the thread asks for more (before=) in steps of this. */
+/** Default page size for listMessages. */
 export const MESSAGE_PAGE_SIZE = 50;
+
+/**
+ * Specific messages of one conversation, by id, oldest first — so the chat
+ * thread can refresh the few it already shows from before its session (a
+ * report still being read) without reading anything else from earlier.
+ */
+export async function getMessagesByIds(conversationId: string, ids: string[]): Promise<ChatMessageRow[]> {
+  if (!ids.length) return [];
+  const { data, error } = await serviceClient()
+    .from('messages')
+    .select(COLUMNS)
+    .eq('conversation_id', conversationId)
+    .in('id', ids)
+    .order('created_at', { ascending: true });
+  if (error) throw new Error(`fetching messages for conversation ${conversationId}: ${error.message}`);
+  return (data ?? []).map(fromRow);
+}
 
 /**
  * How many recent messages (3 exchanges) the orchestrator replays as history.

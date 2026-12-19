@@ -441,7 +441,6 @@ export function ChatThread({
   conversationId,
   sessionStartedAt,
   initialMessages = [],
-  initialHasEarlier,
 }: {
   childId: string;
   conversationId: string;
@@ -449,12 +448,11 @@ export function ChatThread({
   sessionStartedAt: string;
   /** Messages carried into the fresh session — a report still being processed (see the chat page). */
   initialMessages?: ChatMessage[];
-  /** True when messages from earlier visits exist to load. */
-  initialHasEarlier: boolean;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
-  const [hasEarlier, setHasEarlier] = useState(initialHasEarlier);
-  const [loadingEarlier, setLoadingEarlier] = useState(false);
+  // Ids of the messages carried in from before this session — the only
+  // earlier messages this thread may show or refresh.
+  const carriedIds = useRef(new Set(initialMessages.map((m) => m.id)));
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -488,6 +486,12 @@ export function ChatThread({
             createdAt: row.created_at as string,
           };
 
+          // Only this session: an update to a message from an earlier session
+          // (e.g. a pipeline result for an old upload) isn't pulled back in.
+          // Compared as times, not strings: rows come back as "…+00:00" with
+          // microseconds, the session start as "…Z" with milliseconds.
+          if (Date.parse(incoming.createdAt) < Date.parse(sessionStartedAt) && !carriedIds.current.has(incoming.id)) return;
+
           setMessages((prev) => {
             // A fresh row for a message this tab itself just sent (see
             // sendMessage) can arrive over realtime before the POST response
@@ -511,7 +515,7 @@ export function ChatThread({
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [conversationId]);
+  }, [conversationId, sessionStartedAt]);
 
   // Fallback for realtime: a "working on it" placeholder (a report being
   // read, a pipeline update) is swapped for its result by a realtime UPDATE,
@@ -525,15 +529,15 @@ export function ChatThread({
     if (!hasPending) return;
     const timer = setInterval(async () => {
       try {
-        const res = await fetch(`/api/children/${childId}/chat`);
+        const ids = [...carriedIds.current].join(',');
+        const res = await fetch(`/api/children/${childId}/chat?since=${encodeURIComponent(sessionStartedAt)}${ids ? `&ids=${ids}` : ''}`);
         if (!res.ok) return;
         const body = await res.json().catch(() => ({}));
         const fresh: ChatMessage[] = body.messages ?? [];
         setMessages((prev) => {
           let next = prev;
-          for (const m of fresh) {
-            if (prev.some((p) => p.id === m.id) || m.createdAt >= sessionStartedAt) next = upsertMessage(next, m);
-          }
+          // The server only returns this session's messages and the carried-in ones.
+          for (const m of fresh) next = upsertMessage(next, m);
           return next;
         });
       } catch {
@@ -543,40 +547,16 @@ export function ChatThread({
     return () => clearInterval(timer);
   }, [hasPending, childId, sessionStartedAt]);
 
-  // Keyed on the last message, not the count, so loading earlier messages
-  // (which prepends) doesn't yank the parent back down to the bottom.
-  const lastMessageId = messages[messages.length - 1]?.id;
+  // Always keep the newest message in view: on a new message, and when the
+  // last one changes in place (a "working on it" placeholder swapped for its
+  // full reply, usually much longer). Jumps on first render, glides after.
+  const last = messages[messages.length - 1];
+  const lastKey = last ? `${last.id}:${last.status}:${last.content.length}` : '';
+  const firstScroll = useRef(true);
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [lastMessageId]);
-
-  async function loadEarlier() {
-    if (loadingEarlier) return;
-    // Before the oldest message shown, or the session start if nothing older is shown yet.
-    const oldest = messages.find((m) => !m.id.startsWith('temp-'));
-    const before = oldest && oldest.createdAt < sessionStartedAt ? oldest.createdAt : sessionStartedAt;
-
-    setLoadingEarlier(true);
-    setError(null);
-    try {
-      const res = await fetch(`/api/children/${childId}/chat?before=${encodeURIComponent(before)}`);
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(body.error ?? `Could not load earlier messages (${res.status})`);
-        return;
-      }
-      const earlier: ChatMessage[] = body.messages ?? [];
-      setMessages((prev) => {
-        const seen = new Set(prev.map((m) => m.id));
-        return [...earlier.filter((m) => !seen.has(m.id)), ...prev];
-      });
-      setHasEarlier(Boolean(body.hasEarlier));
-    } catch {
-      setError('Could not reach the server.');
-    } finally {
-      setLoadingEarlier(false);
-    }
-  }
+    bottomRef.current?.scrollIntoView({ behavior: firstScroll.current ? 'auto' : 'smooth', block: 'end' });
+    firstScroll.current = false;
+  }, [lastKey]);
 
   async function sendMessage() {
     const content = draft.trim();
@@ -700,18 +680,6 @@ export function ChatThread({
       <div>
         {error && <p className="mb-3 text-sm text-red-600" role="alert">{error}</p>}
 
-        {hasEarlier && (
-          <div className="mb-4 flex justify-center">
-            <button
-              onClick={loadEarlier}
-              disabled={loadingEarlier}
-              className="rounded border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)] hover:border-[var(--accent)] disabled:opacity-50"
-            >
-              {loadingEarlier ? 'Loading…' : 'Load earlier messages'}
-            </button>
-          </div>
-        )}
-
         {messages.length === 0 && (
           <p className="py-8 text-center text-sm text-[var(--muted)]">Ask about a report, or ask to update the plan.</p>
         )}
@@ -744,7 +712,6 @@ export function ChatThread({
               </Fragment>
             );
           })}
-          <div ref={bottomRef} />
         </div>
 
         <div className="mt-6 flex items-end gap-2 border-t border-[var(--border)] pt-4">
@@ -791,6 +758,8 @@ export function ChatThread({
             {sending ? 'Sending…' : 'Send'}
           </button>
         </div>
+        {/* Below the composer, so scrolling to the newest message keeps the box in view too. */}
+        <div ref={bottomRef} />
       </div>
 
       {evidenceReport && (

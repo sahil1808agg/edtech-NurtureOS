@@ -1,0 +1,295 @@
+{
+  "ranAt": "2026-12-19T10:44:56.059Z",
+  "passed": 0,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-olympiad",
+      "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
+      "verdict": "FAIL",
+      "checks": {
+        "growthFirst": {
+          "pass": false,
+          "detail": "0 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 4, 2, 4, 0."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, communication 14d, other 21d, music_movement 30d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Excel in maths and prepare for the IMO next year\", \"Speak up, follow directions and handle everyday situations out and about\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-move."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Excel in maths and prepare for the IMO next year\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": false,
+          "detail": "\"Explore many activities to discover what he enjoys\""
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Excel in maths and prepare for the IMO next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves three Olympiad-style puzzles a week and explains his reasoning in his own words.",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "Maths excellence: he should excel in mathematics, with the specific ambition of achieving a rank in the IMO (International Mathematics Olympiad) next year, when he is in Grade 2.",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Place-value and skip-counting puzzles",
+              "instructions": "Use a 1–500 number chart to solve missing-number and skip-counting puzzles, then ask him to explain how he knows.",
+              "steps": [
+                "Write a short number chart with a few numbers missing.",
+                "Ask him to fill the gaps using skip-counting or place value.",
+                "Ask him to explain his thinking for one puzzle."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Number chart to 500"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Try a maths puzzle club session",
+              "instructions": "At a local maths puzzle session, let him work on puzzles and explain one solution to you afterward.",
+              "steps": [
+                "Find a local kids maths puzzle club or workshop.",
+                "Attend a session and let him choose puzzles to try.",
+                "Afterward ask him to explain one puzzle he solved."
+              ],
+              "materials": [],
+              "estimatedMinutes": 60,
+              "resourceId": null,
+              "localQuery": "kids maths puzzle club"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Olympiad-style pattern puzzles",
+              "instructions": "Work through two or three short pattern and shape puzzles that need reasoning rather than a taught formula.",
+              "steps": [
+                "Pick two pattern or shape puzzles with a clear rule.",
+                "Let him work them out with counters or drawings.",
+                "Ask him to tell you the rule he used."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Counters or small objects"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Weekly reasoning challenge",
+              "instructions": "Set three short Olympiad-style questions a week and have him explain his reasoning, not just the answer.",
+              "steps": [
+                "Choose three short reasoning puzzles at his level.",
+                "Let him solve them without a timer.",
+                "Ask him to explain each answer in his own words."
+              ],
+              "materials": [
+                "Puzzle sheet",
+                "Pencil"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-comm",
+          "title": "Speak up, follow directions and handle everyday situations out and about",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Asks for help and completes a small real-world task with one reminder.",
+          "sourceFindingIds": [
+            "f-c1"
+          ],
+          "sourcePreference": "street smartness — practical, real-world confidence, everyday problem-solving, and handling himself out and about in the world",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Everyday problem-solving cards",
+              "instructions": "Talk through simple 'what would you do?' scenarios, such as getting lost in a shop or needing help at a counter, and practise a calm response.",
+              "steps": [
+                "Write or draw four everyday scenarios.",
+                "Ask him what he would do and who he would ask.",
+                "Practise one helpful sentence for each scenario."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Family safety and errand plan",
+              "instructions": "Make a simple plan for outings: what to do if separated, who to ask for help, and how to ask for or pay for an item.",
+              "steps": [
+                "Choose a familiar local outing.",
+                "Practise saying his name, a parent's phone number, and who to ask for help.",
+                "Let him rehearse asking for one item and paying."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Explore many activities to discover what he enjoys",
+          "area": "other",
+          "horizon": "multi_year",
+          "cycleDays": 21,
+          "successSignal": "Tries a new activity each month and says what he enjoyed or wants to try next.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Support him in discovering his own interests and figuring out for himself what he wants to become in life — the parent does not want engineering or medicine pushed as the long-term path.",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Interest taster menu",
+              "instructions": "Lay out simple choices from different activity types and let him try two for ten minutes each, then say what he liked.",
+              "steps": [
+                "Choose four different activity choices, for example drawing, building, nature sorting, or music.",
+                "Let him pick two and try each for ten minutes.",
+                "Ask what he liked, disliked, or wants to try next."
+              ],
+              "materials": [
+                "Drawing paper",
+                "Crayons",
+                "Building blocks",
+                "Simple nature items"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Hands-on discovery outing",
+              "instructions": "Visit a local hands-on museum or activity centre and follow his curiosity, letting him choose which exhibits to explore.",
+              "steps": [
+                "Find a local hands-on museum or discovery centre.",
+                "Let him choose two or three exhibits to explore.",
+                "Ask what he would like to try more of at home."
+              ],
+              "materials": [],
+              "estimatedMinutes": 90,
+              "resourceId": null,
+              "localQuery": "kids hands-on museum"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Interest journal page",
+              "instructions": "After trying something new, he draws or writes what it was, what he liked and what he wants to try next.",
+              "steps": [
+                "Give him a journal page after an activity.",
+                "Ask him to draw or write one thing he enjoyed.",
+                "Ask him to choose one thing to try next time."
+              ],
+              "materials": [
+                "Notebook",
+                "Pencils",
+                "Crayons"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Ask a grown-up about what they enjoy",
+              "instructions": "He interviews a family member or friend about a hobby or activity they enjoy, then chooses one thing he might like to try.",
+              "steps": [
+                "Help him choose two questions, such as 'What do you like about it?'",
+                "Let him ask the grown-up and listen.",
+                "Ask him which activity he would like to try."
+              ],
+              "materials": [
+                "Question cards or paper"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-move",
+          "title": "Build fitness and keep a steady beat through movement",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Keeps a steady beat while marching for a whole song.",
+          "sourceFindingIds": [],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 115178
+    }
+  ]
+}

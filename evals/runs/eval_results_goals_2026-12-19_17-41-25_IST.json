@@ -1,0 +1,290 @@
+{
+  "ranAt": "2026-12-19T12:11:25.412Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-repeat",
+      "description": "Real chat request (2026-12-19, 2nd try): same ambitions as a numbered list, against the watered-down set from the first try (generic maths goal + an 'explore interests' goal)",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "2 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 2, 2, 2, 4."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, maths 14d, social_emotional 21d, communication 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Get ready for the IMO maths Olympiad next year\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-read."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Get ready for the IMO maths Olympiad next year\""
+        },
+        "title has: street smart in the parent's words": {
+          "pass": true,
+          "detail": "\"Be street smart and handle everyday situations confidently\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": true,
+          "detail": "None."
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": "g-read",
+          "title": "Recognise familiar words and write about own experiences",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a short picture book aloud with only the odd word prompt, then writes two sentences about it.",
+          "sourceFindingIds": [
+            "f-r1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Library storytime and book choosing",
+              "instructions": "A weekly storytime builds listening and word recognition, and choosing his own books keeps reading exciting.",
+              "steps": [
+                "Find a storytime session at a local library and join in each week.",
+                "After the session, let him pick two books that look interesting to him.",
+                "At home, read the first page together and point out the words he already knows."
+              ],
+              "materials": [
+                "Library card",
+                "Two borrowed books"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids library storytime"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Act it out, then write it",
+              "instructions": "Acting out a page makes the story stick, and writing two sentences straight after turns that energy into words.",
+              "steps": [
+                "Read one page of his chosen book together.",
+                "Act out what happened with big movements and different voices.",
+                "He writes two sentences about what he acted out, using the words he knows."
+              ],
+              "materials": [
+                "A picture book",
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "g-maths",
+          "title": "Get ready for the IMO maths Olympiad next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves 3 Olympiad-style puzzles a week and explains how he got each answer.",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "I want him to get a rank in IMO next year",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Hopscotch skip-count puzzles",
+              "instructions": "Hopping the numbers while skip-counting adds movement and makes number patterns easier to see.",
+              "steps": [
+                "Draw a hopscotch grid with the numbers he is skip-counting by.",
+                "He hops and says the skip-count pattern aloud.",
+                "Ask one Olympiad-style question about the pattern, such as which number he will land on tenth, and let him explain."
+              ],
+              "materials": [
+                "Chalk or masking tape",
+                "Open floor space"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Olympiad-style pattern puzzles",
+              "instructions": "Short pattern and number puzzles in the Olympiad style teach him to look for the rule before answering.",
+              "steps": [
+                "Write out three short puzzles: a number sequence, a shape pattern and a small riddle.",
+                "He tries each one and says the rule he spotted.",
+                "Talk through any he missed and let him try a similar one again."
+              ],
+              "materials": [
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-street",
+          "title": "Be street smart and handle everyday situations confidently",
+          "area": "social_emotional",
+          "horizon": "1_year",
+          "cycleDays": 21,
+          "successSignal": "Asks a shopkeeper a question himself and explains what he would do if he got lost.",
+          "sourceFindingIds": [],
+          "sourcePreference": "become street smart",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Ask and pay at the shop",
+              "instructions": "A real errand gives him a safe reason to speak to someone he does not know and handle money.",
+              "steps": [
+                "Before going, agree the question he will ask, such as 'where are the batteries?'",
+                "At the shop he asks the question himself and listens to the answer.",
+                "He takes the item to the till, pays and checks the change with you."
+              ],
+              "materials": [
+                "A short shopping list",
+                "A small amount of money"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Phone call with a question",
+              "instructions": "Calling a relative to ask something small practises speaking clearly to someone who is not in the room.",
+              "steps": [
+                "Choose a relative and agree a simple question he will ask, such as what they had for lunch.",
+                "He makes the call, asks his question, then listens and replies.",
+                "Afterwards he tells you one thing he learned from the call."
+              ],
+              "materials": [
+                "A phone"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Join in poems, rhymes and songs from memory",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Recites a short rhyme or sings a whole song from memory with actions, without prompts.",
+          "sourceFindingIds": [
+            "f-c2"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Rhyme and song session",
+              "instructions": "A weekly rhyme and song group gives him a crowd to join in with, which makes remembering the words easier.",
+              "steps": [
+                "Find a local rhyme, singing or music group for young children and go weekly.",
+                "Join in yourself so he can see the words and actions.",
+                "At the end, ask which song he liked best and sing it together at home."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids singing and rhymes class"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Action rhyme warm-up",
+              "instructions": "Doing actions with a rhyme gives him a physical hook for the words and gets him moving.",
+              "steps": [
+                "Pick one short rhyme he knows and say it together with actions.",
+                "Say it twice more, getting a little faster each time.",
+                "Let him lead the actions while you follow."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Finish the line",
+              "instructions": "Pausing for him to fill in the last word builds memory for the rhyme's words and rhythm.",
+              "steps": [
+                "Say a rhyme you both know, stopping before the last word of each line.",
+                "He fills in the missing word, using the actions as a hint if he needs one.",
+                "Choose a new short rhyme and play the same game with it a few days later."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Perform it for the family",
+              "instructions": "Performing a whole rhyme or song from memory for a small audience turns practice into the real thing.",
+              "steps": [
+                "He chooses one rhyme or song to learn all the way through.",
+                "Practise it with actions twice a day for a few days.",
+                "He performs it to the family at the end of the week, with you joining in."
+              ],
+              "materials": [],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 42613
+    }
+  ]
+}

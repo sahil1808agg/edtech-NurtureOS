@@ -50,8 +50,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!content) return NextResponse.json({ error: 'content is required' }, { status: 400 });
 
   // The thread's session start (see the chat page) — only this visit's
-  // messages are replayed to the model, so each visit starts fresh.
-  const since = typeof body?.since === 'string' && !Number.isNaN(Date.parse(body.since)) ? body.since : undefined;
+  // messages are replayed to the model, so each visit starts fresh. Without
+  // one, nothing earlier is replayed: earlier sessions are never read back.
+  const since = typeof body?.since === 'string' && !Number.isNaN(Date.parse(body.since)) ? body.since : new Date().toISOString();
 
   const conversation = await getOrCreateConversation(childId, child.family_id);
   const priorMessages = await listMessages(conversation.id, { since, limit: CHAT_HISTORY_LIMIT });

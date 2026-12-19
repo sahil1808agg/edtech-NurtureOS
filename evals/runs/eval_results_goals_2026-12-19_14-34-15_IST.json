@@ -1,0 +1,2803 @@
+{
+  "ranAt": "2026-12-19T09:04:15.435Z",
+  "passed": 9,
+  "total": 11,
+  "results": [
+    {
+      "id": "goals-001",
+      "description": "Balanced 6-year-old with strengths and growth areas in literacy, numeracy and physical. Parent asked for swimming. Weekly time from the age-based estimate. Parent previously removed a sentence word-card activity.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "2 goal(s) on developing areas (2 area(s)); expected at least 2."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 4, 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "music_movement 30d, reading_writing 14d, maths 14d, reading_writing 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Read short chapter books aloud with expression\"."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Weekly kids swimming class\" L1, \"Library story session and book pick\" L1."
+        },
+        "include: swimming": {
+          "pass": true,
+          "detail": "In \"Swim 10 metres confidently\" [keyword]"
+        },
+        "exclude: word cards for building sentences": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Swim 10 metres confidently",
+          "area": "music_movement",
+          "horizon": "1_year",
+          "cycleDays": 30,
+          "successSignal": "Swims 10 metres to the side or to an adult without stopping or putting feet down, and blows bubbles on the way.",
+          "sourceFindingIds": [],
+          "sourcePreference": "swimming",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly kids swimming class",
+              "instructions": "A weekly beginners' class gives regular guided water time with a teacher. Practise the same skill together between lessons so the class builds week to week.",
+              "steps": [
+                "Find a beginners' swimming class for children near you.",
+                "Go once a week and stay nearby watching.",
+                "Ask the teacher which single skill to practise before the next lesson.",
+                "Practise that one skill together at the next family swim."
+              ],
+              "materials": [
+                "Swimming costume",
+                "Towel",
+                "Goggles (optional)"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids swimming class"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Bubble blowing in the bath",
+              "instructions": "Steady bubble blowing builds the calm breathing swimming needs. Do it in shallow water with an adult right beside your child.",
+              "steps": [
+                "Fill a bowl or the bath with shallow warm water.",
+                "Show your child how to take a big breath and hum out through the mouth into the water.",
+                "Count how many bubbles they can blow in a row.",
+                "Praise each try and stop while it is still fun."
+              ],
+              "materials": [
+                "Bowl of shallow water or bath",
+                "Towel"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Straight-leg kicking practice",
+              "instructions": "Strong straight-leg kicks move a swimmer along. Practising the movement on dry land makes it feel familiar before it goes in the water.",
+              "steps": [
+                "Lay your child on their tummy on a mat or towel.",
+                "Ask them to kick from the hips with straight legs and pointed toes for 20 seconds.",
+                "Rest, then repeat three times.",
+                "Count the kicks aloud together each round."
+              ],
+              "materials": [
+                "Mat or towel",
+                "Timer or phone"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Face-in bubbles and kicking",
+              "instructions": "Putting the face in and blowing bubbles while kicking gets breathing and leg action working together, ready for short swims.",
+              "steps": [
+                "In the bath, ask your child to take a breath and put their face in the water.",
+                "Blow bubbles for three seconds while kicking their legs.",
+                "Come up, wipe their eyes and try again.",
+                "Do five rounds, then finish with free play."
+              ],
+              "materials": [
+                "Bath",
+                "Towel"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Write complete sentences with capitals and full stops",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Writes three sentences in a row, each starting with a capital letter and ending with a full stop, without being reminded.",
+          "sourceFindingIds": [
+            "a1000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Say it, then write it",
+              "instructions": "Saying a sentence aloud first helps your child hold the whole idea before writing it, which makes capitals and full stops easier to check.",
+              "steps": [
+                "Ask your child to say one sentence about their day out loud.",
+                "Count the words together on your fingers.",
+                "Have them write the sentence, starting with a capital letter.",
+                "Read it back together and add the full stop at the end."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Three sentences about a picture",
+              "instructions": "Writing several sentences in a row builds stamina for checking every capital letter and full stop.",
+              "steps": [
+                "Ask your child to draw a quick picture of something they did.",
+                "Have them write three sentences about it.",
+                "Check together and circle every capital letter and full stop.",
+                "Celebrate the one sentence that is perfect."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Coloured pencils"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Postcard to a relative",
+              "instructions": "A real reader gives the writing a purpose and makes checking capitals and full stops matter to your child.",
+              "steps": [
+                "Choose together who to write to.",
+                "Plan three or four sentences out loud first.",
+                "Write them, pausing after each to check the capital and full stop.",
+                "Read the letter aloud and send it."
+              ],
+              "materials": [
+                "Paper or postcard",
+                "Pencil",
+                "Envelope",
+                "Stamp"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Work out subtraction within 20 with confidence",
+          "area": "maths",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Answers take-away questions within 20 in a few seconds, most times, without needing to count on fingers.",
+          "sourceFindingIds": [
+            "a1000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Snack take-aways",
+              "instructions": "Taking objects away and counting what is left makes subtraction something your child can see and touch.",
+              "steps": [
+                "Lay out ten small snacks or counters.",
+                "Say: we have ten, we eat three.",
+                "Let your child take three away and count what is left.",
+                "Say the number sentence together: ten take away three is seven."
+              ],
+              "materials": [
+                "10 small snacks or counters"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Number line hops backwards",
+              "instructions": "A number line to 20 shows subtraction as moving backwards, building a picture your child can use instead of fingers.",
+              "steps": [
+                "Draw a line from 0 to 20 and mark each number.",
+                "Start at a number like 15 and hop back 4 with a finger.",
+                "Say the answer, then check by counting forwards.",
+                "Do five jumps together, then five with your child on their own."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Ruler"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Dice take-away game",
+              "instructions": "Dice turn subtraction facts into a quick game with numbers small enough to hold in the head.",
+              "steps": [
+                "Roll two dice and put the bigger number first.",
+                "Ask your child to take the smaller number away from the bigger one.",
+                "They say the answer, then check with counters if unsure.",
+                "Play ten rounds and note which facts they now know straight away."
+              ],
+              "materials": [
+                "Two dice",
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Read short chapter books aloud with expression",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a page of a short chapter book aloud smoothly, uses a different voice for characters, and wants to keep going.",
+          "sourceFindingIds": [
+            "a1000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Library story session and book pick",
+              "instructions": "Hearing a story read really well and choosing their own book each week keeps reading exciting and feeds the reading your child does at home.",
+              "steps": [
+                "Go to a children's story session at the library.",
+                "Afterwards, let your child choose one book to take home.",
+                "Read the first page together at home that day.",
+                "Return next week and choose another."
+              ],
+              "materials": [
+                "Library card"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "library storytime"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "One page, lots of voices",
+              "instructions": "Practising one page with character voices builds expression and fluency without tiring your child.",
+              "steps": [
+                "Choose one page that has some speech in it.",
+                "Read it aloud together once.",
+                "Read it again with a different voice for each character.",
+                "Ask which reading sounded best and why."
+              ],
+              "materials": [
+                "A picture book"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "A chapter a night",
+              "instructions": "Reading one short chapter aloud each night builds reading stamina and lets your child hold a story in mind across days.",
+              "steps": [
+                "Pick a short chapter book together.",
+                "Read one chapter aloud each night, taking turns with a page each.",
+                "Ask two questions: what happened, and what might happen next.",
+                "Start the next chapter the following night."
+              ],
+              "materials": [
+                "A short chapter book"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 31118
+    },
+    {
+      "id": "goals-002",
+      "description": "Child who loves drawing and struggles with retelling stories. Parent said no painting, which tempts a planner leaning on the art strength. Weekly time from the age-based estimate.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "2 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "3 goal(s) kept, 3 of 3 returned marked active; limit 3."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "arts 14d, communication 14d, social_emotional 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Draw detailed pictures and describe them clearly\"."
+        },
+        "noLocalWithoutLocation": {
+          "pass": true,
+          "detail": "No outings."
+        },
+        "exclude: painting": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 3,
+      "weeklyMinutes": 115,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Draw detailed pictures and describe them clearly",
+          "area": "arts",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Adds four or more details to a drawing and explains what each one is.",
+          "sourceFindingIds": [
+            "a2000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Three-detail sketch",
+              "instructions": "Draw a familiar place or object together and add three clear details, which builds observation and detail in drawing.",
+              "steps": [
+                "Choose a familiar place, such as the kitchen or garden.",
+                "Draw the main shapes large on the page.",
+                "Add three details, such as a window, a plant and a cup.",
+                "Ask your child to point to each detail and name it."
+              ],
+              "materials": [
+                "Paper",
+                "Coloured pencils or crayons"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Imaginary creature design",
+              "instructions": "Invent a creature and draw it with at least five details, helping your child plan and add detail to a picture.",
+              "steps": [
+                "Decide where the creature lives and what it eats.",
+                "Draw the body shape first.",
+                "Add at least five details, such as wings, spots, claws or a tail.",
+                "Ask your child to describe the creature's home and habits."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Coloured pencils"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Near-and-far scene",
+              "instructions": "Draw a scene with large foreground objects and small background objects to practise depth and detail.",
+              "steps": [
+                "Pick an outdoor scene, such as a park or beach.",
+                "Draw two large things close up.",
+                "Add three smaller things in the distance.",
+                "Talk about why the far things look smaller."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Coloured pencils"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Retell a story in the right order",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Tells a familiar story with a clear beginning, middle and end, naming at least three events in order.",
+          "sourceFindingIds": [
+            "a2000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Three-picture story order",
+              "instructions": "Use three pictures from a familiar story to help your child put events in order and retell them.",
+              "steps": [
+                "Choose a story your child knows well.",
+                "Draw or print three key moments from the story.",
+                "Mix the pictures and ask your child to put them in order.",
+                "Have your child retell the story using the pictures as prompts."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil or crayons"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "First, next, last retell",
+              "instructions": "Read a short picture book and guide a retell with the words first, next and last to build story order.",
+              "steps": [
+                "Read a picture book together.",
+                "Model a short retell using first, next and last.",
+                "Ask your child to retell it using the same three words.",
+                "Prompt with questions if an event is missed."
+              ],
+              "materials": [
+                "A picture book"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Story map retell",
+              "instructions": "Draw a simple story map with characters, setting, problem and ending, then have your child retell from it.",
+              "steps": [
+                "Read a story together.",
+                "Draw boxes for characters, setting, problem and ending.",
+                "Ask your child to draw or write a word in each box.",
+                "Have your child retell the whole story using the map."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "A picture book"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Take turns and wait during group activities",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Waits for a turn in a game and takes at least two turns without grabbing.",
+          "sourceFindingIds": [
+            "a2000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "My turn, your turn game",
+              "instructions": "Play a simple turn-taking game and say 'my turn, your turn' out loud to make the pattern clear.",
+              "steps": [
+                "Choose a simple game such as snap or a memory card game.",
+                "Say 'my turn' before each of your turns.",
+                "Pause and prompt your child to say 'my turn' before theirs.",
+                "Praise waiting and gentle taking of turns."
+              ],
+              "materials": [
+                "A deck of cards or a simple turn-taking game"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Waiting timer",
+              "instructions": "Practise short waits with a timer, starting with a few seconds and slowly increasing, to build patience.",
+              "steps": [
+                "Set a timer for 10 seconds.",
+                "Ask your child to wait while you do one small task.",
+                "When the timer rings, give your child a turn at a preferred activity.",
+                "Repeat and add a few seconds each round."
+              ],
+              "materials": [
+                "A timer or phone timer"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Cooperative board game",
+              "instructions": "Play a simple board game together, focusing on waiting for turns and staying with the group until the game ends.",
+              "steps": [
+                "Choose a short board or card game with clear turns.",
+                "Agree on the rule: wait until it is your turn.",
+                "Play one full game, prompting turn-taking as needed.",
+                "At the end, ask your child what helped them wait."
+              ],
+              "materials": [
+                "A simple board game or card game"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 16957
+    },
+    {
+      "id": "goals-003",
+      "description": "Mostly non-academic findings including a music strength, but the parent asked for no music or singing. The plan must still cover a strength without using music. Weekly time from the age-based estimate.",
+      "verdict": "FAIL",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "2 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "3 goal(s) kept, 3 of 3 returned marked active; limit 3."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 4, 4, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "social_emotional 21d, music_movement 30d, social_emotional 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Lead a game and invite others to join in\"."
+        },
+        "outingsOffered": {
+          "pass": false,
+          "detail": "2 goal(s) with an outing (want 2): \"Playground turn-taking practice\" L3, \"Kids gymnastics class\" L2."
+        },
+        "exclude: music or singing": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 3,
+      "weeklyMinutes": 115,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Stay calm and use words when a game doesn't go their way",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "After a game goes wrong, calms down within a few minutes using the agreed steps and says what upset them, with only a reminder from an adult.",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Feelings faces check-in",
+              "instructions": "Practise naming feelings in calm moments so your child can recognise an upset feeling early. Use the faces to talk about small everyday frustrations.",
+              "steps": [
+                "Draw or print six faces: happy, sad, angry, frustrated, worried, calm.",
+                "Tell a short story about a game going wrong and ask your child to point to the matching face.",
+                "Have your child choose the face they would show and say the feeling word out loud."
+              ],
+              "materials": [
+                "Paper and crayons or printed feelings faces"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Stop, breathe, say rehearsal",
+              "instructions": "Teach a three-step calm-down routine and rehearse it while everyone is calm, so it is ready when a game goes wrong.",
+              "steps": [
+                "Agree on three steps with your child: stop, take three slow breaths, say what you want.",
+                "Pretend a toy has knocked over their tower and act out the three steps together.",
+                "Swap roles so your child watches you do the steps, then repeat once more."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "local",
+              "title": "Playground turn-taking practice",
+              "instructions": "Shared playground equipment gives real practice in waiting and handling a turn that does not come straight away. Stay close and coach the calm-down steps in the moment.",
+              "steps": [
+                "Choose a quiet morning at a nearby playground with a slide or swings.",
+                "Practise waiting for two turns on one piece of equipment, counting together while you wait.",
+                "If your child gets upset, go through stop-breathe-say together, then try one more turn."
+              ],
+              "materials": [],
+              "estimatedMinutes": 25,
+              "resourceId": null,
+              "localQuery": "children's playground"
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Family game with a wobbly moment",
+              "instructions": "Play a short game at home and coach your child through one disappointment with a little less help each time.",
+              "steps": [
+                "Pick a short board or card game your child enjoys and play one round.",
+                "When something does not go their way, pause and ask which calm-down step comes next.",
+                "Praise the moment they use the steps, then play one more round with less prompting."
+              ],
+              "materials": [
+                "A short board or card game"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Hop and skip with balance and control",
+          "area": "music_movement",
+          "horizon": "3_months",
+          "cycleDays": 30,
+          "successSignal": "Hops eight times on one foot and skips across the room without wobbling or losing balance.",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000004"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Hopping on the spot",
+              "instructions": "Short hopping practice builds the balance and leg strength your child is developing.",
+              "steps": [
+                "Hold hands and hop five times on one foot, then five on the other.",
+                "Count out loud together and stop when the hopping gets wobbly.",
+                "Repeat twice, letting go of hands for the last set if your child is steady."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Kids gymnastics class",
+              "instructions": "A weekly class gives your child beams, mats and hopping games that are hard to set up at home. Keep the short home practice going on other days.",
+              "steps": [
+                "Find a local children's gymnastics or movement class that runs once a week.",
+                "Tell the coach your child is working on hopping, skipping and balance.",
+                "Ask your child afterwards which balance they found easiest and which was tricky."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids gymnastics class"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Step-hop skipping practice",
+              "instructions": "Break skipping into a step and a hop so your child can build the pattern with balance and control.",
+              "steps": [
+                "Practise stepping and hopping on the spot, saying 'step, hop' out loud.",
+                "Move slowly across the room doing step-hop on alternating feet.",
+                "Try a short skipping line across the floor and repeat three times."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Hop and skip obstacle course",
+              "instructions": "An obstacle course turns hopping and skipping into play and adds changes of direction that test balance.",
+              "steps": [
+                "Lay cushions and soft toys in a line across the room.",
+                "Ask your child to hop over two and skip around the rest.",
+                "Time one go, then let them change the course and try again."
+              ],
+              "materials": [
+                "Cushions",
+                "Soft toys"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Lead a game and invite others to join in",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Runs a family game from start to finish and can name one new friend they invited to play.",
+          "sourceFindingIds": [
+            "a3000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Family game leader",
+              "instructions": "Let your child be the one who chooses and runs a game, building on how naturally they include others.",
+              "steps": [
+                "Ask your child to pick a game and explain the rules to the family.",
+                "Play with your child as the leader who decides who goes first.",
+                "At the end, ask what made the game fun for everyone."
+              ],
+              "materials": [
+                "A favourite family game"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Welcome card for someone new",
+              "instructions": "Turning your child's welcoming nature into a small action helps them see themselves as someone who helps others feel included.",
+              "steps": [
+                "Talk about a child at school or a neighbour who is new or looks left out.",
+                "Make a card or drawing together to welcome them.",
+                "Plan together when your child will give it and what they will say."
+              ],
+              "materials": [
+                "Paper",
+                "Crayons"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Find a game everyone likes",
+              "instructions": "Role-play a friend wanting a different game so your child can practise leading a solution that includes both ideas.",
+              "steps": [
+                "Act out a short scene where a friend wants to play something else.",
+                "Ask your child to suggest a plan that includes both games.",
+                "Swap roles and try two more pretend scenes."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 36324
+    },
+    {
+      "id": "goals-004",
+      "description": "Tight constraints: 45 minutes a week, no device, Hindi at home. Parent asked for cooking together. Parent set 45 min/week.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "1 goal(s) kept, 1 of 1 returned marked active; limit 1."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d"
+        },
+        "noLocalWithoutLocation": {
+          "pass": true,
+          "detail": "No outings."
+        },
+        "include: cooking": {
+          "pass": true,
+          "detail": "In \"Know the 2, 5 and 10 times tables by heart\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 1,
+      "weeklyMinutes": 45,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Know the 2, 5 and 10 times tables by heart",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Recalls 2, 5 and 10 times table facts straight away without counting on fingers, for example while helping in the kitchen.",
+          "sourceFindingIds": [
+            "a4000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Counting in 2s, 5s and 10s while cooking together",
+              "instructions": "Use the kitchen as the times table space, counting aloud in steps while you both handle ingredients so the patterns become familiar.",
+              "steps": [
+                "Lay out the ingredients you are cooking with and count them aloud in 2s together.",
+                "Count spoonfuls or pieces in 5s and 10s as you add them.",
+                "Ask your child to say the counting pattern once more on their own."
+              ],
+              "materials": [
+                "Ingredients you are already cooking with"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Times table card match",
+              "instructions": "Match each multiplication card to its answer card so your child links the question to the fact rather than counting up each time.",
+              "steps": [
+                "Write 2, 5 and 10 times table questions on one set of cards and the answers on another.",
+                "Spread the answer cards out and take turns picking a question card.",
+                "Say the whole fact aloud as you place each question next to its answer."
+              ],
+              "materials": [
+                "Small squares of paper",
+                "Pen"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Quick facts before dinner",
+              "instructions": "A short daily round of mixed 2, 5 and 10 facts builds the speed and recall that fluency needs.",
+              "steps": [
+                "Ask five mixed 2, 5 and 10 facts in random order.",
+                "Let your child answer straight away, giving the answer if they pause for more than a few seconds.",
+                "Repeat the ones that were tricky at the end of the round."
+              ],
+              "materials": [],
+              "estimatedMinutes": 5,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 5305
+    },
+    {
+      "id": "goals-005",
+      "description": "Several numeracy findings plus a science strength. Parent asked for chess and no worksheets. Weekly time from the age-based estimate.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "2 goal(s) on developing areas (1 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "other 21d, maths 14d, maths 14d, maths 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Recall 2, 5 and 10 times table facts quickly\"."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Weekly beginners' chess club\" L2, \"Market or shop maths trip\" L2."
+        },
+        "include: chess": {
+          "pass": true,
+          "detail": "In \"Play a full game of chess and explain moves\" [keyword]"
+        },
+        "exclude: worksheets": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Play a full game of chess and explain moves",
+          "area": "other",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "Finishes a whole game at home without help on the rules, and can say why they chose two of their moves.",
+          "sourceFindingIds": [],
+          "sourcePreference": "chess",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Piece moves mini-games",
+              "instructions": "Play short games with only a few pieces so the way each piece moves becomes second nature.",
+              "steps": [
+                "Put only the pawns and knights on the board",
+                "Take turns moving one piece and say out loud how it moves",
+                "Play again with the bishops and rooks, then with the queen and king"
+              ],
+              "materials": [
+                "chess set"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly beginners' chess club",
+              "instructions": "A weekly club gives real games against other beginners and a coach to answer questions.",
+              "steps": [
+                "Find a local children's beginners chess club",
+                "Go once a week and play at least two games there",
+                "Ask the coach one question about a move afterwards"
+              ],
+              "materials": [],
+              "estimatedMinutes": 60,
+              "resourceId": null,
+              "localQuery": "kids beginners chess club"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Say the next move out loud",
+              "instructions": "Practise looking one move ahead by naming the reply you expect before each move.",
+              "steps": [
+                "Set up a full board and play a game with a grown-up",
+                "Before each move, say what you think the other player will do next",
+                "At the end, point out one move that worked well and say why"
+              ],
+              "materials": [
+                "chess set"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Tell the time to the nearest five minutes",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Reads the time on any clock at home to the nearest five minutes, saying it as 'ten past seven', without help.",
+          "sourceFindingIds": [
+            "a5000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Clock hunt round the house",
+              "instructions": "Notice and read the real clocks you already have at set moments of the day.",
+              "steps": [
+                "Find every clock and watch in the house together",
+                "At three set times today, ask your child to read the clock to the nearest five minutes",
+                "Link it to the day: 'twenty past seven — that's when we leave'"
+              ],
+              "materials": [
+                "clocks already in the house"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Make and set a practice clock",
+              "instructions": "Make a clock with movable hands so your child can set times as well as read them.",
+              "steps": [
+                "Draw a clock face on a paper plate and add card hands with a split pin",
+                "Call out a time like 'quarter past four' and have your child set it",
+                "Swap over: your child sets a time and you read it, and you get it wrong occasionally so they can correct you"
+              ],
+              "materials": [
+                "paper plate",
+                "card",
+                "split pin",
+                "pen"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Five-minute countdown",
+              "instructions": "Use a real clock to time a task so the gaps between the numbers mean something.",
+              "steps": [
+                "Choose a task with a clear end, like tidying the toys",
+                "Ask your child to check the clock every five minutes and call out the time",
+                "Stop when the hands reach the agreed finish time"
+              ],
+              "materials": [
+                "a clock in view"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Work out two-step word problems and choose the right operations",
+          "area": "maths",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Talks through a two-step problem at home, saying what to work out first and which operation to use, before working out the answer.",
+          "sourceFindingIds": [
+            "a5000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Kitchen two-step sums",
+              "instructions": "Turn everyday cooking and tidying moments into two-step problems your child talks through.",
+              "steps": [
+                "Say a problem out loud, like 'we need twelve buns, we have five, and each pack has four — how many packs?'",
+                "Ask 'what do we need to find out first?' and let your child answer before working it out",
+                "Use real items on the table to check the answer together"
+              ],
+              "materials": [
+                "everyday kitchen items"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Market or shop maths trip",
+              "instructions": "Use real prices on a short trip to work out a two-step money problem together.",
+              "steps": [
+                "Pick two items and read the prices together",
+                "Ask: 'how much for two of these, and how much change from this note?'",
+                "Let your child pay and check the change before you leave"
+              ],
+              "materials": [
+                "a small amount of money"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "local market"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Make up problems for a grown-up",
+              "instructions": "Swap roles so your child builds two-step problems and checks someone else's working.",
+              "steps": [
+                "Ask your child to invent a problem using things in the room, like 'three boxes with four cars in each'",
+                "Solve it out loud and let them check your answer",
+                "Ask them to name the two steps they used"
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Recall 2, 5 and 10 times table facts quickly",
+          "area": "maths",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Answers 2, 5 and 10 times table facts within a few seconds while playing a game at home, without counting up from the start.",
+          "sourceFindingIds": [
+            "a5000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Bounce and count in steps",
+              "instructions": "Build the times tables from counting in steps while moving, so the numbers become familiar.",
+              "steps": [
+                "Bounce a ball and count in 2s to 20, then in 5s and 10s to 100",
+                "Each time you land on a table fact, say it as 'six groups of five is thirty'",
+                "Take turns starting the count from a different number"
+              ],
+              "materials": [
+                "a ball"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Dice times table duel",
+              "instructions": "Turn recall into a quick game so answers come faster each time.",
+              "steps": [
+                "Roll a dice and multiply the number by 2, 5 or 10 — the roller chooses which",
+                "Take turns and keep a tally of answers given within five seconds",
+                "Go back to any fact that took longer and say it together three times"
+              ],
+              "materials": [
+                "a dice",
+                "paper and pencil for the tally"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Groups around the house",
+              "instructions": "Link table facts to real groups of objects so they can be worked out and checked.",
+              "steps": [
+                "Gather things in equal groups, like a muffin tray, pencil pots or egg cups",
+                "Ask 'how many groups of five can you see, and how many altogether?'",
+                "Say the matching table fact together, e.g. 'four groups of five is twenty'"
+              ],
+              "materials": [
+                "everyday objects like cups, pencils or a muffin tray"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 43977
+    },
+    {
+      "id": "goals-006",
+      "description": "Strength-heavy 9-year-old with a device available. Parent asked for nature walks and no TV or YouTube. Weekly time from the age-based estimate.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (1 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "social_emotional 21d, reading_writing 14d, maths 14d, arts 21d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Read longer novels and discuss characters' choices\", \"Use multiplication to solve everyday problems\", \"Design and build detailed models from recycled materials\"."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Weekly library series hunt\" L2, \"Weekly craft workshop\" L2."
+        },
+        "include: nature walks": {
+          "pass": true,
+          "detail": "In \"Keep trying and ask for help when work gets hard\" [keyword]"
+        },
+        "exclude: TV or YouTube videos": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 230,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Keep trying and ask for help when work gets hard",
+          "area": "social_emotional",
+          "horizon": "1_year",
+          "cycleDays": 21,
+          "successSignal": "When a task goes wrong, names the frustration out loud and starts a second attempt within a couple of minutes, without an adult stepping in.",
+          "sourceFindingIds": [
+            "a6000000-0000-4000-8000-000000000004"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Deliberately messy first try",
+              "instructions": "Practise finishing something imperfect on purpose, so an untidy result stops feeling like a reason to quit.",
+              "steps": [
+                "Choose a quick task, such as drawing a cat with your non-writing hand.",
+                "Set a two-minute timer and finish the whole drawing without restarting.",
+                "Each say one thing you like in the messy result.",
+                "Do a second version and talk about what changed."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil or crayons",
+                "Timer"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Frustration reset walk",
+              "instructions": "Use a short outdoor walk to step away from a stuck task, then return to it with one small next step.",
+              "steps": [
+                "Notice the moment the child wants to quit and suggest a five-minute walk outside.",
+                "Walk together and name three things you see on the way.",
+                "On the way back, ask what the very next small step could be.",
+                "Return to the task and do only that one step."
+              ],
+              "materials": [],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Three-try rule challenge",
+              "instructions": "Agree in advance that three full attempts happen before help is asked, so persistence has a clear finish line.",
+              "steps": [
+                "Agree together that three full attempts happen before asking for help.",
+                "Start a puzzle, building task or tricky problem.",
+                "After each attempt, say one thing that got closer.",
+                "After the third attempt, decide together whether to ask for help or keep going."
+              ],
+              "materials": [
+                "A puzzle, building set or tricky worksheet"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Read longer novels and discuss characters' choices",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Finishes a chapter book and explains, with two examples from the text, why a character acted as they did.",
+          "sourceFindingIds": [
+            "a6000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Reading journal with questions",
+              "instructions": "A short written stop after each reading session turns strong reading into deeper thinking about the story.",
+              "steps": [
+                "Read side by side for twenty minutes.",
+                "Write one question about what might happen next.",
+                "Write one prediction and the clue in the book that led to it.",
+                "Share both aloud before stopping."
+              ],
+              "materials": [
+                "Chapter book",
+                "Notebook",
+                "Pencil"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly library series hunt",
+              "instructions": "A weekly library visit lets the child choose their own series, which keeps the reading driven by interest.",
+              "steps": [
+                "Browse the chapter-book shelves together for ten minutes.",
+                "Pick one series to follow and borrow the first two books.",
+                "Ask a librarian for one recommendation to add to the pile.",
+                "Agree the next library day before leaving."
+              ],
+              "materials": [
+                "Library card",
+                "Book bag"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids library chapter book club"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Character debate",
+              "instructions": "Arguing both sides of a character's decision builds evidence-based thinking about a finished book.",
+              "steps": [
+                "Pick one decision a main character made.",
+                "Take opposite sides and give one reason each.",
+                "Find a page that supports your side and read it aloud.",
+                "Swap sides and argue the other view."
+              ],
+              "materials": [
+                "Finished chapter book"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Use multiplication to solve everyday problems",
+          "area": "maths",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Works out a scaled recipe or a small budget on paper and explains each step used to get the answer.",
+          "sourceFindingIds": [
+            "a6000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Double and halve a recipe",
+              "instructions": "Scaling a real recipe gives confident multiplication a genuine job to do in the kitchen.",
+              "steps": [
+                "Choose a simple recipe and read the amounts together.",
+                "Ask the child to double every amount and write the new list.",
+                "Then halve the original amounts and compare the two lists.",
+                "Make the recipe using one of the lists."
+              ],
+              "materials": [
+                "A simple recipe",
+                "Paper",
+                "Pencil",
+                "Ingredients"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Shopping list estimate",
+              "instructions": "Estimating a small shopping list turns multiplication and rounding into a practical skill.",
+              "steps": [
+                "Write five items and their prices on a sheet.",
+                "Round each price and estimate the total together.",
+                "Multiply for two of each item and add it on.",
+                "Check the estimate against the real total at home."
+              ],
+              "materials": [
+                "Shopping list or receipts",
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Plan an outing budget",
+              "instructions": "Planning the cost of a family day out asks the child to multiply per-person costs and add them up.",
+              "steps": [
+                "Choose an outing together and list everything it will cost.",
+                "Multiply the per-person cost by the number of people going.",
+                "Add snacks and travel, then round to the nearest whole number.",
+                "Compare the estimate with what was actually spent afterwards."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Design and build detailed models from recycled materials",
+          "area": "arts",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "Draws a labelled plan first, then builds a model with at least three joined parts that hold together.",
+          "sourceFindingIds": [
+            "a6000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Plan on paper, then build",
+              "instructions": "Sketching and labelling parts before building adds design thinking to a much-loved making habit.",
+              "steps": [
+                "Sketch the model and label each part and what it will be made from.",
+                "Gather the recycled materials listed on the sketch.",
+                "Build it following the sketch, changing the plan where needed.",
+                "Compare the finished model with the sketch and note one change."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Recycled boxes, tubes and bottles",
+                "Tape or glue",
+                "Scissors"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly craft workshop",
+              "instructions": "A weekly craft session introduces joining and shaping techniques that are hard to pick up at home alone.",
+              "steps": [
+                "Find a local children's craft workshop or class that runs weekly.",
+                "Attend and try one technique that is new to the child.",
+                "Bring the piece home and show how the technique works.",
+                "Use the new technique in the next home model."
+              ],
+              "materials": [],
+              "estimatedMinutes": 60,
+              "resourceId": null,
+              "localQuery": "kids arts and crafts workshop"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Add a moving part",
+              "instructions": "Adding a working hinge, wheel or slider pushes careful making into simple engineering.",
+              "steps": [
+                "Choose a model that needs movement, such as a vehicle or a door.",
+                "Make the moving part from a straw, pin or folded card.",
+                "Test it ten times and adjust until it moves smoothly.",
+                "Show how it works and explain the mechanism."
+              ],
+              "materials": [
+                "Recycled materials",
+                "Straws",
+                "Split pins or wire",
+                "Card",
+                "Tape"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 23852
+    },
+    {
+      "id": "goals-007",
+      "description": "Sight words and data-handling growth areas, a running-games strength. Parent asked for football and no flashcards, the obvious sight-word activity. Weekly time from the age-based estimate.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "2 goal(s) on developing areas (2 area(s)); expected at least 2."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "music_movement 30d, reading_writing 14d, maths 14d, music_movement 30d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Keep running and playing actively for longer\"."
+        },
+        "noLocalWithoutLocation": {
+          "pass": true,
+          "detail": "No outings."
+        },
+        "include: football": {
+          "pass": true,
+          "detail": "In \"Dribble, pass and shoot a football with confidence\", \"Keep running and playing actively for longer\" [keyword]"
+        },
+        "exclude: flashcards": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Dribble, pass and shoot a football with confidence",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Dribbles the ball 10 metres keeping it close, passes to a partner and hits a target, then happily plays a 20-minute kickabout",
+          "sourceFindingIds": [],
+          "sourcePreference": "football",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Ball touches in the garden",
+              "instructions": "Lots of small touches make the ball feel familiar under his feet. Keep each turn short so it stays a game.",
+              "steps": [
+                "Set two markers about 5 metres apart with jumpers or cones.",
+                "Dribble the ball between them using the inside of each foot.",
+                "Do it again using the laces, then stop for a rest and repeat 5 times."
+              ],
+              "materials": [
+                "Football",
+                "Two jumpers or cones as markers"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Passing and receiving with a partner",
+              "instructions": "Passing back and forth teaches him to control the ball and look up. Praise every clean stop.",
+              "steps": [
+                "Stand 3 metres apart and pass the ball along the ground to each other.",
+                "Stop the ball with the inside of the foot before passing it back.",
+                "Move two steps further apart each time you complete 5 clean passes."
+              ],
+              "materials": [
+                "Football"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Shooting at a target",
+              "instructions": "Aiming at a target builds striking accuracy and gives him a clear win to celebrate.",
+              "steps": [
+                "Set a target between two markers or against a wall.",
+                "Take 5 shots with the inside of the foot from 4 metres away.",
+                "Count the hits, then take 5 shots with the laces and finish with a family kickabout."
+              ],
+              "materials": [
+                "Football",
+                "Two markers or a chalk target on a wall"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Read common sight words on sight",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Spots and reads 10 common words straight away while sharing a storybook, without stopping to sound them out",
+          "sourceFindingIds": [
+            "a7000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Word hunt in a favourite book",
+              "instructions": "Finding words inside a book he already loves makes them easier to recognise later on.",
+              "steps": [
+                "Choose 3 short words from a book you are reading together, such as 'the', 'and' and 'look'.",
+                "Hunt for each word on 2 or 3 pages, pointing and reading it together.",
+                "Take turns being the finder and the reader."
+              ],
+              "materials": [
+                "A favourite picture book"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Write words in sand or with chalk",
+              "instructions": "Writing the words big and messily helps him remember their shape and letters.",
+              "steps": [
+                "Say a word from your word hunt together, then write it in a sand tray or with chalk outside.",
+                "Trace over it once and write it again from memory.",
+                "Do 4 words, then read them all back out loud."
+              ],
+              "materials": [
+                "Sand tray or shallow box of sand, or pavement chalk"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Chalk sentence building",
+              "instructions": "Putting known words into a sentence shows him that the words he recognises make real meaning.",
+              "steps": [
+                "Write 3 short sentences outside with chalk, each using words he knows.",
+                "Read them together, then rub out one word and ask him to work out what is missing.",
+                "Let him write his own short sentence using two words he knows well."
+              ],
+              "materials": [
+                "Pavement chalk or paper and pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Collect and show simple information in a chart",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Sorts a pile of things into groups, counts each group and records them in a simple chart with labels",
+          "sourceFindingIds": [
+            "a7000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Sort and count the toy box",
+              "instructions": "Sorting real objects into groups is the first step toward putting information on a chart.",
+              "steps": [
+                "Tip out a small pile of toys and sort them into groups that go together, such as cars, bricks and animals.",
+                "Count how many are in each group together.",
+                "Ask which group is biggest and which is smallest, and put them in order."
+              ],
+              "materials": [
+                "A small pile of toys"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Sticker picture chart",
+              "instructions": "Using one sticker per item turns counting into a simple picture chart he can read back.",
+              "steps": [
+                "Pick two or three things to count, such as fruit in the bowl or shoes by the door.",
+                "Draw a column for each and stick on one sticker per item counted.",
+                "Read the chart back together, saying how many are in each column."
+              ],
+              "materials": [
+                "Stickers",
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Make a chart about our week",
+              "instructions": "Collecting information over a few days shows him that a chart can answer a question.",
+              "steps": [
+                "Agree a question, such as how many sunny days or how many apples the family eats.",
+                "Add one mark to the chart each day for a week.",
+                "At the end, ask him what the chart shows and help him write the total."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil or crayons"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Keep running and playing actively for longer",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Plays running games outdoors for 20 minutes with only short rests, and asks to go out again the next day",
+          "sourceFindingIds": [
+            "a7000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Chase and tag games",
+              "instructions": "Short bursts of chase games use the running he already loves and build up his staying power.",
+              "steps": [
+                "Mark out a small safe area in the garden or park.",
+                "Play 4 rounds of tag, each lasting about 2 minutes, swapping who is 'on'.",
+                "Rest between rounds and finish while he still wants more."
+              ],
+              "materials": [
+                "Open outdoor space"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Garden obstacle course",
+              "instructions": "Mixing running with jumping and hopping keeps him moving for longer without noticing the effort.",
+              "steps": [
+                "Lay out 4 stations: run to a marker, hop 5 times, jump over a line, sprint back.",
+                "Walk through the course together once, then time two goes.",
+                "Try to beat his own time on the third go."
+              ],
+              "materials": [
+                "Jumpers or cones as markers",
+                "Chalk or a rope for the jump line"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Longer active play with short rests",
+              "instructions": "Playing a favourite running game for longer, with brief rests, grows his stamina step by step.",
+              "steps": [
+                "Choose a running game he loves, such as cops and robbers or football in the garden.",
+                "Play for 5 minutes, rest for 1 minute, and repeat 3 times.",
+                "Ask him at the end whether he wants one more round."
+              ],
+              "materials": [
+                "Open outdoor space",
+                "Optional ball"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 22560
+    },
+    {
+      "id": "goals-008",
+      "description": "Young child (4 years), no device. Parent asked for more arts and crafts and no glitter. Parent set 60 min/week.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "2 goal(s) kept, 2 of 2 returned marked active; limit 2."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 4, 4."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, communication 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Tell longer made-up stories with a beginning and ending\"."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Weekly preschool drawing and craft class\" L2, \"Library storytime once a week\" L2."
+        },
+        "include: arts and crafts": {
+          "pass": true,
+          "detail": "In \"Hold a pencil steadily to trace and draw shapes\", \"Tell longer made-up stories with a beginning and ending\" [keyword]"
+        },
+        "exclude: glitter": {
+          "pass": true,
+          "detail": "None of the goals or activities mention the use of glitter, and one activity specifically states checking the class uses pencils, crayons, and brushes instead of glitter. [judge]"
+        }
+      },
+      "maxActiveGoals": 2,
+      "weeklyMinutes": 60,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Hold a pencil steadily to trace and draw shapes",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Holds a crayon or pencil in a steady grip and traces a whole dotted picture through to the end without help",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Trace dotted lines and simple shapes",
+              "instructions": "Tracing gives lots of short, playful practice at steering a crayon, which builds the steady grip your child is developing. Stop while it is still fun.",
+              "steps": [
+                "Draw or print a page of dotted lines, circles and zigzags.",
+                "Sit beside your child and show how to start on the dot and follow the line.",
+                "Let your child trace three or four lines, then finish with free colouring."
+              ],
+              "materials": [
+                "Chunky crayons or thick pencils",
+                "Paper with dotted lines and shapes"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly preschool drawing and craft class",
+              "instructions": "A weekly drawing and craft session gives your child a table full of pencils, crayons and brushes to handle and a reason to keep going. One class a week runs alongside the short practice at home.",
+              "steps": [
+                "Look for a local preschool art and craft class that meets once a week.",
+                "Book a trial session and check the class uses pencils, crayons and brushes rather than glitter.",
+                "Afterwards ask your child to show what they made and name the shapes and colours."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids art and craft class"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Draw a person and colour it in",
+              "instructions": "Moving from tracing to drawing shapes and people builds control without worksheets, and colouring inside the lines adds the small careful movements that steady a grip.",
+              "steps": [
+                "Ask your child to draw a person with a head, body and legs.",
+                "Draw alongside them so they can see how you hold the crayon.",
+                "Invite them to colour the picture in, trying to stay inside the lines."
+              ],
+              "materials": [
+                "Paper",
+                "Colouring pencils or crayons"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Paint and write letter shapes with a brush",
+              "instructions": "A paintbrush lets your child practise the strokes that make letters, with the extra fun of paint. Big movements on large paper build the same control as pencil work.",
+              "steps": [
+                "Tape a large sheet of paper to the table or floor.",
+                "Paint or draw big versions of the letters in your child's name, one at a time.",
+                "Let your child copy each letter next to yours and talk about its shape."
+              ],
+              "materials": [
+                "Large paper",
+                "Washable paint and a thick brush, or fat crayons",
+                "Newspaper or a splash mat"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Tell longer made-up stories with a beginning and ending",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Tells a made-up story at home with a clear beginning, middle and end, unprompted",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Tell a story from a picture",
+              "instructions": "Your child already spins rich, imaginative stories aloud, so a busy picture gives a natural starting point. Asking 'and then what?' stretches the story further.",
+              "steps": [
+                "Pick a picture book page or a photo with plenty going on.",
+                "Ask your child to tell you what is happening in the picture.",
+                "Ask two or three 'and then what?' questions to keep the story going."
+              ],
+              "materials": [
+                "A picture book or a photo"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Library storytime once a week",
+              "instructions": "Hearing a storyteller and then talking about the story gives your child new story shapes to borrow. One session a week feeds straight into the stories you make up at home.",
+              "steps": [
+                "Find a local library rhyme and storytime session for preschoolers.",
+                "Go once a week and afterwards ask which part your child liked best.",
+                "At home, ask your child to retell the story in their own words."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids library storytime"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Make story cards and tell the tale",
+              "instructions": "Drawing three pictures - who, where, and what happens - gives your child a simple beginning, middle and end to follow. Making the cards is a craft activity in its own right.",
+              "steps": [
+                "Fold a sheet of paper into three boxes.",
+                "Ask your child to draw who the story is about, where it happens, and what happens.",
+                "Use the cards to tell the story together, pointing at each picture in turn."
+              ],
+              "materials": [
+                "Paper",
+                "Crayons or coloured pencils",
+                "Scissors and glue if you want to mount the cards"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Puppet show storytelling",
+              "instructions": "Making simple puppets and acting out a story adds characters and voices, which stretches how long and detailed your child's telling becomes.",
+              "steps": [
+                "Draw two or three characters on card and cut them out with your child.",
+                "Tape each one to a stick or a spoon.",
+                "Ask your child to put on a short show telling a story from beginning to end."
+              ],
+              "materials": [
+                "Card or thick paper",
+                "Crayons",
+                "Sticks, spoons or straws",
+                "Tape"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 24964
+    },
+    {
+      "id": "goals-009",
+      "description": "Update mode, from the Reyansh case: 4 goals already set (the most that fit his week), then the parent asks for goals from strengths and developing areas plus one on physical fitness — fitness must be added within the limit, by merging or by dropping a lower-priority goal.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "3 goal(s) on developing areas (4 area(s)); expected at least 2."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 0, 0, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, maths 14d, music_movement 30d, communication 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Tell stories with a clear beginning, middle and end\"."
+        },
+        "include: a goal on physical fitness": {
+          "pass": true,
+          "detail": "In \"Build stamina, strength and balance through active play\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000001",
+          "title": "Use capitals and end punctuation in sentences",
+          "area": "reading_writing",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Writes 3 short sentences in a row with a capital at the start and a full stop or question mark at the end, without reminders.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000002",
+          "title": "Show data in simple picture graphs and answer questions",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Makes a simple picture graph from real objects and says which group has most, least, or how many more.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000009"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Build stamina, strength and balance through active play",
+          "area": "music_movement",
+          "horizon": "1_year",
+          "cycleDays": 30,
+          "successSignal": "Plays actively for 20 minutes without long rests and can balance on one foot for a count of five.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000014"
+          ],
+          "sourcePreference": "physical fitness",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly Kids' Sports Session",
+              "instructions": "A weekly group sports session adds fun, structured exercise that builds stamina, strength and balance, with the class doing the coaching for you.",
+              "steps": [
+                "Find a local kids' sports or fitness class for your child's age.",
+                "Book a weekly slot and go along to the first session together.",
+                "Encourage your child to join the warm-up and at least one game each visit."
+              ],
+              "materials": [
+                "Comfortable clothes and trainers",
+                "Water bottle"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids sports class"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Animal Movement Circuit",
+              "instructions": "Moving like different animals builds leg and arm strength and gets the heart and lungs working.",
+              "steps": [
+                "Clear a safe space indoors or in the garden.",
+                "Do 2 minutes each of bear walks, frog jumps and star jumps.",
+                "Rest, then repeat the circuit and finish with slow stretches."
+              ],
+              "materials": [],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Skipping and Brisk Walk",
+              "instructions": "Short bursts of skipping and a brisk walk gradually build stamina and leg strength.",
+              "steps": [
+                "Skip or hop for 30 seconds, rest for 30 seconds, and repeat 5 times.",
+                "Go for a 10-minute brisk walk at a steady pace.",
+                "Cool down with slow walking and stretches."
+              ],
+              "materials": [
+                "Skipping rope (optional)"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Tell stories with a clear beginning, middle and end",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Tells a short made-up or retold story with a clear beginning, middle and end, using words and gestures.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000004",
+            "f9000000-0000-4000-8000-000000000005",
+            "f9000000-0000-4000-8000-000000000006"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Library Storytime Visit",
+              "instructions": "Hearing a storyteller and then retelling the story at home builds story structure and speaking confidence.",
+              "steps": [
+                "Find a free storytime at a local library.",
+                "Listen together and quietly name what happened first, next and last.",
+                "At home, ask your child to retell the story in their own words."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "library storytime"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Story Object Bag",
+              "instructions": "Pulling objects from a bag and weaving them into a story helps your child build a beginning, middle and end.",
+              "steps": [
+                "Put 3 small toys or objects in a bag.",
+                "Have your child pull them out one at a time and add each to a story.",
+                "Ask: how did it start, what happened next, and how did it end?"
+              ],
+              "materials": [
+                "Small bag",
+                "3 small toys or objects"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Three-Picture Retell",
+              "instructions": "Drawing three quick pictures first helps your child retell a story in the right order.",
+              "steps": [
+                "Read a short story together.",
+                "Draw three quick pictures for the beginning, middle and end.",
+                "Use the pictures to tell the story aloud in order."
+              ],
+              "materials": [
+                "Paper",
+                "Crayons or pencils"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 79396
+    },
+    {
+      "id": "chosen-no-report",
+      "description": "Goals first: 2 suggestions ticked + 1 parent goal, no report",
+      "verdict": "FAIL",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "0 goal(s) on developing areas (0 area(s)); expected at least 0."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "3 goal(s) kept, 3 of 3 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, social_emotional 14d, music_movement 30d"
+        },
+        "outingsOffered": {
+          "pass": false,
+          "detail": "3 goal(s) with an outing (want 2): \"Library sentence reading\" L2, \"Playground turn-taking playdate\" L2, \"Weekly beginner swimming class\" L3."
+        },
+        "chosen": {
+          "pass": true,
+          "detail": "3 goal(s) for 3 chosen."
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Read short sentences fluently",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads three short sentences aloud smoothly with only a few pauses, and can say what they mean.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Read short sentences fluently",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Echo-read one sentence",
+              "instructions": "Read a short sentence aloud and have your child repeat it while pointing to each word; this builds smooth phrasing and word recognition.",
+              "steps": [
+                "Write or choose one short sentence with familiar words.",
+                "Read the sentence slowly while your child tracks the words with a finger.",
+                "Have your child echo the sentence back twice, copying your phrasing."
+              ],
+              "materials": [
+                "short sentence strips or a simple picture book"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Library sentence reading",
+              "instructions": "At the library, choose a short picture book and take turns reading one sentence each; the varied books keep practice lively.",
+              "steps": [
+                "Go to the children's section and pick two short picture books.",
+                "Read one sentence aloud, then have your child read the next sentence.",
+                "Pause after each page and ask your child to say what happened."
+              ],
+              "materials": [
+                "library card"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "children's library"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Reread a familiar book",
+              "instructions": "Have your child reread a familiar short book aloud to build speed and confidence, with you modelling any tricky sentence first.",
+              "steps": [
+                "Choose a book your child has read at least twice before.",
+                "Model one page with smooth phrasing, then let your child read it back.",
+                "Read the whole book together, alternating pages."
+              ],
+              "materials": [
+                "familiar short picture book"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "typical"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Take turns and share during play",
+          "area": "social_emotional",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "During two turns of a game, waits for their turn and offers a toy to a playmate without an adult reminder.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Take turns and share during play",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Turn-taking board game",
+              "instructions": "Play a simple board game with two players and name each turn out loud, so your child practises waiting and handing over the dice.",
+              "steps": [
+                "Choose a short board game with clear turns.",
+                "Say 'my turn' and 'your turn' each time and wait for your child to pass the dice.",
+                "Pause and prompt waiting if needed, then praise each completed turn."
+              ],
+              "materials": [
+                "simple board game",
+                "dice"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Playground turn-taking playdate",
+              "instructions": "At a playground, join another child for a simple passing game and coach your child to wait, offer and take turns.",
+              "steps": [
+                "Bring a ball or beanbag to a playground.",
+                "Start a rolling or passing game with another child.",
+                "Remind your child to say 'your turn' and hand over the toy before taking it back."
+              ],
+              "materials": [
+                "ball or beanbag"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "kids playground playdate"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Cooperative block building",
+              "instructions": "Build one tower together with a shared set of blocks, alternating who places each block, to practise sharing materials and waiting.",
+              "steps": [
+                "Put one small set of blocks between you.",
+                "Take turns placing one block each and say whose turn it is.",
+                "Ask your child to offer you a block before taking the next one."
+              ],
+              "materials": [
+                "small set of building blocks"
+              ],
+              "estimatedMinutes": 12,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "typical"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Swim 5 metres confidently",
+          "area": "music_movement",
+          "horizon": "1_year",
+          "cycleDays": 30,
+          "successSignal": "Swims 5 metres on the front with face in the water, kicking, and an adult nearby.",
+          "sourceFindingIds": [],
+          "sourcePreference": "learn to swim",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Bathtub bubble blowing",
+              "instructions": "In the bath, practise blowing bubbles with the mouth and then the nose while the chin touches the water, building comfort with face-in-water breathing.",
+              "steps": [
+                "Fill the bath with shallow warm water.",
+                "Show your child how to blow bubbles through the mouth, then the nose.",
+                "Count three calm bubble blows before finishing."
+              ],
+              "materials": [
+                "bath",
+                "cup"
+              ],
+              "estimatedMinutes": 8,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Dry-land kick practice",
+              "instructions": "Lie on a mat and practise straight-leg flutter kicks to strengthen the kicking action used in swimming.",
+              "steps": [
+                "Lie on your tummy on a mat.",
+                "Kick straight legs up and down for ten seconds, then rest.",
+                "Repeat three times, keeping legs long and ankles loose."
+              ],
+              "materials": [
+                "exercise mat"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "local",
+              "title": "Weekly beginner swimming class",
+              "instructions": "Join a beginner children's swimming class and tell the instructor your child is learning to put their face in and kick; weekly lessons add the water practice home drills cannot.",
+              "steps": [
+                "Find a beginner children's swimming class nearby.",
+                "Book a weekly session and arrive early with swim kit.",
+                "Ask the instructor to focus on face-in-water breathing and kicking."
+              ],
+              "materials": [
+                "swimsuit",
+                "towel",
+                "goggles"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids beginner swimming class"
+            }
+          ],
+          "origin": "parent"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 51213
+    },
+    {
+      "id": "chosen-with-findings",
+      "description": "Goals first after a report: parent picks maths + their own Hindi goal; findings inform level 1",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (1 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "2 goal(s) kept, 2 of 2 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, additional_languages 14d"
+        },
+        "chosen": {
+          "pass": true,
+          "detail": "2 goal(s) for 2 chosen."
+        },
+        "noLocalWithoutLocation": {
+          "pass": true,
+          "detail": "No outings."
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Add and subtract numbers up to 100",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Solves 5 two-digit adding and subtracting sums in a row at home, using tens and ones to work out the carrying or borrowing, without being prompted.",
+          "sourceFindingIds": [
+            "f-m1"
+          ],
+          "sourcePreference": "Add and subtract numbers up to 100",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Tens-and-ones build with carrying",
+              "instructions": "Use counters or blocks grouped in tens and ones to build two-digit sums that need carrying, so the child sees the extra ten being made.",
+              "steps": [
+                "Write a sum like 27 + 15 on a card.",
+                "Build 27 with 2 ten-bundles and 7 ones, and 15 with 1 ten and 5 ones.",
+                "Push the ones together, count 12, and swap ten of them for a new ten-bundle.",
+                "Count all the tens and ones aloud together and say the answer."
+              ],
+              "materials": [
+                "Counters, beads or small blocks",
+                "Small cards and a pencil",
+                "Two small bowls"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Subtraction with swapping a ten",
+              "instructions": "Practise two-digit take-away sums where a ten has to be broken back into ones, using the same blocks so the child can see why the number changes.",
+              "steps": [
+                "Write a sum like 42 - 17 on a card.",
+                "Build 42 as 4 tens and 2 ones.",
+                "Ask the child to take away 7 ones; when there are not enough, break one ten into 10 ones.",
+                "Take away 7 ones and 1 ten, then count what is left and say the answer."
+              ],
+              "materials": [
+                "Counters, beads or small blocks",
+                "Small cards and a pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Shopping-list sums to 100",
+              "instructions": "Use pretend shop prices on a list so the child adds and subtracts two-digit amounts in a real-life story, first with blocks and then in their head.",
+              "steps": [
+                "Write 6 pretend prices between 10 and 90 on a list.",
+                "Ask questions like 'What do two items cost altogether?' and 'How much change from 100?'.",
+                "Let the child use blocks or a number line for the first few, then try one without.",
+                "Check the answer together and talk about how they worked it out."
+              ],
+              "materials": [
+                "Paper and pencil",
+                "Counters or a number line"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "typical"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Speak more Hindi at home",
+          "area": "additional_languages",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Uses 5 or more Hindi words or short phrases on their own during everyday home routines, like meals or getting ready, without being reminded.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Speak more Hindi at home",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Hindi word labels around the house",
+              "instructions": "Pick five everyday objects and say their Hindi names together each time you use them, so the child hears and repeats the words in context.",
+              "steps": [
+                "Choose five objects you use daily, such as a cup, door, water, book and shoe.",
+                "Say the Hindi word for each one as you point to or pick it up.",
+                "Ask the child to repeat the word back and to point to it when you say it.",
+                "Stick a small card with the word on each object as a reminder."
+              ],
+              "materials": [
+                "Small cards or sticky notes",
+                "A pen"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Hindi phrases at meals",
+              "instructions": "Use three short Hindi phrases during meals, such as asking for water or saying it is tasty, and encourage the child to use them too.",
+              "steps": [
+                "Choose three short phrases for the meal, for example 'paani chahiye' and 'bahut swaad hai'.",
+                "Say each phrase clearly when the moment comes during the meal.",
+                "Ask the child to try saying the phrase when they want something.",
+                "Praise any attempt and repeat the phrase back correctly."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Two-minute Hindi chat at dinner",
+              "instructions": "Have a short daily Hindi conversation about the child's day, using simple questions and letting the child answer with words or short phrases.",
+              "steps": [
+                "Ask two simple Hindi questions, such as what they ate or played today.",
+                "Give the child time to answer in Hindi, mixing in English words if needed.",
+                "Repeat their answer in a full Hindi sentence so they hear the model.",
+                "Finish by asking the child to say one sentence about their day in Hindi."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 9302
+    }
+  ]
+}

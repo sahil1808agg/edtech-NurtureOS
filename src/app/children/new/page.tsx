@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LocationAutocomplete, type PickedLocation } from './LocationAutocomplete';
+import { BOARD_LABEL } from '../../../lib/boards';
 
 export default function NewChildPage() {
   const router = useRouter();
   const [firstName, setFirstName] = useState('');
   const [dob, setDob] = useState('');
   const [grade, setGrade] = useState('');
+  const [board, setBoard] = useState('');
   const [location, setLocation] = useState<PickedLocation | null>(null);
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,6 +26,7 @@ export default function NewChildPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         firstName, dob, grade, consent,
+        board: board || null,
         address: location?.address ?? null,
         lat: location?.lat ?? null,
         lng: location?.lng ?? null,
@@ -39,8 +42,8 @@ export default function NewChildPage() {
       return;
     }
 
-    // Next step of the journey: upload their first report.
-    router.push(`/children/${body.childId}/plan`);
+    // Next step of the journey: choose what they'll work on (docs/specs/10-goals-first.md).
+    router.push(`/children/${body.childId}/goals/setup`);
     router.refresh();
   }
 
@@ -78,6 +81,23 @@ export default function NewChildPage() {
             onChange={(e) => setGrade(e.target.value)}
             className="mt-1 w-full rounded border border-[var(--border)] bg-transparent px-3 py-2 text-sm"
           />
+        </div>
+
+        <div>
+          <label htmlFor="board" className="block text-sm">School board</label>
+          <select
+            id="board" value={board}
+            onChange={(e) => setBoard(e.target.value)}
+            className="mt-1 w-full rounded border border-[var(--border)] bg-transparent px-3 py-2 text-sm"
+          >
+            <option value="">Not sure</option>
+            {Object.entries(BOARD_LABEL).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+          <p className="mt-1.5 text-xs text-[var(--muted)]">
+            Optional — helps us suggest goals that match what they’re learning at school.
+          </p>
         </div>
 
         <div>

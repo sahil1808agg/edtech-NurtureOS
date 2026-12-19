@@ -11,6 +11,8 @@ export type GoalStatus = 'active' | 'upcoming' | 'achieved' | 'retired';
 export type GoalActivityStatus = 'active' | 'removed';
 export type GoalActivityKind = 'home' | 'resource' | 'local';
 export type CycleStatus = 'active' | 'completed';
+/** Where a goal came from (migration 0024): a suggestion the parent picked, the parent's own words, or report findings. */
+export type GoalOrigin = 'typical' | 'parent' | 'report';
 
 export interface GoalActivity {
   id: string;
@@ -40,6 +42,7 @@ export interface Goal {
   successSignal: string;
   sourceFindingIds: string[];
   sourcePreference: string | null;
+  origin: GoalOrigin;
   status: GoalStatus;
   progressSummary: string | null;
   position: number;
@@ -78,7 +81,7 @@ export interface GoalCycle {
 }
 
 const GOAL_COLUMNS =
-  'id, family_id, child_id, goal_set_id, title, area, horizon, cycle_days, success_signal, source_finding_ids, source_preference, status, progress_summary, position';
+  'id, family_id, child_id, goal_set_id, title, area, horizon, cycle_days, success_signal, source_finding_ids, source_preference, origin, status, progress_summary, position';
 const ACTIVITY_COLUMNS =
   'id, goal_id, kind, title, instructions, steps, materials, estimated_minutes, resource_id, local_query, local_place, level, status';
 const CYCLE_COLUMNS =
@@ -112,6 +115,7 @@ interface GoalRowDb {
   success_signal: string;
   source_finding_ids: string[] | null;
   source_preference: string | null;
+  origin: GoalOrigin;
   status: GoalStatus;
   progress_summary: string | null;
   position: number;
@@ -163,6 +167,7 @@ function goalFromRow(row: GoalRowDb, activities: GoalActivity[]): Goal {
     successSignal: row.success_signal,
     sourceFindingIds: row.source_finding_ids ?? [],
     sourcePreference: row.source_preference,
+    origin: row.origin,
     status: row.status,
     progressSummary: row.progress_summary,
     position: row.position,
@@ -253,6 +258,8 @@ export interface NewGoal {
   successSignal: string;
   sourceFindingIds: string[];
   sourcePreference: string | null;
+  /** Defaults to 'report'. */
+  origin?: GoalOrigin;
   status: GoalStatus;
   activities: NewGoalActivity[];
 }
@@ -279,6 +286,7 @@ export async function saveGoals(goalSetId: string, familyId: string, childId: st
         success_signal: g.successSignal,
         source_finding_ids: g.sourceFindingIds,
         source_preference: g.sourcePreference,
+        origin: g.origin ?? 'report',
         status: g.status,
         position: firstPosition + i,
       })),
@@ -341,6 +349,8 @@ export interface UpdateGoalInput {
   title?: string;
   horizon?: GoalHorizon;
   cycleDays?: number;
+  successSignal?: string;
+  sourcePreference?: string | null;
   status?: GoalStatus;
   progressSummary?: string | null;
 }
@@ -351,6 +361,8 @@ export async function updateGoal(goalId: string, patch: UpdateGoalInput): Promis
   if (patch.title !== undefined) update.title = patch.title;
   if (patch.horizon !== undefined) update.horizon = patch.horizon;
   if (patch.cycleDays !== undefined) update.cycle_days = patch.cycleDays;
+  if (patch.successSignal !== undefined) update.success_signal = patch.successSignal;
+  if (patch.sourcePreference !== undefined) update.source_preference = patch.sourcePreference;
   if (patch.status !== undefined) update.status = patch.status;
   if (patch.progressSummary !== undefined) update.progress_summary = patch.progressSummary;
 

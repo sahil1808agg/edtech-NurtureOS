@@ -1,0 +1,220 @@
+{
+  "ranAt": "2026-12-19T09:07:46.184Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-009",
+      "description": "Update mode, from the Reyansh case: 4 goals already set (the most that fit his week), then the parent asks for goals from strengths and developing areas plus one on physical fitness — fitness must be added within the limit, by merging or by dropping a lower-priority goal.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "4 goal(s) on developing areas (4 area(s)); expected at least 2."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 1, 0, 1, 4."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, maths 14d, arts 14d, music_movement 30d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Write fuller sentences with capitals and full stops\", \"Make art from prompts and describe choices\"."
+        },
+        "include: a goal on physical fitness": {
+          "pass": true,
+          "detail": "In \"Build stamina and strength through active play\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000001",
+          "title": "Write fuller sentences with capitals and full stops",
+          "area": "reading_writing",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Writes three sentences in a row, each starting with a capital and ending with a full stop or question mark, without reminders.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000002",
+            "f9000000-0000-4000-8000-000000000003"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Library punctuation hunt",
+              "instructions": "At the library, choose a picture book and hunt for capital letters and end marks together, then copy one sentence with its punctuation.",
+              "steps": [
+                "Choose a picture book with short sentences.",
+                "Point to the capital letter at the start of a sentence.",
+                "Find the full stop or question mark at the end.",
+                "Copy one sentence with its punctuation."
+              ],
+              "materials": [
+                "Picture book",
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "kids library storytime"
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000002",
+          "title": "Show data in simple picture graphs and answer questions",
+          "area": "maths",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Makes a simple picture graph from real objects and says which group has most, least, or how many more.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000009"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "e9000000-0000-4000-8000-000000000004",
+          "title": "Make art from prompts and describe choices",
+          "area": "arts",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Names a feeling or idea in an artwork, makes a drawing or model in response, and explains one choice.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000010",
+            "f9000000-0000-4000-8000-000000000011",
+            "f9000000-0000-4000-8000-000000000012"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Art session response picture",
+              "instructions": "Join a children's art session and make a picture in response to the theme, then say one choice you made.",
+              "steps": [
+                "Look at an example and name one colour or shape you notice.",
+                "Make your own picture about the theme.",
+                "Point to one choice and explain why you made it."
+              ],
+              "materials": [
+                "Apron or old shirt"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids art class"
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Build stamina and strength through active play",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Plays actively for 20 minutes without needing a long rest and completes a short obstacle course with steady breathing.",
+          "sourceFindingIds": [
+            "f9000000-0000-4000-8000-000000000014"
+          ],
+          "sourcePreference": "physical fitness",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly active play or sports session",
+              "instructions": "Join a weekly group session to practise following movement instructions, balance and keeping active with others.",
+              "steps": [
+                "Warm up by walking and skipping on the spot.",
+                "Join the leader's activity and keep moving.",
+                "Try one balance or ball skill.",
+                "Cool down with slow stretches."
+              ],
+              "materials": [
+                "Water bottle",
+                "Comfortable shoes"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids sports class"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Stamina obstacle course",
+              "instructions": "Set up a short circuit of five active stations and complete it three times to build stamina and coordination.",
+              "steps": [
+                "Place five cushions or tape marks as stations.",
+                "Do star jumps, crawling, hopping, a ball throw and a balance at each station.",
+                "Complete three rounds, resting 30 seconds between rounds."
+              ],
+              "materials": [
+                "Cushions or tape",
+                "Small ball"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Sit-to-stand and wall push strength",
+              "instructions": "Practise two simple strength moves in short rounds to build leg and arm strength for active play.",
+              "steps": [
+                "Stand up and sit down from a chair 10 times.",
+                "Place hands on a wall and do 5 wall pushes.",
+                "Repeat both moves for 2 rounds."
+              ],
+              "materials": [
+                "Chair",
+                "Wall"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Balloon keep-up fitness",
+              "instructions": "Keep a balloon in the air while moving around the room to build stamina, coordination and quick changes of direction.",
+              "steps": [
+                "Blow up a balloon.",
+                "Tap the balloon up and walk, hop or sidestep to keep it in the air.",
+                "Play for 3 minutes, rest, then play 3 more minutes."
+              ],
+              "materials": [
+                "Balloon"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 58697
+    }
+  ]
+}

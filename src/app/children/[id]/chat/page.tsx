@@ -30,8 +30,8 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
 
   const conversation = await getOrCreateConversation(child.id, child.family_id);
   // Every visit starts a fresh session: the thread opens empty and the model
-  // only sees what's said from here on. Older messages stay stored and can be
-  // pulled in with "Load earlier messages".
+  // only sees what's said from here on. Messages from earlier sessions stay
+  // stored but are not shown or served again (api/children/[id]/chat).
   const sessionStartedAt = new Date().toISOString();
 
   // Exception: a report still being processed carries into the new session
@@ -40,7 +40,6 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
   const recent = await listMessages(conversation.id, { limit: 20 });
   const pendingReportIds = new Set(recent.filter((m) => m.status === 'pending' && m.attachmentReportId).map((m) => m.attachmentReportId));
   const inFlight = recent.filter((m) => m.status === 'pending' || (m.attachmentReportId && pendingReportIds.has(m.attachmentReportId)));
-  const earlier = await listMessages(conversation.id, { before: sessionStartedAt, limit: inFlight.length + 1 });
 
   return (
     <main>
@@ -49,7 +48,6 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
         conversationId={conversation.id}
         sessionStartedAt={sessionStartedAt}
         initialMessages={inFlight}
-        initialHasEarlier={earlier.length > inFlight.length}
       />
     </main>
   );

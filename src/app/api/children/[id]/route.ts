@@ -2,10 +2,9 @@ import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../../lib/db/server';
 import { serviceClient } from '../../../../lib/db/clients';
 import { getChildProfile, updateChildProfile, type ChildProfilePatch } from '../../../../server/db/children';
+import { isBoard } from '../../../../lib/boards';
 
 export const runtime = 'nodejs';
-
-const BOARDS = ['IB', 'CBSE', 'CAIE', 'CISCE', 'STATE'] as const;
 
 /**
  * Edit a child's details from the Child details tab: any of name, date of
@@ -59,7 +58,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 
   if ('board' in body) {
-    if (body.board !== null && !BOARDS.includes(body.board)) {
+    if (body.board !== null && !isBoard(body.board)) {
       return NextResponse.json({ error: 'Pick a school board from the list.' }, { status: 400 });
     }
     patch.board = body.board;

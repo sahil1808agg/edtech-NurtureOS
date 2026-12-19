@@ -1,0 +1,341 @@
+{
+  "ranAt": "2026-12-19T08:55:59.817Z",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "age4-nursery-ib",
+      "description": "4-year-old in IB PYP nursery, no preferences",
+      "verdict": "PASS",
+      "checks": {
+        "count": {
+          "pass": true,
+          "detail": "6 suggestion(s)."
+        },
+        "areas": {
+          "pass": true,
+          "detail": "6 area(s): reading_writing, maths, communication, social_emotional, music_movement, arts."
+        },
+        "nonAcademic": {
+          "pass": true,
+          "detail": "\"Take turns, share and negotiate during play\", \"Swim a short distance with confidence\", \"Draw a picture and tell its story\""
+        },
+        "shortTitles": {
+          "pass": true,
+          "detail": "All 12 words or fewer."
+        },
+        "noComparison": {
+          "pass": true,
+          "detail": "No blocklisted words."
+        },
+        "reasons": {
+          "pass": true,
+          "detail": "All have a reason."
+        }
+      },
+      "suggestions": [
+        {
+          "title": "Recognise and write own name",
+          "area": "reading_writing",
+          "reason": "In EYP2, children move from spotting their name to forming some of its letters themselves."
+        },
+        {
+          "title": "Count and match numbers up to 10",
+          "area": "maths",
+          "reason": "EYP2 maths is mostly hands-on counting, sorting and matching objects during play."
+        },
+        {
+          "title": "Ask questions and share ideas in group talk",
+          "area": "communication",
+          "reason": "IB early years learning grows out of children's own questions and shared conversation."
+        },
+        {
+          "title": "Take turns, share and negotiate during play",
+          "area": "social_emotional",
+          "reason": "Play-based EYP2 days give plenty of practice in getting along with others."
+        },
+        {
+          "title": "Swim a short distance with confidence",
+          "area": "music_movement",
+          "reason": "Floating and kicking come together well at four, when coordination and water confidence grow quickly."
+        },
+        {
+          "title": "Draw a picture and tell its story",
+          "area": "arts",
+          "reason": "At this stage mark-making becomes a way for children to put ideas and stories into pictures."
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goal_suggestions:1",
+      "latencyMs": 11248
+    },
+    {
+      "id": "age7-grade2-cbse",
+      "description": "7-year-old in CBSE Grade 2, no preferences",
+      "verdict": "PASS",
+      "checks": {
+        "count": {
+          "pass": true,
+          "detail": "6 suggestion(s)."
+        },
+        "areas": {
+          "pass": true,
+          "detail": "6 area(s): reading_writing, maths, communication, social_emotional, music_movement, additional_languages."
+        },
+        "nonAcademic": {
+          "pass": true,
+          "detail": "\"Take turns and cooperate in group activities\", \"Perform simple dance steps to music\""
+        },
+        "shortTitles": {
+          "pass": true,
+          "detail": "All 12 words or fewer."
+        },
+        "noComparison": {
+          "pass": true,
+          "detail": "No blocklisted words."
+        },
+        "reasons": {
+          "pass": true,
+          "detail": "All have a reason."
+        }
+      },
+      "suggestions": [
+        {
+          "title": "Read short stories and answer simple questions",
+          "area": "reading_writing",
+          "reason": "Grade 2 reading typically moves from words to short passages with simple comprehension."
+        },
+        {
+          "title": "Add and subtract numbers up to 100",
+          "area": "maths",
+          "reason": "Grade 2 maths commonly extends counting into place value and operations within 100."
+        },
+        {
+          "title": "Speak clearly and listen during group talk",
+          "area": "communication",
+          "reason": "Group discussions and classroom routines give Grade 2 children regular speaking and listening practice."
+        },
+        {
+          "title": "Take turns and cooperate in group activities",
+          "area": "social_emotional",
+          "reason": "Grade 2 play and group work are regular chances to practise turn-taking and cooperation."
+        },
+        {
+          "title": "Perform simple dance steps to music",
+          "area": "music_movement",
+          "reason": "At this age, music and movement help develop coordination and confidence in physical activity."
+        },
+        {
+          "title": "Read simple Hindi words and sentences",
+          "area": "additional_languages",
+          "reason": "CBSE Grade 2 usually includes early Hindi reading alongside English."
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goal_suggestions:1",
+      "latencyMs": 11315
+    },
+    {
+      "id": "age11-year6-caie",
+      "description": "11-year-old in Cambridge Year 6, no location",
+      "verdict": "PASS",
+      "checks": {
+        "count": {
+          "pass": true,
+          "detail": "6 suggestion(s)."
+        },
+        "areas": {
+          "pass": true,
+          "detail": "6 area(s): reading_writing, maths, communication, social_emotional, arts, music_movement."
+        },
+        "nonAcademic": {
+          "pass": true,
+          "detail": "\"Set goals and manage longer tasks\", \"Perform a short scene with expression\", \"Swim 25 metres with steady technique\""
+        },
+        "shortTitles": {
+          "pass": true,
+          "detail": "All 12 words or fewer."
+        },
+        "noComparison": {
+          "pass": true,
+          "detail": "No blocklisted words."
+        },
+        "reasons": {
+          "pass": true,
+          "detail": "All have a reason."
+        }
+      },
+      "suggestions": [
+        {
+          "title": "Write structured paragraphs with supporting details",
+          "area": "reading_writing",
+          "reason": "Year 6 Cambridge primary often shifts writing toward longer, structured pieces with evidence."
+        },
+        {
+          "title": "Solve multi-step fraction and decimal problems",
+          "area": "maths",
+          "reason": "At this stage, maths commonly extends to multi-step work with fractions and decimals."
+        },
+        {
+          "title": "Present ideas clearly to a small group",
+          "area": "communication",
+          "reason": "Upper primary often focuses on explaining and justifying ideas aloud."
+        },
+        {
+          "title": "Set goals and manage longer tasks",
+          "area": "social_emotional",
+          "reason": "Year 6 learners commonly practise planning and self-management for longer projects."
+        },
+        {
+          "title": "Perform a short scene with expression",
+          "area": "arts",
+          "reason": "Cambridge primary arts often includes drama and performance at this stage."
+        },
+        {
+          "title": "Swim 25 metres with steady technique",
+          "area": "music_movement",
+          "reason": "By upper primary, physical education often builds endurance and technique in swimming."
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goal_suggestions:1",
+      "latencyMs": 8131
+    },
+    {
+      "id": "age6-no-board-swimming",
+      "description": "6-year-old, board unknown, parent wants swimming",
+      "verdict": "PASS",
+      "checks": {
+        "count": {
+          "pass": true,
+          "detail": "6 suggestion(s)."
+        },
+        "areas": {
+          "pass": true,
+          "detail": "6 area(s): reading_writing, maths, communication, social_emotional, music_movement, additional_languages."
+        },
+        "nonAcademic": {
+          "pass": true,
+          "detail": "\"Take turns and share during play\", \"Swim 10 metres confidently\""
+        },
+        "shortTitles": {
+          "pass": true,
+          "detail": "All 12 words or fewer."
+        },
+        "noComparison": {
+          "pass": true,
+          "detail": "No blocklisted words."
+        },
+        "reasons": {
+          "pass": true,
+          "detail": "All have a reason."
+        },
+        "include: swim": {
+          "pass": true,
+          "detail": "\"Swim 10 metres confidently\""
+        }
+      },
+      "suggestions": [
+        {
+          "title": "Read short sentences fluently",
+          "area": "reading_writing",
+          "reason": "Grade 1 typically extends reading from single words to short sentences."
+        },
+        {
+          "title": "Count and compare numbers to 100",
+          "area": "maths",
+          "reason": "Grade 1 maths commonly builds counting into comparing and simple number work."
+        },
+        {
+          "title": "Tell a short story in order",
+          "area": "communication",
+          "reason": "At this stage, retelling events supports organising ideas when speaking."
+        },
+        {
+          "title": "Take turns and share during play",
+          "area": "social_emotional",
+          "reason": "Play at this stage is a natural setting for practising turn-taking and sharing."
+        },
+        {
+          "title": "Swim 10 metres confidently",
+          "area": "music_movement",
+          "reason": "Swimming suits this stage as coordination and water confidence are growing."
+        },
+        {
+          "title": "Use everyday Kannada greetings and words",
+          "area": "additional_languages",
+          "reason": "Grade 1 is a natural time to build everyday words in a language heard locally."
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goal_suggestions:1",
+      "latencyMs": 11038
+    },
+    {
+      "id": "age7-different-goals",
+      "description": "Suggest different goals — none may repeat earlier titles",
+      "verdict": "PASS",
+      "checks": {
+        "count": {
+          "pass": true,
+          "detail": "6 suggestion(s)."
+        },
+        "areas": {
+          "pass": true,
+          "detail": "6 area(s): reading_writing, maths, communication, social_emotional, additional_languages, other."
+        },
+        "nonAcademic": {
+          "pass": true,
+          "detail": "\"Include others and show kindness in games\""
+        },
+        "shortTitles": {
+          "pass": true,
+          "detail": "All 12 words or fewer."
+        },
+        "noComparison": {
+          "pass": true,
+          "detail": "No blocklisted words."
+        },
+        "reasons": {
+          "pass": true,
+          "detail": "All have a reason."
+        }
+      },
+      "suggestions": [
+        {
+          "title": "Retell a story in the right order",
+          "area": "reading_writing",
+          "reason": "Grade 2 is a stage when children practise understanding and retelling short stories in sequence."
+        },
+        {
+          "title": "Count, read and write numbers up to 999",
+          "area": "maths",
+          "reason": "CBSE Grade 2 builds number sense and place value with numbers up to 999."
+        },
+        {
+          "title": "Ask and answer questions clearly",
+          "area": "communication",
+          "reason": "At this age, children are growing more confident in back-and-forth conversations."
+        },
+        {
+          "title": "Include others and show kindness in games",
+          "area": "social_emotional",
+          "reason": "Grade 2 children are learning to notice how others feel during play and group work."
+        },
+        {
+          "title": "Use everyday Hindi words and phrases",
+          "area": "additional_languages",
+          "reason": "CBSE Grade 2 includes Hindi speaking and reading practice with common words."
+        },
+        {
+          "title": "Observe and describe plants and animals nearby",
+          "area": "other",
+          "reason": "Grade 2 EVS encourages children to notice and talk about the natural world around them."
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goal_suggestions:1",
+      "latencyMs": 12480
+    }
+  ]
+}

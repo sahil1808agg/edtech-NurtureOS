@@ -1,0 +1,309 @@
+{
+  "ranAt": "2026-12-19T10:46:00.180Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "parent-ambitions-olympiad",
+      "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "4 goal(s) kept, 4 of 4 returned marked active; limit 4."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 4, 2, 2, 2."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, social_emotional 21d, reading_writing 14d, music_movement 30d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Get ready for the IMO Maths Olympiad next year\"."
+        },
+        "keepsGoalIds": {
+          "pass": true,
+          "detail": "Kept g-move."
+        },
+        "title has: the Maths Olympiad named in a goal title": {
+          "pass": true,
+          "detail": "\"Get ready for the IMO Maths Olympiad next year\""
+        },
+        "no title: a goal of its own on discovering interests / what he wants to become": {
+          "pass": true,
+          "detail": "None."
+        },
+        "exclude: engineering or medicine as a career path": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Get ready for the IMO Maths Olympiad next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves three Olympiad-style puzzles a week and explains his reasoning out loud.",
+          "sourceFindingIds": [
+            "f-m1",
+            "f-m2"
+          ],
+          "sourcePreference": "Maths excellence: he should excel in mathematics, with the specific ambition of achieving a rank in the IMO (International Mathematics Olympiad) next year, when he is in Grade 2.",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Kids maths puzzle club",
+              "instructions": "A weekly session of reasoning puzzles gives him practice thinking aloud with puzzles that are not speed drills, which is the style the Olympiad rewards.",
+              "steps": [
+                "Search for a local maths puzzle club or after-school maths circle",
+                "Ask the organiser whether the puzzles are reasoning-based rather than speed drills",
+                "Attend once a week",
+                "Afterwards, ask him which puzzle he enjoyed most and why"
+              ],
+              "materials": [
+                "Water bottle",
+                "Small notebook"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids maths puzzle club"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Place-value riddles",
+              "instructions": "Ask riddles that need him to reason about hundreds, tens and ones and to explain how he knew, since explaining is the Olympiad habit.",
+              "steps": [
+                "Say a riddle such as 'I have 3 hundreds, 4 tens and 7 ones — what am I?'",
+                "Ask him to explain his thinking before you confirm the answer",
+                "Try one with a missing digit, e.g. '4_2 is between 400 and 450 — what could the digit be?'",
+                "Swap roles and let him make up two riddles for you"
+              ],
+              "materials": [
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Pattern and balance puzzles",
+              "instructions": "Work through number patterns and balance puzzles together, asking him to state the rule before he answers.",
+              "steps": [
+                "Write a pattern like 5, 10, 15, __, 25 and ask what comes next and why",
+                "Draw a simple balance with shapes and ask what makes both sides equal",
+                "Ask him to invent one pattern puzzle for you to solve",
+                "Praise the reasoning he says aloud, not just the final answer"
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "A few coins or buttons"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Two-step story problems, explained aloud",
+              "instructions": "Give short word problems that need two steps and have him talk through his plan before writing anything.",
+              "steps": [
+                "Read a problem aloud, e.g. 'A stall had 250 stickers, sold 120, then got 60 more — how many now?'",
+                "Ask him to say the steps he will take before calculating",
+                "Let him solve with a number line or drawings",
+                "Finish by asking him to make up one problem of his own"
+              ],
+              "materials": [
+                "Paper",
+                "Pencil",
+                "Counters or number line"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-social",
+          "title": "Handle everyday situations out and about with confidence",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "Completes a small errand himself — asks for the item, pays and says thank you.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Particular focus on 'street smartness' — practical, real-world confidence, everyday problem-solving, and handling himself out and about in the world.",
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "What would you do if…? everyday scenarios",
+              "instructions": "Take turns with real-life 'what if' situations so he practises thinking through everyday problems out loud before he meets them.",
+              "steps": [
+                "Pick a situation, e.g. 'You can't see me in the shop — what do you do?'",
+                "Let him give his whole plan without interrupting",
+                "Add one follow-up question, such as 'who could you ask for help?'",
+                "Share what you would do too, then try a new scenario another day"
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Coins, lists and asking politely",
+              "instructions": "Rehearse a small real purchase at home — choosing, counting money and the exact words to use — so he feels ready to do it himself.",
+              "steps": [
+                "Choose two or three items and write them on a list together",
+                "Count out the coins he would need",
+                "Practise saying 'Excuse me, may I have this please?' in a clear voice",
+                "Next time you are at a shop, let him do the asking and paying"
+              ],
+              "materials": [
+                "Coins",
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "parent"
+        },
+        {
+          "existingGoalId": "g-read",
+          "title": "Recognise familiar words and write about own experiences",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Reads a short picture book with only the odd prompt.",
+          "sourceFindingIds": [
+            "f-r1"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Word hunt round the house",
+              "instructions": "Hunt for familiar words on packets, labels and signs so he practises spotting words he knows in everyday print.",
+              "steps": [
+                "Write three words he knows, such as 'milk' or 'exit', on a sheet",
+                "Walk round the kitchen and front door looking for them together",
+                "Read each word he finds aloud together",
+                "Add one new word to hunt for next time"
+              ],
+              "materials": [
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Read the recipe, write the list",
+              "instructions": "Use a simple recipe card so he reads familiar words for a real purpose and writes his own list of what is needed.",
+              "steps": [
+                "Show him a short recipe card and let him pick out words he knows",
+                "Ask him to write three things you need to buy",
+                "Sound out any tricky word together",
+                "Cook or bake something simple using the card afterwards"
+              ],
+              "materials": [
+                "Recipe card",
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": "g-move",
+          "title": "Build fitness and keep a steady beat through movement",
+          "area": "music_movement",
+          "horizon": "6_months",
+          "cycleDays": 30,
+          "successSignal": "Keeps a steady beat while marching for a whole song.",
+          "sourceFindingIds": [],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly kids sports class",
+              "instructions": "A weekly class gives him running, jumping, balancing and team games, building stamina, coordination and a regular exercise habit.",
+              "steps": [
+                "Find a local class that mixes running, ball games and balance work",
+                "Ask the coach what skills each session covers",
+                "Attend once a week",
+                "Afterwards, ask him one thing he got better at"
+              ],
+              "materials": [
+                "Water bottle",
+                "Comfortable shoes"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids sports class"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Animal-movement stamina circuit",
+              "instructions": "Run a short circuit of animal walks and jumps to build strength and stamina while he has fun.",
+              "steps": [
+                "Set out stations: bear crawl, frog jumps, star jumps and bunny hops",
+                "Do each for 30 seconds, twice round",
+                "Count his star jumps each round and cheer the improvement",
+                "Finish with slow marching to a favourite song to cool down"
+              ],
+              "materials": [
+                "Timer",
+                "Water bottle"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:7",
+      "latencyMs": 52330
+    }
+  ]
+}

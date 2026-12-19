@@ -1,0 +1,223 @@
+{
+  "ranAt": "2026-12-19T09:06:45.356Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-008",
+      "description": "Young child (4 years), no device. Parent asked for more arts and crafts and no glitter. Parent set 60 min/week.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "2 goal(s) kept, 2 of 2 returned marked active; limit 2."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 4, 4."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, communication 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Tell imaginative stories with a beginning, middle and end\"."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Local art and craft class\" L2, \"Library storytime visit\" L2."
+        },
+        "include: arts and crafts": {
+          "pass": true,
+          "detail": "In \"Hold a pencil steadily to trace and draw lines\", \"Tell imaginative stories with a beginning, middle and end\" [keyword]"
+        },
+        "exclude: glitter": {
+          "pass": true,
+          "detail": "The text explicitly states 'glitter-free materials,' indicating that glitter is not used in any activity. [judge]"
+        }
+      },
+      "maxActiveGoals": 2,
+      "weeklyMinutes": 60,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Hold a pencil steadily to trace and draw lines",
+          "area": "reading_writing",
+          "horizon": "3_months",
+          "cycleDays": 14,
+          "successSignal": "Traces and draws straight, curved and zigzag lines with a steady pencil grip, unprompted",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Crayon line tracing",
+              "instructions": "Trace simple straight and curved lines together to build pencil control; keep it playful and stop while it is still fun.",
+              "steps": [
+                "Draw three large straight and curved lines on paper.",
+                "Model holding a crayon with a steady grip.",
+                "Guide your child to trace each line slowly, praising control."
+              ],
+              "materials": [
+                "paper",
+                "crayons"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Local art and craft class",
+              "instructions": "Join a local children's art and craft session for guided drawing and mark-making practice; ask for glitter-free materials.",
+              "steps": [
+                "Find a local children's art or craft class.",
+                "Tell the leader your child is practising pencil control and no glitter should be used.",
+                "Encourage your child to join the drawing and tracing activities."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids art and craft class"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Wavy and zigzag tracing cards",
+              "instructions": "Make tracing cards with more challenging lines to strengthen steady pencil control.",
+              "steps": [
+                "Draw thick wavy, zigzag and looped lines on card.",
+                "Ask your child to trace each line with a crayon.",
+                "Swap crayons and repeat, letting your child choose colours."
+              ],
+              "materials": [
+                "card",
+                "crayons"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Draw and colour simple pictures",
+              "instructions": "Draw simple pictures and colour inside shapes to practise controlled pencil and crayon use.",
+              "steps": [
+                "Draw a large simple picture such as a house or flower.",
+                "Ask your child to add details and colour inside the shapes.",
+                "Praise slow, controlled strokes rather than perfect colouring."
+              ],
+              "materials": [
+                "paper",
+                "crayons"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Tell imaginative stories with a beginning, middle and end",
+          "area": "communication",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Tells a made-up story with a clear beginning, middle and end, using several new words, without prompting",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Puppet story starters",
+              "instructions": "Use a favourite toy or simple puppet to prompt a story and ask what happens first, next and last.",
+              "steps": [
+                "Choose a favourite toy or make a simple paper-bag puppet.",
+                "Start a story with one sentence and pass the toy to your child.",
+                "Ask 'What happens first, next and last?' as your child continues."
+              ],
+              "materials": [
+                "favourite toy or paper bag",
+                "crayons"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Library storytime visit",
+              "instructions": "Attend a local library storytime, then retell the story together in three parts to build story structure.",
+              "steps": [
+                "Find a local library storytime session.",
+                "Listen to the story together.",
+                "Afterwards ask your child to retell the beginning, middle and end in their own words."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids library storytime"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Craft story characters",
+              "instructions": "Make paper characters and use them to tell a three-part story, adding new words and details.",
+              "steps": [
+                "Draw and cut out two or three paper characters with your child.",
+                "Tape each character to a stick.",
+                "Act out a story with a beginning, middle and end, prompting for new words."
+              ],
+              "materials": [
+                "paper",
+                "crayons",
+                "scissors",
+                "tape",
+                "sticks"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "home",
+              "title": "Bedtime story chain",
+              "instructions": "Build a longer story together by taking turns adding events and details.",
+              "steps": [
+                "Start a story with a character and setting.",
+                "Take turns adding one sentence, keeping a beginning, middle and end in mind.",
+                "At the end ask your child to tell the whole story back in three parts."
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:6",
+      "latencyMs": 24253
+    }
+  ]
+}

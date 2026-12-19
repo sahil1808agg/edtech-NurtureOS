@@ -19,6 +19,7 @@ For each goal:
   - Choose 2 different home activities when the bank has them, and split the week's sessions between them (e.g. one 2× a week and the next one 1× a week) — the same activity every session gets dull for a child. Only choose a single home activity when the bank has just one.
   - With no previousOutcome (the first cycle), start from the lowest levels — the two lowest.
   - With a previousOutcome, build on it: if most sessions were done, move up a level; if few were done, keep the same level and make it lighter; never repeat a removed activity.
+  - findings are what the child's latest school report says in this goal's area (empty when there is no report). When there are growth findings, aim the focus at what they say is still developing and choose bank activities at that level; when there are only strengths, stretch from them with a harder level. Never quote a finding to the parent or mention a report the parent didn't give.
   - If the goal's bank has an outing (kind "local"), include it once a week alongside the home activities, whatever its level — a real place adds something home practice can't. Outings are at most once a week.
 - The home activities you choose for a goal (estimatedMinutes × timesPerWeek, not counting outings) must add up to between minutesPerWeek.min and minutesPerWeek.max. Spreading practice over several short sessions works better than one long one.
 - constraints.otherConstraints holds the parent's standing preferences — honor them.
@@ -54,6 +55,8 @@ export interface CycleGoalInput {
   } | null;
   bank: Array<{ id: string; level: number; kind: string; title: string; instructions: string; estimatedMinutes: number | null }>;
   minutesPerWeek: { min: number; max: number };
+  /** The latest report's findings in this goal's area (goals/goal-evidence.ts) — empty with no report (docs/specs/10-goals-first.md §7). */
+  findings: Array<{ kind: string; statement: string }>;
 }
 
 export interface CycleInput {

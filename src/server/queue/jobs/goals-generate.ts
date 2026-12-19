@@ -12,10 +12,12 @@ import {
 import { getFindingsForChat } from '../../db/findings.js';
 import { createGoalSet, saveGoals, getGoals, getActiveCycles, updateGoal, addGoalActivities, completeCycle, type Goal, type GoalStatus } from '../../db/goals.js';
 import { rescheduleGoals } from '../../db/goal-schedule.js';
-import { isFindingArea, type FindingArea } from '../../../lib/finding-areas.js';
+import type { FindingArea } from '../../../lib/finding-areas.js';
 import { getConversationByChild } from '../../db/conversations.js';
 import { appendMessage } from '../../db/messages.js';
 import { weeklyCapacity, maxActiveGoals, fitActiveGoals } from '../../goals/capacity.js';
+import { markSuggestionsChosen } from '../../db/goal-suggestions.js';
+import { goalEvidence } from '../../goals/goal-evidence.js';
 import { buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat } from '../../chat/summarize.js';
 
 /**
@@ -25,6 +27,10 @@ import { buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat } from '../../
  * report or "update goals" for a child who already has goals) and starting
  * each goal's first cycle come in later build steps; until then a child who
  * already has goals is left alone.
+ *
+ * Chosen mode (docs/specs/10-goals-first.md): goal setup passes the goals the
+ * parent picked — suggestions and their own — and exactly those are set,
+ * with or without a report.
  */
 export const QUEUE = 'goals.generate';
 
@@ -47,6 +53,15 @@ export interface GoalsGenerateJobData {
   requestId?: string;
   /** What the parent asked for in chat, in their words (e.g. "add a goal on physical fitness"). */
   parentRequest?: string | null;
+  /** Goals the parent picked on goal setup (docs/specs/10-goals-first.md) — set exactly these. */
+  chosenGoals?: ChosenGoal[];
+}
+
+/** A goal picked on goal setup: a ticked suggestion (suggestionId set) or one the parent wrote. */
+export interface ChosenGoal {
+  title: string;
+  area: FindingArea | null;
+  suggestionId: string | null;
 }
 
 const GOALS_FAILURE_MESSAGE = 'We couldn’t set up goals just now. Nothing has changed — try again in a little while.';
@@ -71,7 +86,7 @@ async function postToChat(childId: string, content: string, toolResults?: unknow
 }
 
 export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
-  const { childId, requestId, parentRequest = null } = data;
+  const { childId, requestId, parentRequest = null, chosenGoals = [] } = data;
 
   // Goals the child is working on or will work on — achieved and retired
   // ones are history. Any of these means update mode (spec 09, flow 5).
@@ -88,7 +103,7 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
     getRemovedActivities(childId),
   ]);
 
-  if (findings.length === 0 && !constraints.otherConstraints && !parentRequest && existing.length === 0) {
+  if (findings.length === 0 && !constraints.otherConstraints && !parentRequest && existing.length === 0 && !chosenGoals.length) {
     throw new Error(`no findings or preferences for child ${childId} — nothing to set goals from`);
   }
 
@@ -119,6 +134,7 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
         activityTitles: g.activities.map(a => a.title),
       })),
       parentRequest,
+      chosenGoals: chosenGoals.map(c => ({ title: c.title, area: c.area, origin: c.suggestionId ? 'typical' : 'parent' })),
     },
     child.familyId,
     requestId,
@@ -184,7 +200,16 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
     const g = slot.ref.goal;
     const current = g.existingGoalId ? existing.find(e => e.id === g.existingGoalId) : undefined;
     if (current) {
-      await updateGoal(current.id, { title: g.title, horizon: g.horizon, cycleDays: g.cycleDays, status });
+      // A goal changed to cover the parent's request keeps its progress but
+      // takes the new success signal (and the request as its source).
+      await updateGoal(current.id, {
+        title: g.title,
+        horizon: g.horizon,
+        cycleDays: g.cycleDays,
+        successSignal: g.successSignal,
+        sourcePreference: g.sourcePreference ?? current.sourcePreference,
+        status,
+      });
       if (g.activities.length) {
         const topLevel = Math.max(0, ...current.activities.map(a => a.level));
         await addGoalActivities(current, (await resolveActivities(g.activities)).map((a, i) => ({ ...a, level: topLevel + i + 1 })));
@@ -196,6 +221,8 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
       added.push(saved);
     }
   }
+
+  await markSuggestionsChosen(childId, chosenGoals.map(c => c.suggestionId).filter((id): id is string => id !== null));
 
   // Retiring a goal mid-cycle closes its cycle, and the schedule is rebuilt
   // without it.
@@ -215,10 +242,7 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
 
   // Developing areas with no goal (they didn't fit this week) — named in the
   // message so the parent knows they're not forgotten.
-  const goalAreas = new Set(now.map(g => g.area));
-  const uncoveredAreas = [...new Set(findings.filter(f => f.kind === 'growth' && isFindingArea(f.area)).map(f => f.area as FindingArea))].filter(
-    a => !goalAreas.has(a),
-  );
+  const uncoveredAreas = goalEvidence(now, findings).uncoveredGrowthAreas;
 
   if (existing.length === 0) {
     await postToChat(childId, buildGoalsSummaryForChat(now, uncoveredAreas), toolResults);
