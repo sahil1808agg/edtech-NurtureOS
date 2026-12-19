@@ -52,9 +52,12 @@ export async function registerCyclesStartWorker(boss: PgBoss): Promise<void> {
 }
 
 /** Replaces chat's "building the plan" placeholder with the result, or posts it fresh (chat/background-jobs.ts). */
-async function postToChat(childId: string, content: string): Promise<void> {
-  await postJobResult(childId, 'plan', content);
+async function postToChat(childId: string, content: string, toolResults?: unknown): Promise<void> {
+  await postJobResult(childId, 'plan', content, toolResults);
 }
+
+/** Under the plan message: a way to Today, and chat's prompt moves to "happy with the plan?" (lib/chat-next-step.ts). */
+const PLAN_READY_RESULTS = { actions: ['see_today'], nextStep: 'plan_ready' };
 
 /** Goals that are active but have no running cycle — what a "Build a plan" request starts. */
 export async function goalsNeedingCycles(childId: string): Promise<Goal[]> {
@@ -69,7 +72,7 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
   if (toStart.length === 0) {
     console.warn(`[cycles.start] child ${childId} has no active goal without a running cycle — nothing to start`);
     // Still answer chat's "building the plan" placeholder, or it would spin forever.
-    await postToChat(childId, 'Every goal already has a plan running — nothing new to build. You can see it on the Today tab.');
+    await postToChat(childId, 'Every goal already has a plan running — nothing new to build. You can see it on the Today tab.', PLAN_READY_RESULTS);
     return;
   }
 
@@ -187,5 +190,6 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
         }),
       })),
     ),
+    PLAN_READY_RESULTS,
   );
 }

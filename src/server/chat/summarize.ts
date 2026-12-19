@@ -13,6 +13,8 @@ import { GOAL_EVIDENCE_LABEL, type GoalEvidenceStatus } from '../goals/goal-evid
 export function buildFindingsSummaryForChat(
   findings: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[],
   honestyPath: boolean,
+  /** The child's goals and what the report says about each — given when they already have goals. */
+  goalRows?: Array<{ title: string; status: GoalEvidenceStatus }>,
 ): string {
   if (honestyPath || findings.length === 0) {
     return "I've looked at that report, but there wasn't enough in it to stand behind a finding yet — happy to look again with a clearer copy or a different term's report.";
@@ -24,6 +26,17 @@ export function buildFindingsSummaryForChat(
     ...group.map(f => `- ${f.kind === 'strength' ? 'Strength' : 'Developing'}: ${f.statement}`),
     '',
   ]);
+  // A child with goals sees how the report lines up with them, and the plan
+  // is the next step; without goals, the findings lead to setting some.
+  if (goalRows?.length) {
+    return [
+      `I've been through that report — here's what stood out:`,
+      '',
+      ...sections,
+      "Ask me about any of these here, or open the report to see where each one comes from.",
+      buildGoalEvidenceForChat(goalRows),
+    ].join('\n');
+  }
   return [
     `I've been through that report — here's what stood out:`,
     '',

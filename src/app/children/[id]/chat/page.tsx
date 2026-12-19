@@ -3,6 +3,9 @@ import { routeClient, currentUser } from '../../../../lib/db/server';
 import { getOrCreateConversation } from '../../../../server/db/conversations';
 import { listMessages } from '../../../../server/db/messages';
 import { ChatThread } from './ChatThread';
+import { loadChildJourney } from '../journey';
+import { getFindingsForChat } from '../../../../server/db/findings';
+import { chatNextStep } from '../../../../lib/chat-next-step';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +24,7 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
 
   const { data: child } = await db
     .from('children')
-    .select('id, family_id')
+    .select('id, family_id, first_name')
     .eq('id', id)
     .eq('family_id', user.familyId)
     .maybeSingle();
@@ -41,13 +44,25 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
   const pendingReportIds = new Set(recent.filter((m) => m.status === 'pending' && m.attachmentReportId).map((m) => m.attachmentReportId));
   const inFlight = recent.filter((m) => m.status === 'pending' || (m.attachmentReportId && pendingReportIds.has(m.attachmentReportId)));
 
+  // What the parent can do next — the message box's placeholder and the
+  // examples shown while the session is empty (lib/chat-next-step.ts).
+  const [journey, findings] = await Promise.all([loadChildJourney(db, child.id, child.family_id), getFindingsForChat(child.id)]);
+  const nextStep = chatNextStep({
+    hasGoals: journey.hasGoals,
+    hasReportFindings: findings.length > 0,
+    reportInProgress: journey.reportInProgress,
+    hasActivePlan: journey.hasActiveCycles,
+  });
+
   return (
     <main>
       <ChatThread
         childId={child.id}
+        childFirstName={child.first_name}
         conversationId={conversation.id}
         sessionStartedAt={sessionStartedAt}
         initialMessages={inFlight}
+        initialNextStep={nextStep}
       />
     </main>
   );

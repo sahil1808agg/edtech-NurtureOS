@@ -309,7 +309,8 @@ async function saveGoalChanges(input: {
   const needsPlan = now.some(g => !runningByGoal.has(g.id));
   const hasReport = findings.length > 0;
   const actions = goalsNextActions(needsPlan, hasReport);
-  const toolResults = actions.length ? { actions } : undefined;
+  // nextStep: what chat's message box prompts for next (lib/chat-next-step.ts).
+  const toolResults = { actions, nextStep: !needsPlan ? 'plan_ready' : hasReport ? 'build_plan' : 'upload_report' };
 
   // Developing areas with no goal (they didn't fit this week) — named in the
   // message so the parent knows they're not forgotten.

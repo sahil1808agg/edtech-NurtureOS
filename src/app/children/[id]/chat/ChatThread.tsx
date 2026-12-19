@@ -8,6 +8,8 @@ import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { supabaseBrowser } from '../../../../lib/db/browser';
 import { SourceViewer } from '../../../../components/SourceViewer';
+import { useRouter } from 'next/navigation';
+import { nextStepPrompt, isChatNextStep, type ChatNextStep, type NextStepExample } from '../../../../lib/chat-next-step';
 
 // Mirrors src/server/db/messages.ts's ChatMessageRow shape (as JSON over the
 // wire) — kept as a local type rather than importing the server module,
@@ -190,7 +192,7 @@ function findReportEvidence(toolResults: unknown): EvidenceReport | null {
 // pipeline (e.g. report-analyse.ts puts "set_goals" on the findings message).
 // Unknown values are ignored, so the server can add actions before the UI
 // knows them.
-type MessageAction = 'set_goals' | 'update_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals';
+type MessageAction = 'set_goals' | 'update_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals' | 'see_today';
 const ACTION_LABEL: Record<MessageAction, string> = {
   set_goals: 'Set long-term goals',
   update_goals: 'Update goals from this report',
@@ -199,6 +201,7 @@ const ACTION_LABEL: Record<MessageAction, string> = {
   upload_report: 'Upload school report',
   apply_goal_changes: 'Apply these changes',
   keep_goals: 'Keep my current goals',
+  see_today: 'See today’s activities',
 };
 /** Shown as an outline button next to the main one — the "no, leave it" choice. */
 const SECONDARY_ACTIONS = new Set<MessageAction>(['keep_goals', 'build_plan_anyway']);
@@ -461,17 +464,23 @@ function MessageBody({ message, onViewEvidence }: { message: ChatMessage; onView
 
 export function ChatThread({
   childId,
+  childFirstName,
   conversationId,
   sessionStartedAt,
   initialMessages = [],
+  initialNextStep,
 }: {
   childId: string;
+  childFirstName: string;
   conversationId: string;
   /** When this visit began — the thread opens empty and the model only sees messages from here on. */
   sessionStartedAt: string;
   /** Messages carried into the fresh session — a report still being processed (see the chat page). */
   initialMessages?: ChatMessage[];
+  /** What the parent can do next when the session opens (lib/chat-next-step.ts). */
+  initialNextStep: ChatNextStep;
 }) {
+  const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   // Ids of the messages carried in from before this session — the only
   // earlier messages this thread may show or refresh.
@@ -490,6 +499,31 @@ export function ChatThread({
   const bottomRef = useRef<HTMLDivElement>(null);
   // The composer's file input — "Upload school report" opens it.
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const draftRef = useRef<HTMLTextAreaElement>(null);
+
+  // The next step follows the thread: a report being read, else the step the
+  // newest goals / report / plan message carries (toolResults.nextStep), else
+  // where things stood when the session opened.
+  const nextStep: ChatNextStep = (() => {
+    if (messages.some((m) => m.status === 'pending' && m.attachmentReportId)) return 'report_in_progress';
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const step = (messages[i].toolResults as { nextStep?: unknown } | null)?.nextStep;
+      if (messages[i].status === 'complete' && isChatNextStep(step)) return step;
+    }
+    return initialNextStep;
+  })();
+  const prompt = nextStepPrompt(nextStep, childFirstName);
+
+  // An example fills the message box (the parent can still edit it before
+  // sending); an example that is an action runs it.
+  function fillExample(example: NextStepExample) {
+    if (example.action) {
+      void runAction(example.action, null);
+      return;
+    }
+    setDraft(example.text ?? example.label);
+    draftRef.current?.focus();
+  }
 
   useEffect(() => {
     const supabase = supabaseBrowser();
@@ -662,6 +696,10 @@ export function ChatThread({
       fileInputRef.current?.click();
       return;
     }
+    if (action === 'see_today') {
+      router.push(`/children/${childId}`);
+      return;
+    }
     setActionBusy(true);
     setActionError(null);
     try {
@@ -712,7 +750,30 @@ export function ChatThread({
         {error && <p className="mb-3 text-sm text-red-600" role="alert">{error}</p>}
 
         {messages.length === 0 && (
-          <p className="py-8 text-center text-sm text-[var(--muted)]">Ask about a report, or ask to update the plan.</p>
+          <div className="py-8 text-center">
+            <p className="text-sm text-[var(--muted)]">{prompt.intro}</p>
+            {prompt.examples.length > 0 && (
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {prompt.examples.map((ex) => (
+                  <button
+                    key={ex.label}
+                    type="button"
+                    onClick={() => fillExample(ex)}
+                    disabled={sending || actionBusy}
+                    className="rounded-full border border-[var(--border)] px-3 py-1.5 text-xs hover:border-[var(--accent)] disabled:opacity-50"
+                  >
+                    {ex.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {nextStep === 'set_goals' && (
+              <p className="mt-4 text-xs text-[var(--muted)]">
+                Or <Link href={`/children/${childId}/goals/setup`} className="underline">pick from goals that suit {childFirstName}’s age</Link>.
+              </p>
+            )}
+            {actionError && <p className="mt-2 text-xs text-red-600" role="alert">{actionError}</p>}
+          </div>
         )}
 
         <div className="space-y-3">
@@ -773,6 +834,7 @@ export function ChatThread({
           </label>
 
           <textarea
+            ref={draftRef}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
@@ -781,7 +843,7 @@ export function ChatThread({
                 sendMessage();
               }
             }}
-            placeholder="Ask about a report, or ask to update the plan…"
+            placeholder={prompt.placeholder}
             rows={1}
             className="flex-1 resize-none rounded border border-[var(--border)] px-3 py-2 text-sm"
           />
