@@ -37,14 +37,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   if (body?.fromChat === true) {
     const conversation = await getOrCreateConversation(childId, child.family_id);
-    await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Build a plan' });
-    await appendMessage({
+    const userMessage = await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Build a plan' });
+    const assistantMessage = await appendMessage({
       conversationId: conversation.id,
       familyId: child.family_id,
       role: 'assistant',
       // The plan job replaces this placeholder with the plan itself (chat/background-jobs.ts).
       ...placeholderMessage('plan', child.first_name),
     });
+    // Returned so the thread shows them at once, without waiting on realtime.
+    return NextResponse.json({ status: 'queued', userMessage, assistantMessage }, { status: 202 });
   }
 
   return NextResponse.json({ status: 'queued' }, { status: 202 });

@@ -32,8 +32,8 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   await decideProposal(proposalId, 'discarded');
 
   const conversation = await getOrCreateConversation(childId, child.family_id);
-  await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Keep my current goals' });
-  await appendMessage({
+  const userMessage = await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Keep my current goals' });
+  const assistantMessage = await appendMessage({
     conversationId: conversation.id,
     familyId: child.family_id,
     role: 'assistant',
@@ -41,5 +41,6 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
     status: 'complete',
   });
 
-  return NextResponse.json({ status: 'discarded' });
+  // Returned so the thread shows them at once, without waiting on realtime.
+  return NextResponse.json({ status: 'discarded', userMessage, assistantMessage });
 }

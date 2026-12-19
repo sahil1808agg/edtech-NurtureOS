@@ -61,19 +61,21 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (body?.fromChat === true) {
     const updating = result.mode === 'update';
     const conversation = await getOrCreateConversation(childId, child.family_id);
-    await appendMessage({
+    const userMessage = await appendMessage({
       conversationId: conversation.id,
       familyId: child.family_id,
       role: 'user',
       content: updating ? 'Update goals from this report' : 'Set long-term goals',
     });
     // The goals job replaces this placeholder with the goals themselves (chat/background-jobs.ts).
-    await appendMessage({
+    const assistantMessage = await appendMessage({
       conversationId: conversation.id,
       familyId: child.family_id,
       role: 'assistant',
       ...placeholderMessage('goals', child.first_name),
     });
+    // Returned so the thread shows them at once, without waiting on realtime.
+    return NextResponse.json({ status: 'queued', userMessage, assistantMessage }, { status: 202 });
   }
 
   return NextResponse.json({ status: 'queued' }, { status: 202 });

@@ -63,8 +63,9 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   if (!jobId) return NextResponse.json({ error: 'Goals for this child are already being updated.' }, { status: 409 });
 
   const conversation = await getOrCreateConversation(childId, child.family_id);
-  await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Apply these changes' });
-  await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'assistant', ...placeholderMessage('goals', child.first_name) });
+  const userMessage = await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Apply these changes' });
+  const assistantMessage = await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'assistant', ...placeholderMessage('goals', child.first_name) });
 
-  return NextResponse.json({ status: 'queued' }, { status: 202 });
+  // Returned so the thread shows them at once, without waiting on realtime.
+  return NextResponse.json({ status: 'queued', userMessage, assistantMessage }, { status: 202 });
 }

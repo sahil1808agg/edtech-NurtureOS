@@ -527,52 +527,68 @@ export function ChatThread({
 
   useEffect(() => {
     const supabase = supabaseBrowser();
-    const channel = supabase
-      .channel(`messages:${conversationId}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversationId}` },
-        (payload: RealtimePostgresChangesPayload<Record<string, unknown>>) => {
-          const row = payload.new as Record<string, unknown>;
-          const incoming: ChatMessage = {
-            id: row.id as string,
-            conversationId: row.conversation_id as string,
-            role: row.role as ChatMessage['role'],
-            content: row.content as string,
-            toolResults: row.tool_results ?? null,
-            attachmentReportId: (row.attachment_report_id as string | null) ?? null,
-            status: row.status as ChatMessage['status'],
-            createdAt: row.created_at as string,
-          };
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let cancelled = false;
 
-          // Only this session: an update to a message from an earlier session
-          // (e.g. a pipeline result for an old upload) isn't pulled back in.
-          // Compared as times, not strings: rows come back as "…+00:00" with
-          // microseconds, the session start as "…Z" with milliseconds.
-          if (Date.parse(incoming.createdAt) < Date.parse(sessionStartedAt) && !carriedIds.current.has(incoming.id)) return;
+    // The realtime socket joins with whatever token it holds. Subscribed as
+    // soon as the page mounts, before the browser client has loaded the
+    // session from cookies, that's the anon key — and RLS (family_read)
+    // then silently drops every message event. Hand it the parent's token
+    // first. Buttons and pending messages don't rely on this alone (see
+    // runAction and the polling fallback below).
+    void (async () => {
+      const { data } = await supabase.auth.getSession();
+      if (cancelled) return;
+      if (data.session) supabase.realtime.setAuth(data.session.access_token);
 
-          setMessages((prev) => {
-            // A fresh row for a message this tab itself just sent (see
-            // sendMessage) can arrive over realtime before the POST response
-            // does — insert into the matching optimistic placeholder's slot
-            // rather than appending, or it briefly shows twice.
-            if (payload.eventType === 'INSERT') {
-              const tempPrefix = incoming.role === 'user' ? 'temp-user-' : 'temp-thinking-';
-              const tempIndex = prev.findIndex((m) => m.id.startsWith(tempPrefix));
-              if (tempIndex !== -1) {
-                const next = [...prev];
-                next[tempIndex] = incoming;
-                return next;
+      channel = supabase
+        .channel(`messages:${conversationId}`)
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversationId}` },
+          (payload: RealtimePostgresChangesPayload<Record<string, unknown>>) => {
+            const row = payload.new as Record<string, unknown>;
+            const incoming: ChatMessage = {
+              id: row.id as string,
+              conversationId: row.conversation_id as string,
+              role: row.role as ChatMessage['role'],
+              content: row.content as string,
+              toolResults: row.tool_results ?? null,
+              attachmentReportId: (row.attachment_report_id as string | null) ?? null,
+              status: row.status as ChatMessage['status'],
+              createdAt: row.created_at as string,
+            };
+
+            // Only this session: an update to a message from an earlier session
+            // (e.g. a pipeline result for an old upload) isn't pulled back in.
+            // Compared as times, not strings: rows come back as "…+00:00" with
+            // microseconds, the session start as "…Z" with milliseconds.
+            if (Date.parse(incoming.createdAt) < Date.parse(sessionStartedAt) && !carriedIds.current.has(incoming.id)) return;
+
+            setMessages((prev) => {
+              // A fresh row for a message this tab itself just sent (see
+              // sendMessage) can arrive over realtime before the POST response
+              // does — insert into the matching optimistic placeholder's slot
+              // rather than appending, or it briefly shows twice.
+              if (payload.eventType === 'INSERT') {
+                const tempPrefix = incoming.role === 'user' ? 'temp-user-' : 'temp-thinking-';
+                const tempIndex = prev.findIndex((m) => m.id.startsWith(tempPrefix));
+                if (tempIndex !== -1) {
+                  const next = [...prev];
+                  next[tempIndex] = incoming;
+                  return next;
+                }
               }
-            }
-            return upsertMessage(prev, incoming);
-          });
-        },
-      )
-      .subscribe();
+              return upsertMessage(prev, incoming);
+            });
+          },
+        )
+        .subscribe();
+    })();
 
     return () => {
-      supabase.removeChannel(channel);
+      cancelled = true;
+      if (channel) supabase.removeChannel(channel);
     };
   }, [conversationId, sessionStartedAt]);
 
@@ -709,7 +725,19 @@ export function ChatThread({
         body: JSON.stringify({ fromChat: true }),
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) setActionError(body.error ?? `Request failed (${res.status})`);
+      if (!res.ok) {
+        setActionError(body.error ?? `Request failed (${res.status})`);
+        return;
+      }
+      // The tap and its "working on it" reply come back in the response, so
+      // they show straight away; the pending reply then keeps the polling
+      // fallback running until the job replaces it, realtime or not.
+      setMessages((prev) => {
+        let next = prev;
+        if (body.userMessage) next = upsertMessage(next, body.userMessage);
+        if (body.assistantMessage) next = upsertMessage(next, body.assistantMessage);
+        return next;
+      });
     } catch {
       setActionError('Could not reach the server.');
     } finally {
