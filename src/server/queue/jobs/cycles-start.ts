@@ -4,13 +4,12 @@ import { getChild, ageMonthsFromDob, getFamilyConstraints, getParentWeeklyMinute
 import { getGoals, getActiveCycles, getLatestCycle, createCycle, type Goal } from '../../db/goals.js';
 import { rescheduleGoals } from '../../db/goal-schedule.js';
 import { todayISODate } from '../../db/schedule.js';
-import { getConversationByChild } from '../../db/conversations.js';
-import { appendMessage } from '../../db/messages.js';
 import { weeklyCapacity, goalShareMinutes, cycleMinuteBounds } from '../../goals/capacity.js';
 import { fitCycle, balanceOutings, MAX_OUTINGS_PER_WEEK } from '../../goals/cycle-fit.js';
 import { buildCyclesSummaryForChat } from '../../chat/summarize.js';
 import { getFindingsForChat } from '../../db/findings.js';
 import { goalEvidence } from '../../goals/goal-evidence.js';
+import { postJobResult } from '../../chat/background-jobs.js';
 
 /**
  * Builds the plan from a child's goals: one cycle for every active goal that
@@ -52,10 +51,9 @@ export async function registerCyclesStartWorker(boss: PgBoss): Promise<void> {
   });
 }
 
+/** Replaces chat's "building the plan" placeholder with the result, or posts it fresh (chat/background-jobs.ts). */
 async function postToChat(childId: string, content: string): Promise<void> {
-  const conversation = await getConversationByChild(childId);
-  if (!conversation) return;
-  await appendMessage({ conversationId: conversation.id, familyId: conversation.familyId, role: 'assistant', content, status: 'complete' });
+  await postJobResult(childId, 'plan', content);
 }
 
 /** Goals that are active but have no running cycle — what a "Build a plan" request starts. */
@@ -70,6 +68,8 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
   const toStart = await goalsNeedingCycles(childId);
   if (toStart.length === 0) {
     console.warn(`[cycles.start] child ${childId} has no active goal without a running cycle — nothing to start`);
+    // Still answer chat's "building the plan" placeholder, or it would spin forever.
+    await postToChat(childId, 'Every goal already has a plan running — nothing new to build. You can see it on the Today tab.');
     return;
   }
 

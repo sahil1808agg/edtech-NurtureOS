@@ -28,17 +28,25 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
   if (!journey.planReady) {
     const latest = journey.reports[0];
 
-    // Goals come first; a report is optional (docs/specs/10-goals-first.md).
+    // Goals come first, then a school report so the plan starts at the
+    // child's level — recommended, not required (docs/specs/10-goals-first.md).
     // A child who uploaded a report before goals can still set them from its
     // findings on the Report & plan tab.
     let goalsDetail = 'Pick from goals that suit their age and class, or add your own.';
     if (!journey.hasGoals && journey.hasPublishedReport) goalsDetail += ' You can also set them from the report’s findings on the Report & plan tab.';
 
+    const uploaded = journey.reports.length > 0;
+    const reportDetail = journey.reportInProgress && latest
+      ? `${REPORT_STAGE[latest.status] ?? 'Working on it'}. The page updates itself as it moves along.`
+      : 'Recommended — so the plan starts at their current level. We show what they’re good at and where they need more work for each goal.';
+
     const planDetail = journey.planError
       ? journey.planError
-      : journey.hasGoals
-        ? 'Your goals are set. Build a plan for the next few weeks from them on the Report & plan tab.'
-        : 'Once goals are set, we build a few weeks of activities for them.';
+      : journey.hasGoals && journey.hasPublishedReport
+        ? 'Your goals and report are in. Build a plan for the next few weeks on the Report & plan tab — it starts from what the report shows.'
+        : journey.hasGoals
+          ? 'You can also build one without a report — activities then start at what’s typical for their age.'
+          : 'Once goals are set, we build a few weeks of activities for them.';
 
     const steps: JourneyStep[] = [
       { label: 'Add your child', state: 'done' },
@@ -49,10 +57,18 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
         action: journey.hasGoals ? undefined : { href: `/children/${id}/goals/setup`, label: 'Set goals' },
       },
       {
+        label: 'Upload a school report',
+        state: uploaded ? 'done' : journey.hasGoals ? 'current' : 'todo',
+        detail: !uploaded || journey.reportInProgress ? reportDetail : undefined,
+        // Nothing to click while it's being read — AutoRefresh below moves the page along.
+        action: journey.hasGoals && !uploaded ? { href: planTab, label: 'Upload a report' } : undefined,
+      },
+      {
         label: 'Build a plan',
-        state: journey.hasGoals ? 'current' : 'todo',
+        // Current once the report is in; before that it's the fallback, still reachable.
+        state: journey.hasGoals && uploaded && !journey.reportInProgress ? 'current' : 'todo',
         detail: planDetail,
-        action: journey.hasGoals ? { href: planTab, label: 'Open report & plan' } : undefined,
+        action: journey.hasGoals && !journey.reportInProgress ? { href: planTab, label: uploaded ? 'Build a plan' : 'Build without a report' } : undefined,
       },
       { label: 'Try a few activities each day', state: 'todo' },
     ];
@@ -64,12 +80,6 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
         <div className="mt-4">
           <JourneySteps steps={steps} />
         </div>
-        <p className="mt-6 text-xs text-[var(--muted)]">
-          {journey.reportInProgress && latest
-            ? `Your school report: ${REPORT_STAGE[latest.status] ?? 'working on it'}.`
-            : <>Upload a school report any time to see strengths and gaps against these goals —{' '}
-                <Link href={planTab} className="underline">Report &amp; plan</Link>.</>}
-        </p>
       </main>
     );
   }

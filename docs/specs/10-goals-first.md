@@ -15,6 +15,7 @@ Decided with the user (2026-12-19):
 
 - Suggestions come from the model; the parent ticks the ones they want and can **add their own**.
 - **Report optional**: a plan can be built from goals alone.
+- **…but asked for first** (decided 2026-12-19): a plan is far more useful when it starts at the child's current level, so once goals are set and there's no report, the next step offered is **Upload school report**, with **Build a plan without a report** as the second choice. Once the report is analysed, the findings message shows what it says about each goal and offers **Build a plan**.
 - Gaps and strengths are **matched to goals by area, in code**, with no extra model call.
 - Report gaps that no goal covers stay as a plain list. **Acting on them is deferred.**
 
@@ -24,10 +25,13 @@ Decided with the user (2026-12-19):
 Add child (name, DOB, grade, board*, location*)      * optional
   → Set goals      /children/[id]/goals/setup
        suggested goals (tick) + your own goals (type)  → "Set these goals"
+  → Upload a school report (recommended)
+       findings message: what it says about each goal → "Build a plan"
+       no report to hand → "Build a plan without a report"
   → Build a plan   (existing "Build a plan" → cycles.start, spec 09 flow 2)
   → Today
-  ··· any time: upload a report → each goal shows going well / needs work / no evidence
-                                → the next plan the parent asks for uses those findings
+  ··· later reports: each goal shows going well / needs work / no evidence
+                     → the next plan the parent asks for uses those findings
 ```
 
 A "Skip for now: upload a report instead" link on setup keeps the report-first route (spec 09 flow 1 from findings) for parents who want it.

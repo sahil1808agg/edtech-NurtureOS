@@ -4,6 +4,7 @@ import { requestGoalsGeneration } from '../../../../../server/pipeline/request-g
 import { getOrCreateConversation } from '../../../../../server/db/conversations';
 import { appendMessage } from '../../../../../server/db/messages';
 import { getSuggestions } from '../../../../../server/db/goal-suggestions';
+import { placeholderMessage } from '../../../../../server/chat/background-jobs';
 import type { ChosenGoal } from '../../../../../server/queue/jobs/goals-generate';
 
 export const runtime = 'nodejs';
@@ -29,7 +30,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   const { data: child } = await db
     .from('children')
-    .select('id, family_id')
+    .select('id, family_id, first_name')
     .eq('id', childId)
     .eq('family_id', user.familyId)
     .maybeSingle();
@@ -66,13 +67,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       role: 'user',
       content: updating ? 'Update goals from this report' : 'Set long-term goals',
     });
+    // The goals job replaces this placeholder with the goals themselves (chat/background-jobs.ts).
     await appendMessage({
       conversationId: conversation.id,
       familyId: child.family_id,
       role: 'assistant',
-      content: updating
-        ? "On it — I'm updating the goals from the latest report, keeping what still fits. They'll appear here in a minute or two."
-        : "On it — I'm turning these findings into long-term goals. They'll appear here in a minute or two.",
+      ...placeholderMessage('goals', child.first_name),
     });
   }
 

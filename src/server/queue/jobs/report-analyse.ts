@@ -5,9 +5,10 @@ import { citationGate } from '../../gates/citation.js';
 import { sufficiencyGate, type SufficiencyThresholds, DEFAULT_SUFFICIENCY } from '../../gates/sufficiency.js';
 import { getReport, updateReportStatus } from '../../db/reports.js';
 import { getObservations, getNarratives, createFindingSet, publishFindingSet, saveFinding } from '../../db/findings.js';
-import { buildFindingsSummaryForChat, buildFailureMessageForChat } from '../../chat/summarize.js';
+import { buildFindingsSummaryForChat, buildFailureMessageForChat, buildGoalEvidenceForChat } from '../../chat/summarize.js';
 import { postChatUpdate } from '../../chat/pipeline-updates.js';
-import { childHasGoals } from '../../db/goals.js';
+import { getGoals, getActiveCycles } from '../../db/goals.js';
+import { goalEvidence } from '../../goals/goal-evidence.js';
 import type { FindingArea } from '../../../lib/finding-areas.js';
 
 export const QUEUE = 'report.analyse';
@@ -142,20 +143,33 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
     await publishFindingSet(findingSetId);
     await updateReportStatus(reportId, 'published');
 
+    // A child who already has goals (goals first, docs/specs/10-goals-first.md)
+    // sees what the report says about each one, matched by area — and, when a
+    // goal has no plan yet, "Build a plan" now that it can start at their
+    // level. "Update goals from this report" stays as the other choice.
+    const goals = await getGoals(report.childId, { statuses: ['active'] });
+    const usable = !honestyPath && saved.length > 0;
+    let evidenceText = '';
+    let actions: string[] = [];
+    if (goals.length && usable) {
+      const running = new Set((await getActiveCycles(report.childId)).map(c => c.goalId));
+      const { byGoal } = goalEvidence(goals, saved.map((f, i) => ({ ...f, id: String(i) })));
+      evidenceText = buildGoalEvidenceForChat(goals.map(g => ({ title: g.title, status: byGoal.get(g.id)!.status })));
+      actions = goals.some(g => !running.has(g.id)) ? ['build_plan', 'update_goals'] : ['update_goals'];
+    } else if (usable) {
+      actions = ['set_goals'];
+    }
+
     await postChatUpdate(
       reportId,
       report.familyId,
       report.childId,
-      buildFindingsSummaryForChat(saved, honestyPath),
+      buildFindingsSummaryForChat(saved, honestyPath) + evidenceText,
       'complete',
-      // actions: buttons ChatThread shows under this message — the goals
-      // next step (POST /api/children/[id]/goals), only when there's
-      // something to set goals from: "Set long-term goals" the first time,
-      // "Update goals from this report" once the child has goals.
-      {
-        report: { id: reportId, sourceType: report.sourceType },
-        actions: !honestyPath && saved.length > 0 ? [(await childHasGoals(report.childId)) ? 'update_goals' : 'set_goals'] : [],
-      },
+      // actions: buttons ChatThread shows under this message — "Set long-term
+      // goals" when the child has none, else "Build a plan" (if a goal has
+      // none) and "Update goals from this report".
+      { report: { id: reportId, sourceType: report.sourceType }, actions },
     );
   });
 }

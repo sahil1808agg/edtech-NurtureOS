@@ -93,6 +93,25 @@ export async function appendMessage(input: AppendMessageInput): Promise<ChatMess
   return fromRow(data);
 }
 
+/**
+ * The newest "working on it" placeholder for a background job in a
+ * conversation (chat/background-jobs.ts) — still pending, tagged with
+ * tool_results.backgroundJob — or null if there isn't one.
+ */
+export async function getPendingJobMessage(conversationId: string, job: string): Promise<ChatMessageRow | null> {
+  const { data, error } = await serviceClient()
+    .from('messages')
+    .select(COLUMNS)
+    .eq('conversation_id', conversationId)
+    .eq('status', 'pending')
+    .eq('tool_results->>backgroundJob', job)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`fetching pending ${job} message for conversation ${conversationId}: ${error.message}`);
+  return data ? fromRow(data) : null;
+}
+
 /** Default page size for listMessages. */
 export const MESSAGE_PAGE_SIZE = 50;
 

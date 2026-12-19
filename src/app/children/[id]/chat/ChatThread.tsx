@@ -190,14 +190,37 @@ function findReportEvidence(toolResults: unknown): EvidenceReport | null {
 // pipeline (e.g. report-analyse.ts puts "set_goals" on the findings message).
 // Unknown values are ignored, so the server can add actions before the UI
 // knows them.
-type MessageAction = 'set_goals' | 'update_goals' | 'build_plan';
+type MessageAction = 'set_goals' | 'update_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals';
 const ACTION_LABEL: Record<MessageAction, string> = {
   set_goals: 'Set long-term goals',
   update_goals: 'Update goals from this report',
   build_plan: 'Build a plan',
+  build_plan_anyway: 'Build a plan without a report',
+  upload_report: 'Upload school report',
+  apply_goal_changes: 'Apply these changes',
+  keep_goals: 'Keep my current goals',
 };
-// Each action's route — both start their job directly, no chat model call.
-const ACTION_ROUTE: Record<MessageAction, string> = { set_goals: 'goals', update_goals: 'goals', build_plan: 'cycles' };
+/** Shown as an outline button next to the main one — the "no, leave it" choice. */
+const SECONDARY_ACTIONS = new Set<MessageAction>(['keep_goals', 'build_plan_anyway']);
+/** Outline when it isn't the only choice — e.g. "Update goals from this report" next to "Build a plan". */
+const isSecondary = (a: MessageAction, all: MessageAction[]) => SECONDARY_ACTIONS.has(a) || (a === 'update_goals' && all.length > 1);
+
+// Each action's route — none goes through the chat model. A goals preview's
+// buttons act on its proposal (migration 0025), whose id the message carries.
+function actionRoute(action: MessageAction, toolResults: unknown): string {
+  const proposalId = (toolResults as { proposalId?: unknown } | null)?.proposalId;
+  switch (action) {
+    case 'apply_goal_changes':
+      return `goal-proposals/${proposalId}/apply`;
+    case 'keep_goals':
+      return `goal-proposals/${proposalId}/discard`;
+    case 'build_plan':
+    case 'build_plan_anyway':
+      return 'cycles';
+    default:
+      return 'goals';
+  }
+}
 
 function findActions(toolResults: unknown): MessageAction[] {
   if (!toolResults || typeof toolResults !== 'object') return [];
@@ -465,6 +488,8 @@ export function ChatThread({
   // seen where the parent just tapped.
   const [actionError, setActionError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  // The composer's file input — "Upload school report" opens it.
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const supabase = supabaseBrowser();
@@ -629,12 +654,18 @@ export function ChatThread({
   // Starts the action's job directly — no chat model call. The route also
   // records the tap and an acknowledgement in the thread, which arrive over
   // realtime and push this message off the bottom, hiding its buttons.
-  async function runAction(action: MessageAction) {
+  async function runAction(action: MessageAction, toolResults: unknown) {
     if (actionBusy) return;
+    // Not a request of its own: the report goes up through the usual chat
+    // attachment (sendAttachment), and its findings arrive in the thread.
+    if (action === 'upload_report') {
+      fileInputRef.current?.click();
+      return;
+    }
     setActionBusy(true);
     setActionError(null);
     try {
-      const res = await fetch(`/api/children/${childId}/${ACTION_ROUTE[action]}`, {
+      const res = await fetch(`/api/children/${childId}/${actionRoute(action, toolResults)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fromChat: true }),
@@ -699,9 +730,13 @@ export function ChatThread({
                       <button
                         key={a}
                         type="button"
-                        onClick={() => runAction(a)}
+                        onClick={() => runAction(a, m.toolResults)}
                         disabled={actionBusy || sending}
-                        className="rounded bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                        className={
+                          isSecondary(a, actions)
+                            ? 'rounded border border-[var(--border)] px-4 py-2 text-sm font-medium hover:border-[var(--accent)] disabled:opacity-50'
+                            : 'rounded bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50'
+                        }
                       >
                         {actionBusy ? 'Starting…' : ACTION_LABEL[a]}
                       </button>
@@ -724,6 +759,7 @@ export function ChatThread({
           >
             {sending ? 'Uploading…' : 'Attach'}
             <input
+              ref={fileInputRef}
               type="file"
               accept="application/pdf,image/jpeg,image/png"
               className="hidden"

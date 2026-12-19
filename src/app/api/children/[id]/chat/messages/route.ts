@@ -10,6 +10,7 @@ import { dispatchAgent } from '../../../../../../server/chat/orchestrator-dispat
 import { loadChildContext } from '../../../../../../server/chat/context';
 import { toChatHistory } from '../../../../../../server/chat/history';
 import type { ChatTurnMessage } from '../../../../../../server/llm/types';
+import { startedBackgroundJob, placeholderMessage } from '../../../../../../server/chat/background-jobs';
 
 export const runtime = 'nodejs';
 
@@ -38,7 +39,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   const { data: child } = await db
     .from('children')
-    .select('id, family_id')
+    .select('id, family_id, first_name')
     .eq('id', childId)
     .eq('family_id', user.familyId)
     .maybeSingle();
@@ -84,6 +85,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const requestId = crypto.randomUUID();
 
   const collectedToolResults: unknown[] = [];
+  // Every direct-apply tool the agents called this turn — to spot a goals/plan job starting.
+  const agentToolCalls: Awaited<ReturnType<typeof dispatchAgent>>['toolCalls'] = [];
   let turn;
   let iterations = 0;
 
@@ -116,6 +119,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         }),
       );
 
+      agentToolCalls.push(...results.flatMap((r) => r.toolCalls));
       collectedToolResults.push(
         ...calls.map((call, i) => ({ agent: call.name, question: (call.args as { question?: string })?.question, result: results[i].text, toolCalls: results[i].toolCalls })),
       );
@@ -151,12 +155,22 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       ? { agentCalls: collectedToolResults, report: childContext.report }
       : undefined;
 
+  // A turn that started building goals or a plan replies with a fixed
+  // "working on it" message that the job then replaces with its result
+  // (chat/background-jobs.ts) — not the model's text, which described goals
+  // before they existed and sent the parent off to check back later.
+  const job = startedBackgroundJob(agentToolCalls);
+  const reply = job
+    ? placeholderMessage(job, child.first_name, toolResults)
+    : { content: turn.message.content, status: undefined, toolResults };
+
   const assistantMessage = await appendMessage({
     conversationId: conversation.id,
     familyId: child.family_id,
     role: 'assistant',
-    content: turn.message.content,
-    toolResults,
+    content: reply.content,
+    status: reply.status,
+    toolResults: reply.toolResults,
     promptVersion: versionTag('chat_orchestrator'),
     modelDeployment: turn.model,
   });

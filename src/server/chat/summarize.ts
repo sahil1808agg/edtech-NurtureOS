@@ -7,6 +7,8 @@
 
 import { groupFindingsByArea, FINDING_AREA_LABEL, type FindingArea } from '../../lib/finding-areas.js';
 import type { GoalHorizon } from '../db/goals.js';
+import type { GoalChangeSummary } from '../goals/goal-changes.js';
+import { GOAL_EVIDENCE_LABEL, type GoalEvidenceStatus } from '../goals/goal-evidence.js';
 
 export function buildFindingsSummaryForChat(
   findings: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[],
@@ -90,17 +92,20 @@ const HORIZON_LABEL: Record<GoalHorizon, string> = {
 export function buildGoalsSummaryForChat(
   goals: { title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }[],
   uncoveredAreas: FindingArea[] = [],
+  opts: { firstName?: string; hasReport?: boolean } = {},
 ): string {
   const line = (g: (typeof goals)[number]) =>
     `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
 
   return [
-    `I've set up ${goals.length === 1 ? 'a long-term goal' : `${goals.length} long-term goals`} from the report and what you've told me — as many as fit the time in a week:`,
+    `Done — the goals are set: ${goals.length === 1 ? 'one long-term goal' : `${goals.length} long-term goals`}, as many as fit the time in a week.`,
     '',
     ...goals.map(line),
     ...uncoveredNote(uncoveredAreas),
     '',
-    "Each goal has a few activities that get harder as things improve. When you're ready, I can build a plan for the next few weeks from these goals.",
+    opts.hasReport === false
+      ? `Each goal has a few activities that get harder as things improve. ${reportNudge(opts.firstName)}`
+      : "Each goal has a few activities that get harder as things improve. Tap **Build a plan** below and I'll plan the next few weeks from them, right here.",
   ].join('\n');
 }
 
@@ -115,6 +120,59 @@ function uncoveredNote(areas: FindingArea[]): string[] {
   return ['', `${names} ${areas.length === 1 ? "doesn't" : "don't"} have a goal yet — one is added when a goal above is achieved, or ask me to swap one in.`];
 }
 
+/**
+ * Goals set but no school report yet (docs/specs/10-goals-first.md): a plan
+ * pitched at the child's current level needs the report, so it's asked for
+ * first. ChatThread shows "Upload school report" and, for parents without
+ * one, "Build a plan without a report".
+ */
+export function reportNudge(firstName?: string): string {
+  const name = firstName ? `${firstName}’s` : 'your child’s';
+  return `**Next: upload ${name} latest school report** so the plan starts at the right level — I’ll show what they’re good at and where they need more work for each goal, then build the plan from that. No report to hand? You can build a plan without one.`;
+}
+
+/** The chat buttons that follow a goals message: report first when there isn't one, else straight to the plan. */
+export function goalsNextActions(needsPlan: boolean, hasReport: boolean): string[] {
+  if (!needsPlan) return [];
+  return hasReport ? ['build_plan'] : ['upload_report', 'build_plan_anyway'];
+}
+
+/**
+ * Per goal, what a just-analysed report says about it — the same area
+ * matching as the Report & plan tab (goals/goal-evidence.ts) — added to the
+ * findings message for a child who already has goals.
+ */
+export function buildGoalEvidenceForChat(rows: Array<{ title: string; status: GoalEvidenceStatus }>): string {
+  if (rows.length === 0) return '';
+  return ['', '**Against the goals**', ...rows.map(r => `- ${r.title} — ${GOAL_EVIDENCE_LABEL[r.status]}`)].join('\n');
+}
+
+/**
+ * The preview goals.generate posts when a child already has goals (migration
+ * 0025): what would change, before anything is saved. ChatThread shows
+ * "Apply these changes" / "Keep my current goals" under it.
+ */
+export function buildGoalsProposalForChat(firstName: string, changes: GoalChangeSummary): string {
+  const q = (t: string) => `“${t}”`;
+  const lines = [
+    ...changes.added.map(g => `- **Add:** ${g.title} (${FINDING_AREA_LABEL[g.area]})`),
+    ...changes.changed.map(c =>
+      c.from !== c.to
+        ? `- **Change:** ${q(c.from)} → ${q(c.to)}`
+        : `- **Update:** ${c.to} — ${c.newActivities ? `${c.newActivities} new activit${c.newActivities === 1 ? 'y' : 'ies'}` : 'a new way to check progress'}`,
+    ),
+    ...changes.dropped.map(g => `- **Drop:** ${g.title}${g.hadPlan ? ' (its current plan would stop)' : ''}`),
+  ];
+  return [
+    `Here’s what would change in ${firstName}’s goals — nothing is saved until you say so:`,
+    '',
+    ...lines,
+    ...(changes.kept.length ? ['', `**Stays as it is:** ${changes.kept.map(g => g.title).join('; ')}`] : []),
+    '',
+    'Apply these changes, or keep the goals as they are?',
+  ].join('\n');
+}
+
 /** The message goals.generate posts after updating existing goals (spec 09, flow 5) — what changed, then where things stand. */
 export function buildGoalsUpdateSummaryForChat(update: {
   added: Array<{ title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }>;
@@ -124,6 +182,9 @@ export function buildGoalsUpdateSummaryForChat(update: {
   /** True when a goal has no plan yet — the message then offers to build one. */
   planOffered: boolean;
   uncoveredAreas?: FindingArea[];
+  /** False when there's no school report yet — the message then asks for one first. */
+  hasReport?: boolean;
+  firstName?: string;
 }): string {
   const line = (g: (typeof update.goals)[number]) =>
     `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
@@ -134,13 +195,20 @@ export function buildGoalsUpdateSummaryForChat(update: {
   ];
 
   return [
-    changes.length ? "I've updated the goals:" : 'The goals already cover that, so nothing needed to change.',
+    changes.length ? 'Done — the goals are set. What changed:' : 'The goals already cover that, so nothing needed to change.',
     ...changes,
     '',
     '**Long-term goals**',
     ...update.goals.map(line),
     ...uncoveredNote(update.uncoveredAreas ?? []),
-    ...(update.planOffered ? ['', "A goal doesn't have a plan yet — I can build one for the next few weeks."] : []),
+    ...(update.planOffered
+      ? [
+          '',
+          update.hasReport === false
+            ? `A goal doesn't have a plan yet. ${reportNudge(update.firstName)}`
+            : "A goal doesn't have a plan yet — tap **Build a plan** below and I'll plan the next few weeks, right here.",
+        ]
+      : []),
   ].join('\n');
 }
 

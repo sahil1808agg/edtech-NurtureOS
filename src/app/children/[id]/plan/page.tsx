@@ -129,6 +129,8 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
   const evidence = goalEvidence(activeGoals, reportFindings);
   const uncoveredAreas = evidence.uncoveredGrowthAreas.map(areaLabel);
   const goalsWithoutPlan = activeGoals.filter((g) => !cycleByGoal.has(g.id));
+  // A published report with findings to pitch the plan at.
+  const hasReportFindings = latestSetId !== null && allFindingIds.length > 0;
 
   const chipClass: Record<GoalEvidenceStatus, string> = {
     needs_work: 'border-[var(--accent)] text-[var(--accent)]',
@@ -228,15 +230,41 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
               achieved, or <Link href={`/children/${id}/chat`} className="underline">ask in chat</Link> to swap one in.
             </p>
           )}
+          {/* With no report yet, the report comes first so the plan starts at
+              the child's level (docs/specs/10-goals-first.md); building
+              without one stays available as the second choice. */}
+          {goalsWithoutPlan.length > 0 && !hasReportFindings && (
+            <div className="mt-3 rounded-lg border border-[var(--accent)] p-5">
+              <p className="text-sm font-medium">Next: upload a school report</p>
+              {journey.reportInProgress ? (
+                <p className="mt-1 text-sm text-[var(--muted)]">
+                  Your report is being read. Once it’s ready, each goal shows what your child is good at and where they need
+                  more work, and you can build the plan from that.
+                </p>
+              ) : (
+                <>
+                  <p className="mt-1 text-sm text-[var(--muted)]">
+                    So the plan starts at your child’s current level: we’ll show what they’re good at and where they need more
+                    work for each goal, then build the plan from that.
+                  </p>
+                  <div className="mt-4">
+                    <UploadForm childId={id} compact />
+                  </div>
+                </>
+              )}
+            </div>
+          )}
           {goalsWithoutPlan.length > 0 && (
             <NextStepCard
               childId={id}
               endpoint="cycles"
-              title="Build a plan"
+              title={hasReportFindings ? 'Build a plan' : 'No report to hand?'}
               description={`Plan the next few weeks for ${
                 goalsWithoutPlan.length === activeGoals.length ? 'your goals' : 'the goals without a plan yet'
-              } — a few activities each, sized to the time your child has in a week.`}
-              buttonLabel="Build a plan"
+              } — a few activities each, sized to the time your child has in a week${
+                hasReportFindings ? ', starting from what the report shows.' : '. Without a report, activities start at what’s typical for their age.'
+              }`}
+              buttonLabel={hasReportFindings ? 'Build a plan' : 'Build a plan without a report'}
               queuedText="Building the plan — this takes a minute or two. It’ll appear here."
             />
           )}
@@ -477,7 +505,7 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
         // "Create a plan" card) is hidden.
         <>
           {goalsSection}
-          {reportsSection}
+          {(reports.length > 0 || goalsWithoutPlan.length === 0) && reportsSection}
         </>
       ) : planReady ? (
         <>

@@ -1,5 +1,5 @@
 import type { PgBoss, JobWithMetadata } from 'pg-boss';
-import { runGoals, type GoalsGoal } from '../../pipeline/goals.js';
+import { runGoals, type GoalsGoal, type GoalsOutput } from '../../pipeline/goals.js';
 import { resolveLocalActivities } from '../../pipeline/resolve-local-activities.js';
 import {
   getChild,
@@ -10,15 +10,16 @@ import {
   getRemovedActivities,
 } from '../../db/plans.js';
 import { getFindingsForChat } from '../../db/findings.js';
-import { createGoalSet, saveGoals, getGoals, getActiveCycles, updateGoal, addGoalActivities, completeCycle, type Goal, type GoalStatus } from '../../db/goals.js';
+import { createGoalSet, saveGoals, getGoals, getActiveCycles, updateGoal, addGoalActivities, completeCycle, type Goal, type GoalCycle, type GoalStatus } from '../../db/goals.js';
 import { rescheduleGoals } from '../../db/goal-schedule.js';
 import type { FindingArea } from '../../../lib/finding-areas.js';
-import { getConversationByChild } from '../../db/conversations.js';
-import { appendMessage } from '../../db/messages.js';
-import { weeklyCapacity, maxActiveGoals, fitActiveGoals } from '../../goals/capacity.js';
+import { weeklyCapacity, maxActiveGoals, type WeeklyCapacity } from '../../goals/capacity.js';
+import { fitGoalChanges, summarizeGoalChanges, hasChanges } from '../../goals/goal-changes.js';
+import { createProposal, getProposal, decideProposal, goalsSnapshot } from '../../db/goal-proposals.js';
 import { markSuggestionsChosen } from '../../db/goal-suggestions.js';
 import { goalEvidence } from '../../goals/goal-evidence.js';
-import { buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat } from '../../chat/summarize.js';
+import { postJobResult } from '../../chat/background-jobs.js';
+import { buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat, buildGoalsProposalForChat, goalsNextActions } from '../../chat/summarize.js';
 
 /**
  * Builds a child's long-term goals and their activity banks — flow 1 of
@@ -31,6 +32,11 @@ import { buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat } from '../../
  * Chosen mode (docs/specs/10-goals-first.md): goal setup passes the goals the
  * parent picked — suggestions and their own — and exactly those are set,
  * with or without a report.
+ *
+ * Previewed changes (migration 0025): when the child already has goals, the
+ * result isn't saved. It's stored as a pending proposal and chat shows what
+ * would change; "Apply these changes" queues this job again with
+ * applyProposalId, which saves the stored result with no model call.
  */
 export const QUEUE = 'goals.generate';
 
@@ -55,6 +61,8 @@ export interface GoalsGenerateJobData {
   parentRequest?: string | null;
   /** Goals the parent picked on goal setup (docs/specs/10-goals-first.md) — set exactly these. */
   chosenGoals?: ChosenGoal[];
+  /** Save a previewed proposal the parent applied (migration 0025) — no model call. */
+  applyProposalId?: string;
 }
 
 /** A goal picked on goal setup: a ticked suggestion (suggestionId set) or one the parent wrote. */
@@ -79,14 +87,14 @@ export async function registerGoalsGenerateWorker(boss: PgBoss): Promise<void> {
   });
 }
 
+/** Replaces chat's "setting up goals" placeholder with the result, or posts it fresh (chat/background-jobs.ts). */
 async function postToChat(childId: string, content: string, toolResults?: unknown): Promise<void> {
-  const conversation = await getConversationByChild(childId);
-  if (!conversation) return;
-  await appendMessage({ conversationId: conversation.id, familyId: conversation.familyId, role: 'assistant', content, status: 'complete', toolResults });
+  await postJobResult(childId, 'goals', content, toolResults);
 }
 
 export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
   const { childId, requestId, parentRequest = null, chosenGoals = [] } = data;
+  if (data.applyProposalId) return applyProposal(childId, data.applyProposalId);
 
   // Goals the child is working on or will work on — achieved and retired
   // ones are history. Any of these means update mode (spec 09, flow 5).
@@ -147,30 +155,90 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
     throw new Error(`goal generation failed for child ${childId}: ${JSON.stringify(result.error)}`);
   }
 
-  const { retiredGoalIds } = result.value;
-  const returned = new Set(result.value.goals.map(g => g.existingGoalId).filter(Boolean));
-  const untouched = existing.filter(g => !returned.has(g.id) && !retiredGoalIds.includes(g.id));
+  const runningIds = new Set(running.map(c => c.goalId));
 
-  // Only as many goals as fit the week are kept, and all of them are active
-  // (no "for later" goals — decided 2026-12-13). Priority: a goal mid-cycle
-  // first (it's kept whatever the limit says), then the model's goals in its
-  // order, then existing goals it didn't mention. fitActiveGoals enforces
-  // maxActiveGoals and each goal's minimum dose; anything it leaves out is
-  // dropped — a new goal isn't saved, an existing one is retired.
-  type Slot = { area: FindingArea; status: string; ref: { kind: 'model'; goal: GoalsGoal } | { kind: 'untouched'; goal: Goal } };
-  const runningFirst = (s: Slot) => (runningByGoal.has(s.ref.kind === 'model' ? s.ref.goal.existingGoalId ?? '' : s.ref.goal.id) ? 0 : 1);
-  const slots: Slot[] = [
-    ...result.value.goals.map(g => ({ area: g.area, status: 'active', ref: { kind: 'model' as const, goal: g } })),
-    ...untouched.map(g => ({ area: g.area, status: 'active', ref: { kind: 'untouched' as const, goal: g } })),
-  ].sort((a, b) => runningFirst(a) - runningFirst(b));
-  const fitted = fitActiveGoals(slots, capacity).map(s => (runningFirst(s) === 0 ? { ...s, status: 'active' } : s));
-  const keep = fitted.filter(s => s.status === 'active');
-  const existingGoalOf = (s: Slot): Goal | undefined =>
-    s.ref.kind === 'untouched' ? s.ref.goal : existing.find(e => e.id === (s.ref.goal as GoalsGoal).existingGoalId);
-  const overLimit = fitted
-    .filter(s => s.status !== 'active')
-    .map(existingGoalOf)
-    .filter((g): g is Goal => g !== undefined);
+  // First goals: saved straight away — there's nothing of the parent's to lose.
+  if (existing.length === 0) {
+    await saveGoalChanges({ child, existing, running, capacity, output: result.value, meta: result.meta, findings, chosenGoals });
+    return;
+  }
+
+  // The child already has goals: preview what would change and let the
+  // parent decide (migration 0025). Nothing is saved here.
+  const fitted = fitGoalChanges(result.value, existing, runningIds, capacity);
+  const summary = summarizeGoalChanges(fitted, existing, runningIds);
+  if (!hasChanges(summary)) {
+    await postToChat(childId, 'The goals already cover that, so nothing needs to change.');
+    return;
+  }
+  const proposal = await createProposal({
+    familyId: child.familyId,
+    childId,
+    output: result.value,
+    parentRequest,
+    snapshot: goalsSnapshot(existing, running),
+    modelDeployment: result.meta.modelDeployment,
+    promptVersion: result.meta.promptVersion,
+  });
+  // actions: ChatThread's Apply / Keep buttons → /api/children/[id]/goal-proposals/[proposalId]/...
+  await postToChat(childId, buildGoalsProposalForChat(child.firstName, summary), {
+    actions: ['apply_goal_changes', 'keep_goals'],
+    proposalId: proposal.id,
+  });
+}
+
+const STALE_MESSAGE =
+  'Your goals have changed since that preview, so I haven’t applied it — nothing changed. Ask me again and I’ll work it out from the goals as they are now.';
+
+/** "Apply these changes": saves a pending proposal as it is — no model call — if the goals haven't moved since. */
+async function applyProposal(childId: string, proposalId: string): Promise<void> {
+  const proposal = await getProposal(proposalId);
+  if (!proposal || proposal.childId !== childId || proposal.status !== 'pending') {
+    await postToChat(childId, 'That preview has already been used or replaced — nothing changed.');
+    return;
+  }
+
+  const existing = await getGoals(childId, { statuses: ['active'] });
+  const running = await getActiveCycles(childId);
+  if (goalsSnapshot(existing, running) !== proposal.snapshot) {
+    await decideProposal(proposalId, 'superseded');
+    await postToChat(childId, STALE_MESSAGE);
+    return;
+  }
+
+  const child = await getChild(childId);
+  const [findings, parentWeeklyMinutes] = await Promise.all([getFindingsForChat(childId), getParentWeeklyMinutes(child.familyId)]);
+  const capacity = weeklyCapacity(ageMonthsFromDob(child.dob), parentWeeklyMinutes);
+
+  await saveGoalChanges({
+    child,
+    existing,
+    running,
+    capacity,
+    output: proposal.output,
+    meta: { modelDeployment: proposal.modelDeployment, promptVersion: proposal.promptVersion },
+    findings,
+    chosenGoals: [],
+  });
+  // Marked last, so a failed save leaves it pending for pg-boss's retry.
+  await decideProposal(proposalId, 'applied');
+}
+
+/** Saves the goals step's output — new goals, changed ones, retirements — then posts the result in chat. */
+async function saveGoalChanges(input: {
+  child: Awaited<ReturnType<typeof getChild>>;
+  existing: Goal[];
+  running: GoalCycle[];
+  capacity: WeeklyCapacity;
+  output: GoalsOutput;
+  meta: { modelDeployment: string; promptVersion: string };
+  findings: Awaited<ReturnType<typeof getFindingsForChat>>;
+  chosenGoals: ChosenGoal[];
+}): Promise<void> {
+  const { child, existing, running, capacity, output, meta, findings, chosenGoals } = input;
+  const childId = child.id;
+  const runningByGoal = new Map(running.map(c => [c.goalId, c]));
+  const { keep, retire: retired } = fitGoalChanges(output, existing, new Set(runningByGoal.keys()), capacity);
 
   // Outings resolve to real nearby places (or fall back to home) the same
   // way plan activities do. The search phrase is kept on the activity so a
@@ -185,8 +253,8 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
     familyId: child.familyId,
     childId,
     mode: existing.length ? 'update' : 'create',
-    modelDeployment: result.meta.modelDeployment,
-    promptVersion: result.meta.promptVersion,
+    modelDeployment: meta.modelDeployment,
+    promptVersion: meta.promptVersion,
   });
 
   const added: Goal[] = [];
@@ -226,7 +294,6 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
 
   // Retiring a goal mid-cycle closes its cycle, and the schedule is rebuilt
   // without it.
-  const retired = [...existing.filter(g => retiredGoalIds.includes(g.id)), ...overLimit];
   for (const g of retired) {
     await updateGoal(g.id, { status: 'retired' });
     const cycle = runningByGoal.get(g.id);
@@ -234,22 +301,26 @@ export async function generateGoals(data: GoalsGenerateJobData): Promise<void> {
   }
   if (retired.some(g => runningByGoal.has(g.id))) await rescheduleGoals(childId);
 
-  // actions: the "Build a plan" next step (ChatThread → POST /api/children/[id]/cycles)
-  // — offered while an active goal has no plan running.
+  // actions: the next step while an active goal has no plan running. With
+  // no report yet, uploading one comes first so the plan starts at the
+  // child's level ("Upload school report", or "Build a plan without a
+  // report"); with one, "Build a plan" (ChatThread → POST /api/children/[id]/cycles).
   const now = await getGoals(childId, { statuses: ['active'] });
   const needsPlan = now.some(g => !runningByGoal.has(g.id));
-  const toolResults = needsPlan ? { actions: ['build_plan'] } : undefined;
+  const hasReport = findings.length > 0;
+  const actions = goalsNextActions(needsPlan, hasReport);
+  const toolResults = actions.length ? { actions } : undefined;
 
   // Developing areas with no goal (they didn't fit this week) — named in the
   // message so the parent knows they're not forgotten.
   const uncoveredAreas = goalEvidence(now, findings).uncoveredGrowthAreas;
 
   if (existing.length === 0) {
-    await postToChat(childId, buildGoalsSummaryForChat(now, uncoveredAreas), toolResults);
+    await postToChat(childId, buildGoalsSummaryForChat(now, uncoveredAreas, { firstName: child.firstName, hasReport }), toolResults);
   } else {
     await postToChat(
       childId,
-      buildGoalsUpdateSummaryForChat({ added, changedTitles: changed, retired, goals: now, planOffered: needsPlan, uncoveredAreas }),
+      buildGoalsUpdateSummaryForChat({ added, changedTitles: changed, retired, goals: now, planOffered: needsPlan, uncoveredAreas, hasReport, firstName: child.firstName }),
       toolResults,
     );
   }

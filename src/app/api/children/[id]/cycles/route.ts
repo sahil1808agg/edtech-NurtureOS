@@ -3,6 +3,7 @@ import { routeClient, currentUser } from '../../../../../lib/db/server';
 import { requestCyclesStart } from '../../../../../server/pipeline/request-cycles-start';
 import { getOrCreateConversation } from '../../../../../server/db/conversations';
 import { appendMessage } from '../../../../../server/db/messages';
+import { placeholderMessage } from '../../../../../server/chat/background-jobs';
 
 export const runtime = 'nodejs';
 
@@ -23,7 +24,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   const { data: child } = await db
     .from('children')
-    .select('id, family_id')
+    .select('id, family_id, first_name')
     .eq('id', childId)
     .eq('family_id', user.familyId)
     .maybeSingle();
@@ -41,7 +42,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       conversationId: conversation.id,
       familyId: child.family_id,
       role: 'assistant',
-      content: "On it — I'm planning the next few weeks for the goals you're working on now. It'll appear here shortly.",
+      // The plan job replaces this placeholder with the plan itself (chat/background-jobs.ts).
+      ...placeholderMessage('plan', child.first_name),
     });
   }
 
