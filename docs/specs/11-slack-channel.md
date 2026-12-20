@@ -1,6 +1,6 @@
 # Spec 11 — Parents on Slack
 
-**Status:** approved and built 2026-12-20. Migration 0026 written, **not applied yet**. Unit tests in `src/server/channels/slack/slack.test.ts`. End-to-end test against a real Slack app still to do (§8).
+**Status:** approved and built 2026-12-20. Migration 0026 applied 2026-12-20. Unit tests in `src/server/channels/slack/slack.test.ts`. End-to-end test against a real Slack app still to do (§8).
 
 Changes from the draft, made while building:
 - **No queue for inbound messages.** The Slack routes acknowledge first, then run the turn with Next's `after()`. That is the same web process that runs in-app chat, so the worker's connection pool isn't touched.
