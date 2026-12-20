@@ -60,7 +60,8 @@ describe("runExtract", () => {
   it("calls callModel with the extract stage key", async () => {
     mockOk(output());
     await runExtract({ reportId: "r1", pdfBuffer: Buffer.from("pdf") });
-    expect(callModel).toHaveBeenCalledWith("extract", expect.anything(), expect.anything(), undefined);
+    // (stage, message, schema, familyId, requestId) — neither id is passed here.
+    expect(callModel).toHaveBeenCalledWith("extract", expect.anything(), expect.anything(), undefined, undefined);
   });
 
   it("declines when the model reports a SEN indicator", async () => {
