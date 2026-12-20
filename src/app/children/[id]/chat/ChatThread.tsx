@@ -10,6 +10,7 @@ import { supabaseBrowser } from '../../../../lib/db/browser';
 import { SourceViewer } from '../../../../components/SourceViewer';
 import { useRouter } from 'next/navigation';
 import { nextStepPrompt, isChatNextStep, type ChatNextStep, type NextStepExample } from '../../../../lib/chat-next-step';
+import { ACTION_LABEL, SECONDARY_ACTIONS, findActions, type MessageAction } from '../../../../lib/chat-actions';
 
 // Mirrors src/server/db/messages.ts's ChatMessageRow shape (as JSON over the
 // wire) — kept as a local type rather than importing the server module,
@@ -188,23 +189,7 @@ function findReportEvidence(toolResults: unknown): EvidenceReport | null {
   return { id, sourceType };
 }
 
-// Next-step buttons a message can carry in toolResults.actions — set by the
-// pipeline (e.g. report-analyse.ts puts "set_goals" on the findings message).
-// Unknown values are ignored, so the server can add actions before the UI
-// knows them.
-type MessageAction = 'set_goals' | 'update_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals' | 'see_today';
-const ACTION_LABEL: Record<MessageAction, string> = {
-  set_goals: 'Set long-term goals',
-  update_goals: 'Update goals from this report',
-  build_plan: 'Build a plan',
-  build_plan_anyway: 'Build a plan without a report',
-  upload_report: 'Upload school report',
-  apply_goal_changes: 'Apply these changes',
-  keep_goals: 'Keep my current goals',
-  see_today: 'See today’s activities',
-};
-/** Shown as an outline button next to the main one — the "no, leave it" choice. */
-const SECONDARY_ACTIONS = new Set<MessageAction>(['keep_goals', 'build_plan_anyway']);
+// Next-step buttons (toolResults.actions) — labels and parsing are shared with Slack in lib/chat-actions.ts.
 /** Outline when it isn't the only choice — e.g. "Update goals from this report" next to "Build a plan". */
 const isSecondary = (a: MessageAction, all: MessageAction[]) => SECONDARY_ACTIONS.has(a) || (a === 'update_goals' && all.length > 1);
 
@@ -223,13 +208,6 @@ function actionRoute(action: MessageAction, toolResults: unknown): string {
     default:
       return 'goals';
   }
-}
-
-function findActions(toolResults: unknown): MessageAction[] {
-  if (!toolResults || typeof toolResults !== 'object') return [];
-  const actions = (toolResults as { actions?: unknown }).actions;
-  if (!Array.isArray(actions)) return [];
-  return actions.filter((a): a is MessageAction => typeof a === 'string' && a in ACTION_LABEL);
 }
 
 function PaperclipIcon() {
@@ -548,6 +526,8 @@ export function ChatThread({
           { event: '*', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversationId}` },
           (payload: RealtimePostgresChangesPayload<Record<string, unknown>>) => {
             const row = payload.new as Record<string, unknown>;
+            // The Slack DM shares this conversation but not the thread (docs/specs/11-slack-channel.md).
+            if (row.channel && row.channel !== 'app') return;
             const incoming: ChatMessage = {
               id: row.id as string,
               conversationId: row.conversation_id as string,

@@ -45,7 +45,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 
   const conversation = await getOrCreateConversation(childId, child.family_id);
   const [sessionMessages, carried] = await Promise.all([
-    listMessages(conversation.id, { since }),
+    // Slack DM messages share the conversation but not the thread (docs/specs/11-slack-channel.md).
+    listMessages(conversation.id, { since, channel: 'app' }),
     getMessagesByIds(conversation.id, ids),
   ]);
   const seen = new Set(sessionMessages.map((m) => m.id));

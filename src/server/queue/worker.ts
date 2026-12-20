@@ -10,6 +10,7 @@ import { createCyclesStartQueue, registerCyclesStartWorker } from './jobs/cycles
 import { createGoalSuggestionsGenerateQueue, registerGoalSuggestionsGenerateWorker } from './jobs/goal-suggestions-generate.js';
 import { createCheckinProcessQueue, registerCheckinProcessWorker } from './jobs/checkin-process.js';
 import { createDailyDigestQueue, registerDailyDigestWorker, QUEUE as DAILY_DIGEST_QUEUE } from './jobs/daily-digest.js';
+import { createSlackDailyPushQueue, registerSlackDailyPushWorker, QUEUE as SLACK_DAILY_PUSH_QUEUE } from './jobs/slack-daily-push.js';
 
 async function main() {
   const boss = await getBoss();
@@ -49,7 +50,13 @@ async function main() {
   // process, keeps a single owner for all cron-shaped work.
   await boss.schedule(DAILY_DIGEST_QUEUE, '0 8 * * *', {}, { tz: 'Asia/Kolkata' });
 
-  console.log('Worker running. Registered queues: report.extract, report.normalise, report.analyse, plan.generate, plan.schedule, goals.generate, goal-suggestions.generate, cycles.start, checkin.process, plan.daily-digest');
+  // The Slack morning card (docs/specs/11-slack-channel.md §6) — scheduled
+  // here for the same reason. Does nothing until Slack is configured.
+  await createSlackDailyPushQueue(boss);
+  await registerSlackDailyPushWorker(boss);
+  await boss.schedule(SLACK_DAILY_PUSH_QUEUE, process.env.SLACK_DAILY_PUSH_CRON || '30 7 * * *', {}, { tz: 'Asia/Kolkata' });
+
+  console.log('Worker running. Registered queues: report.extract, report.normalise, report.analyse, plan.generate, plan.schedule, goals.generate, goal-suggestions.generate, cycles.start, checkin.process, plan.daily-digest, slack.daily-push');
 }
 
 main().catch((err) => {

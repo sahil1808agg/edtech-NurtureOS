@@ -1,0 +1,248 @@
+import type { SlackBlock, SlackMessage } from './client.js';
+import { ACTION_LABEL, SECONDARY_ACTIONS, findActions, findProposalId, type MessageAction } from '../../../lib/chat-actions.js';
+import { isChatNextStep, nextStepPrompt, type ChatNextStep } from '../../../lib/chat-next-step.js';
+
+/**
+ * How NurtureOS looks in a Slack DM: chat replies (markdown → Slack mrkdwn,
+ * with the same next-step buttons as the app thread), the Today card, and the
+ * button payloads the interactions route reads back. Pure — no I/O.
+ * See docs/specs/11-slack-channel.md.
+ */
+
+/** Slack caps a section block's text at 3,000 characters. */
+const SECTION_LIMIT = 3000;
+/** …and a message at 50 blocks; leave room for buttons and a context line. */
+const MAX_SECTIONS = 45;
+
+// ---------- markdown → mrkdwn ----------
+
+function escapeMrkdwn(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/**
+ * The model writes GitHub-flavoured markdown; Slack's mrkdwn differs:
+ * *bold* not **bold**, _italic_, <url|text> links, no headings. Code spans
+ * and blocks are left as they are (same syntax in both).
+ */
+export function markdownToMrkdwn(markdown: string): string {
+  const BOLD = '\u0001';
+  const parts = markdown.split(/(```[\s\S]*?```|`[^`\n]+`)/g);
+  return parts
+    .map((part, i) => {
+      if (i % 2 === 1) return part; // code: untouched
+      let s = escapeMrkdwn(part);
+      s = s.replace(/^#{1,6}\s+(.+?)\s*#*$/gm, `${BOLD}$1${BOLD}`);
+      s = s.replace(/^(\s*)[-*+]\s+/gm, '$1• ');
+      s = s.replace(/\*\*(.+?)\*\*/g, `${BOLD}$1${BOLD}`);
+      s = s.replace(/__(.+?)__/g, `${BOLD}$1${BOLD}`);
+      s = s.replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?!\w)/g, '$1_$2_');
+      s = s.replace(/~~(.+?)~~/g, '~$1~');
+      s = s.replace(/!?\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<$2|$1>');
+      return s.replace(new RegExp(BOLD, 'g'), '*');
+    })
+    .join('');
+}
+
+/** Splits text into chunks Slack will take as section blocks — at paragraph, then line, then hard breaks. */
+export function splitForSections(text: string, limit = SECTION_LIMIT): string[] {
+  const chunks: string[] = [];
+  let rest = text.trim();
+  while (rest.length > limit) {
+    const window = rest.slice(0, limit);
+    let cut = window.lastIndexOf('\n\n');
+    if (cut < limit / 2) cut = window.lastIndexOf('\n');
+    if (cut < limit / 2) cut = window.lastIndexOf(' ');
+    if (cut <= 0) cut = limit;
+    chunks.push(rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+  if (rest) chunks.push(rest);
+  return chunks;
+}
+
+function sections(mrkdwn: string): SlackBlock[] {
+  return splitForSections(mrkdwn)
+    .slice(0, MAX_SECTIONS)
+    .map(text => ({ type: 'section', text: { type: 'mrkdwn', text } }));
+}
+
+/** Slack notification text: plain, short. */
+function fallbackText(markdown: string): string {
+  const plain = markdown.replace(/[*_#`>~]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+  return plain.length > 300 ? `${plain.slice(0, 297)}…` : plain;
+}
+
+// ---------- buttons ----------
+
+/**
+ * What a button does, carried in its value and read back by the
+ * interactions route. `c` is always the child — re-checked against the
+ * clicking parent's family there, never trusted.
+ */
+export type ButtonPayload =
+  | { kind: 'action'; c: string; action: MessageAction; p?: string }
+  | { kind: 'text'; c: string; t: string }
+  | { kind: 'activity'; c: string; src: 'plan' | 'goal'; a: string; status: 'done' | 'skipped' }
+  | { kind: 'pick_child'; c: string };
+
+export function encodeButton(payload: ButtonPayload): string {
+  return JSON.stringify(payload);
+}
+
+export function decodeButton(value: string | undefined): ButtonPayload | null {
+  if (!value) return null;
+  try {
+    const parsed = JSON.parse(value) as ButtonPayload;
+    if (!parsed || typeof parsed !== 'object' || typeof parsed.c !== 'string') return null;
+    if (!['action', 'text', 'activity', 'pick_child'].includes(parsed.kind)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function button(text: string, payload: ButtonPayload, actionId: string, primary = false): SlackBlock {
+  return {
+    type: 'button',
+    text: { type: 'plain_text', text: text.slice(0, 75), emoji: true },
+    value: encodeButton(payload),
+    action_id: actionId,
+    ...(primary ? { style: 'primary' } : {}),
+  };
+}
+
+/**
+ * The next-step buttons for a message, the same ones the app thread shows:
+ * toolResults.actions (e.g. "Build a plan", "Apply these changes") or, failing
+ * that, toolResults.nextStep's examples (lib/chat-next-step.ts).
+ */
+export function messageButtons(toolResults: unknown, childId: string, firstName: string): SlackBlock | null {
+  const actions = findActions(toolResults);
+  const proposalId = findProposalId(toolResults) ?? undefined;
+  const elements: SlackBlock[] = actions.map((action, i) =>
+    button(ACTION_LABEL[action], { kind: 'action', c: childId, action, p: proposalId }, `chat_action_${i}`, i === 0 && !SECONDARY_ACTIONS.has(action)),
+  );
+
+  if (elements.length === 0) {
+    const nextStep = (toolResults as { nextStep?: unknown } | null)?.nextStep;
+    if (isChatNextStep(nextStep)) elements.push(...nextStepButtons(nextStep, childId, firstName));
+  }
+
+  return elements.length ? { type: 'actions', elements: elements.slice(0, 5) } : null;
+}
+
+export function nextStepButtons(step: ChatNextStep, childId: string, firstName: string): SlackBlock[] {
+  return nextStepPrompt(step, firstName).examples.map((example, i) =>
+    example.action
+      ? button(example.label, { kind: 'action', c: childId, action: example.action }, `next_step_${i}`, i === 0)
+      : button(example.label, { kind: 'text', c: childId, t: example.text ?? example.label }, `next_step_${i}`),
+  );
+}
+
+// ---------- messages ----------
+
+/** A chat reply (or a job's result) as a Slack message. Pending ones get an hourglass so they read as in progress. */
+export function chatMessage(input: {
+  content: string;
+  status: 'pending' | 'complete';
+  toolResults: unknown;
+  childId: string;
+  firstName: string;
+  /** Shown as a small context line when the parent has more than one child. */
+  childLabel?: boolean;
+}): SlackMessage {
+  const body = input.status === 'pending' ? `⏳ ${input.content}` : input.content;
+  const blocks: SlackBlock[] = [];
+  if (input.childLabel) blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: `About *${escapeMrkdwn(input.firstName)}*` }] });
+  blocks.push(...sections(markdownToMrkdwn(body)));
+  if (input.status === 'complete') {
+    const buttons = messageButtons(input.toolResults, input.childId, input.firstName);
+    if (buttons) blocks.push(buttons);
+  }
+  return { text: fallbackText(body), blocks };
+}
+
+export function plainMessage(markdown: string, extra: SlackBlock[] = []): SlackMessage {
+  return { text: fallbackText(markdown), blocks: [...sections(markdownToMrkdwn(markdown)), ...extra] };
+}
+
+export function linkButtonMessage(markdown: string, label: string, url: string): SlackMessage {
+  return plainMessage(markdown, [
+    { type: 'actions', elements: [{ type: 'button', text: { type: 'plain_text', text: label }, url, action_id: 'open_link', style: 'primary' }] },
+  ]);
+}
+
+export function childPickerMessage(prompt: string, children: Array<{ id: string; firstName: string }>): SlackMessage {
+  return plainMessage(prompt, [
+    {
+      type: 'actions',
+      elements: children.slice(0, 5).map((child, i) => button(child.firstName, { kind: 'pick_child', c: child.id }, `pick_child_${i}`)),
+    },
+  ]);
+}
+
+// ---------- Today card ----------
+
+export interface TodayCardActivity {
+  id: string;
+  title: string;
+  instructions: string;
+  estimatedMinutes: number | null;
+  source?: 'plan' | 'goal';
+  dayStatus: 'todo' | 'done' | 'skipped';
+}
+
+const STATUS_LINE: Record<'done' | 'skipped', string> = { done: '✅ Done', skipped: '⏭ Skipped today' };
+
+function shorten(text: string, max: number): string {
+  const oneLine = text.replace(/\s+/g, ' ').trim();
+  return oneLine.length > max ? `${oneLine.slice(0, max - 1)}…` : oneLine;
+}
+
+/**
+ * Today's activities for one child, each with Done / Not today — or, once
+ * marked, its status in place of the buttons. Rebuilt after every click so
+ * the card always shows the day as it stands.
+ */
+export function todayCard(input: { childId: string; firstName: string; activities: TodayCardActivity[]; appUrl?: string }): SlackMessage {
+  const { childId, firstName, activities } = input;
+  const remaining = activities.filter(a => a.dayStatus === 'todo').length;
+  const blocks: SlackBlock[] = [{ type: 'header', text: { type: 'plain_text', text: `Today for ${firstName}`.slice(0, 150), emoji: true } }];
+
+  if (activities.length === 0) {
+    blocks.push({ type: 'section', text: { type: 'mrkdwn', text: 'Nothing scheduled today — a rest day.' } });
+  }
+
+  for (const activity of activities.slice(0, 15)) {
+    const minutes = activity.estimatedMinutes ? ` · ${activity.estimatedMinutes} min` : '';
+    blocks.push({
+      type: 'section',
+      text: { type: 'mrkdwn', text: `*${escapeMrkdwn(activity.title)}*${minutes}\n${escapeMrkdwn(shorten(activity.instructions, 280))}` },
+    });
+    const src = activity.source ?? 'plan';
+    if (activity.dayStatus === 'todo') {
+      blocks.push({
+        type: 'actions',
+        elements: [
+          button('Done', { kind: 'activity', c: childId, src, a: activity.id, status: 'done' }, `activity_done_${activity.id}`, true),
+          button('Not today', { kind: 'activity', c: childId, src, a: activity.id, status: 'skipped' }, `activity_skip_${activity.id}`),
+        ],
+      });
+    } else {
+      blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: STATUS_LINE[activity.dayStatus] }] });
+    }
+  }
+
+  if (input.appUrl) {
+    blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: `<${input.appUrl}/children/${childId}|Open in NurtureOS>` }] });
+  }
+
+  const text =
+    activities.length === 0
+      ? `Nothing scheduled for ${firstName} today.`
+      : remaining === 0
+        ? `All done for ${firstName} today!`
+        : `${remaining} ${remaining === 1 ? 'activity' : 'activities'} for ${firstName} today.`;
+  return { text, blocks };
+}

@@ -1,10 +1,8 @@
 import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../../../lib/db/server';
 import { requestGoalsGeneration } from '../../../../../server/pipeline/request-goals-generation';
-import { getOrCreateConversation } from '../../../../../server/db/conversations';
-import { appendMessage } from '../../../../../server/db/messages';
 import { getSuggestions } from '../../../../../server/db/goal-suggestions';
-import { placeholderMessage } from '../../../../../server/chat/background-jobs';
+import { setGoalsFromChat } from '../../../../../server/chat/actions';
 import type { ChosenGoal } from '../../../../../server/queue/jobs/goals-generate';
 
 export const runtime = 'nodejs';
@@ -52,31 +50,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   // A child who already has goals gets them updated from the latest
   // findings rather than refused — a new report's findings message (or an
   // older "Set long-term goals" button) lands here once goals exist.
+  if (body?.fromChat === true) {
+    // Also records the tap and a placeholder the goals job replaces (server/chat/actions.ts).
+    const result = await setGoalsFromChat({ childId, familyId: child.family_id, firstName: child.first_name, channel: 'app' });
+    if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
+    // Returned so the thread shows them at once, without waiting on realtime.
+    return NextResponse.json({ status: 'queued', userMessage: result.userMessage, assistantMessage: result.assistantMessage }, { status: 202 });
+  }
+
   const result = await requestGoalsGeneration(childId, {
     allowUpdate: true,
     parentRequest: 'Update the goals to reflect the latest report.',
   });
   if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
-
-  if (body?.fromChat === true) {
-    const updating = result.mode === 'update';
-    const conversation = await getOrCreateConversation(childId, child.family_id);
-    const userMessage = await appendMessage({
-      conversationId: conversation.id,
-      familyId: child.family_id,
-      role: 'user',
-      content: updating ? 'Update goals from this report' : 'Set long-term goals',
-    });
-    // The goals job replaces this placeholder with the goals themselves (chat/background-jobs.ts).
-    const assistantMessage = await appendMessage({
-      conversationId: conversation.id,
-      familyId: child.family_id,
-      role: 'assistant',
-      ...placeholderMessage('goals', child.first_name),
-    });
-    // Returned so the thread shows them at once, without waiting on realtime.
-    return NextResponse.json({ status: 'queued', userMessage, assistantMessage }, { status: 202 });
-  }
 
   return NextResponse.json({ status: 'queued' }, { status: 202 });
 }

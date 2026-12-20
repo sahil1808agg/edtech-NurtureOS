@@ -1,0 +1,124 @@
+import { createHmac } from 'node:crypto';
+import { describe, it, expect, beforeAll } from 'vitest';
+import { verifySlackRequest } from './verify.js';
+import { signSlackLinkToken, verifySlackLinkToken } from './link-token.js';
+import { markdownToMrkdwn, splitForSections, chatMessage, todayCard, encodeButton, decodeButton, type ButtonPayload } from './format.js';
+
+const SECRET = 'test-signing-secret';
+
+function sign(body: string, ts: number, secret = SECRET): string {
+  return `v0=${createHmac('sha256', secret).update(`v0:${ts}:${body}`).digest('hex')}`;
+}
+
+describe('verifySlackRequest', () => {
+  const now = 1_800_000_000;
+  const body = '{"type":"event_callback"}';
+
+  it('accepts a correctly signed, fresh request', () => {
+    expect(verifySlackRequest(body, { timestamp: String(now), signature: sign(body, now) }, SECRET, now)).toBe(true);
+  });
+  it('rejects a tampered body', () => {
+    expect(verifySlackRequest(`${body} `, { timestamp: String(now), signature: sign(body, now) }, SECRET, now)).toBe(false);
+  });
+  it('rejects the wrong secret', () => {
+    expect(verifySlackRequest(body, { timestamp: String(now), signature: sign(body, now, 'other') }, SECRET, now)).toBe(false);
+  });
+  it('rejects a request older than five minutes (replay)', () => {
+    const old = now - 301;
+    expect(verifySlackRequest(body, { timestamp: String(old), signature: sign(body, old) }, SECRET, now)).toBe(false);
+  });
+  it('rejects missing headers or secret', () => {
+    expect(verifySlackRequest(body, { timestamp: null, signature: sign(body, now) }, SECRET, now)).toBe(false);
+    expect(verifySlackRequest(body, { timestamp: String(now), signature: null }, SECRET, now)).toBe(false);
+    expect(verifySlackRequest(body, { timestamp: String(now), signature: sign(body, now) }, undefined, now)).toBe(false);
+  });
+});
+
+describe('Slack link token', () => {
+  beforeAll(() => {
+    process.env.SLACK_LINK_TOKEN_SECRET = 'link-secret';
+  });
+  const who = { teamId: 'T1', userId: 'U1', dmChannelId: 'D1' };
+
+  it('round-trips', () => {
+    const token = signSlackLinkToken(who);
+    expect(verifySlackLinkToken(token)).toMatchObject(who);
+  });
+  it('expires after 30 minutes', () => {
+    const issued = Date.now();
+    const token = signSlackLinkToken(who, issued);
+    expect(verifySlackLinkToken(token, issued + 29 * 60 * 1000)).not.toBeNull();
+    expect(verifySlackLinkToken(token, issued + 31 * 60 * 1000)).toBeNull();
+  });
+  it('rejects a changed payload', () => {
+    const [, mac] = signSlackLinkToken(who).split('.');
+    const forged = Buffer.from(JSON.stringify({ ...who, userId: 'U2', exp: 9_999_999_999 })).toString('base64url');
+    expect(verifySlackLinkToken(`${forged}.${mac}`)).toBeNull();
+    expect(verifySlackLinkToken('garbage')).toBeNull();
+  });
+});
+
+describe('markdownToMrkdwn', () => {
+  it('converts bold, italic, headings, bullets and links', () => {
+    expect(markdownToMrkdwn('**Goals** for *Aarav*')).toBe('*Goals* for _Aarav_');
+    expect(markdownToMrkdwn('## This week')).toBe('*This week*');
+    expect(markdownToMrkdwn('- one\n* two')).toBe('• one\n• two');
+    expect(markdownToMrkdwn('See [the plan](https://x.test/p)')).toBe('See <https://x.test/p|the plan>');
+  });
+  it('escapes Slack control characters', () => {
+    expect(markdownToMrkdwn('3 < 5 & 7 > 2')).toBe('3 &lt; 5 &amp; 7 &gt; 2');
+  });
+  it('leaves code alone', () => {
+    expect(markdownToMrkdwn('Run `a **b**` now')).toBe('Run `a **b**` now');
+  });
+});
+
+describe('splitForSections', () => {
+  it('keeps every chunk under the limit, splitting at paragraphs', () => {
+    const para = 'word '.repeat(150).trim();
+    const chunks = splitForSections([para, para, para, para, para].join('\n\n'), 2000);
+    expect(chunks.length).toBeGreaterThan(1);
+    for (const c of chunks) expect(c.length).toBeLessThanOrEqual(2000);
+  });
+});
+
+describe('buttons', () => {
+  it('round-trip and reject junk', () => {
+    const payload: ButtonPayload = { kind: 'activity', c: 'child-1', src: 'goal', a: 'act-1', status: 'done' };
+    expect(decodeButton(encodeButton(payload))).toEqual(payload);
+    expect(decodeButton('not json')).toBeNull();
+    expect(decodeButton(JSON.stringify({ kind: 'nope', c: 'x' }))).toBeNull();
+    expect(decodeButton(undefined)).toBeNull();
+  });
+
+  it('a finished message carries its next-step actions as buttons; a pending one has none', () => {
+    const base = { content: 'Goals ready', childId: 'c1', firstName: 'Aarav', toolResults: { actions: ['build_plan', 'nonsense'] } };
+    const done = chatMessage({ ...base, status: 'complete' });
+    const actions = done.blocks!.find(b => b.type === 'actions') as { elements: Array<{ value: string; text: { text: string } }> };
+    expect(actions.elements).toHaveLength(1);
+    expect(actions.elements[0].text.text).toBe('Build a plan');
+    expect(decodeButton(actions.elements[0].value)).toEqual({ kind: 'action', c: 'c1', action: 'build_plan' });
+
+    const pending = chatMessage({ ...base, status: 'pending' });
+    expect(pending.blocks!.some(b => b.type === 'actions')).toBe(false);
+    expect(pending.text.startsWith('⏳')).toBe(true);
+  });
+});
+
+describe('todayCard', () => {
+  it('shows buttons for activities still to do and the status for the rest', () => {
+    const card = todayCard({
+      childId: 'c1',
+      firstName: 'Meera',
+      activities: [
+        { id: 'a1', title: 'Number hunt', instructions: 'Find numbers around the house.', estimatedMinutes: 15, source: 'goal', dayStatus: 'todo' },
+        { id: 'a2', title: 'Story time', instructions: 'Read together.', estimatedMinutes: null, source: 'plan', dayStatus: 'done' },
+      ],
+    });
+    expect(card.text).toBe('1 activity for Meera today.');
+    const actions = card.blocks!.filter(b => b.type === 'actions') as Array<{ elements: Array<{ value: string }> }>;
+    expect(actions).toHaveLength(1);
+    expect(decodeButton(actions[0].elements[1].value)).toEqual({ kind: 'activity', c: 'c1', src: 'goal', a: 'a1', status: 'skipped' });
+    expect(JSON.stringify(card.blocks)).toContain('✅ Done');
+  });
+});

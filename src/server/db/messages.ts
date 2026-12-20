@@ -2,6 +2,13 @@ import { serviceClient } from '../../lib/db/clients.js';
 
 export type MessageRole = 'user' | 'assistant' | 'system';
 export type MessageStatus = 'pending' | 'complete';
+/** Where a message was said (migration 0026). The app thread and a Slack DM share a conversation but not their history. */
+export type MessageChannel = 'app' | 'slack';
+/** Where a message lives on its channel — for Slack, the DM and the message ts, so a placeholder can be edited in place. */
+export interface ExternalRef {
+  channel: string;
+  ts: string;
+}
 
 export interface ChatMessageRow {
   id: string;
@@ -16,11 +23,13 @@ export interface ChatMessageRow {
   routeClassification: 'grounded' | 'general' | 'mixed' | null;
   promptVersion: string | null;
   modelDeployment: string | null;
+  channel: MessageChannel;
+  externalRef: ExternalRef | null;
   createdAt: string;
 }
 
 const COLUMNS =
-  'id, conversation_id, family_id, role, content, tool_calls, tool_results, attachment_report_id, status, route_classification, prompt_version, model_deployment, created_at';
+  'id, conversation_id, family_id, role, content, tool_calls, tool_results, attachment_report_id, status, route_classification, prompt_version, model_deployment, channel, external_ref, created_at';
 
 interface MessageRowDb {
   id: string;
@@ -35,6 +44,8 @@ interface MessageRowDb {
   route_classification: 'grounded' | 'general' | 'mixed' | null;
   prompt_version: string | null;
   model_deployment: string | null;
+  channel: MessageChannel;
+  external_ref: ExternalRef | null;
   created_at: string;
 }
 
@@ -52,6 +63,8 @@ function fromRow(row: MessageRowDb): ChatMessageRow {
     routeClassification: row.route_classification,
     promptVersion: row.prompt_version,
     modelDeployment: row.model_deployment,
+    channel: row.channel,
+    externalRef: row.external_ref,
     createdAt: row.created_at,
   };
 }
@@ -68,6 +81,8 @@ export interface AppendMessageInput {
   routeClassification?: 'grounded' | 'general' | 'mixed';
   promptVersion?: string;
   modelDeployment?: string;
+  /** Defaults to 'app'. */
+  channel?: MessageChannel;
 }
 
 export async function appendMessage(input: AppendMessageInput): Promise<ChatMessageRow> {
@@ -85,6 +100,7 @@ export async function appendMessage(input: AppendMessageInput): Promise<ChatMess
       route_classification: input.routeClassification ?? null,
       prompt_version: input.promptVersion ?? null,
       model_deployment: input.modelDeployment ?? null,
+      channel: input.channel ?? 'app',
     })
     .select(COLUMNS)
     .single();
@@ -149,7 +165,7 @@ export const CHAT_HISTORY_LIMIT = 6;
  */
 export async function listMessages(
   conversationId: string,
-  opts: { before?: string; since?: string; limit?: number } = {},
+  opts: { before?: string; since?: string; limit?: number; channel?: MessageChannel } = {},
 ): Promise<ChatMessageRow[]> {
   let query = serviceClient()
     .from('messages')
@@ -160,6 +176,7 @@ export async function listMessages(
 
   if (opts.before) query = query.lt('created_at', opts.before);
   if (opts.since) query = query.gte('created_at', opts.since);
+  if (opts.channel) query = query.eq('channel', opts.channel);
 
   const { data, error } = await query;
   if (error) throw new Error(`listing messages for conversation ${conversationId}: ${error.message}`);
@@ -168,9 +185,10 @@ export async function listMessages(
 
 export async function updateMessage(
   id: string,
-  patch: Partial<Pick<ChatMessageRow, 'content' | 'status' | 'toolResults'>>,
+  patch: Partial<Pick<ChatMessageRow, 'content' | 'status' | 'toolResults' | 'externalRef'>>,
 ): Promise<ChatMessageRow> {
   const update: Record<string, unknown> = {};
+  if (patch.externalRef !== undefined) update.external_ref = patch.externalRef;
   if (patch.content !== undefined) update.content = patch.content;
   if (patch.status !== undefined) update.status = patch.status;
   if (patch.toolResults !== undefined) update.tool_results = patch.toolResults;

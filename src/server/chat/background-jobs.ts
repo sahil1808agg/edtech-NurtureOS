@@ -1,5 +1,6 @@
 import { getConversationByChild } from '../db/conversations.js';
 import { appendMessage, getPendingJobMessage, updateMessage } from '../db/messages.js';
+import { deliverIfSlack } from '../channels/slack/deliver.js';
 
 /**
  * Goals and plans are built by background jobs (goals.generate, cycles.start)
@@ -57,7 +58,9 @@ export async function postJobResult(childId: string, job: BackgroundJob, content
   if (pending) {
     // toolResults is replaced, not merged — the result's own actions (e.g.
     // "Build a plan") take over and the backgroundJob tag goes.
-    await updateMessage(pending.id, { content, status: 'complete', toolResults: toolResults ?? null });
+    const updated = await updateMessage(pending.id, { content, status: 'complete', toolResults: toolResults ?? null });
+    // Asked for in a Slack DM: the placeholder there turns into the result too (docs/specs/11-slack-channel.md).
+    await deliverIfSlack(updated);
     return;
   }
   await appendMessage({ conversationId: conversation.id, familyId: conversation.familyId, role: 'assistant', content, status: 'complete', toolResults });

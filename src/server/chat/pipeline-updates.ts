@@ -1,5 +1,6 @@
 import { getConversationByChild } from '../db/conversations.js';
 import { getPendingMessageForReport, appendMessage, updateMessage } from '../db/messages.js';
+import { deliverIfSlack } from '../channels/slack/deliver.js';
 
 /**
  * Surfaces report-pipeline progress in an already-open chat tab — updates the
@@ -31,7 +32,9 @@ export async function postChatUpdate(
 ): Promise<void> {
   const pending = await getPendingMessageForReport(reportId);
   if (pending) {
-    await updateMessage(pending.id, { content, status, ...(toolResults !== undefined ? { toolResults } : {}) });
+    const updated = await updateMessage(pending.id, { content, status, ...(toolResults !== undefined ? { toolResults } : {}) });
+    // A report sent in a Slack DM: its placeholder there follows each stage too (docs/specs/11-slack-channel.md).
+    await deliverIfSlack(updated);
     return;
   }
 

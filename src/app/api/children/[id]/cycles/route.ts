@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../../../lib/db/server';
 import { requestCyclesStart } from '../../../../../server/pipeline/request-cycles-start';
-import { getOrCreateConversation } from '../../../../../server/db/conversations';
-import { appendMessage } from '../../../../../server/db/messages';
-import { placeholderMessage } from '../../../../../server/chat/background-jobs';
+import { buildPlanFromChat } from '../../../../../server/chat/actions';
 
 export const runtime = 'nodejs';
 
@@ -32,22 +30,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!child) return NextResponse.json({ error: 'Child not found' }, { status: 404 });
 
   const body = await request.json().catch(() => null);
-  const result = await requestCyclesStart(childId);
-  if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
 
   if (body?.fromChat === true) {
-    const conversation = await getOrCreateConversation(childId, child.family_id);
-    const userMessage = await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Build a plan' });
-    const assistantMessage = await appendMessage({
-      conversationId: conversation.id,
-      familyId: child.family_id,
-      role: 'assistant',
-      // The plan job replaces this placeholder with the plan itself (chat/background-jobs.ts).
-      ...placeholderMessage('plan', child.first_name),
-    });
+    // The plan job replaces the placeholder this records with the plan itself (server/chat/actions.ts).
+    const result = await buildPlanFromChat({ childId, familyId: child.family_id, firstName: child.first_name, channel: 'app' });
+    if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
     // Returned so the thread shows them at once, without waiting on realtime.
-    return NextResponse.json({ status: 'queued', userMessage, assistantMessage }, { status: 202 });
+    return NextResponse.json({ status: 'queued', userMessage: result.userMessage, assistantMessage: result.assistantMessage }, { status: 202 });
   }
 
+  const result = await requestCyclesStart(childId);
+  if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
   return NextResponse.json({ status: 'queued' }, { status: 202 });
 }

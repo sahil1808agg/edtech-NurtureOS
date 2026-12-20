@@ -40,7 +40,7 @@ export default async function ChildChatPage({ params }: { params: Promise<{ id: 
   // Exception: a report still being processed carries into the new session
   // (its upload chip and "working on it" placeholder), so refreshing mid-
   // upload doesn't hide the result that's about to arrive.
-  const recent = await listMessages(conversation.id, { limit: 20 });
+  const recent = await listMessages(conversation.id, { limit: 20, channel: 'app' });
   const pendingReportIds = new Set(recent.filter((m) => m.status === 'pending' && m.attachmentReportId).map((m) => m.attachmentReportId));
   const inFlight = recent.filter((m) => m.status === 'pending' || (m.attachmentReportId && pendingReportIds.has(m.attachmentReportId)));
 

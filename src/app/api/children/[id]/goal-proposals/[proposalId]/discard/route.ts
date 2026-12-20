@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../../../../../lib/db/server';
-import { getOrCreateConversation } from '../../../../../../../server/db/conversations';
-import { appendMessage } from '../../../../../../../server/db/messages';
-import { getProposal, decideProposal } from '../../../../../../../server/db/goal-proposals';
+import { keepGoals } from '../../../../../../../server/chat/actions';
 
 export const runtime = 'nodejs';
 
@@ -26,21 +24,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
     .maybeSingle();
   if (!child) return NextResponse.json({ error: 'Child not found' }, { status: 404 });
 
-  const proposal = await getProposal(proposalId);
-  if (!proposal || proposal.childId !== childId) return NextResponse.json({ error: 'That preview was not found.' }, { status: 404 });
-  // Already decided or replaced: the goals are untouched either way.
-  await decideProposal(proposalId, 'discarded');
-
-  const conversation = await getOrCreateConversation(childId, child.family_id);
-  const userMessage = await appendMessage({ conversationId: conversation.id, familyId: child.family_id, role: 'user', content: 'Keep my current goals' });
-  const assistantMessage = await appendMessage({
-    conversationId: conversation.id,
-    familyId: child.family_id,
-    role: 'assistant',
-    content: `Okay — ${child.first_name}’s goals stay exactly as they are. Tell me any time if you’d like to change them.`,
-    status: 'complete',
-  });
-
-  // Returned so the thread shows them at once, without waiting on realtime.
-  return NextResponse.json({ status: 'discarded', userMessage, assistantMessage });
+  const result = await keepGoals({ childId, familyId: child.family_id, firstName: child.first_name, channel: 'app' }, proposalId);
+  if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
+  return NextResponse.json({ status: 'discarded', userMessage: result.userMessage, assistantMessage: result.assistantMessage });
 }

@@ -29,6 +29,7 @@ async function Nav() {
             {user.isOps && (
               <Link href="/observability" className="text-[var(--muted)] hover:underline">Observability</Link>
             )}
+            <Link href="/settings" className="text-[var(--muted)] hover:underline">Settings</Link>
             <form action="/api/auth/signout" method="post">
               <button type="submit" className="text-[var(--muted)] hover:underline">Sign out</button>
             </form>

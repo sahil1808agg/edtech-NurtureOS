@@ -24,7 +24,11 @@ export default function SignInPage() {
       setError(error.message);
       return;
     }
-    router.push('/');
+    // ?next= brings the parent back to where sign-in interrupted them (e.g.
+    // connecting Slack, /connect/slack). Same-site paths only. Read here
+    // rather than via useSearchParams, which would need a Suspense boundary.
+    const next = new URLSearchParams(window.location.search).get('next');
+    router.push(next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
     router.refresh();
   }
 
