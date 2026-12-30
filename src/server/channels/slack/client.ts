@@ -104,8 +104,13 @@ export interface SlackFileInfo {
 }
 
 export async function fileInfo(fileId: string): Promise<SlackFileInfo> {
-  const res = await call<{ file: SlackFileInfo }>('files.info', { file: fileId });
+  const res = await callForm<{ file: SlackFileInfo }>('files.info', { file: fileId });
   return res.file;
+}
+
+/** Opens a form (modal). `triggerId` comes from the click and expires 3s after it. */
+export async function viewsOpen(triggerId: string, view: SlackBlock): Promise<void> {
+  await call('views.open', { trigger_id: triggerId, view });
 }
 
 /** Downloads a file shared in a DM — url_private needs the bot token (and files:read). */

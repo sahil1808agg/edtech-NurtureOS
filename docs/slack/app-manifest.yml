@@ -32,6 +32,7 @@ settings:
   interactivity:
     is_enabled: true
     request_url: https://YOUR_APP_URL/api/slack/interactions
+    message_menu_options_url: https://YOUR_APP_URL/api/slack/options
   org_deploy_enabled: false
   socket_mode_enabled: false
   token_rotation_enabled: false

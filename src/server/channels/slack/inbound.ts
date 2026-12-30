@@ -9,7 +9,8 @@ import { attachReportToChat } from '../../chat/attachments.js';
 import { setGoalsFromChat, buildPlanFromChat, applyGoalProposal, keepGoals, type ChatActionChild, type ChatActionResult } from '../../chat/actions.js';
 import { ACTION_LABEL, type MessageAction } from '../../../lib/chat-actions.js';
 import { postMessage, updateMessage, respond, fileInfo, downloadFile, type SlackBlock } from './client.js';
-import { plainMessage, linkButtonMessage, childPickerMessage, welcomeMessage, type ButtonPayload } from './format.js';
+import { plainMessage, linkButtonMessage, childPickerMessage, welcomeMessage, addChildMessage, setGoalsMessage, type ButtonPayload } from './format.js';
+import { getGoals } from '../../db/goals.js';
 import { ensureSlackAccount, type SlackAccount, type SlackIdentity } from './account.js';
 import { buildTodayCard, sendTodayCard } from './today.js';
 import { deliverToSlack } from './deliver.js';
@@ -25,13 +26,14 @@ import { deliverToSlack } from './deliver.js';
 const HISTORY_WINDOW_MS = 12 * 60 * 60 * 1000;
 
 /** Same limits as the app's report upload (reports/ingest.ts), checked before downloading. */
-const REPORT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png']);
-const REPORT_MAX_BYTES = 20 * 1024 * 1024;
+export const REPORT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png']);
+export const REPORT_MAX_BYTES = 20 * 1024 * 1024;
 
 const HELP = [
   'I’m NurtureOS — ask me anything about your child’s goals, plan or school report, here just like in the app.',
   '• *today* — today’s activities',
   '• *switch* — talk about a different child',
+  '• *add child* — add another child',
   '• Drop a PDF or photo of a school report here to have it read',
 ].join('\n');
 
@@ -120,6 +122,12 @@ export async function handleInboundMessage(message: InboundMessage, opts: { chil
     return;
   }
 
+  if (command === 'add child' || command === 'add a child' || command === 'add another child') {
+    // A typed message has no trigger_id, so it can't open the form itself — the button can.
+    await postMessage(link.dmChannelId, addChildMessage());
+    return;
+  }
+
   if (command === 'switch' || command === 'switch child' || command === 'change child') {
     if (children.length === 1) {
       await postMessage(link.dmChannelId, plainMessage(`You have one child on NurtureOS, ${children[0].firstName} — we’re already talking about them.`));
@@ -186,7 +194,8 @@ async function runTurn(link: ChannelLink, child: FamilyChild, text: string): Pro
   await deliverToSlack(reply);
 }
 
-async function handleReportFile(link: ChannelLink, child: FamilyChild, fileId: string): Promise<void> {
+/** A school report sent to the bot — dropped into the DM, or through the Upload report form (modals.ts). */
+export async function handleReportFile(link: ChannelLink, child: FamilyChild, fileId: string): Promise<void> {
   const info = await fileInfo(fileId);
   if (!REPORT_TYPES.has(info.mimetype)) {
     await postMessage(link.dmChannelId, plainMessage('I can read school reports sent as a PDF, or a JPEG or PNG photo.'));
@@ -346,13 +355,5 @@ export async function sendWelcome(link: ChannelLink, opts: { existingAccount?: b
     return;
   }
   await postMessage(link.dmChannelId, plainMessage(`${connected} We’re talking about *${child.firstName}*. Every morning I’ll send today’s activities here.\n\n${HELP}`));
-}
-
-/** The Add your child button. Placeholder until the form arrives (docs/specs/12-slack-first.md §3). */
-export async function handleAddChildClick(click: { responseUrl: string }): Promise<void> {
-  await respond(click.responseUrl, {
-    text: 'Adding a child right here in Slack is coming very soon.',
-    replace_original: false,
-    response_type: 'ephemeral',
-  });
+  if (!(await getGoals(child.id, { statuses: ['active'] })).length) await postMessage(link.dmChannelId, setGoalsMessage(child.id, child.firstName));
 }

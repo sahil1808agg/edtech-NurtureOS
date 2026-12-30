@@ -1,6 +1,6 @@
 # Spec 12 — Slack-first
 
-**Status:** draft, 2026-12-30. Not approved yet.
+**Status:** approved 2026-12-30. Step 1 (accounts + welcome) and step 2 (forms) built; step 3 (Home tab) next.
 
 Spec 11 let a parent who already has a web account use NurtureOS from Slack. This spec makes Slack the way a parent **starts** with NurtureOS and uses it every day. They never have to open the website.
 
@@ -61,16 +61,16 @@ Parent opens the NurtureOS bot in Slack (first time)
 
 ## 3. Add a child form
 
-Opened with `views.open(trigger_id)` from the **[Add your child]** button, the Home tab, or typing `add child`. `callback_id: add_child`.
+Opened with `views.open(trigger_id)` from the **[Add your child]** button or the Home tab. `callback_id: add_child`. Typing `add child` replies with that button, because a typed message has no `trigger_id` to open a form with.
 
 | Field | Block | Rules (same as `POST /api/children`) |
 |---|---|---|
 | First name | `plain_text_input` | required |
 | Date of birth | `datepicker` | required, not in the future |
-| Class / grade | `static_select` (Nursery … Class 12) | required |
+| Class / grade | `plain_text_input`, hint "EYP3, Grade 1, Year 2…" — free text like the web form, so IB and Cambridge grades fit (decided 2026-12-30) | required |
 | School board | `static_select` (IB, CBSE, CAIE, CISCE, State, Not sure) | optional |
 | Area | `external_select`, with options from the same Places autocomplete as `LocationAutocomplete` | optional, used for nearby resources |
-| Consent | `checkboxes`, one option: "I am this child's parent or guardian, and I consent to NurtureOS analysing their school reports and making plans for them." | **required** |
+| Consent | `checkboxes` (optional to Slack, so an unticked box gets our message rather than Slack's "required"), one option: "I am this child's parent or guardian, and I consent to NurtureOS analysing their school reports and making plans for them." | **required** |
 
 **On submit** (`view_submission`):
 - Validate. Errors come back as `response_action: "errors"`, which Slack shows next to the field.
@@ -83,8 +83,8 @@ Opened with `views.open(trigger_id)` from the **[Add your child]** button, the H
 
 ## 4. Choose goals form
 
-- **When suggestions are ready:** `goal-suggestions.generate` already finishes through `postChatUpdate`. For a Slack-linked family, `deliverIfSlack` posts "Here are some goals for Aarav" **[Choose goals]**.
-- **Opened from:** that button, the Home tab, or the "Set goals" next step. `callback_id: choose_goals`, with `private_metadata` set to `{ childId }`.
+- **When suggestions are ready:** `goal-suggestions.generate` only saves them, so it now calls `notifySuggestionsIfSlack` (`channels/slack/deliver.ts`). For a Slack-linked family whose child has no goals, that posts "Here are some goals for Aarav" **[Choose goals]**. If the job gives up, the same button comes with "I couldn't suggest goals just now, but you can write your own".
+- **Opened from:** that button, "Let's set some goals" (sent when an existing web account with a goal-less child is linked), or the Home tab. Chat's "Set goals" next step stays conversational — its examples are typed prompts, not a button. `callback_id: choose_goals`, with `private_metadata` set to `{ childId }`.
 
 | Field | Block |
 |---|---|
@@ -94,7 +94,7 @@ Opened with `views.open(trigger_id)` from the **[Add your child]** button, the H
 
 **On submit:**
 - Same rules as `parseChosen` in `/api/children/[id]/goals`: at least 1, at most 8, titles up to 120 characters. Pull `parseChosen` into `src/server/goals/chosen.ts`.
-- Then `requestGoalsGeneration(childId, { chosenGoals })`, close the form, and DM "Building Aarav's goals…". The result comes through the existing chat delivery.
+- Then `setChosenGoalsFromChat` (`chat/actions.ts`): `requestGoalsGeneration(childId, { chosenGoals })` plus the parent's picks and a "working on it" placeholder in the child's thread, posted to the DM. goals.generate replaces the placeholder with the goals, as for chat's other goal buttons. If a child already has goals, the form isn't opened: the parent is told to ask in chat instead.
 
 **No suggestions yet** (the parent opened the form early): open a form with only the "own goals" fields, plus a line saying "Suggestions are still coming. You'll get a message when they're ready."
 
@@ -118,6 +118,15 @@ Settings                Morning card ☑ (daily_push_enabled)
 - Children with no goals show the **[Choose goals]** empty state.
 - Children with no children at all see the §2 welcome.
 - **Size:** keep under Slack's 100-block limit by capping at 8 goals, 7 days and 3 findings.
+
+## 4a. Upload report form
+
+Added 2026-12-30 at the user's request: chat's **Upload report** button opens a form instead of asking for the file in the DM.
+
+- `callback_id: upload_report`, with `private_metadata` set to `{ childId }`. The interactions route opens it straight from the click (the 3s `trigger_id`), after checking that the child is in the parent's family.
+- One `file_input` (PDF, JPG, JPEG or PNG, `max_files: 1`), with the hint "A PDF, or a clear JPEG or PNG photo. Up to 20MB."
+- **On submit:** a missing file, the wrong type or a file over 20MB is a field error. Otherwise the form closes and `handleReportFile` (`inbound.ts`) takes it from there, exactly as for a report dropped into the DM. Its "reading…" placeholder and the pipeline's updates appear in the DM.
+- Dropping a file into the DM keeps working.
 
 ## 6. Slack app changes (`docs/slack/app-manifest.yml`)
 
@@ -149,10 +158,12 @@ After the manifest is updated, the app must be **reinstalled** to the workspace 
 | `src/app/api/slack/events/route.ts` | handle `app_home_opened` |
 | `src/app/api/slack/interactions/route.ts` | handle `view_submission`. Errors must be returned **synchronously** within 3s, so validation runs before `after()` |
 | `src/app/api/slack/options/route.ts` | new: Places options for the Area field |
-| `src/server/channels/slack/client.ts` | `usersInfo`, `viewsOpen`, `viewsPublish` |
+| `src/server/channels/slack/client.ts` | `usersInfo`, `viewsOpen`, `viewsPublish`; `files.info` sent form-encoded (read methods ignore JSON bodies) |
 | `src/server/children/create.ts` | new: shared add-child + consent (used by `/api/children` too) |
 | `src/server/goals/chosen.ts` | new: shared `parseChosen` |
-| `supabase/migrations/0027_profile_source.sql` | `profiles.source` |
+| `src/server/places/autocomplete.ts` | new: Places autocomplete + details, shared by `/api/places/*` and `/api/slack/options` |
+| `src/server/queue/jobs/goal-suggestions-generate.ts` | DM a Slack parent when suggestions are ready or have failed |
+| `supabase/migrations/0027_slack_accounts.sql` | `profiles.source`, `auth_user_id_by_email` |
 
 ## Edge cases
 

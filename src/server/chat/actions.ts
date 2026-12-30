@@ -9,6 +9,7 @@ import { getGoals, getActiveCycles } from '../db/goals.js';
 import { requestGoalsGeneration } from '../pipeline/request-goals-generation.js';
 import { requestCyclesStart } from '../pipeline/request-cycles-start.js';
 import { placeholderMessage } from './background-jobs.js';
+import type { ChosenGoal } from '../queue/jobs/goals-generate.js';
 
 /**
  * The buttons under a chat message (ChatThread's MessageAction) — each runs
@@ -44,6 +45,20 @@ export async function setGoalsFromChat(child: ChatActionChild): Promise<ChatActi
 
   const updating = result.mode === 'update';
   const messages = await record(child, updating ? 'Update goals from this report' : 'Set long-term goals', placeholderMessage('goals', child.firstName));
+  return { ok: true, ...messages, mode: result.mode };
+}
+
+/**
+ * Slack's Choose goals form (docs/specs/12-slack-first.md §4): exactly the
+ * goals the parent picked, first time only — like goal setup's "Set these
+ * goals", but recorded in the thread so the job's result lands in the DM.
+ */
+export async function setChosenGoalsFromChat(child: ChatActionChild, chosen: ChosenGoal[]): Promise<ChatActionResult> {
+  const result = await requestGoalsGeneration(child.childId, { chosenGoals: chosen });
+  if (!result.ok) return result;
+
+  const said = `Set these goals: ${chosen.map(g => g.title).join('; ')}`;
+  const messages = await record(child, said, placeholderMessage('goals', child.firstName));
   return { ok: true, ...messages, mode: result.mode };
 }
 

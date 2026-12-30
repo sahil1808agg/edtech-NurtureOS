@@ -3,6 +3,7 @@ import { serviceClient } from '../../../lib/db/clients.js';
 import { runGoalSuggestions } from '../../pipeline/goal-suggestions.js';
 import { ageMonthsFromDob, getFamilyConstraints } from '../../db/plans.js';
 import { getSuggestedTitles, replaceSuggestions } from '../../db/goal-suggestions.js';
+import { notifySuggestionsIfSlack } from '../../channels/slack/deliver.js';
 
 /**
  * Suggests goals typical for a child's age, grade and board, before any
@@ -40,7 +41,13 @@ export async function registerGoalSuggestionsGenerateWorker(boss: PgBoss): Promi
       // Only the attempt pg-boss won't retry is recorded, so the setup page
       // keeps waiting through retries that may still succeed.
       if (job.retryCount >= job.retryLimit) {
-        await serviceClient().from('children').update({ goal_suggestions_error: FAILURE_MESSAGE }).eq('id', job.data.childId);
+        const { data: child } = await serviceClient()
+          .from('children')
+          .update({ goal_suggestions_error: FAILURE_MESSAGE })
+          .eq('id', job.data.childId)
+          .select('family_id')
+          .maybeSingle();
+        if (child) await notifySuggestionsIfSlack(child.family_id as string, job.data.childId, { failed: true });
       }
       throw err;
     }
@@ -81,4 +88,5 @@ export async function generateGoalSuggestions(data: GoalSuggestionsGenerateJobDa
   if (result.value.length === 0) throw new Error(`goal suggestions for child ${childId} came back empty`);
 
   await replaceSuggestions(child.family_id, childId, result.value);
+  await notifySuggestionsIfSlack(child.family_id, childId);
 }

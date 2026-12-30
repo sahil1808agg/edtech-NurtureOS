@@ -176,6 +176,13 @@ export function linkButtonMessage(markdown: string, label: string, url: string):
 /** Opens the Add a child form (docs/specs/12-slack-first.md §3). Not a ButtonPayload: there is no child yet. */
 export const ADD_CHILD_ACTION_ID = 'open_add_child';
 
+function addChildButton(): SlackBlock {
+  return {
+    type: 'actions',
+    elements: [{ type: 'button', text: { type: 'plain_text', text: 'Add your child' }, action_id: ADD_CHILD_ACTION_ID, style: 'primary' }],
+  };
+}
+
 /**
  * The first thing a parent sees, and what the bot repeats until they've added
  * a child (docs/specs/12-slack-first.md §2). `name` only on the very first one.
@@ -185,13 +192,36 @@ export function welcomeMessage(name?: string | null): SlackMessage {
   const hello = firstName ? `Hi ${firstName} 👋` : 'Hi 👋';
   return plainMessage(
     `${hello} I’m NurtureOS. I help you set goals for your child and plan small things to do together each day — right here in Slack.\n\nFirst, tell me about your child.`,
-    [
-      {
-        type: 'actions',
-        elements: [{ type: 'button', text: { type: 'plain_text', text: 'Add your child' }, action_id: ADD_CHILD_ACTION_ID, style: 'primary' }],
-      },
-    ],
+    [addChildButton()],
   );
+}
+
+/** Opens the Choose goals form for the child in the button's value (docs/specs/12-slack-first.md §4). */
+export const CHOOSE_GOALS_ACTION_ID = 'open_choose_goals';
+
+function chooseGoalsButton(childId: string): SlackBlock {
+  return {
+    type: 'actions',
+    elements: [{ type: 'button', text: { type: 'plain_text', text: 'Choose goals' }, action_id: CHOOSE_GOALS_ACTION_ID, value: childId, style: 'primary' }],
+  };
+}
+
+/** A child with no goals yet (docs/specs/12-slack-first.md §2). */
+export function setGoalsMessage(childId: string, firstName: string): SlackMessage {
+  return plainMessage(`Let’s set some goals for *${firstName}*.`, [chooseGoalsButton(childId)]);
+}
+
+/** goal-suggestions.generate finished for a Slack parent — or gave up, and they can still write their own. */
+export function suggestionsReadyMessage(childId: string, firstName: string, opts: { failed?: boolean } = {}): SlackMessage {
+  const text = opts.failed
+    ? `I couldn’t suggest goals for *${firstName}* just now, but you can write your own.`
+    : `Here are some goals for *${firstName}*. Pick the ones that matter to you, or add your own.`;
+  return plainMessage(text, [chooseGoalsButton(childId)]);
+}
+
+/** "add child" typed in the DM — only a button can open the form. */
+export function addChildMessage(): SlackMessage {
+  return plainMessage('Tap below to add a child.', [addChildButton()]);
 }
 
 export function childPickerMessage(prompt: string, children: Array<{ id: string; firstName: string }>): SlackMessage {

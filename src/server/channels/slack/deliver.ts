@@ -2,7 +2,8 @@ import { serviceClient } from '../../../lib/db/clients.js';
 import { updateMessage as updateStoredMessage, type ChatMessageRow } from '../../db/messages.js';
 import { getSlackLinksForFamily, listFamilyChildren } from '../../db/channel-links.js';
 import { postMessage, updateMessage, slackConfigured } from './client.js';
-import { chatMessage } from './format.js';
+import { chatMessage, suggestionsReadyMessage } from './format.js';
+import { getGoals } from '../../db/goals.js';
 
 /**
  * Puts a stored chat message into the parent's Slack DM: edits the Slack
@@ -55,5 +56,24 @@ export async function deliverIfSlack(message: ChatMessageRow): Promise<void> {
     await deliverToSlack(message);
   } catch (err) {
     console.error(`[slack] delivering message ${message.id} failed:`, err);
+  }
+}
+
+/**
+ * goal-suggestions.generate is done (or gave up) for a child with no goals
+ * yet: a Slack parent gets the Choose goals button in their DM
+ * (docs/specs/12-slack-first.md §4). Never throws, like deliverIfSlack.
+ */
+export async function notifySuggestionsIfSlack(familyId: string, childId: string, opts: { failed?: boolean } = {}): Promise<void> {
+  if (!slackConfigured()) return;
+  try {
+    const link = (await getSlackLinksForFamily(familyId))[0];
+    if (!link) return;
+    const child = (await listFamilyChildren(familyId)).find(c => c.id === childId);
+    if (!child) return;
+    if ((await getGoals(childId, { statuses: ['active'] })).length) return;
+    await postMessage(link.dmChannelId, suggestionsReadyMessage(child.id, child.firstName, opts));
+  } catch (err) {
+    console.error(`[slack] telling family ${familyId} about goal suggestions failed:`, err);
   }
 }
