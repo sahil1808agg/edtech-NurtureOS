@@ -1,7 +1,7 @@
 import { NextResponse, after } from 'next/server';
 import { verifyRequest } from '../../../../server/channels/slack/verify';
-import { decodeButton } from '../../../../server/channels/slack/format';
-import { handleButtonClick } from '../../../../server/channels/slack/inbound';
+import { decodeButton, ADD_CHILD_ACTION_ID } from '../../../../server/channels/slack/format';
+import { handleButtonClick, handleAddChildClick } from '../../../../server/channels/slack/inbound';
 import type { SlackBlock } from '../../../../server/channels/slack/client';
 
 export const runtime = 'nodejs';
@@ -37,6 +37,18 @@ export async function POST(request: Request) {
   }
 
   if (payload.type !== 'block_actions' || !payload.team || !payload.user || !payload.channel || !payload.response_url) {
+    return new NextResponse(null, { status: 200 });
+  }
+
+  if (payload.actions?.[0]?.action_id === ADD_CHILD_ACTION_ID) {
+    const responseUrl = payload.response_url;
+    after(async () => {
+      try {
+        await handleAddChildClick({ responseUrl });
+      } catch (err) {
+        console.error('[slack/interactions] add child click failed:', err);
+      }
+    });
     return new NextResponse(null, { status: 200 });
   }
 

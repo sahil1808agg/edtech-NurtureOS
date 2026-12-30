@@ -2,7 +2,8 @@ import { createHmac } from 'node:crypto';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { verifySlackRequest } from './verify.js';
 import { signSlackLinkToken, verifySlackLinkToken } from './link-token.js';
-import { markdownToMrkdwn, splitForSections, chatMessage, todayCard, encodeButton, decodeButton, type ButtonPayload } from './format.js';
+import { markdownToMrkdwn, splitForSections, chatMessage, todayCard, encodeButton, decodeButton, welcomeMessage, ADD_CHILD_ACTION_ID, type ButtonPayload } from './format.js';
+import { slackUserFrom } from './client.js';
 
 const SECRET = 'test-signing-secret';
 
@@ -120,5 +121,30 @@ describe('todayCard', () => {
     expect(actions).toHaveLength(1);
     expect(decodeButton(actions[0].elements[1].value)).toEqual({ kind: 'activity', c: 'c1', src: 'goal', a: 'a1', status: 'skipped' });
     expect(JSON.stringify(card.blocks)).toContain('✅ Done');
+  });
+});
+
+describe('welcomeMessage', () => {
+  it('greets by first name and offers the Add your child button', () => {
+    const message = welcomeMessage('Priya Sharma');
+    expect(message.text.startsWith('Hi Priya 👋')).toBe(true);
+    const actions = message.blocks!.find(b => b.type === 'actions') as { elements: Array<{ action_id: string }> };
+    expect(actions.elements[0].action_id).toBe(ADD_CHILD_ACTION_ID);
+  });
+
+  it('says a plain hello without a name', () => {
+    expect(welcomeMessage().text.startsWith('Hi 👋')).toBe(true);
+    expect(welcomeMessage('  ').text.startsWith('Hi 👋')).toBe(true);
+  });
+});
+
+describe('slackUserFrom', () => {
+  it('prefers the real name and lower-cases the email', () => {
+    expect(slackUserFrom({ id: 'U1', real_name: 'x', profile: { real_name: 'Priya Sharma', display_name: 'priya', email: ' Priya@Example.com ' } }))
+      .toEqual({ id: 'U1', name: 'Priya Sharma', email: 'priya@example.com', isBot: false });
+  });
+
+  it('has no email when Slack hides it', () => {
+    expect(slackUserFrom({ id: 'U1', profile: { display_name: 'priya' } })).toEqual({ id: 'U1', name: 'priya', email: null, isBot: false });
   });
 });

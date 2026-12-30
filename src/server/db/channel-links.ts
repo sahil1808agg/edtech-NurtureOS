@@ -112,6 +112,35 @@ export async function createSlackLink(input: {
   return fromRow(data);
 }
 
+/**
+ * Links a Slack user to a parent without replacing anything — for accounts
+ * made from Slack (docs/specs/12-slack-first.md §1). Null when a link for this
+ * Slack user or this profile already exists, e.g. two events racing to create it.
+ */
+export async function insertSlackLink(input: {
+  profileId: string;
+  familyId: string;
+  teamId: string;
+  userId: string;
+  dmChannelId: string;
+}): Promise<ChannelLink | null> {
+  const { data, error } = await serviceClient()
+    .from('channel_links')
+    .insert({
+      profile_id: input.profileId,
+      family_id: input.familyId,
+      channel: 'slack',
+      external_team_id: input.teamId,
+      external_user_id: input.userId,
+      dm_channel_id: input.dmChannelId,
+    })
+    .select(COLUMNS)
+    .single();
+  if (error?.code === '23505') return null;
+  if (error || !data) throw new Error(`linking Slack user ${input.userId}: ${error?.message}`);
+  return fromRow(data);
+}
+
 export async function setActiveChild(linkId: string, childId: string | null): Promise<void> {
   const { error } = await serviceClient().from('channel_links').update({ active_child_id: childId }).eq('id', linkId);
   if (error) throw new Error(`setting active child on link ${linkId}: ${error.message}`);

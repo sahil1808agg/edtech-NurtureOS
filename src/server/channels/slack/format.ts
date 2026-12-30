@@ -173,6 +173,27 @@ export function linkButtonMessage(markdown: string, label: string, url: string):
   ]);
 }
 
+/** Opens the Add a child form (docs/specs/12-slack-first.md §3). Not a ButtonPayload: there is no child yet. */
+export const ADD_CHILD_ACTION_ID = 'open_add_child';
+
+/**
+ * The first thing a parent sees, and what the bot repeats until they've added
+ * a child (docs/specs/12-slack-first.md §2). `name` only on the very first one.
+ */
+export function welcomeMessage(name?: string | null): SlackMessage {
+  const firstName = name?.trim().split(/\s+/)[0];
+  const hello = firstName ? `Hi ${firstName} 👋` : 'Hi 👋';
+  return plainMessage(
+    `${hello} I’m NurtureOS. I help you set goals for your child and plan small things to do together each day — right here in Slack.\n\nFirst, tell me about your child.`,
+    [
+      {
+        type: 'actions',
+        elements: [{ type: 'button', text: { type: 'plain_text', text: 'Add your child' }, action_id: ADD_CHILD_ACTION_ID, style: 'primary' }],
+      },
+    ],
+  );
+}
+
 export function childPickerMessage(prompt: string, children: Array<{ id: string; firstName: string }>): SlackMessage {
   return plainMessage(prompt, [
     {

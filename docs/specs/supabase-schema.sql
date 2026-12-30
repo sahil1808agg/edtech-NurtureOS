@@ -46,6 +46,9 @@ create table profiles (
   -- migration 0018: default-on daily digest's compensating control — a
   -- one-click unsubscribe link sets this directly, no login required.
   email_opt_out  boolean not null default false,
+  -- migration 0027: where the account started — 'slack' when the first DM to
+  -- the bot created it (docs/specs/12-slack-first.md). Reporting only.
+  source         text not null default 'web' check (source in ('web', 'slack')),
   created_at     timestamptz not null default now()
 );
 create index on profiles(family_id);

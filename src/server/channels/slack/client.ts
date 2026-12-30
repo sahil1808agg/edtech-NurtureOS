@@ -29,6 +29,18 @@ async function call<T = Record<string, unknown>>(method: string, body: Record<st
   return json;
 }
 
+/** Read methods such as users.info ignore JSON bodies — their arguments go form-encoded. */
+async function callForm<T = Record<string, unknown>>(method: string, args: Record<string, string>): Promise<T> {
+  const res = await fetch(`https://slack.com/api/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: `Bearer ${botToken()}` },
+    body: new URLSearchParams(args).toString(),
+  });
+  const json = (await res.json()) as { ok: boolean; error?: string } & T;
+  if (!json.ok) throw new Error(`Slack ${method} failed: ${json.error ?? res.status}`);
+  return json;
+}
+
 export interface SlackMessage {
   /** Notification and fallback text — also what shows when blocks can't. */
   text: string;
@@ -52,6 +64,34 @@ export async function respond(responseUrl: string, message: SlackMessage & { rep
     body: JSON.stringify(message),
   });
   if (!res.ok) throw new Error(`Slack response_url failed: ${res.status}`);
+}
+
+export interface SlackUser {
+  id: string;
+  /** The parent's full name in Slack, else their display name. */
+  name: string | null;
+  /** Confirmed by Slack; null when the workspace hides emails (needs users:read.email). */
+  email: string | null;
+  isBot: boolean;
+}
+
+interface SlackUserJson {
+  id: string;
+  is_bot?: boolean;
+  real_name?: string;
+  profile?: { display_name?: string; real_name?: string; email?: string };
+}
+
+export async function usersInfo(userId: string): Promise<SlackUser> {
+  const res = await callForm<{ user: SlackUserJson }>('users.info', { user: userId });
+  return slackUserFrom(res.user);
+}
+
+/** users.info's user as a SlackUser. Exported for tests. */
+export function slackUserFrom(user: SlackUserJson): SlackUser {
+  const name = user.profile?.real_name || user.real_name || user.profile?.display_name || null;
+  const email = user.profile?.email?.trim().toLowerCase() || null;
+  return { id: user.id, name, email, isBot: Boolean(user.is_bot) };
 }
 
 export interface SlackFileInfo {

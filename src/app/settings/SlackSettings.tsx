@@ -41,7 +41,8 @@ export function SlackSettings({ connected, dailyPush, openUrl }: { connected: bo
         <p className="text-sm font-medium">Slack</p>
         <p className="text-sm text-[var(--muted)]">
           Chat with NurtureOS and get each morning’s activities in Slack. Open the NurtureOS app in your Slack workspace and send it
-          any message — it will reply with a link to connect.
+          any message — if your Slack email is the same as this account’s, it connects automatically.
+          A different Slack email gets a separate NurtureOS account.
         </p>
       </div>
     );

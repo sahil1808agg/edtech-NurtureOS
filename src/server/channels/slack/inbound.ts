@@ -9,8 +9,8 @@ import { attachReportToChat } from '../../chat/attachments.js';
 import { setGoalsFromChat, buildPlanFromChat, applyGoalProposal, keepGoals, type ChatActionChild, type ChatActionResult } from '../../chat/actions.js';
 import { ACTION_LABEL, type MessageAction } from '../../../lib/chat-actions.js';
 import { postMessage, updateMessage, respond, fileInfo, downloadFile, type SlackBlock } from './client.js';
-import { plainMessage, linkButtonMessage, childPickerMessage, type ButtonPayload } from './format.js';
-import { signSlackLinkToken } from './link-token.js';
+import { plainMessage, linkButtonMessage, childPickerMessage, welcomeMessage, type ButtonPayload } from './format.js';
+import { ensureSlackAccount, type SlackAccount, type SlackIdentity } from './account.js';
 import { buildTodayCard, sendTodayCard } from './today.js';
 import { deliverToSlack } from './deliver.js';
 
@@ -49,16 +49,36 @@ export interface InboundMessage {
   fileIds: string[];
 }
 
-async function sendConnectPrompt(message: InboundMessage): Promise<void> {
-  const token = signSlackLinkToken({ teamId: message.teamId, userId: message.userId, dmChannelId: message.dmChannelId });
-  await postMessage(
-    message.dmChannelId,
-    linkButtonMessage(
-      'Hi! To chat about your child here, connect this Slack account to NurtureOS. You’ll be asked to sign in, then it’s one tap.',
-      'Connect NurtureOS',
-      `${appUrl()}/connect/slack?token=${encodeURIComponent(token)}`,
-    ),
-  );
+const REFUSAL: Record<Exclude<Extract<SlackAccount, { kind: 'refused' }>['reason'], 'bot'>, string> = {
+  ops: 'This Slack account’s email belongs to a NurtureOS staff account, so I can’t connect it automatically. Ask an admin to link it.',
+  other_slack: 'There’s already a NurtureOS account with your email, and it’s connected to a different Slack account. Disconnect that one in NurtureOS Settings, then message me again.',
+};
+
+/**
+ * The parent's account, found or made from their Slack identity
+ * (docs/specs/12-slack-first.md §1), greeting them if it's new to Slack.
+ * Null when it can't be used — after telling them why, if `explain`.
+ */
+async function accountFor(identity: SlackIdentity, opts: { explain: boolean }): Promise<{ link: ChannelLink; greeted: boolean } | null> {
+  const account = await ensureSlackAccount(identity);
+  switch (account.kind) {
+    case 'refused':
+      if (opts.explain && account.reason !== 'bot') await postMessage(identity.dmChannelId, plainMessage(REFUSAL[account.reason]));
+      return null;
+    case 'created':
+      await postMessage(account.link.dmChannelId, welcomeMessage(account.name));
+      return { link: account.link, greeted: true };
+    case 'linked':
+      await sendWelcome(account.link, { existingAccount: true });
+      return { link: account.link, greeted: true };
+    case 'existing':
+      return { link: account.link, greeted: false };
+  }
+}
+
+/** The parent opened the bot in Slack: their account is made then, so the welcome is waiting for them. */
+export async function handleAppHomeOpened(identity: SlackIdentity): Promise<void> {
+  await accountFor(identity, { explain: false });
 }
 
 /**
@@ -81,12 +101,14 @@ function childFor(link: ChannelLink, child: FamilyChild): ChatActionChild {
 
 /** A DM from a parent. `childId` comes from a tapped example button, which names its child. */
 export async function handleInboundMessage(message: InboundMessage, opts: { childId?: string } = {}): Promise<void> {
-  const link = await getLinkBySlackUser(message.teamId, message.userId);
-  if (!link) return sendConnectPrompt(message);
+  const account = await accountFor(message, { explain: true });
+  if (!account) return;
+  const { link } = account;
 
   const children = await listFamilyChildren(link.familyId);
   if (children.length === 0) {
-    await postMessage(link.dmChannelId, linkButtonMessage('Add your child in NurtureOS first — then we can talk about them here.', 'Add a child', `${appUrl()}/children/new`));
+    // The welcome just went out for a new account; otherwise repeat it — nothing to chat about yet.
+    if (!account.greeted) await postMessage(link.dmChannelId, welcomeMessage());
     return;
   }
 
@@ -219,7 +241,7 @@ function withoutButtons(blocks: SlackBlock[], chosen: string): { text: string; b
 export async function handleButtonClick(click: ButtonClick): Promise<void> {
   const link = await getLinkBySlackUser(click.teamId, click.userId);
   if (!link) {
-    await respond(click.responseUrl, { text: 'Connect your NurtureOS account first — send me any message to get the link.', replace_original: false, response_type: 'ephemeral' });
+    await respond(click.responseUrl, { text: 'Send me any message to get started with NurtureOS.', replace_original: false, response_type: 'ephemeral' });
     return;
   }
 
@@ -306,14 +328,31 @@ async function runAction(link: ChannelLink, child: FamilyChild, action: MessageA
   await deliverToSlack(result.assistantMessage, { dmChannelId: link.dmChannelId });
 }
 
-/** Used by the connect route once a parent links: says hello in the DM they came from. */
-export async function sendWelcome(link: ChannelLink): Promise<void> {
+/**
+ * Says hello once a parent's existing account is linked to Slack — by the
+ * connect route, or matched by email (`existingAccount`).
+ */
+export async function sendWelcome(link: ChannelLink, opts: { existingAccount?: boolean } = {}): Promise<void> {
+  const connected = opts.existingAccount ? 'Connected to your NurtureOS account ✅' : 'Connected ✅';
   const children = await listFamilyChildren(link.familyId);
-  const child = await resolveActiveChild(link, children);
-  if (!child && children.length > 1) {
-    await postMessage(link.dmChannelId, childPickerMessage('Connected ✅ Which child would you like to talk about first?', children));
+  if (children.length === 0) {
+    await postMessage(link.dmChannelId, plainMessage(connected));
+    await postMessage(link.dmChannelId, welcomeMessage());
     return;
   }
-  const about = child ? ` We’re talking about *${child.firstName}*.` : '';
-  await postMessage(link.dmChannelId, plainMessage(`Connected ✅${about} Every morning I’ll send today’s activities here.\n\n${HELP}`));
+  const child = await resolveActiveChild(link, children);
+  if (!child) {
+    await postMessage(link.dmChannelId, childPickerMessage(`${connected} Which child would you like to talk about first?`, children));
+    return;
+  }
+  await postMessage(link.dmChannelId, plainMessage(`${connected} We’re talking about *${child.firstName}*. Every morning I’ll send today’s activities here.\n\n${HELP}`));
+}
+
+/** The Add your child button. Placeholder until the form arrives (docs/specs/12-slack-first.md §3). */
+export async function handleAddChildClick(click: { responseUrl: string }): Promise<void> {
+  await respond(click.responseUrl, {
+    text: 'Adding a child right here in Slack is coming very soon.',
+    replace_original: false,
+    response_type: 'ephemeral',
+  });
 }

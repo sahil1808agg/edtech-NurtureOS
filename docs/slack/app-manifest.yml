@@ -1,4 +1,4 @@
-# Slack app manifest for NurtureOS (docs/specs/11-slack-channel.md).
+# Slack app manifest for NurtureOS (docs/specs/11-slack-channel.md, 12-slack-first.md).
 # api.slack.com/apps → Create New App → From a manifest → paste this.
 # Replace https://YOUR_APP_URL with APP_URL (or the cloudflared/ngrok tunnel URL in dev).
 display_information:
@@ -22,11 +22,13 @@ oauth_config:
       - im:write
       - files:read
       - users:read
+      - users:read.email
 settings:
   event_subscriptions:
     request_url: https://YOUR_APP_URL/api/slack/events
     bot_events:
       - message.im
+      - app_home_opened
   interactivity:
     is_enabled: true
     request_url: https://YOUR_APP_URL/api/slack/interactions
