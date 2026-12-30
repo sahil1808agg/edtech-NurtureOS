@@ -76,6 +76,8 @@ const FIXTURE_CONTEXT: ChildContext = {
     '- [a2222222-2222-2222-2222-222222222222] Letter tracing: Practice lowercase letter formation 3x/week',
   ].join('\n'),
   standingPreferences: '(none stated yet)',
+  aboutChild: 'Today is Wednesday 30 December 2026. The child is 7 years 2 months old, in Grade 2.',
+  channel: 'app',
   report: null,
 };
 

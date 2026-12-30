@@ -67,6 +67,8 @@ const FIXTURE_CONTEXT: ChildContext = {
     '- [a1111111-1111-1111-1111-111111111111] Daily reading: Read 10 minutes aloud together, sounding out tricky words',
   ].join('\n'),
   standingPreferences: '(none stated yet)',
+  aboutChild: 'Today is Wednesday 30 December 2026. The child is 7 years 2 months old, in Grade 2.',
+  channel: 'app',
   report: null,
 };
 

@@ -66,7 +66,7 @@ export async function runChatTurn(input: ChatTurnInput): Promise<ChatTurnResult>
   // regenerate_plan ran, not what it actually produced — observed in
   // practice: a regenerated plan that added local activities, described
   // back to the parent as the old all-home plan.
-  let childContext = await loadChildContext(childId);
+  let childContext = await loadChildContext(childId, { channel });
   let system = buildOrchestratorSystemPrompt(childContext);
   const history: ChatTurnMessage[] = [...toChatHistory(priorMessages), { role: 'user', content }];
 
@@ -124,7 +124,7 @@ export async function runChatTurn(input: ChatTurnInput): Promise<ChatTurnResult>
       // An agent just ran and may have mutated the plan/findings/profile —
       // refresh CHILD CONTEXT before the orchestrator composes its reply (or
       // hands off again) so it isn't grounded in the pre-call snapshot.
-      childContext = await loadChildContext(childId);
+      childContext = await loadChildContext(childId, { channel });
       system = buildOrchestratorSystemPrompt(childContext);
 
       turn = await callChatModel('chat_orchestrator', system, history, AGENT_TOOL_DEFINITIONS_FOR_MODEL, familyId, requestId);

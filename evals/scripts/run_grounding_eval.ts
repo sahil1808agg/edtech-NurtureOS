@@ -56,6 +56,8 @@ async function getAgentResponse(testCase: TestCase): Promise<{ response: string;
       activeFindingsSummary: testCase.activeFindingsSummary.join('\n'),
       currentPlanSummary: testCase.currentPlanSummary.join('\n'),
       standingPreferences: '(none stated yet)',
+      aboutChild: 'Today is Wednesday 30 December 2026. The child is 7 years 2 months old, in Grade 2.',
+      channel: 'app',
       report: null,
     },
     null,

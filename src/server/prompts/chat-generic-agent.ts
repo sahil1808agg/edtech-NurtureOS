@@ -1,4 +1,4 @@
-import type { ChildContext } from './chat-orchestrator.js';
+import { nurtureosFacts, type ChildContext } from './chat-orchestrator.js';
 import { renderPromptTemplate } from './load-template.js';
 
 /**
@@ -16,5 +16,7 @@ import { renderPromptTemplate } from './load-template.js';
 export function buildGenericAgentSystemPrompt(ctx: ChildContext): string {
   return renderPromptTemplate('chat-generic-agent', {
     childName: ctx.childName,
+    aboutChild: ctx.aboutChild,
+    nurtureosFacts: nurtureosFacts(),
   });
 }

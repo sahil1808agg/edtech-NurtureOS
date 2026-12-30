@@ -53,6 +53,19 @@ export interface ChatFinding extends TargetFinding {
   area: string | null;
 }
 
+/** When the finding set getFindingsForChat reads from was made — so chat can say which report it means. Null with none. */
+export async function getChatFindingsDate(childId: string): Promise<string | null> {
+  const { data } = await serviceClient()
+    .from('finding_sets')
+    .select('created_at')
+    .eq('child_id', childId)
+    .in('status', ['draft', 'in_review', 'published'])
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return (data?.created_at as string | undefined) ?? null;
+}
+
 export async function getFindingsForChat(childId: string): Promise<ChatFinding[]> {
   const { data: findingSet } = await serviceClient()
     .from('finding_sets')

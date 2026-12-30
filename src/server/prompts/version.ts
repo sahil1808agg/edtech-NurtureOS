@@ -20,11 +20,11 @@ export const PROMPT_VERSIONS = {
   checkin:     process.env.PROMPT_VERSION_CHECKIN     ?? '2',
   // chatroute/chat are retired — replaced by the orchestrator + 3 agents
   // below. See docs/specs/08-orchestrator-chat.md.
-  chat_orchestrator:   process.env.PROMPT_VERSION_CHAT_ORCHESTRATOR   ?? '9',
+  chat_orchestrator:   process.env.PROMPT_VERSION_CHAT_ORCHESTRATOR   ?? '10',
   chat_report_agent:   process.env.PROMPT_VERSION_CHAT_REPORT_AGENT   ?? '2',
-  chat_planning_agent: process.env.PROMPT_VERSION_CHAT_PLANNING_AGENT ?? '11',
+  chat_planning_agent: process.env.PROMPT_VERSION_CHAT_PLANNING_AGENT ?? '12',
   chat_profile_agent:  process.env.PROMPT_VERSION_CHAT_PROFILE_AGENT  ?? '5',
-  chat_generic_agent:  process.env.PROMPT_VERSION_CHAT_GENERIC_AGENT  ?? '1',
+  chat_generic_agent:  process.env.PROMPT_VERSION_CHAT_GENERIC_AGENT  ?? '2',
 } as const;
 
 export type PromptKey = keyof typeof PROMPT_VERSIONS;
