@@ -17,6 +17,7 @@ export function buildGenericAgentSystemPrompt(ctx: ChildContext): string {
   return renderPromptTemplate('chat-generic-agent', {
     childName: ctx.childName,
     aboutChild: ctx.aboutChild,
+    standingPreferences: ctx.standingPreferences,
     nurtureosFacts: nurtureosFacts(),
   });
 }

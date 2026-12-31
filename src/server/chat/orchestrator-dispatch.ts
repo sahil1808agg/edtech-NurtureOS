@@ -73,8 +73,10 @@ export async function dispatchAgent(agentName: AgentName, question: string, ctx:
 // "yes" confirming consent, summarized away into a bare "add this child"
 // restatement). The verbatim copy is a deterministic backstop that doesn't
 // depend on the orchestrator model getting that right every time.
+// JSON.stringify quotes and escapes it, so a parent's message containing a
+// `"` or `)` can't close the quote and read as text outside it.
 function agentTurnContent(question: string, latestUserMessage: string): string {
-  return `${question}\n\n(The parent's own latest message, verbatim: "${latestUserMessage}")`;
+  return `${question}\n\n(The parent's own latest message, verbatim: ${JSON.stringify(latestUserMessage)})`;
 }
 
 async function runGenericAgent(question: string, ctx: AgentDispatchContext): Promise<AgentDispatchResult> {

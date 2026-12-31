@@ -24,7 +24,7 @@ export const PROMPT_VERSIONS = {
   chat_report_agent:   process.env.PROMPT_VERSION_CHAT_REPORT_AGENT   ?? '2',
   chat_planning_agent: process.env.PROMPT_VERSION_CHAT_PLANNING_AGENT ?? '12',
   chat_profile_agent:  process.env.PROMPT_VERSION_CHAT_PROFILE_AGENT  ?? '5',
-  chat_generic_agent:  process.env.PROMPT_VERSION_CHAT_GENERIC_AGENT  ?? '2',
+  chat_generic_agent:  process.env.PROMPT_VERSION_CHAT_GENERIC_AGENT  ?? '3',
 } as const;
 
 export type PromptKey = keyof typeof PROMPT_VERSIONS;
