@@ -62,6 +62,8 @@ const GoalsOutputSchema = z.object({
   goals: z
     .array(
       z.object({
+        // Which input goal this plans (1-based, as numbered in the prompt) — see matchPlans.
+        goal: z.number().int(),
         area: z.string(),
         // '3_months' is no longer a horizon (migration 0028) but is still
         // accepted here and raised to '6_months' in runGoals.
@@ -82,16 +84,15 @@ const MAX_BANK = 4;
 
 /**
  * Plans the goals the parent chose (docs/specs/13-chosen-goals-only.md) and
- * tidies what comes back. The model's entries answer the input goals by
- * position, so each keeps its input title and origin, and its input area
+ * tidies what comes back. Each entry names the input goal it plans by number
+ * (matchPlans), so each keeps its input title and origin, and its input area
  * when one was given — the model's area only fills a missing one (unknown
  * codes become "other"). A "3_months" horizon becomes "6_months", cycleDays
  * is clamped to 7–30, finding ids not in the input are dropped, an activity
  * title already used (by an earlier goal, or in the child's other goals) is
  * dropped as long as the bank keeps one, and each bank is ordered by level,
- * cut to size and renumbered 1..n. Entries past the input count are
- * ignored; an input goal with no entry, or no activities, is reported in
- * `unplanned`.
+ * cut to size and renumbered 1..n. An input goal with no matching entry
+ * (none, or more than one), or no activities, is reported in `unplanned`.
  */
 export async function runGoals(input: GoalsInput, familyId?: string, requestId?: string): Promise<StageResult<GoalsOutput>> {
   const result = await callModel('goals', buildGoalsMessage(input), GoalsOutputSchema, familyId, requestId);
@@ -103,8 +104,9 @@ export async function runGoals(input: GoalsInput, familyId?: string, requestId?:
 
   const goals: GoalsGoal[] = [];
   const unplanned: string[] = [];
+  const plans = matchPlans(input.goals.length, result.value.goals);
   for (const [i, pick] of input.goals.entries()) {
-    const g = result.value.goals[i];
+    const g = plans[i];
     if (!g || g.activities.length === 0) {
       unplanned.push(pick.title);
       continue;
@@ -131,6 +133,22 @@ export async function runGoals(input: GoalsInput, familyId?: string, requestId?:
   }
 
   return { ...result, value: { goals, unplanned } };
+}
+
+/**
+ * Which plan answers which input goal, by the goal number each plan carries
+ * (1..goalCount, as numbered in the prompt) — never by position, so a plan
+ * the model skipped or reordered can't land on the wrong goal. A number
+ * that's out of range, or used by more than one plan, matches nothing: that
+ * goal is left unplanned rather than given a plan that may be another's.
+ */
+export function matchPlans<P extends { goal: number }>(goalCount: number, plans: P[]): Array<P | undefined> {
+  const byNumber = new Map<number, P[]>();
+  for (const p of plans) byNumber.set(p.goal, [...(byNumber.get(p.goal) ?? []), p]);
+  return Array.from({ length: goalCount }, (_, i) => {
+    const matches = byNumber.get(i + 1) ?? [];
+    return matches.length === 1 ? matches[0] : undefined;
+  });
 }
 
 /**

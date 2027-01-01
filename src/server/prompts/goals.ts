@@ -21,7 +21,8 @@ About the child:
 - When board is given, follow what that board's curriculum emphasises at this stage (e.g. IB PYP inquiry and play, CBSE foundational literacy and numeracy, Cambridge primary), and make activities fit how the child learns at school. When board is null, use age and grade only.
 - When city is given, let it shape the activities: a language commonly spoken locally, sports and activities popular there, the local climate and seasons, everyday local examples (the local currency, familiar foods and festivals). Never name a venue, school or business. When city is null, keep everything place-neutral.
 
-For each goal in goals (return one entry per goal, in the same order):
+For each goal in goals (return one entry per goal):
+- goal is the number of the goal this entry plans, exactly as given in goals. Every goal number appears exactly once.
 - area: when the goal has an area, return it unchanged; otherwise pick EXACTLY one of "reading_writing", "maths", "communication", "social_emotional", "arts", "music_movement", "additional_languages", "other". "music_movement" covers music, dance and all physical activity (sport, swimming, fitness, coordination); "other" is only for what fits none of the rest (e.g. science, chess).
 - horizon is how long the goal realistically takes for this child's age: "6_months", "1_year" or "multi_year". Every goal takes at least 6 months.
 - cycleDays is how long one practice cycle should run before checking progress, 7–30: about 14 for skill practice (reading & writing, maths, communication, additional languages), about 30 for sport, music and movement, 14–21 for the rest.
@@ -56,6 +57,7 @@ Return exactly this JSON schema:
 {
   "goals": [
     {
+      "goal": number,
       "area": "reading_writing" | "maths" | "communication" | "social_emotional" | "arts" | "music_movement" | "additional_languages" | "other",
       "horizon": "6_months" | "1_year" | "multi_year",
       "cycleDays": number,
@@ -114,8 +116,9 @@ export function buildGoalsMessage(input: GoalsInput): LlmMessage {
   return {
     system: SYSTEM,
     user: JSON.stringify({
-      instruction: `Plan each of these ${input.goals.length} goal(s) the parent chose, in order, each with a 2–4 activity bank.`,
-      goals: input.goals.map(g => ({ title: g.title, area: g.area })),
+      instruction: `Plan each of these ${input.goals.length} goal(s) the parent chose, each with a 2–4 activity bank.`,
+      // Numbered so each plan says which goal it's for (pipeline/goals.ts matches on it).
+      goals: input.goals.map((g, i) => ({ goal: i + 1, title: g.title, area: g.area })),
       childAgeMonths: input.childAgeMonths,
       grade: input.grade ?? null,
       board: input.board ?? null,

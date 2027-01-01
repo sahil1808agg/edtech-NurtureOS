@@ -11,7 +11,7 @@ Models are as set in `.env.local`. `goals`, `cycle` and `goal_suggestions` use t
 | 1 | `chat_generic_agent` | mistralai/ministral-3b-2512 | ✅ Done (2026-12-31); v4 = product facts updated for spec 13 | v4 | `d7cb4c4` |
 | 2 | `chat_orchestrator` | google/gemma-4-26b-a4b-it | ✅ Done (reviewed by Sahil); v11 = product facts updated for spec 13 | v11 | — |
 | 3 | `goal_suggestions` | deepseek/deepseek-v4.1-flash-1214, thinking low | ✅ Done (2027-01-01), eval 5/5 | v2 | `1d6e2e6` |
-| 4 | `goals` | deepseek/deepseek-v4.1-flash-1017, thinking high (plan's settings) | ✅ Done (2027-01-01) — rewritten for chosen goals only (spec 13), eval 6/6 — not committed | v9 | |
+| 4 | `goals` | deepseek/deepseek-v4.1-flash-1017, thinking high (plan's settings) | ✅ Done (2027-01-01) — chosen goals only (spec 13, `29f2db4`); v10 matches plans to goals by number, eval 6/6 | v10 | see git log |
 | 5 | `cycle` | deepseek/deepseek-v4.1-flash-1017, thinking high (plan's settings) | ⏳ Pending | v4 | |
 | 6 | `analyse` | meta/muse-ember | ⏳ Pending | v3 | |
 | 7 | `chat_planning_agent` | deepseek/deepseek-v4.1-flash-1017, thinking high | ⏳ Pending — goal tools changed to add_goal / drop_goal (spec 13) | v13 | |
