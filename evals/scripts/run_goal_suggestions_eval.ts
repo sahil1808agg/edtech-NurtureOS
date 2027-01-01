@@ -13,7 +13,7 @@ import { runGoalSuggestions, type SuggestedGoal } from '../../src/server/pipelin
  * evals/datasets/goal-suggestions-dataset.json.
  *
  * Checks, all binary:
- * - count: exactly 6 suggestions (fewer means the model repeated earlier
+ * - count: 3 or 4 suggestions (fewer means the model repeated earlier
  *   titles or itself).
  * - areas: 3+ distinct areas, all valid codes (an invalid one shows up as
  *   "other", which is counted but flagged when every one is "other").
@@ -84,7 +84,7 @@ function checks(tc: TestCase, suggestions: SuggestedGoal[]): Record<string, Chec
   const noReason = suggestions.filter(s => !s.reason);
 
   const out: Record<string, Check> = {
-    count: { pass: suggestions.length === 6, detail: `${suggestions.length} suggestion(s).` },
+    count: { pass: suggestions.length >= 3 && suggestions.length <= 4, detail: `${suggestions.length} suggestion(s).` },
     areas: {
       pass: areas.size >= 3 && !(areas.size === 1 && areas.has('other')),
       detail: `${areas.size} area(s): ${[...areas].join(', ')}.`,

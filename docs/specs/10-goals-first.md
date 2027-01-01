@@ -58,14 +58,14 @@ RLS: family read, service-role writes (same as `child_goals`). Existing goals ba
 ### Prompt: `src/server/prompts/goal-suggestions.ts`
 
 - **Input:** `childAgeMonths`, `grade`, `board` (nullable), `area` (city, or null if there's no location), `otherConstraints` (saved preferences), `excludeTitles` (suggestions already shown, so "Suggest different goals" gives new ones).
-- **Output:** `{ suggestions: [{ title, area, reason }] }`. There are 6 suggestions:
-  - **`title`**: an outcome in a parent's words, under 12 words, in the same style as goals (`prompts/goals.ts`).
-  - **`area`**: one of `FINDING_AREAS`. At least 3 different areas are covered, and at least one is non-academic (social & emotional, movement, arts).
+- **Output:** `{ suggestions: [{ title, area, reason }] }`. There are 3 or 4 suggestions:
+  - **`title`**: a long-term outcome (about 6 months to several years) in a parent's words, under 12 words, in the same style as goals (`prompts/goals.ts`).
+  - **`area`**: one of `FINDING_AREAS`. Each is in a different area, and at least one is non-academic (social & emotional, movement, arts).
   - **`reason`**: one line on why this goal suits the age and stage ("Children in Grade 1 are usually starting to blend sounds into words").
 - **Rules:**
-  - Pitch goals to what children at this age, grade and board typically work on.
-  - Use the area only to make goals realistic (an outdoor sport is fine anywhere; don't assume a facility).
-  - **Never** compare this child with others, imply they're behind, or name a condition (shared `CONSTRAINTS`).
+  - Base goals on the child's age, grade, board, location and the parent's preferences (when given).
+  - Let the location shape what fits there (a local language, sports popular there, the climate), without naming a venue.
+  - **Never** compare this child with others, imply they're behind, or name a condition. This prompt has its own hard rules, not the shared `CONSTRAINTS`, which ban age-typical norms.
   - Honor the saved preferences.
 - **Model key `goal_suggestions`** in `llm/client.ts`, on the same tier as `goals` with the same `plan` fallback.
 
@@ -144,7 +144,7 @@ status = growth.length ? 'needs_work' : strengths.length ? 'going_well' : 'no_ev
 ## Evals (binary)
 
 - **`npm run eval:goal-suggestions`** (new). The cases are age 4 / nursery / IB, age 7 / Grade 2 / CBSE, age 11 / Year 6 / CAIE, and age 6 / no board. Each case passes when:
-  - the response has exactly 6 suggestions;
+  - the response has 3 or 4 suggestions;
   - they cover 3 or more distinct areas, all valid codes;
   - at least one is non-academic;
   - every title is 12 words or fewer;

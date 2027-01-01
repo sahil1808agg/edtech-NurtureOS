@@ -13,7 +13,7 @@ export const PROMPT_VERSIONS = {
   goals:       process.env.PROMPT_VERSION_GOALS       ?? '7',
   // Goals typical for the child's age, grade and board, offered before any
   // report (docs/specs/10-goals-first.md).
-  goal_suggestions: process.env.PROMPT_VERSION_GOAL_SUGGESTIONS ?? '1',
+  goal_suggestions: process.env.PROMPT_VERSION_GOAL_SUGGESTIONS ?? '2',
   // One short-term cycle per goal (same spec, flow 2).
   cycle:       process.env.PROMPT_VERSION_CYCLE       ?? '4',
   schedule:    process.env.PROMPT_VERSION_SCHEDULE    ?? '1',

@@ -18,12 +18,12 @@ const OutputSchema = z.object({
     .min(1),
 });
 
-const MAX_SUGGESTIONS = 6;
+const MAX_SUGGESTIONS = 4;
 
 /**
  * Calls the suggestions model and tidies what comes back: unknown areas
  * become "other", titles already suggested before (or repeated in this
- * response) are dropped, and the list is cut to 6.
+ * response) are dropped, and the list is cut to 4.
  */
 export async function runGoalSuggestions(
   input: GoalSuggestionsInput,
