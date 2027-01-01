@@ -126,7 +126,7 @@ export async function runGoals(input: GoalsInput, familyId?: string, requestId?:
       sourcePreference: pick.title,
       status: 'active',
       origin: pick.origin,
-      activities: placeOuting([...activities].sort((a, b) => a.level - b.level))
+      activities: [...activities].sort((a, b) => a.level - b.level)
         .slice(0, MAX_BANK)
         .map((a, i) => ({ ...a, level: i + 1 })),
     });
@@ -149,24 +149,4 @@ export function matchPlans<P extends { goal: number }>(goalCount: number, plans:
     const matches = byNumber.get(i + 1) ?? [];
     return matches.length === 1 ? matches[0] : undefined;
   });
-}
-
-/**
- * An outing runs alongside home practice once a week, so a bank holds at
- * most one, at level 1 or 2 (prompts/goals.ts). Extra outings are dropped
- * while the bank keeps 2 activities, and an outing ordered past level 2 is
- * moved up to level 2. Takes the bank in level order.
- */
-export function placeOuting(bank: GoalsActivity[]): GoalsActivity[] {
-  let out = [...bank];
-  let seen = false;
-  out = out.filter(a => {
-    if (a.kind !== 'local') return true;
-    if (!seen) return (seen = true);
-    return false;
-  });
-  if (out.length < 2) out = bank;
-  const at = out.findIndex(a => a.kind === 'local');
-  if (at > 1) out.splice(1, 0, ...out.splice(at, 1));
-  return out;
 }

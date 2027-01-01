@@ -37,7 +37,7 @@ export const MIN_WEEKLY_DOSE: Record<FindingArea, number> = {
   additional_languages: 30,
   social_emotional: 20, // 2 × 10
   arts: 20,
-  music_movement: 30, // 2 × 15, or one outing
+  music_movement: 30, // 2 × 15 at home (outside sessions aren't counted)
   other: 20,
 };
 

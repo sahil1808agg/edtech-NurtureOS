@@ -5,7 +5,7 @@ import { getGoals, getActiveCycles, getLatestCycle, createCycle, type Goal } fro
 import { rescheduleGoals } from '../../db/goal-schedule.js';
 import { todayISODate } from '../../db/schedule.js';
 import { weeklyCapacity, goalShareMinutes, cycleMinuteBounds } from '../../goals/capacity.js';
-import { fitCycle, balanceOutings, MAX_OUTINGS_PER_WEEK } from '../../goals/cycle-fit.js';
+import { fitCycle } from '../../goals/cycle-fit.js';
 import { buildCyclesSummaryForChat } from '../../chat/summarize.js';
 import { getFindingsForChat } from '../../db/findings.js';
 import { goalEvidence } from '../../goals/goal-evidence.js';
@@ -114,7 +114,9 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
 
   const result = await runCycles(
     {
+      childName: child.firstName,
       childAgeMonths,
+      grade: child.grade,
       constraints: { otherConstraints: constraints.otherConstraints },
       goals: inputs.map(i => ({
         goalId: i.goal.id,
@@ -141,25 +143,16 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
   }
 
   // A goal the model skipped still gets a cycle: its goal as the focus and
-  // fitCycle's pick from the bottom of its bank. Then outings are settled
-  // across goals (balanceOutings) — counting any already in running cycles
-  // toward the weekly cap.
+  // fitCycle's pick from the bottom of its bank. Outside activities run as
+  // often as the cycle says — there's no weekly limit on them across goals.
   const plans = inputs.map(i => result.value.cycles.find(c => c.goalId === i.goal.id));
   const fittedAll = inputs.map((i, n) => fitCycle(plans[n]?.activities ?? [], i.bank, i.bounds));
-  const runningOutings = (await getActiveCycles(childId)).reduce(
-    (count, c) => count + c.activities.filter(a => activeGoals.some(g => g.activities.some(x => x.id === a.goalActivityId && x.kind === 'local'))).length,
-    0,
-  );
-  const balanced = balanceOutings(
-    inputs.map((i, n) => ({ bank: i.bank, selection: fittedAll[n] })),
-    Math.max(0, MAX_OUTINGS_PER_WEEK - runningOutings),
-  );
 
   const startDate = todayISODate();
   const started = [];
   for (const [n, i] of inputs.entries()) {
     const plan = plans[n];
-    const activities = balanced[n].map(s => ({ goalActivityId: s.activityId, timesPerWeek: s.timesPerWeek }));
+    const activities = fittedAll[n].map(s => ({ goalActivityId: s.activityId, timesPerWeek: s.timesPerWeek }));
     const cycle = await createCycle({
       goal: i.goal,
       startDate,

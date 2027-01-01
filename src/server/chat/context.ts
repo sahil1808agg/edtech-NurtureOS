@@ -122,7 +122,7 @@ async function buildGoalsPlanSummary(childId: string): Promise<string> {
     if (!cycle) return `${head}\n    no plan built for it yet`;
     const acts = cycle.activities.map(ca => {
       const a = g.activities.find(x => x.id === ca.goalActivityId && x.status === 'active');
-      return a ? `    - [${a.id}] ${a.title} — ${a.kind === 'local' ? 'an outing, once a week' : `${ca.timesPerWeek}× a week`}, ~${a.estimatedMinutes ?? '?'} min: ${a.instructions}` : null;
+      return a ? `    - [${a.id}] ${a.title} — ${a.kind === 'local' ? 'outside, ' : ''}${ca.timesPerWeek}× a week, ~${a.estimatedMinutes ?? '?'} min: ${a.instructions}` : null;
     });
     return [
       head,

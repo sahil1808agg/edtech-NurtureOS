@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { scheduleCycles, MAX_PER_DAY, type ScheduleCycle } from './schedule.js';
+import { scheduleCycles, MAX_PER_DAY, MAX_OUTSIDE_PER_DAY, type ScheduleCycle } from './schedule.js';
 
 // 2026-12-14 is a Monday.
 const MONDAY = '2026-12-14';
@@ -41,10 +41,26 @@ describe('scheduleCycles', () => {
     expect(rows.some(r => r.cycleId === 'c-swim' && r.day > '2026-12-27')).toBe(true);
   });
 
-  it('puts outings on weekends only, once a week', () => {
-    const outings = rows.filter(r => r.goalActivityId === 's1');
-    expect(outings.every(r => [0, 6].includes(weekday(r.day)))).toBe(true);
+  it('gives an outside activity its times per week', () => {
     expect(count(rows, 's1', MONDAY, '2026-12-20')).toBe(1);
+  });
+
+  it('puts outside activities on any day, at most one a day', () => {
+    const football: ScheduleCycle = {
+      cycleId: 'c-foot',
+      endDate: '2026-12-27',
+      activities: [
+        { goalActivityId: 'f1', kind: 'local', estimatedMinutes: 60, timesPerWeek: 3 },
+        { goalActivityId: 'f2', kind: 'local', estimatedMinutes: 45, timesPerWeek: 2 },
+      ],
+    };
+    const out = scheduleCycles([football, swimming], MONDAY, minutes);
+    const week = out.filter(r => r.day <= '2026-12-20' && ['f1', 'f2', 's1'].includes(r.goalActivityId));
+    expect(week.length).toBe(6); // 3 + 2 + 1
+    expect(week.some(r => ![0, 6].includes(weekday(r.day)))).toBe(true);
+    const perDay = new Map<string, number>();
+    for (const r of week) perDay.set(r.day, (perDay.get(r.day) ?? 0) + 1);
+    expect([...perDay.values()].every(n => n <= MAX_OUTSIDE_PER_DAY)).toBe(true);
   });
 
   it('never repeats an activity on a day or goes over the daily cap', () => {

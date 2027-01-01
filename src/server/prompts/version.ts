@@ -10,12 +10,12 @@ export const PROMPT_VERSIONS = {
   plan:        process.env.PROMPT_VERSION_PLAN        ?? '7',
   // Long-term goals with activity banks — replaces plan for children on
   // goals (docs/specs/09-goals-and-cycles.md).
-  goals:       process.env.PROMPT_VERSION_GOALS       ?? '10',
+  goals:       process.env.PROMPT_VERSION_GOALS       ?? '11',
   // Goals typical for the child's age, grade and board, offered before any
   // report (docs/specs/10-goals-first.md).
   goal_suggestions: process.env.PROMPT_VERSION_GOAL_SUGGESTIONS ?? '2',
   // One short-term cycle per goal (same spec, flow 2).
-  cycle:       process.env.PROMPT_VERSION_CYCLE       ?? '4',
+  cycle:       process.env.PROMPT_VERSION_CYCLE       ?? '5',
   schedule:    process.env.PROMPT_VERSION_SCHEDULE    ?? '1',
   checkin:     process.env.PROMPT_VERSION_CHECKIN     ?? '2',
   // chatroute/chat are retired — replaced by the orchestrator + 3 agents

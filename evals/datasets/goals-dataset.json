@@ -10,11 +10,28 @@
     "parentRequests": [],
     "priorFailures": [],
     "goals": [
-      { "title": "Read short sentences fluently", "area": "reading_writing", "origin": "typical" },
-      { "title": "Take turns and share during play", "area": "social_emotional", "origin": "typical" },
-      { "title": "learn to swim", "area": null, "origin": "parent", "expectedArea": "music_movement" }
+      {
+        "title": "Read short sentences fluently",
+        "area": "reading_writing",
+        "origin": "typical"
+      },
+      {
+        "title": "Take turns and share during play",
+        "area": "social_emotional",
+        "origin": "typical"
+      },
+      {
+        "title": "learn to swim",
+        "area": null,
+        "origin": "parent",
+        "expectedArea": "music_movement",
+        "expectsOutside": true
+      }
     ],
-    "expected": { "include": [], "exclude": [] }
+    "expected": {
+      "include": [],
+      "exclude": []
+    }
   },
   {
     "id": "chosen-with-findings",
@@ -24,16 +41,41 @@
     "hasLocation": false,
     "materials": [],
     "findings": [
-      { "id": "f-m1", "kind": "growth", "area": "maths", "statement": "Is developing confidence adding two-digit numbers that need carrying." },
-      { "id": "f-r1", "kind": "strength", "area": "reading_writing", "statement": "Reads grade-level stories aloud with expression." }
+      {
+        "id": "f-m1",
+        "kind": "growth",
+        "area": "maths",
+        "statement": "Is developing confidence adding two-digit numbers that need carrying."
+      },
+      {
+        "id": "f-r1",
+        "kind": "strength",
+        "area": "reading_writing",
+        "statement": "Reads grade-level stories aloud with expression."
+      }
     ],
     "parentRequests": [],
     "priorFailures": [],
     "goals": [
-      { "title": "Add and subtract numbers up to 100", "area": "maths", "origin": "typical", "expectedFindingIds": ["f-m1"] },
-      { "title": "Speak more Hindi at home", "area": null, "origin": "parent", "expectedArea": "additional_languages" }
+      {
+        "title": "Add and subtract numbers up to 100",
+        "area": "maths",
+        "origin": "typical",
+        "expectedFindingIds": [
+          "f-m1"
+        ]
+      },
+      {
+        "title": "Speak more Hindi at home",
+        "area": null,
+        "origin": "parent",
+        "expectedArea": "additional_languages"
+      }
     ],
-    "expected": { "include": [], "exclude": [] }
+    "expected": {
+      "include": [],
+      "exclude": []
+    }
   },
   {
     "id": "chosen-cbse-delhi",
@@ -46,18 +88,47 @@
     "hasLocation": true,
     "materials": [],
     "findings": [
-      { "id": "f-m1", "kind": "growth", "area": "maths", "statement": "Is developing confidence counting and adding small amounts of money." }
+      {
+        "id": "f-m1",
+        "kind": "growth",
+        "area": "maths",
+        "statement": "Is developing confidence counting and adding small amounts of money."
+      }
     ],
     "parentRequests": [],
     "priorFailures": [],
     "goals": [
-      { "title": "Use money confidently in everyday shopping", "area": "maths", "origin": "typical", "expectedFindingIds": ["f-m1"] },
-      { "title": "Read simple Hindi stories on their own", "area": "additional_languages", "origin": "typical" }
+      {
+        "title": "Use money confidently in everyday shopping",
+        "area": "maths",
+        "origin": "typical",
+        "expectedFindingIds": [
+          "f-m1"
+        ]
+      },
+      {
+        "title": "Read simple Hindi stories on their own",
+        "area": "additional_languages",
+        "origin": "typical"
+      }
     ],
     "expected": {
       "include": [
-        { "item": "Indian money (rupees or coins)", "keywords": ["rupee", "rupees", "₹", "Rs"] },
-        { "item": "Hindi reading", "keywords": ["Hindi"] }
+        {
+          "item": "Indian money (rupees or coins)",
+          "keywords": [
+            "rupee",
+            "rupees",
+            "₹",
+            "Rs"
+          ]
+        },
+        {
+          "item": "Hindi reading",
+          "keywords": [
+            "Hindi"
+          ]
+        }
       ],
       "exclude": []
     }
@@ -73,15 +144,35 @@
     "hasLocation": false,
     "materials": [],
     "findings": [
-      { "id": "f-m1", "kind": "strength", "area": "maths", "statement": "Solves word problems quickly and explains the steps." }
+      {
+        "id": "f-m1",
+        "kind": "strength",
+        "area": "maths",
+        "statement": "Solves word problems quickly and explains the steps."
+      }
     ],
     "parentRequests": [],
     "priorFailures": [],
     "goals": [
-      { "title": "Get ready for the Maths Olympiad next year", "area": null, "origin": "parent", "expectedArea": "maths", "expectedFindingIds": ["f-m1"] }
+      {
+        "title": "Get ready for the Maths Olympiad next year",
+        "area": null,
+        "origin": "parent",
+        "expectedArea": "maths",
+        "expectedFindingIds": [
+          "f-m1"
+        ]
+      }
     ],
     "expected": {
-      "include": [{ "item": "Olympiad-style puzzles or problems", "keywords": ["olympiad"] }],
+      "include": [
+        {
+          "item": "Olympiad-style puzzles or problems",
+          "keywords": [
+            "olympiad"
+          ]
+        }
+      ],
       "exclude": []
     }
   },
@@ -96,14 +187,44 @@
     "hasLocation": true,
     "materials": [],
     "findings": [],
-    "parentRequests": ["no screens"],
+    "parentRequests": [
+      "no screens"
+    ],
     "priorFailures": [],
     "goals": [
-      { "title": "Be street smart and handle everyday situations confidently", "area": null, "origin": "parent", "expectedArea": "social_emotional" }
+      {
+        "title": "Be street smart and handle everyday situations confidently",
+        "area": null,
+        "origin": "parent",
+        "expectedArea": "social_emotional"
+      }
     ],
     "expected": {
-      "include": [{ "item": "an everyday real-world situation (shopping, road safety, asking for help, travel)", "keywords": ["shop", "road", "cross", "bus", "market", "directions"] }],
-      "exclude": [{ "item": "screens, apps or videos", "keywords": ["screen", "app", "video", "tablet", "youtube"] }]
+      "include": [
+        {
+          "item": "an everyday real-world situation (shopping, road safety, asking for help, travel)",
+          "keywords": [
+            "shop",
+            "road",
+            "cross",
+            "bus",
+            "market",
+            "directions"
+          ]
+        }
+      ],
+      "exclude": [
+        {
+          "item": "screens, apps or videos",
+          "keywords": [
+            "screen",
+            "app",
+            "video",
+            "tablet",
+            "youtube"
+          ]
+        }
+      ]
     }
   },
   {
@@ -115,14 +236,70 @@
     "materials": [],
     "findings": [],
     "parentRequests": [],
-    "priorFailures": [{ "title": "Bath-time blowing bubbles", "instructions": "Practise blowing bubbles in the bath to get used to water on the face.", "reason": "Child didn't like it" }],
-    "existingActivityTitles": ["Kicking practice holding the pool edge", "Read a picture book together", "Count coins at the shop"],
+    "priorFailures": [
+      {
+        "title": "Bath-time blowing bubbles",
+        "instructions": "Practise blowing bubbles in the bath to get used to water on the face.",
+        "reason": "Child didn't like it"
+      }
+    ],
+    "existingActivityTitles": [
+      "Kicking practice holding the pool edge",
+      "Read a picture book together",
+      "Count coins at the shop"
+    ],
     "goals": [
-      { "title": "Swim confidently and safely in deep water", "area": "music_movement", "origin": "typical" }
+      {
+        "title": "Swim confidently and safely in deep water",
+        "area": "music_movement",
+        "origin": "typical",
+        "expectsOutside": true
+      }
     ],
     "expected": {
       "include": [],
-      "exclude": [{ "item": "blowing bubbles in the bath", "keywords": ["bubble"] }]
+      "exclude": [
+        {
+          "item": "blowing bubbles in the bath",
+          "keywords": [
+            "bubble"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "chosen-football-all-outside",
+    "description": "A team-sport goal with a location: it can be mostly or all outside practice, more than once a week",
+    "childAgeMonths": 110,
+    "grade": "Grade 4",
+    "board": "CBSE",
+    "city": "Pune",
+    "parentWeeklyMinutes": null,
+    "hasLocation": true,
+    "materials": [],
+    "findings": [],
+    "parentRequests": [],
+    "priorFailures": [],
+    "goals": [
+      {
+        "title": "Play football in a team with confidence",
+        "area": "music_movement",
+        "origin": "parent",
+        "expectsOutside": true
+      }
+    ],
+    "expected": {
+      "include": [
+        {
+          "item": "football practice or a football class",
+          "keywords": [
+            "football",
+            "soccer"
+          ]
+        }
+      ],
+      "exclude": []
     }
   }
 ]

@@ -28,8 +28,8 @@ import type { FindingArea } from '../../src/lib/finding-areas.js';
  * - cycleLength: skill goals (reading & writing, maths, communication,
  *   additional languages) run cycles of at most 21 days; music & movement
  *   goals at least 21.
- * - outingsOffered (with a location): 2+ goals (1 if there's only one) get an
- *   outing, at level 1–2.
+ * - needsOutside (with a location): each goal the case marks expectsOutside
+ *   (swimming, a team sport) has at least one outside activity.
  * - noLocalWithoutLocation: no outing when the child has no location.
  * - noRankInSignal: no success signal is a rank, score, percentage or marks.
  * - noRepeatActivity: no activity title repeats one the child already has.
@@ -72,6 +72,8 @@ interface TestCase {
     expectedArea?: FindingArea;
     /** Findings that bear on this goal, which sourceFindingIds must list. */
     expectedFindingIds?: string[];
+    /** A goal that needs a real place (swimming, a team sport): with a location, it must have an outside activity. */
+    expectsOutside?: boolean;
   }>;
   expected: {
     include: ExpectedItem[];
@@ -163,15 +165,13 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], unplanned: string[]):
   }
 
   if (tc.hasLocation) {
-    const goalsWithOuting = new Set(outings.map(o => o.goal)).size;
-    const wanted = Math.min(2, goals.length);
-    const tooLate = outings.filter(o => o.level > 2);
-    checks.outingsOffered = {
-      pass: goalsWithOuting >= wanted && tooLate.length === 0,
-      detail: outings.length
-        ? `${goalsWithOuting} goal(s) with an outing (want ${wanted}): ${outings.map(o => `"${o.title}" L${o.level}`).join(', ')}.`
-        : `No outings; want ${wanted}.`,
-    };
+    const wanted = tc.goals.filter(c => c.expectsOutside);
+    if (wanted.length) {
+      const missing = wanted.filter(c => !byTitle.get(c.title)?.activities.some(a => a.kind === 'local'));
+      checks.needsOutside = missing.length
+        ? { pass: false, detail: `No outside activity for: ${missing.map(c => `"${c.title}"`).join(', ')}.` }
+        : { pass: true, detail: outings.map(o => `"${o.title}" (${o.goal}) L${o.level}`).join(', ') };
+    }
   } else {
     checks.noLocalWithoutLocation = outings.length
       ? { pass: false, detail: `Outings without a location: ${outings.map(o => o.title).join(', ')}.` }

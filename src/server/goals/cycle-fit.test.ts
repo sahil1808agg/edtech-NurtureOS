@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fitCycle, homeMinutesPerWeek, balanceOutings, type BankActivity } from './cycle-fit.js';
+import { fitCycle, homeMinutesPerWeek, type BankActivity } from './cycle-fit.js';
 
 const bank: BankActivity[] = [
   { id: 'a', kind: 'home', level: 1, estimatedMinutes: 10 },
@@ -37,43 +37,32 @@ describe('fitCycle', () => {
     expect(minutes).toBeLessThanOrEqual(40);
   });
 
-  it('keeps an outing at once a week and outside the home minutes', () => {
-    const fitted = fitCycle([{ activityId: 'out', timesPerWeek: 3 }, { activityId: 'a', timesPerWeek: 3 }], bank, { min: 25, max: 40 });
-    expect(fitted.find(s => s.activityId === 'out')?.timesPerWeek).toBe(1);
+  it('runs an outside activity as often as chosen, outside the home minutes', () => {
+    const fitted = fitCycle([{ activityId: 'out', timesPerWeek: 2 }, { activityId: 'a', timesPerWeek: 3 }], bank, { min: 25, max: 40 });
+    expect(fitted.find(s => s.activityId === 'out')?.timesPerWeek).toBe(2);
     expect(homeMinutesPerWeek(fitted, bank)).toBe(35); // a ×2 + b ×1
   });
 
-  it('adds a home activity when only an outing was chosen', () => {
-    const fitted = fitCycle([{ activityId: 'out', timesPerWeek: 1 }], bank, { min: 20, max: 40 });
-    expect(fitted.some(s => s.activityId === 'a')).toBe(true);
+  it('leaves a cycle that is all outside as it is, without topping up with home activities', () => {
+    expect(fitCycle([{ activityId: 'out', timesPerWeek: 2 }], bank, { min: 20, max: 40 })).toEqual([{ activityId: 'out', timesPerWeek: 2 }]);
+  });
+
+  it('works for a goal whose bank is only outside activities', () => {
+    const outside: BankActivity[] = [
+      { id: 'lesson', kind: 'local', level: 1, estimatedMinutes: 45 },
+      { id: 'match', kind: 'local', level: 2, estimatedMinutes: 60 },
+    ];
+    const sel = [{ activityId: 'lesson', timesPerWeek: 2 }, { activityId: 'match', timesPerWeek: 1 }];
+    expect(fitCycle(sel, outside, { min: 30, max: 40 })).toEqual(sel);
+  });
+
+  it('starts from the bottom of the bank, home first, when nothing usable was chosen', () => {
+    expect(fitCycle([{ activityId: 'zzz', timesPerWeek: 2 }], bank, { min: 5, max: 40 })[0].activityId).toBe('a');
   });
 
   it('keeps one activity even when a single session is over the max', () => {
     const fitted = fitCycle([{ activityId: 'c', timesPerWeek: 2 }], bank, { min: 5, max: 10 });
     expect(fitted).toEqual([{ activityId: 'c', timesPerWeek: 1 }]);
-  });
-});
-
-describe('balanceOutings', () => {
-  const withOuting = (id: string): BankActivity[] => [
-    { id: `${id}-home`, kind: 'home', level: 1, estimatedMinutes: 10 },
-    { id: `${id}-out`, kind: 'local', level: 3, estimatedMinutes: 45 },
-  ];
-  const homeOnly = (id: string) => [{ activityId: `${id}-home`, timesPerWeek: 3 }];
-
-  it('adds a goal’s outing once a week when the model skipped it', () => {
-    const [a] = balanceOutings([{ bank: withOuting('a'), selection: homeOnly('a') }]);
-    expect(a).toEqual([{ activityId: 'a-home', timesPerWeek: 3 }, { activityId: 'a-out', timesPerWeek: 1 }]);
-  });
-
-  it('caps outings across goals, first goals first', () => {
-    const out = balanceOutings(['a', 'b', 'c'].map(id => ({ bank: withOuting(id), selection: homeOnly(id) })));
-    expect(out.map(s => s.some(x => x.activityId.endsWith('-out')))).toEqual([true, true, false]);
-  });
-
-  it('leaves a goal without an outing as it is', () => {
-    const bank: BankActivity[] = [{ id: 'h', kind: 'home', level: 1, estimatedMinutes: 10 }];
-    expect(balanceOutings([{ bank, selection: [{ activityId: 'h', timesPerWeek: 2 }] }])).toEqual([[{ activityId: 'h', timesPerWeek: 2 }]]);
   });
 });
 

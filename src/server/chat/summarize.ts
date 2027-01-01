@@ -230,7 +230,7 @@ export function buildCyclesSummaryForChat(
   const sections = cycles.flatMap(c => [
     `**${FINDING_AREA_LABEL[c.area]} — ${c.goalTitle}** (${shortDate(c.startDate)} – ${shortDate(c.endDate)})`,
     `Focus: ${c.focus}`,
-    ...c.activities.map(a => `- ${a.title} — ${a.kind === 'local' ? 'an outing, once a week' : `${a.timesPerWeek}× a week`}`),
+    ...c.activities.map(a => `- ${a.title} — ${a.kind === 'local' ? 'outside, ' : ''}${a.timesPerWeek}× a week`),
     `At the end: ${c.checkpoint}`,
     '',
   ]);

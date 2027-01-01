@@ -11,11 +11,14 @@ import { DEFAULT_ACTIVITY_MINUTES } from './cycle-fit.js';
  * Rules: sessions of one activity spread through each week; never the same
  * activity twice on a day; at most MAX_PER_DAY activities a day; home
  * activities within the day's minutes where any day has room (a session is
- * only squeezed onto a full day rather than dropped); outings (kind "local")
- * on Saturday/Sunday only, and they don't use the day's home minutes.
+ * only squeezed onto a full day rather than dropped); outside activities
+ * (kind "local": a class, practice or outing) on any day, at most
+ * MAX_OUTSIDE_PER_DAY a day, and they don't use the day's home minutes.
  */
 
 export const MAX_PER_DAY = 3;
+/** A class, practice or outing takes the family out of the house — one a day. */
+export const MAX_OUTSIDE_PER_DAY = 1;
 
 export interface ScheduleCycle {
   cycleId: string;
@@ -48,6 +51,7 @@ function isWeekend(iso: string): boolean {
 
 interface DayLoad {
   count: number;
+  outside: number;
   minutes: number;
   activityIds: Set<string>;
 }
@@ -63,13 +67,14 @@ export function scheduleCycles(
   const load = new Map<string, DayLoad>();
   const loadOf = (day: string) => {
     let l = load.get(day);
-    if (!l) load.set(day, (l = { count: 0, minutes: 0, activityIds: new Set() }));
+    if (!l) load.set(day, (l = { count: 0, outside: 0, minutes: 0, activityIds: new Set() }));
     return l;
   };
   for (const e of existing) {
     const l = loadOf(e.day);
     l.count += 1;
     if (e.kind !== 'local') l.minutes += e.estimatedMinutes ?? DEFAULT_ACTIVITY_MINUTES;
+    else l.outside += 1;
     l.activityIds.add(e.goalActivityId);
   }
   // Sessions already kept count toward that week's target for their activity.
@@ -81,8 +86,8 @@ export function scheduleCycles(
   for (let weekStart = fromDate; weekStart <= lastDay; weekStart = addDays(weekStart, 7)) {
     const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)).filter(d => d <= lastDay);
 
-    // Every session wanted this week, most constrained first: outings
-    // (weekends only), then the most repeated activities (hardest to spread).
+    // Every session wanted this week, most constrained first: outside
+    // activities (one a day), then the most repeated activities (hardest to spread).
     const sessions: Array<{ cycleId: string; act: ScheduleCycle['activities'][number]; days: string[]; k: number; n: number }> = [];
     for (const cycle of cycles) {
       const days = weekDays.filter(d => d <= cycle.endDate);
@@ -105,7 +110,7 @@ export function scheduleCycles(
       const cost = s.act.kind === 'local' ? 0 : s.act.estimatedMinutes ?? DEFAULT_ACTIVITY_MINUTES;
       const candidates = s.days.filter(d => {
         const l = loadOf(d);
-        return (s.act.kind !== 'local' || isWeekend(d)) && l.count < MAX_PER_DAY && !l.activityIds.has(s.act.goalActivityId);
+        return (s.act.kind !== 'local' || l.outside < MAX_OUTSIDE_PER_DAY) && l.count < MAX_PER_DAY && !l.activityIds.has(s.act.goalActivityId);
       });
       if (candidates.length === 0) continue;
 
@@ -123,6 +128,7 @@ export function scheduleCycles(
 
       const l = loadOf(best);
       l.count += 1;
+      if (s.act.kind === 'local') l.outside += 1;
       l.minutes += cost;
       l.activityIds.add(s.act.goalActivityId);
       out.push({ cycleId: s.cycleId, goalActivityId: s.act.goalActivityId, day: best });

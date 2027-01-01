@@ -5,8 +5,11 @@
  * too little — rather than sending it back to the model. See
  * docs/specs/09-goals-and-cycles.md, "Sizing rule".
  *
- * Only home activities count against the bounds: an outing (kind "local")
- * has its own weekend slot, at most once a week.
+ * Only home activities count against the bounds. Outside activities (kind
+ * "local": a class, practice or outing) run as often as the model says and
+ * aren't counted in the week's minutes; when a cycle has one, the minimum
+ * doesn't apply, so a goal can be all outside (docs/specs/13-chosen-goals-only.md,
+ * "Home and outside activities").
  */
 
 export interface BankActivity {
@@ -45,15 +48,19 @@ export function fitCycle(selection: CycleSelection[], bank: BankActivity[], boun
     const a = byId.get(s.activityId);
     if (!a || seen.has(a.id)) continue;
     seen.add(a.id);
-    const times = a.kind === 'local' ? 1 : Math.min(MAX_TIMES_PER_WEEK, Math.max(1, Math.round(s.timesPerWeek)));
+    const times = Math.min(MAX_TIMES_PER_WEEK, Math.max(1, Math.round(s.timesPerWeek)));
     fitted.push({ activityId: a.id, timesPerWeek: times });
   }
 
   const homeBank = bank.filter(a => a.kind !== 'local').sort((a, b) => a.level - b.level);
-  if (!fitted.some(s => byId.get(s.activityId)!.kind !== 'local') && homeBank.length) {
-    fitted.push({ activityId: homeBank[0].id, timesPerWeek: 1 });
+  // Nothing usable chosen (the model skipped the goal): start from the bottom
+  // of the bank, home first.
+  if (fitted.length === 0) {
+    const first = homeBank[0] ?? [...bank].sort((a, b) => a.level - b.level)[0];
+    if (first) fitted.push({ activityId: first.id, timesPerWeek: 1 });
   }
   if (homeBank.length === 0) return fitted;
+  const hasOutside = fitted.some(s => byId.get(s.activityId)!.kind === 'local');
 
   const minutes = () => homeMinutesPerWeek(fitted, bank);
   const home = () => fitted.filter(s => byId.get(s.activityId)!.kind !== 'local');
@@ -72,8 +79,9 @@ export function fitCycle(selection: CycleSelection[], bank: BankActivity[], boun
   }
 
   // Too little: repeat the cheapest chosen activity more, then add the next
-  // bank activity — as long as it stays within max.
-  while (minutes() < bounds.min) {
+  // bank activity — as long as it stays within max. Not when the cycle has an
+  // outside activity: that's practice too, just not counted in minutes.
+  while (!hasOutside && minutes() < bounds.min) {
     const cheapest = home()
       .filter(s => s.timesPerWeek < MAX_TIMES_PER_WEEK && minutes() + minutesOf(byId.get(s.activityId)!) <= bounds.max)
       .sort((a, b) => minutesOf(byId.get(a.activityId)!) - minutesOf(byId.get(b.activityId)!))[0];
@@ -101,31 +109,4 @@ export function fitCycle(selection: CycleSelection[], bank: BankActivity[], boun
   }
 
   return fitted;
-}
-
-/** At most this many outings a week across all goals — one per weekend day. */
-export const MAX_OUTINGS_PER_WEEK = 2;
-
-/**
- * Settles outings across all the goals starting cycles together, after
- * fitCycle: a goal whose bank has an outing gets it once a week (a real
- * place adds something home practice can't — the model sometimes skips it
- * because it sits at a higher level), but never more than
- * MAX_OUTINGS_PER_WEEK in total, first goals first. Home activities are
- * untouched. Input and output are in goal priority order.
- */
-export function balanceOutings(
-  goals: Array<{ bank: BankActivity[]; selection: CycleSelection[] }>,
-  maxOutings = MAX_OUTINGS_PER_WEEK,
-): CycleSelection[][] {
-  let used = 0;
-  return goals.map(({ bank, selection }) => {
-    const byId = new Map(bank.map(a => [a.id, a]));
-    const home = selection.filter(s => byId.get(s.activityId)?.kind !== 'local');
-    const chosen = selection.find(s => byId.get(s.activityId)?.kind === 'local');
-    const outing = chosen ?? (bank.find(a => a.kind === 'local') ? { activityId: bank.find(a => a.kind === 'local')!.id, timesPerWeek: 1 } : null);
-    if (!outing || used >= maxOutings) return home;
-    used += 1;
-    return [...home, { activityId: outing.activityId, timesPerWeek: 1 }];
-  });
 }

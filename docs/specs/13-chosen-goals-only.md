@@ -67,6 +67,22 @@ One job: for each goal given, return its horizon, cycle length, success signal a
 
 Specs 09 and 10 get a note pointing here. `docs/prompt-review.md` moves goals to v9.
 
+## 7. Home and outside activities (added 2027-01-01, goals v11, cycle v5)
+
+Each goal gets the mix it needs, instead of "at most one outing per goal, once a week, on a weekend".
+
+| | Before | After |
+|---|---|---|
+| Goal's bank (goals prompt) | At most 1 outing, on 2–3 goals only, at level 1 or 2; `placeOuting` enforced it | Home only, outside only, or both, by what the goal needs; outside activities follow the same levels. No location → all home |
+| Cycle (cycle prompt, `fitCycle`) | Outing exactly 1× a week; a home activity always forced in | Outside activities run as often as they really do (1–5×); a cycle can be all outside |
+| Across goals | At most 2 outings a week (`balanceOutings`) | No limit |
+| Days (`schedule.ts`) | Saturday and Sunday only | Any day, at most one outside session a day (`MAX_OUTSIDE_PER_DAY`) |
+| Weekly time | Outside activities not counted | Unchanged: not counted. The home minimum only applies when a cycle has no outside activity; the home maximum always applies |
+
+Nothing but the model's judgment and one-a-day scheduling limits how many outside sessions a child gets. Add a limit back if that proves too much in practice.
+
+The cycle prompt also got its own hard rules (in place of the shared CONSTRAINTS), the child's name and grade (checkpoints say "Does Aarav…", never "he" or "she"), the parent's notes and preferences treated as data, and "make it lighter" spelled out as fewer sessions or the easier activity.
+
 ## Edge cases
 
 - **The parent adds a goal that is already on the list:** `add_goal` refuses when the title matches an active goal (ignoring case) and says it's already there.
