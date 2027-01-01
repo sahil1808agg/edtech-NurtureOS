@@ -15,7 +15,7 @@ import { deliverIfSlack } from '../channels/slack/deliver.js';
 export type BackgroundJob = 'goals' | 'plan';
 
 /** The chat tools that start each job. */
-const JOB_BY_TOOL: Record<string, BackgroundJob> = { update_goals: 'goals', build_plan: 'plan' };
+const JOB_BY_TOOL: Record<string, BackgroundJob> = { add_goal: 'goals', build_plan: 'plan' };
 
 export function placeholderText(job: BackgroundJob, firstName: string): string {
   return job === 'goals'

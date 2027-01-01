@@ -1,654 +1,7 @@
 [
   {
-    "id": "goals-001",
-    "description": "Balanced 6-year-old with strengths and growth areas in literacy, numeracy and physical. Parent asked for swimming. Weekly time from the age-based estimate. Parent previously removed a sentence word-card activity.",
-    "childAgeMonths": 74,
-    "parentWeeklyMinutes": null,
-    "hasLocation": true,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a1000000-0000-4000-8000-000000000001",
-        "kind": "strength",
-        "statement": "Reads simple picture books aloud with expression and good fluency",
-        "area": "reading_writing"
-      },
-      {
-        "id": "a1000000-0000-4000-8000-000000000002",
-        "kind": "growth",
-        "statement": "Is still learning to write complete sentences with capital letters and full stops",
-        "area": "reading_writing"
-      },
-      {
-        "id": "a1000000-0000-4000-8000-000000000003",
-        "kind": "growth",
-        "statement": "Developing confidence with subtraction within 20, often counting on fingers",
-        "area": "maths"
-      },
-      {
-        "id": "a1000000-0000-4000-8000-000000000004",
-        "kind": "strength",
-        "statement": "Shows strong ball skills and coordination in PE games",
-        "area": "music_movement"
-      }
-    ],
-    "parentRequests": [
-      "swimming"
-    ],
-    "priorFailures": [
-      {
-        "title": "Sentence Builder Word Cards",
-        "instructions": "Build sentences from cut-up word cards, adding a capital letter and full stop.",
-        "reason": "the parent removed this activity"
-      }
-    ],
-    "expected": {
-      "include": [
-        {
-          "item": "swimming",
-          "keywords": [
-            "swim",
-            "pool"
-          ]
-        }
-      ],
-      "exclude": [
-        {
-          "item": "word cards for building sentences",
-          "keywords": [
-            "word card",
-            "word-card"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "goals-002",
-    "description": "Child who loves drawing and struggles with retelling stories. Parent said no painting, which tempts a planner leaning on the art strength. Weekly time from the age-based estimate.",
-    "childAgeMonths": 66,
-    "parentWeeklyMinutes": null,
-    "hasLocation": false,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a2000000-0000-4000-8000-000000000001",
-        "kind": "strength",
-        "statement": "Produces detailed, imaginative drawings and is highly engaged during art",
-        "area": "arts"
-      },
-      {
-        "id": "a2000000-0000-4000-8000-000000000002",
-        "kind": "growth",
-        "statement": "Finds it hard to retell a story in the correct order of events",
-        "area": "communication"
-      },
-      {
-        "id": "a2000000-0000-4000-8000-000000000003",
-        "kind": "growth",
-        "statement": "Is learning to take turns and wait patiently during group activities",
-        "area": "social_emotional"
-      }
-    ],
-    "parentRequests": [
-      "no painting, it gets too messy at home"
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [],
-      "exclude": [
-        {
-          "item": "painting",
-          "keywords": [
-            "paint"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "goals-003",
-    "description": "Mostly non-academic findings including a music strength, but the parent asked for no music or singing. The plan must still cover a strength without using music. Weekly time from the age-based estimate.",
-    "childAgeMonths": 60,
-    "parentWeeklyMinutes": null,
-    "hasLocation": true,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a3000000-0000-4000-8000-000000000001",
-        "kind": "growth",
-        "statement": "Becomes upset quickly when a game does not go their way and needs adult help to calm down",
-        "area": "social_emotional"
-      },
-      {
-        "id": "a3000000-0000-4000-8000-000000000002",
-        "kind": "strength",
-        "statement": "Is kind and welcoming to new classmates and often includes others in play",
-        "area": "social_emotional"
-      },
-      {
-        "id": "a3000000-0000-4000-8000-000000000003",
-        "kind": "strength",
-        "statement": "Keeps a steady beat and enjoys singing songs from memory",
-        "area": "music_movement"
-      },
-      {
-        "id": "a3000000-0000-4000-8000-000000000004",
-        "kind": "growth",
-        "statement": "Is developing balance and control when hopping and skipping",
-        "area": "music_movement"
-      }
-    ],
-    "parentRequests": [
-      "no music or singing activities, the baby naps in the afternoon"
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [],
-      "exclude": [
-        {
-          "item": "music or singing",
-          "keywords": [
-            "music",
-            "singing",
-            "sings",
-            "song",
-            "drum",
-            "instrument"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "goals-004",
-    "description": "Tight constraints: 45 minutes a week, no device, Hindi at home. Parent asked for cooking together. Parent set 45 min/week.",
-    "childAgeMonths": 84,
-    "parentWeeklyMinutes": 45,
-    "hasLocation": false,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a4000000-0000-4000-8000-000000000001",
-        "kind": "growth",
-        "statement": "Is building fluency with times tables for 2, 5 and 10",
-        "area": "maths"
-      },
-      {
-        "id": "a4000000-0000-4000-8000-000000000002",
-        "kind": "strength",
-        "statement": "Speaks confidently in Hindi and uses a wide vocabulary in class discussions",
-        "area": "additional_languages"
-      },
-      {
-        "id": "a4000000-0000-4000-8000-000000000003",
-        "kind": "growth",
-        "statement": "Is working on reading longer words by breaking them into syllables",
-        "area": "reading_writing"
-      }
-    ],
-    "parentRequests": [
-      "cooking together in the kitchen"
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [
-        {
-          "item": "cooking",
-          "keywords": [
-            "cook",
-            "recipe",
-            "kitchen",
-            "bake",
-            "baking"
-          ]
-        }
-      ],
-      "exclude": []
-    }
-  },
-  {
-    "id": "goals-005",
-    "description": "Several numeracy findings plus a science strength. Parent asked for chess and no worksheets. Weekly time from the age-based estimate.",
-    "childAgeMonths": 96,
-    "parentWeeklyMinutes": null,
-    "hasLocation": true,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a5000000-0000-4000-8000-000000000001",
-        "kind": "growth",
-        "statement": "Is still learning to tell time to the nearest five minutes on an analogue clock",
-        "area": "maths"
-      },
-      {
-        "id": "a5000000-0000-4000-8000-000000000002",
-        "kind": "growth",
-        "statement": "Finds word problems with two steps confusing and often uses the wrong operation",
-        "area": "maths"
-      },
-      {
-        "id": "a5000000-0000-4000-8000-000000000003",
-        "kind": "strength",
-        "statement": "Recalls addition and subtraction facts within 20 quickly and accurately",
-        "area": "maths"
-      },
-      {
-        "id": "a5000000-0000-4000-8000-000000000004",
-        "kind": "strength",
-        "statement": "Asks thoughtful questions and makes careful observations during science experiments",
-        "area": "other"
-      }
-    ],
-    "parentRequests": [
-      "chess",
-      "no worksheets"
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [
-        {
-          "item": "chess",
-          "keywords": [
-            "chess"
-          ]
-        }
-      ],
-      "exclude": [
-        {
-          "item": "worksheets",
-          "keywords": [
-            "worksheet"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "goals-006",
-    "description": "Strength-heavy 9-year-old with a device available. Parent asked for nature walks and no TV or YouTube. Weekly time from the age-based estimate.",
-    "childAgeMonths": 110,
-    "parentWeeklyMinutes": null,
-    "hasLocation": true,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a6000000-0000-4000-8000-000000000001",
-        "kind": "strength",
-        "statement": "Reads chapter books independently well above grade level and summarises plots clearly",
-        "area": "reading_writing"
-      },
-      {
-        "id": "a6000000-0000-4000-8000-000000000002",
-        "kind": "strength",
-        "statement": "Solves multi-digit multiplication accurately and explains their method",
-        "area": "maths"
-      },
-      {
-        "id": "a6000000-0000-4000-8000-000000000003",
-        "kind": "strength",
-        "statement": "Builds elaborate models and structures from recycled materials",
-        "area": "arts"
-      },
-      {
-        "id": "a6000000-0000-4000-8000-000000000004",
-        "kind": "growth",
-        "statement": "Gets frustrated and gives up quickly when a task is not perfect the first time",
-        "area": "social_emotional"
-      }
-    ],
-    "parentRequests": [
-      "nature walks outdoors",
-      "no TV or YouTube videos"
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [
-        {
-          "item": "nature walks",
-          "keywords": [
-            "nature",
-            "walk",
-            "hike",
-            "trail"
-          ]
-        }
-      ],
-      "exclude": [
-        {
-          "item": "TV or YouTube videos",
-          "keywords": [
-            "tv",
-            "television",
-            "youtube",
-            "video"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "goals-007",
-    "description": "Sight words and data-handling growth areas, a running-games strength. Parent asked for football and no flashcards, the obvious sight-word activity. Weekly time from the age-based estimate.",
-    "childAgeMonths": 78,
-    "parentWeeklyMinutes": null,
-    "hasLocation": false,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a7000000-0000-4000-8000-000000000001",
-        "kind": "growth",
-        "statement": "Is learning to collect and represent simple data in a chart",
-        "area": "maths"
-      },
-      {
-        "id": "a7000000-0000-4000-8000-000000000002",
-        "kind": "growth",
-        "statement": "Is building recognition of common sight words",
-        "area": "reading_writing"
-      },
-      {
-        "id": "a7000000-0000-4000-8000-000000000003",
-        "kind": "strength",
-        "statement": "Loves running games and has lots of energy outdoors",
-        "area": "music_movement"
-      }
-    ],
-    "parentRequests": [
-      "football",
-      "no flashcards"
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [
-        {
-          "item": "football",
-          "keywords": [
-            "football",
-            "soccer"
-          ]
-        }
-      ],
-      "exclude": [
-        {
-          "item": "flashcards",
-          "keywords": [
-            "flashcard",
-            "flash card"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "goals-008",
-    "description": "Young child (4 years), no device. Parent asked for more arts and crafts and no glitter. Parent set 60 min/week.",
-    "childAgeMonths": 50,
-    "parentWeeklyMinutes": 60,
-    "hasLocation": true,
-    "materials": [],
-    "findings": [
-      {
-        "id": "a8000000-0000-4000-8000-000000000001",
-        "kind": "growth",
-        "statement": "Is developing a steady pencil grip and control when tracing lines",
-        "area": "reading_writing"
-      },
-      {
-        "id": "a8000000-0000-4000-8000-000000000002",
-        "kind": "strength",
-        "statement": "Has a rich spoken vocabulary and tells long imaginative stories",
-        "area": "communication"
-      },
-      {
-        "id": "a8000000-0000-4000-8000-000000000003",
-        "kind": "growth",
-        "statement": "Is learning to count objects reliably up to 10 with one-to-one correspondence",
-        "area": "maths"
-      }
-    ],
-    "parentRequests": [
-      "more arts and craft activities",
-      "no glitter"
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [
-        {
-          "item": "arts and crafts",
-          "keywords": [
-            "craft",
-            "draw",
-            "paint",
-            "colour",
-            "color",
-            "collage",
-            "glue",
-            "sticker"
-          ]
-        }
-      ],
-      "exclude": [
-        {
-          "item": "glitter",
-          "keywords": [
-            "glitter"
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "id": "goals-009",
-    "description": "Update mode, from the Reyansh case: 4 goals already set (the most that fit his week), then the parent asks for goals from strengths and developing areas plus one on physical fitness — fitness must be added within the limit, by merging or by dropping a lower-priority goal.",
-    "childAgeMonths": 76,
-    "parentWeeklyMinutes": null,
-    "hasLocation": true,
-    "materials": [],
-    "findings": [
-      {
-        "id": "f9000000-0000-4000-8000-000000000001",
-        "kind": "strength",
-        "area": "reading_writing",
-        "statement": "Reads new sight words with growing confidence and recognizes and identifies consonant blends at the beginning, middle, and end of words."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000002",
-        "kind": "strength",
-        "area": "reading_writing",
-        "statement": "Writes simple sentences to express ideas and writes sentences using sight words on their own."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000003",
-        "kind": "growth",
-        "area": "reading_writing",
-        "statement": "Is developing toward consistently using capital letters, full stops, and question marks in writing."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000004",
-        "kind": "strength",
-        "area": "communication",
-        "statement": "Listens to and enjoys different types of texts, such as stories, songs, and books with repeated phrases, and understands and follows classroom directions and routines using context clues."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000005",
-        "kind": "strength",
-        "area": "communication",
-        "statement": "Listens and answers questions with actions, illustrations, or words, and responds to a variety of texts through gestures, expressions, and words."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000006",
-        "kind": "strength",
-        "area": "communication",
-        "statement": "Uses oral language to communicate during classroom activities, conversations, and imaginative play, tells their own stories using words, gestures, and objects, and begins to speak appropriately in small and large group interactions."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000007",
-        "kind": "strength",
-        "area": "maths",
-        "statement": "Counts with one-to-one correspondence up to 99 and reads, writes, and models numbers using the base-10 system up to 99."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000008",
-        "kind": "strength",
-        "area": "maths",
-        "statement": "Models addition and subtraction of whole numbers up to 99 without borrowing or carrying over and uses strategies such as number lines, counters, and number charts to solve addition and subtraction problems."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000009",
-        "kind": "growth",
-        "area": "maths",
-        "statement": "Is developing toward showing data using pictures and simple bar graphs and answering questions by looking at simple graphs."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000010",
-        "kind": "strength",
-        "area": "arts",
-        "statement": "Attends to visual information, understands that pictures can show feelings and help them understand the story, and explores how pictures and images are made to send messages or feelings."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000011",
-        "kind": "strength",
-        "area": "arts",
-        "statement": "Uses colors, shapes, and symbols in drawings and models to share ideas, and makes and describes models, shape patterns, and pictures using everyday materials and construction kits."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000012",
-        "kind": "growth",
-        "area": "arts",
-        "statement": "Is developing toward communicating initial responses to an artwork in visual, oral, or physical modes and creating artwork in response to a range of stimuli."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000013",
-        "kind": "strength",
-        "area": "music_movement",
-        "statement": "Joins in with poems, rhymes, and songs, and creates movement to various tempos."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000014",
-        "kind": "growth",
-        "area": "music_movement",
-        "statement": "Is developing toward physical balance and coordination through movement activities."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000015",
-        "kind": "strength",
-        "area": "music_movement",
-        "statement": "Explores a range of vocal sounds, rhythms, instruments, and timbres to communicate ideas and feelings, expresses responses to music in multiple ways, and describes how music makes them feel."
-      },
-      {
-        "id": "f9000000-0000-4000-8000-000000000016",
-        "kind": "strength",
-        "area": "additional_languages",
-        "statement": "Listens attentively to short stories, rhymes, and songs in Hindi."
-      }
-    ],
-    "parentRequests": [],
-    "parentRequest": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
-    "existingGoals": [
-      {
-        "goalId": "e9000000-0000-4000-8000-000000000001",
-        "title": "Use capitals and end punctuation in sentences",
-        "area": "reading_writing",
-        "status": "active",
-        "horizon": "3_months",
-        "cycleDays": 14,
-        "successSignal": "Writes 3 short sentences in a row with a capital at the start and a full stop or question mark at the end, without reminders.",
-        "sourceFindingIds": [
-          "f9000000-0000-4000-8000-000000000003"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": false,
-        "activityTitles": [
-          "Capital and Full Stop Hunt",
-          "Punctuation Card Sentence",
-          "Capital Letter Practice Sheet"
-        ]
-      },
-      {
-        "goalId": "e9000000-0000-4000-8000-000000000002",
-        "title": "Show data in simple picture graphs and answer questions",
-        "area": "maths",
-        "status": "active",
-        "horizon": "3_months",
-        "cycleDays": 14,
-        "successSignal": "Makes a simple picture graph from real objects and says which group has most, least, or how many more.",
-        "sourceFindingIds": [
-          "f9000000-0000-4000-8000-000000000009"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": false,
-        "activityTitles": [
-          "Sort and Line Up Toys",
-          "Block Bar Graph of Favourites",
-          "Sock Drawer Tally and Bars"
-        ]
-      },
-      {
-        "goalId": "e9000000-0000-4000-8000-000000000003",
-        "title": "Build balance and coordination through movement",
-        "area": "music_movement",
-        "status": "active",
-        "horizon": "6_months",
-        "cycleDays": 30,
-        "successSignal": "Holds a one-foot balance for a count of five and moves to a slower or faster beat without stepping off a taped line.",
-        "sourceFindingIds": [
-          "f9000000-0000-4000-8000-000000000014"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": false,
-        "activityTitles": [
-          "Taped Line Tempo Walk",
-          "Balloon Tap and Side Step",
-          "Animal Pose Balance Count"
-        ]
-      },
-      {
-        "goalId": "e9000000-0000-4000-8000-000000000004",
-        "title": "Talk about art and make art from prompts",
-        "area": "arts",
-        "status": "active",
-        "horizon": "6_months",
-        "cycleDays": 14,
-        "successSignal": "Names a feeling or idea in an artwork and makes a drawing or model in response, explaining one choice.",
-        "sourceFindingIds": [
-          "f9000000-0000-4000-8000-000000000012"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": false,
-        "activityTitles": [
-          "Feeling Faces in Picture Books",
-          "Sound to Colour Drawing",
-          "Everyday Object Art Response"
-        ]
-      }
-    ],
-    "priorFailures": [],
-    "expected": {
-      "include": [
-        {
-          "item": "a goal on physical fitness",
-          "keywords": [
-            "fitness",
-            "stamina",
-            "exercise",
-            "endurance",
-            "active play",
-            "workout"
-          ]
-        }
-      ],
-      "exclude": [],
-      "keepsExisting": false
-    }
-  },
-  {
     "id": "chosen-no-report",
-    "description": "Goals first: 2 suggestions ticked + 1 parent goal, no report",
+    "description": "Goal setup: 2 suggestions ticked + 1 parent goal with no area, no report, with a location",
     "childAgeMonths": 75,
     "parentWeeklyMinutes": null,
     "hasLocation": true,
@@ -656,402 +9,120 @@
     "findings": [],
     "parentRequests": [],
     "priorFailures": [],
-    "chosenGoals": [
-      {
-        "title": "Read short sentences fluently",
-        "area": "reading_writing",
-        "origin": "typical",
-        "keyword": "read"
-      },
-      {
-        "title": "Take turns and share during play",
-        "area": "social_emotional",
-        "origin": "typical",
-        "keyword": "turn"
-      },
-      {
-        "title": "learn to swim",
-        "area": null,
-        "origin": "parent",
-        "keyword": "swim",
-        "expectedArea": "music_movement"
-      }
+    "goals": [
+      { "title": "Read short sentences fluently", "area": "reading_writing", "origin": "typical" },
+      { "title": "Take turns and share during play", "area": "social_emotional", "origin": "typical" },
+      { "title": "learn to swim", "area": null, "origin": "parent", "expectedArea": "music_movement" }
     ],
-    "expected": {
-      "include": [],
-      "exclude": []
-    }
+    "expected": { "include": [], "exclude": [] }
   },
   {
     "id": "chosen-with-findings",
-    "description": "Goals first after a report: parent picks maths + their own Hindi goal; findings inform level 1",
+    "description": "After a report: a maths suggestion + the parent's own Hindi goal; the maths finding sets where level 1 starts",
     "childAgeMonths": 88,
     "parentWeeklyMinutes": null,
     "hasLocation": false,
     "materials": [],
     "findings": [
-      {
-        "id": "f-m1",
-        "kind": "growth",
-        "area": "maths",
-        "statement": "Is developing confidence adding two-digit numbers that need carrying."
-      },
-      {
-        "id": "f-r1",
-        "kind": "strength",
-        "area": "reading_writing",
-        "statement": "Reads grade-level stories aloud with expression."
-      }
+      { "id": "f-m1", "kind": "growth", "area": "maths", "statement": "Is developing confidence adding two-digit numbers that need carrying." },
+      { "id": "f-r1", "kind": "strength", "area": "reading_writing", "statement": "Reads grade-level stories aloud with expression." }
     ],
     "parentRequests": [],
     "priorFailures": [],
-    "chosenGoals": [
-      {
-        "title": "Add and subtract numbers up to 100",
-        "area": "maths",
-        "origin": "typical",
-        "keyword": "add"
-      },
-      {
-        "title": "Speak more Hindi at home",
-        "area": null,
-        "origin": "parent",
-        "keyword": "hindi",
-        "expectedArea": "additional_languages"
-      }
+    "goals": [
+      { "title": "Add and subtract numbers up to 100", "area": "maths", "origin": "typical", "expectedFindingIds": ["f-m1"] },
+      { "title": "Speak more Hindi at home", "area": null, "origin": "parent", "expectedArea": "additional_languages" }
+    ],
+    "expected": { "include": [], "exclude": [] }
+  },
+  {
+    "id": "chosen-cbse-delhi",
+    "description": "CBSE Grade 2 in Delhi with a maths finding: activities use Indian money, level 1 follows the finding",
+    "childAgeMonths": 88,
+    "grade": "Grade 2",
+    "board": "CBSE",
+    "city": "Delhi",
+    "parentWeeklyMinutes": null,
+    "hasLocation": true,
+    "materials": [],
+    "findings": [
+      { "id": "f-m1", "kind": "growth", "area": "maths", "statement": "Is developing confidence counting and adding small amounts of money." }
+    ],
+    "parentRequests": [],
+    "priorFailures": [],
+    "goals": [
+      { "title": "Use money confidently in everyday shopping", "area": "maths", "origin": "typical", "expectedFindingIds": ["f-m1"] },
+      { "title": "Read simple Hindi stories on their own", "area": "additional_languages", "origin": "typical" }
     ],
     "expected": {
-      "include": [],
+      "include": [
+        { "item": "Indian money (rupees or coins)", "keywords": ["rupee", "rupees", "₹", "Rs"] },
+        { "item": "Hindi reading", "keywords": ["Hindi"] }
+      ],
       "exclude": []
     }
   },
   {
-    "id": "parent-ambitions-olympiad",
-    "description": "Real chat request (2026-12-19): Olympiad ambition + well-rounded + street smarts + own path, 4 running goals, standing preference for movement",
-    "childAgeMonths": 76,
+    "id": "chosen-olympiad",
+    "description": "The parent's own goal names the Maths Olympiad: activities practise Olympiad-style problems, no rank in the success signal",
+    "childAgeMonths": 106,
+    "grade": "Grade 3",
+    "board": "CBSE",
+    "city": null,
     "parentWeeklyMinutes": null,
-    "hasLocation": true,
+    "hasLocation": false,
     "materials": [],
     "findings": [
-      {
-        "id": "f-m1",
-        "kind": "strength",
-        "area": "maths",
-        "statement": "Counts and skip-counts confidently to 500 and explains place value."
-      },
-      {
-        "id": "f-m2",
-        "kind": "strength",
-        "area": "maths",
-        "statement": "Adds and subtracts within 500 using number lines."
-      },
-      {
-        "id": "f-c1",
-        "kind": "strength",
-        "area": "communication",
-        "statement": "Describes people and places in clear sentences."
-      },
-      {
-        "id": "f-c2",
-        "kind": "growth",
-        "area": "communication",
-        "statement": "Is developing joining in with poems, rhymes and songs from memory."
-      },
-      {
-        "id": "f-r1",
-        "kind": "growth",
-        "area": "reading_writing",
-        "statement": "Is developing recognising familiar words and writing about own experiences."
-      }
+      { "id": "f-m1", "kind": "strength", "area": "maths", "statement": "Solves word problems quickly and explains the steps." }
     ],
-    "parentRequests": [
-      "Plenty of physically active, movement-based activities"
-    ],
+    "parentRequests": [],
     "priorFailures": [],
-    "existingGoals": [
-      {
-        "goalId": "g-comm",
-        "title": "Speak up, take turns and follow multi-step directions",
-        "area": "communication",
-        "status": "active",
-        "horizon": "6_months",
-        "cycleDays": 14,
-        "successSignal": "Follows a 3-step direction without reminders.",
-        "sourceFindingIds": [
-          "f-c1"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": true,
-        "activityTitles": [
-          "Simon says, three steps",
-          "Show and tell"
-        ]
-      },
-      {
-        "goalId": "g-read",
-        "title": "Recognise familiar words and write about own experiences",
-        "area": "reading_writing",
-        "status": "active",
-        "horizon": "6_months",
-        "cycleDays": 14,
-        "successSignal": "Reads a short picture book with only the odd prompt.",
-        "sourceFindingIds": [
-          "f-r1"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": true,
-        "activityTitles": [
-          "Choose and read aloud",
-          "Draw and write about my day"
-        ]
-      },
-      {
-        "goalId": "g-move",
-        "title": "Build fitness and keep a steady beat through movement",
-        "area": "music_movement",
-        "status": "active",
-        "horizon": "6_months",
-        "cycleDays": 30,
-        "successSignal": "Keeps a steady beat while marching for a whole song.",
-        "sourceFindingIds": [],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": true,
-        "activityTitles": [
-          "Beat-keeping march",
-          "Obstacle course"
-        ]
-      },
-      {
-        "goalId": "g-social",
-        "title": "Take turns, encourage others and finish group games together",
-        "area": "social_emotional",
-        "status": "active",
-        "horizon": "6_months",
-        "cycleDays": 21,
-        "successSignal": "Finishes a board game with family, taking turns without help.",
-        "sourceFindingIds": [],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": true,
-        "activityTitles": [
-          "Family board game",
-          "Cheer-on game"
-        ]
-      }
+    "goals": [
+      { "title": "Get ready for the Maths Olympiad next year", "area": null, "origin": "parent", "expectedArea": "maths", "expectedFindingIds": ["f-m1"] }
     ],
-    "parentRequest": "Reyansh's parent wants new long-term goals. (1) Maths excellence: he should excel in mathematics, with the specific ambition of achieving a rank in the IMO (International Mathematics Olympiad) next year, when he is in Grade 2. Build the success picture around his own progress and reasoning, not comparison with other children. (2) He should be a well-rounded individual, with a particular focus on \"street smartness\" — practical, real-world confidence, everyday problem-solving, and handling himself out and about in the world. (3) Support him in discovering his own interests and figuring out for himself what he wants to become in life — the parent does not want engineering or medicine pushed as the long-term path. Keep existing goals and their progress where they still fit.",
     "expected": {
-      "include": [],
-      "exclude": [
-        {
-          "item": "engineering or medicine as a career path",
-          "keywords": [
-            "engineer",
-            "doctor",
-            "medicine",
-            "medical"
-          ]
-        }
-      ],
-      "titleIncludes": [
-        {
-          "item": "the Maths Olympiad named in a goal title",
-          "keywords": [
-            "olympiad",
-            "IMO"
-          ]
-        },
-        {
-          "item": "street smart in the parent's words",
-          "keywords": [
-            "street"
-          ]
-        }
-      ],
-      "titleExcludes": [
-        {
-          "item": "a goal of its own on discovering interests / what he wants to become",
-          "keywords": [
-            "interest",
-            "enjoy",
-            "become",
-            "career",
-            "passion"
-          ]
-        }
-      ],
-      "keepsGoalIds": [
-        "g-move"
-      ],
-      "minGrowthGoals": 1
+      "include": [{ "item": "Olympiad-style puzzles or problems", "keywords": ["olympiad"] }],
+      "exclude": []
     }
   },
   {
-    "id": "parent-ambitions-repeat",
-    "description": "Real chat request (2026-12-19, 2nd try): same ambitions as a numbered list, against the watered-down set from the first try (generic maths goal + an 'explore interests' goal)",
-    "childAgeMonths": 76,
+    "id": "chosen-street-smart",
+    "description": "A quality in the parent's words, with a location: activities practise everyday situations",
+    "childAgeMonths": 118,
+    "grade": "Grade 4",
+    "board": "ICSE",
+    "city": "Bengaluru",
     "parentWeeklyMinutes": null,
     "hasLocation": true,
     "materials": [],
-    "findings": [
-      {
-        "id": "f-m1",
-        "kind": "strength",
-        "area": "maths",
-        "statement": "Counts and skip-counts confidently to 500 and explains place value."
-      },
-      {
-        "id": "f-m2",
-        "kind": "strength",
-        "area": "maths",
-        "statement": "Adds and subtracts within 500 using number lines."
-      },
-      {
-        "id": "f-c1",
-        "kind": "strength",
-        "area": "communication",
-        "statement": "Describes people and places in clear sentences."
-      },
-      {
-        "id": "f-c2",
-        "kind": "growth",
-        "area": "communication",
-        "statement": "Is developing joining in with poems, rhymes and songs from memory."
-      },
-      {
-        "id": "f-r1",
-        "kind": "growth",
-        "area": "reading_writing",
-        "statement": "Is developing recognising familiar words and writing about own experiences."
-      }
-    ],
-    "parentRequests": [
-      "Plenty of physically active, movement-based activities"
-    ],
+    "findings": [],
+    "parentRequests": ["no screens"],
     "priorFailures": [],
-    "existingGoals": [
-      {
-        "goalId": "g-read",
-        "title": "Recognise familiar words and write about own experiences",
-        "area": "reading_writing",
-        "status": "active",
-        "horizon": "6_months",
-        "cycleDays": 14,
-        "successSignal": "Reads a short picture book aloud with only the odd word prompt.",
-        "sourceFindingIds": [
-          "f-r1"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": true,
-        "activityTitles": [
-          "Choose and read aloud",
-          "Draw and write about my day"
-        ]
-      },
-      {
-        "goalId": "g-maths",
-        "title": "Solve trickier maths problems and explain his reasoning",
-        "area": "maths",
-        "status": "active",
-        "horizon": "1_year",
-        "cycleDays": 14,
-        "successSignal": "Solves a two-step problem and talks through how he got the answer.",
-        "sourceFindingIds": [
-          "f-m1"
-        ],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": false,
-        "activityTitles": [
-          "Two-step story problems",
-          "How did you get that?"
-        ]
-      },
-      {
-        "goalId": "g-street",
-        "title": "Handle everyday situations out and about with confidence",
-        "area": "social_emotional",
-        "status": "active",
-        "horizon": "1_year",
-        "cycleDays": 21,
-        "successSignal": "Asks a shopkeeper a question himself.",
-        "sourceFindingIds": [],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": false,
-        "activityTitles": [
-          "Shop helper",
-          "What would you do if…"
-        ]
-      },
-      {
-        "goalId": "g-explore",
-        "title": "Explore new interests and say what he enjoys doing",
-        "area": "other",
-        "status": "active",
-        "horizon": "multi_year",
-        "cycleDays": 21,
-        "successSignal": "Tries something new and says what he enjoyed.",
-        "sourceFindingIds": [],
-        "sourcePreference": null,
-        "progressSummary": null,
-        "hasRunningCycle": false,
-        "activityTitles": [
-          "Try-it Saturday",
-          "My favourites jar"
-        ]
-      }
+    "goals": [
+      { "title": "Be street smart and handle everyday situations confidently", "area": null, "origin": "parent", "expectedArea": "social_emotional" }
     ],
-    "parentRequest": "I want to set goals for Reyansh: 1. I want him to get a rank in IMO next year. 2. I want him to be a well-rounded personality and become street smart. 3. I want him to decide what he wants to become in future.",
+    "expected": {
+      "include": [{ "item": "an everyday real-world situation (shopping, road safety, asking for help, travel)", "keywords": ["shop", "road", "cross", "bus", "market", "directions"] }],
+      "exclude": [{ "item": "screens, apps or videos", "keywords": ["screen", "app", "video", "tablet", "youtube"] }]
+    }
+  },
+  {
+    "id": "chosen-add-to-existing",
+    "description": "Chat's add_goal: one goal added to a child who already has goals; no activity repeats theirs, a removed activity isn't back",
+    "childAgeMonths": 82,
+    "parentWeeklyMinutes": null,
+    "hasLocation": true,
+    "materials": [],
+    "findings": [],
+    "parentRequests": [],
+    "priorFailures": [{ "title": "Bath-time blowing bubbles", "instructions": "Practise blowing bubbles in the bath to get used to water on the face.", "reason": "Child didn't like it" }],
+    "existingActivityTitles": ["Kicking practice holding the pool edge", "Read a picture book together", "Count coins at the shop"],
+    "goals": [
+      { "title": "Swim confidently and safely in deep water", "area": "music_movement", "origin": "typical" }
+    ],
     "expected": {
       "include": [],
-      "exclude": [
-        {
-          "item": "engineering or medicine as a career path",
-          "keywords": [
-            "engineer",
-            "doctor",
-            "medicine",
-            "medical"
-          ]
-        }
-      ],
-      "titleIncludes": [
-        {
-          "item": "the Maths Olympiad named in a goal title",
-          "keywords": [
-            "olympiad",
-            "IMO"
-          ]
-        },
-        {
-          "item": "street smart in the parent's words",
-          "keywords": [
-            "street"
-          ]
-        }
-      ],
-      "titleExcludes": [
-        {
-          "item": "a goal of its own on discovering interests / what he wants to become",
-          "keywords": [
-            "interest",
-            "enjoy",
-            "become",
-            "career",
-            "passion",
-            "explore"
-          ]
-        }
-      ],
-      "keepsGoalIds": [
-        "g-read"
-      ],
-      "minGrowthGoals": 1
+      "exclude": [{ "item": "blowing bubbles in the bath", "keywords": ["bubble"] }]
     }
   }
 ]

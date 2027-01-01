@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { zodToJsonSchema } from 'zod-to-json-schema';
 import type { ToolDefinitionForModel } from '../llm/types.js';
+import { FINDING_AREAS } from '../../lib/finding-areas.js';
 
 /**
  * The chat model's allowlisted write access — never raw SQL, never an
@@ -47,7 +48,10 @@ export const UpdateFamilyInterestsArgs = z.object({
 export const RequestReportReanalysisArgs = z.object({ reportId: z.string().uuid() });
 // The parent's request in their own words — passed to the goals model as-is
 // (docs/specs/09-goals-and-cycles.md, flow 5). No childId, same as RegeneratePlanArgs.
-export const UpdateGoalsArgs = z.object({ request: z.string().min(1).max(1000) });
+// Goals come only from the parent (docs/specs/13-chosen-goals-only.md): add_goal
+// adds the goal in their words, drop_goal retires one. Same title limit as goal setup.
+export const AddGoalArgs = z.object({ title: z.string().min(1).max(120), area: z.enum(FINDING_AREAS).optional() });
+export const DropGoalArgs = z.object({ goalId: z.string().uuid() });
 export const BuildPlanArgs = z.object({});
 export const FindNearbyResourcesArgs = z.object({
   query: z.string().min(1).max(200),
@@ -76,7 +80,8 @@ export const TOOL_SCHEMAS = {
   regenerate_plan: RegeneratePlanArgs,
   update_family_interests: UpdateFamilyInterestsArgs,
   request_report_reanalysis: RequestReportReanalysisArgs,
-  update_goals: UpdateGoalsArgs,
+  add_goal: AddGoalArgs,
+  drop_goal: DropGoalArgs,
   build_plan: BuildPlanArgs,
   find_nearby_resources: FindNearbyResourcesArgs,
   update_child_profile: UpdateChildProfileArgs,
@@ -93,8 +98,10 @@ const TOOL_DESCRIPTIONS: Record<ToolName, string> = {
   update_family_interests:
     "Replace the family's saved standing preferences with the FULL consolidated list — not just the newest one. Merge any preference that overlaps with an existing one into a single clean entry instead of listing near-duplicates side by side, carry forward every other preference that should still hold, and drop any the parent has since contradicted. Persists across every future plan regeneration. Does not rebuild the plan — only call regenerate_plan as well if the parent explicitly asked for an updated plan.",
   request_report_reanalysis: 'Re-run finding analysis for a report. Queues the work; does not block the reply.',
-  update_goals:
-    "Set up the child's long-term goals, or update existing ones, from the findings, saved preferences and the parent's request — e.g. add a goal (\"include one on physical fitness\"), change one, or drop one. Pass the parent's request in their own words. Keeps existing goals and their progress where they still fit. Only when the parent explicitly asks to set or change goals. Runs in the background; the result is posted in this chat.",
+  add_goal:
+    "Add one long-term goal the parent asked for, in their own words as the title (e.g. \"Swim confidently\", \"Get ready for the Maths Olympiad next year\"). Pass area only if it is obvious. The goal is added exactly as given and planned in the background; the result is posted in this chat. Refused if the child already has that goal, or if there is no room in the week — then ask the parent which goal to drop first.",
+  drop_goal:
+    "Drop (retire) one of the child's current long-term goals, by its id from Current plan. Its running plan stops and the schedule is rebuilt without it. Only when the parent asked to drop that goal, or agreed to drop it to make room.",
   build_plan:
     "Build the short-term plan (the next few weeks of activities) for the long-term goals being worked on now that don't have one yet. Only when the parent explicitly asks for a plan. Runs in the background; the plan is posted in this chat.",
   find_nearby_resources:
@@ -127,7 +134,8 @@ export const PLANNING_AGENT_TOOLS: readonly ToolName[] = [
   'edit_plan_activity',
   'regenerate_plan',
   'update_family_interests',
-  'update_goals',
+  'add_goal',
+  'drop_goal',
   'build_plan',
   'find_nearby_resources',
 ];

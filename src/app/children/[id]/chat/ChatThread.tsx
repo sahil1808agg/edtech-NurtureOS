@@ -190,8 +190,8 @@ function findReportEvidence(toolResults: unknown): EvidenceReport | null {
 }
 
 // Next-step buttons (toolResults.actions) — labels and parsing are shared with Slack in lib/chat-actions.ts.
-/** Outline when it isn't the only choice — e.g. "Update goals from this report" next to "Build a plan". */
-const isSecondary = (a: MessageAction, all: MessageAction[]) => SECONDARY_ACTIONS.has(a) || (a === 'update_goals' && all.length > 1);
+/** Outline for the "no, leave it" choice next to the main one. */
+const isSecondary = (a: MessageAction) => SECONDARY_ACTIONS.has(a);
 
 // Each action's route — none goes through the chat model. A goals preview's
 // buttons act on its proposal (migration 0025), whose id the message carries.
@@ -696,6 +696,11 @@ export function ChatThread({
       router.push(`/children/${childId}`);
       return;
     }
+    // Goals come only from the parent (docs/specs/13-chosen-goals-only.md).
+    if (action === 'set_goals') {
+      router.push(`/children/${childId}/goals/setup`);
+      return;
+    }
     setActionBusy(true);
     setActionError(null);
     try {
@@ -802,7 +807,7 @@ export function ChatThread({
                         onClick={() => runAction(a, m.toolResults)}
                         disabled={actionBusy || sending}
                         className={
-                          isSecondary(a, actions)
+                          isSecondary(a)
                             ? 'rounded border border-[var(--border)] px-4 py-2 text-sm font-medium hover:border-[var(--accent)] disabled:opacity-50'
                             : 'rounded bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50'
                         }

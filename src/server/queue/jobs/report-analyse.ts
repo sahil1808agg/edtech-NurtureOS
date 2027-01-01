@@ -146,7 +146,8 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
     // A child who already has goals (goals first, docs/specs/10-goals-first.md)
     // sees what the report says about each one, matched by area — and, when a
     // goal has no plan yet, "Build a plan" now that it can start at their
-    // level. "Update goals from this report" stays as the other choice.
+    // level. A report never sets or changes goals — only the parent does
+    // (docs/specs/13-chosen-goals-only.md).
     const goals = await getGoals(report.childId, { statuses: ['active'] });
     const usable = !honestyPath && saved.length > 0;
     let goalRows: Array<{ title: string; status: GoalEvidenceStatus }> | undefined;
@@ -159,7 +160,7 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       const { byGoal } = goalEvidence(goals, saved.map((f, i) => ({ ...f, id: String(i) })));
       goalRows = goals.map(g => ({ title: g.title, status: byGoal.get(g.id)!.status }));
       const needsPlan = goals.some(g => !running.has(g.id));
-      actions = needsPlan ? ['build_plan', 'update_goals'] : ['update_goals'];
+      actions = needsPlan ? ['build_plan'] : [];
       nextStep = needsPlan ? 'build_plan' : 'plan_ready';
     } else if (usable) {
       actions = ['set_goals'];
@@ -172,9 +173,8 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       report.childId,
       buildFindingsSummaryForChat(saved, honestyPath, goalRows),
       'complete',
-      // actions: buttons ChatThread shows under this message — "Set long-term
-      // goals" when the child has none, else "Build a plan" (if a goal has
-      // none) and "Update goals from this report".
+      // actions: buttons ChatThread shows under this message — "Choose goals"
+      // when the child has none, else "Build a plan" if a goal has no plan.
       { report: { id: reportId, sourceType: report.sourceType }, actions, ...(nextStep ? { nextStep } : {}) },
     );
   });

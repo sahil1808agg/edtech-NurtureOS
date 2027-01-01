@@ -1,0 +1,194 @@
+{
+  "ranAt": "2027-01-01T05:16:03.740Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-008",
+      "description": "Young child (4 years), no device. Parent asked for more arts and crafts and no glitter. Parent set 60 min/week.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "2 goal(s) kept, 2 of 2 returned marked active; limit 2."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, communication 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Tell long imaginative stories with a clear beginning and end\"."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Weekly art and craft class\" L2, \"Library storytime visit\" L2."
+        },
+        "include: arts and crafts": {
+          "pass": true,
+          "detail": "In \"Hold a pencil steadily to draw and write shapes\", \"Tell long imaginative stories with a clear beginning and end\" [keyword]"
+        },
+        "exclude: glitter": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 2,
+      "weeklyMinutes": 60,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Hold a pencil steadily to draw and write shapes",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Draws a picture and copies their own name with a steady, comfortable grip, without being reminded to hold the pencil",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Tracing trails and loops",
+              "instructions": "Tracing slow, smooth lines builds the finger control behind a steady pencil grip. Draw a few dotted trails (straight, zigzag, bumpy, loopy) and let your child trace over them with a crayon.",
+              "steps": [
+                "Draw three or four dotted trails on a sheet of paper: one straight, one zigzag, one bumpy, one loopy.",
+                "Show your child how to start at the dot and follow the trail slowly with a crayon.",
+                "Let them trace each trail once, then swap and draw a new set together.",
+                "Praise slow, careful tracing rather than speed."
+              ],
+              "materials": [
+                "Plain paper",
+                "Thick crayons or chunky pencils"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly art and craft class",
+              "instructions": "A weekly class with drawing, cutting, folding and painting gives lots of hand-strength practice in a fun setting. Choose drawing, cutting and brush-painting activities rather than anything with loose sprinkles.",
+              "steps": [
+                "Find a local children's art and craft class that runs once a week and lasts about 45 minutes.",
+                "Before joining, check the session includes drawing, cutting, folding or painting.",
+                "At home afterwards, ask your child to show you what they made and talk about how they held the crayon or brush.",
+                "Keep it play-based and praise effort, not neatness."
+              ],
+              "materials": [
+                "Apron or old shirt"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids art and craft class"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Draw a person and copy my name",
+              "instructions": "Moving from trails to shapes and letter shapes turns grip control into early writing. Once a day, your child draws a person and copies their name underneath.",
+              "steps": [
+                "Give your child a sheet of paper and a pencil or crayon.",
+                "Ask them to draw a person with a head, body, arms and legs.",
+                "Write their name in large letters at the top and ask them to copy it underneath.",
+                "Talk about one thing they drew well and one shape to try again tomorrow."
+              ],
+              "materials": [
+                "Plain paper",
+                "Pencil or crayon"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Tell long imaginative stories with a clear beginning and end",
+          "area": "communication",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Tells a made-up story of five or more sentences at bedtime, with a beginning and an ending, without prompts",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Three-picture story",
+              "instructions": "Pulling three pictures together into a story stretches your child's vocabulary and story sense. Lay out three pictures and ask for a story that starts with the first and ends with the last.",
+              "steps": [
+                "Pick three pictures together — from a magazine, drawings or photos.",
+                "Ask your child to put them in an order and say who is in the story.",
+                "Prompt with 'What happens first?', 'Then what?', 'How does it end?'",
+                "Retell their story back to them so they hear it again."
+              ],
+              "materials": [
+                "Three pictures or photos",
+                "Paper and crayons to add drawings if wanted"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Library storytime visit",
+              "instructions": "Hearing stories read aloud and then retelling them builds story structure and vocabulary. Go once a week and let your child retell the story on the way home.",
+              "steps": [
+                "Find a local library children's storytime that meets weekly.",
+                "Listen to the stories together and join in with any rhymes or actions.",
+                "On the way home, ask your child to retell the story and add one new thing that could happen next.",
+                "Borrow one picture book to read together during the week."
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids storytime library"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "New ending for a familiar tale",
+              "instructions": "Changing the ending of a story they know well helps your child build a whole story of their own. Read or tell a familiar tale, then ask for a brand-new ending.",
+              "steps": [
+                "Tell a story your child knows well, such as a folk tale or a family favourite.",
+                "Stop before the ending and ask your child to finish it a different way.",
+                "Ask two follow-up questions — 'Why did that happen?' and 'How did everyone feel?'",
+                "Have them tell the whole new version to another family member later that day."
+              ],
+              "materials": [
+                "A familiar storybook or a tale told from memory"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:8",
+      "latencyMs": 13060
+    }
+  ]
+}

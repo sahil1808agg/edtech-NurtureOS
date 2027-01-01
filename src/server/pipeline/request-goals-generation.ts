@@ -3,8 +3,6 @@ import { assertConsent } from '../consent/assert.js';
 import { ConsentError } from '../consent/policy.js';
 import { enqueue } from '../queue/enqueue.js';
 import { getGoals } from '../db/goals.js';
-import { getFindingsForChat } from '../db/findings.js';
-import { getChild, getFamilyConstraints } from '../db/plans.js';
 import type { ChosenGoal } from '../queue/jobs/goals-generate.js';
 
 export type RequestGoalsGenerationResult =
@@ -12,21 +10,13 @@ export type RequestGoalsGenerationResult =
   | { ok: false; status: number; error: string; reason?: string };
 
 /**
- * The single on-request entry point for setting or updating a child's goals
- * (spec 09, flows 1 and 5) — the "Set long-term goals" button and chat's
- * update_goals tool. Mirrors requestPlanRegeneration: consent first, then
- * something to build from, then one job per child at a time (pg-boss
- * singletonKey).
- *
- * `allowUpdate` is false for the buttons that only ever set goals the first
- * time (including goal setup's "Set these goals", which passes `chosenGoals` —
- * docs/specs/10-goals-first.md — and needs no report); chat passes true along with what the parent asked for, so an
- * existing set is updated rather than refused.
+ * The single entry point for adding goals the parent chose
+ * (docs/specs/13-chosen-goals-only.md): goal setup's "Set these goals", the
+ * Slack Choose goals form, and chat's add_goal. Consent first, then one job
+ * per child at a time (pg-boss singletonKey). A child who already has goals
+ * gets these added alongside them — `mode` says which.
  */
-export async function requestGoalsGeneration(
-  childId: string,
-  opts: { allowUpdate?: boolean; parentRequest?: string | null; chosenGoals?: ChosenGoal[] } = {},
-): Promise<RequestGoalsGenerationResult> {
+export async function requestGoalsGeneration(childId: string, opts: { chosenGoals: ChosenGoal[] }): Promise<RequestGoalsGenerationResult> {
   try {
     await assertConsent(serviceClient(), childId, 'plan_generation');
   } catch (err) {
@@ -36,21 +26,13 @@ export async function requestGoalsGeneration(
     throw err;
   }
 
-  const existing = await getGoals(childId, { statuses: ['active'] });
-  if (existing.length > 0 && !opts.allowUpdate) {
-    return { ok: false, status: 409, error: 'This child already has goals.' };
-  }
+  if (opts.chosenGoals.length === 0) return { ok: false, status: 400, error: 'Choose at least one goal.' };
 
-  const child = await getChild(childId);
-  const [findings, constraints] = await Promise.all([getFindingsForChat(childId), getFamilyConstraints(child.familyId)]);
-  const chosenGoals = opts.chosenGoals ?? [];
-  if (existing.length === 0 && findings.length === 0 && !constraints.otherConstraints && !opts.parentRequest && !chosenGoals.length) {
-    return { ok: false, status: 409, error: 'There is nothing to set goals from yet — upload a report or tell us what you’d like to work on.' };
-  }
+  const existing = await getGoals(childId, { statuses: ['active'] });
 
   const jobId = await enqueue(
     'goals.generate',
-    { childId, requestId: crypto.randomUUID(), parentRequest: opts.parentRequest ?? null, chosenGoals },
+    { childId, requestId: crypto.randomUUID(), chosenGoals: opts.chosenGoals },
     { singletonKey: `goals:${childId}` },
   );
   if (!jobId) return { ok: false, status: 409, error: 'Goals for this child are already being updated.' };

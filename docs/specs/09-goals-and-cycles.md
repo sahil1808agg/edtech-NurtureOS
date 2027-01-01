@@ -1,5 +1,7 @@
     # Spec 09 — Long-term goals and short-term cycles
 
+> **Changed by [spec 13](13-chosen-goals-only.md) (2027-01-01):** goals now come only from what the parent chooses. Reports no longer create or change goals, and chat adds or drops goals with `add_goal` / `drop_goal` instead of `update_goals`. Where this spec says otherwise, spec 13 wins.
+
 **Status:** approved 2026-12-13. Goals-first onboarding (suggested + own goals before any report) is spec 10. Build step 1 (migration 0022 + `src/server/db/goals.ts`) done.
 Step 2 (goals prompt + `goals.generate` job, create mode) and weekly capacity
 (`src/server/goals/capacity.ts`) done; goals eval 8/8 (`npm run eval:goals`).
@@ -49,7 +51,7 @@ Today one `plans` row + its `plan_activities` is both the *what* and the *when*:
 |---|---|---|
 | Answers | What is this child working toward, and how? | What do we do for this goal over the next N days? |
 | Built from | Findings (strengths, growth areas), saved preferences, age | The goal, its activity bank, the previous cycle's outcome |
-| Horizon | 3 months / 6 months / 1 year / multi-year | `cycle_days` of its goal — typically 14 or 30 |
+| Horizon | 6 months / 1 year / multi-year (3 months dropped in migration 0028) | `cycle_days` of its goal — typically 14 or 30 |
 | Holds | Title, area, success signal, activity bank, progress summary | Focus for this cycle, checkpoint, chosen activities + times per week |
 | Changes when | Parent asks (new report, preferences, "update goals") | Parent asks for the next cycle once one ends, or adjusts the current one |
 | Cost | One larger model call, on request | One small call per goal per cycle, on request, or none (see edge cases) |
@@ -62,7 +64,7 @@ cycle, spread across days within the weekly time budget.
 - `title` — plain-language outcome ("Read short sentences fluently").
 - `area` — one of `FINDING_AREAS` (`src/lib/finding-areas.ts`), so goals group
   the same way findings do.
-- `horizon` — `3_months` | `6_months` | `1_year` | `multi_year`.
+- `horizon` — `6_months` | `1_year` | `multi_year` (`3_months` dropped in migration 0028; a stray one from the model is raised to `6_months`).
 - `cycle_days` — chosen by the model per goal (allowed: 7–30; guidance: 14 for
   skill practice, 30 for physical/sport/music), editable by the parent.
 - `success_signal` — what progress looks like, concrete enough to check at a

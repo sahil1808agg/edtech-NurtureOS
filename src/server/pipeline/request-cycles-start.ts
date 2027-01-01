@@ -24,7 +24,7 @@ export async function requestCyclesStart(childId: string): Promise<RequestCycles
   }
 
   if (!(await childHasGoals(childId))) {
-    return { ok: false, status: 409, error: 'Set long-term goals first — the plan is built from them.' };
+    return { ok: false, status: 409, error: 'Choose goals first — the plan is built from them.' };
   }
   if ((await goalsNeedingCycles(childId)).length === 0) {
     return { ok: false, status: 409, error: 'Every goal you’re working on already has a plan running.' };

@@ -1,5 +1,7 @@
 # Spec 10 — Goals first
 
+> **Changed by [spec 13](13-chosen-goals-only.md) (2027-01-01):** goals now come only from what the parent chooses. Reports no longer create or change goals, and chat adds or drops goals with `add_goal` / `drop_goal` instead of `update_goals`. Where this spec says otherwise, spec 13 wins.
+
 **Status:** approved and built 2026-12-19 (migration 0024 applied). Evals: `eval:goal-suggestions` 5/5, `eval:goals` 11/11 incl. chosen mode. Builds on spec 09 (goals and cycles).
 
 Changes the parent journey so goals come before reports:

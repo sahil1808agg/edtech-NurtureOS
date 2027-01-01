@@ -34,9 +34,18 @@ describe('goals messages', () => {
 
   it('updated goals with no report ask for the report', () => {
     const text = buildGoalsUpdateSummaryForChat({
-      added: [goals[0]], changedTitles: [], retired: [], goals, planOffered: true, hasReport: false, firstName: 'Reyansh',
+      added: [goals[0]], goals, planOffered: true, hasReport: false, firstName: 'Reyansh',
     });
     expect(text).toContain('upload Reyansh’s latest school report');
+  });
+
+  it('names chosen goals that were not set, and why', () => {
+    const text = buildGoalsSummaryForChat(goals, [], {
+      hasReport: true,
+      notSet: { overLimit: ['Learn the guitar'], unplanned: ['Speak Hindi at home'] },
+    });
+    expect(text).toContain('“Learn the guitar” didn\'t fit the time there is in a week');
+    expect(text).toContain('I couldn\'t set up “Speak Hindi at home” just now');
   });
 });
 

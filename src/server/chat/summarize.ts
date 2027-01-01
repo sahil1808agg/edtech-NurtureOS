@@ -7,7 +7,6 @@
 
 import { groupFindingsByArea, FINDING_AREA_LABEL, type FindingArea } from '../../lib/finding-areas.js';
 import type { GoalHorizon } from '../db/goals.js';
-import type { GoalChangeSummary } from '../goals/goal-changes.js';
 import { GOAL_EVIDENCE_LABEL, type GoalEvidenceStatus } from '../goals/goal-evidence.js';
 
 export function buildFindingsSummaryForChat(
@@ -95,7 +94,6 @@ export function buildPlanSummaryForChat(
 }
 
 const HORIZON_LABEL: Record<GoalHorizon, string> = {
-  '3_months': 'about 3 months',
   '6_months': 'about 6 months',
   '1_year': 'about a year',
   multi_year: 'a few years',
@@ -105,15 +103,16 @@ const HORIZON_LABEL: Record<GoalHorizon, string> = {
 export function buildGoalsSummaryForChat(
   goals: { title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }[],
   uncoveredAreas: FindingArea[] = [],
-  opts: { firstName?: string; hasReport?: boolean } = {},
+  opts: { firstName?: string; hasReport?: boolean; notSet?: NotSet } = {},
 ): string {
   const line = (g: (typeof goals)[number]) =>
     `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
 
   return [
-    `Done — the goals are set: ${goals.length === 1 ? 'one long-term goal' : `${goals.length} long-term goals`}, as many as fit the time in a week.`,
+    `Done — the goals are set: ${goals.length === 1 ? 'one long-term goal' : `${goals.length} long-term goals`}.`,
     '',
     ...goals.map(line),
+    ...notSetNote(opts.notSet),
     ...uncoveredNote(uncoveredAreas),
     '',
     opts.hasReport === false
@@ -130,7 +129,28 @@ export function buildGoalsSummaryForChat(
 function uncoveredNote(areas: FindingArea[]): string[] {
   if (areas.length === 0) return [];
   const names = areas.map(a => FINDING_AREA_LABEL[a]).join(', ');
-  return ['', `${names} ${areas.length === 1 ? "doesn't" : "don't"} have a goal yet — one is added when a goal above is achieved, or ask me to swap one in.`];
+  return ['', `The report also mentions ${names}, which ${areas.length === 1 ? "doesn't" : "don't"} have a goal — ask me if you'd like to add one.`];
+}
+
+/** Chosen goals that weren't saved (docs/specs/13-chosen-goals-only.md). */
+export interface NotSet {
+  /** Didn't fit the time the child has in a week alongside the other goals. */
+  overLimit: string[];
+  /** The goals step returned no plan for them. */
+  unplanned: string[];
+}
+
+function notSetNote(notSet?: NotSet): string[] {
+  if (!notSet) return [];
+  const q = (ts: string[]) => ts.map(t => `“${t}”`).join(', ');
+  return [
+    ...(notSet.overLimit.length
+      ? ['', `${q(notSet.overLimit)} didn't fit the time there is in a week alongside these, so ${notSet.overLimit.length === 1 ? "it isn't" : "they aren't"} set. Drop a goal and ask me to add ${notSet.overLimit.length === 1 ? 'it' : 'them'} again.`]
+      : []),
+    ...(notSet.unplanned.length
+      ? ['', `I couldn't set up ${q(notSet.unplanned)} just now — ask me to add ${notSet.unplanned.length === 1 ? 'it' : 'them'} again in a little while.`]
+      : []),
+  ];
 }
 
 /**
@@ -160,60 +180,27 @@ export function buildGoalEvidenceForChat(rows: Array<{ title: string; status: Go
   return ['', '**Against the goals**', ...rows.map(r => `- ${r.title} — ${GOAL_EVIDENCE_LABEL[r.status]}`)].join('\n');
 }
 
-/**
- * The preview goals.generate posts when a child already has goals (migration
- * 0025): what would change, before anything is saved. ChatThread shows
- * "Apply these changes" / "Keep my current goals" under it.
- */
-export function buildGoalsProposalForChat(firstName: string, changes: GoalChangeSummary): string {
-  const q = (t: string) => `“${t}”`;
-  const lines = [
-    ...changes.added.map(g => `- **Add:** ${g.title} (${FINDING_AREA_LABEL[g.area]})`),
-    ...changes.changed.map(c =>
-      c.from !== c.to
-        ? `- **Change:** ${q(c.from)} → ${q(c.to)}`
-        : `- **Update:** ${c.to} — ${c.newActivities ? `${c.newActivities} new activit${c.newActivities === 1 ? 'y' : 'ies'}` : 'a new way to check progress'}`,
-    ),
-    ...changes.dropped.map(g => `- **Drop:** ${g.title}${g.hadPlan ? ' (its current plan would stop)' : ''}`),
-  ];
-  return [
-    `Here’s what would change in ${firstName}’s goals — nothing is saved until you say so:`,
-    '',
-    ...lines,
-    ...(changes.kept.length ? ['', `**Stays as it is:** ${changes.kept.map(g => g.title).join('; ')}`] : []),
-    '',
-    'Apply these changes, or keep the goals as they are?',
-  ].join('\n');
-}
-
-/** The message goals.generate posts after updating existing goals (spec 09, flow 5) — what changed, then where things stand. */
+/** The message goals.generate posts after adding goals to a child who already has some (chat's add_goal). */
 export function buildGoalsUpdateSummaryForChat(update: {
-  added: Array<{ title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }>;
-  changedTitles: string[];
-  retired: Array<{ title: string }>;
+  added: Array<{ title: string }>;
   goals: Array<{ title: string; area: FindingArea; horizon: GoalHorizon; cycleDays: number; status: string }>;
+  notSet?: NotSet;
   /** True when a goal has no plan yet — the message then offers to build one. */
   planOffered: boolean;
-  uncoveredAreas?: FindingArea[];
   /** False when there's no school report yet — the message then asks for one first. */
   hasReport?: boolean;
   firstName?: string;
 }): string {
   const line = (g: (typeof update.goals)[number]) =>
     `- **${FINDING_AREA_LABEL[g.area]}:** ${g.title} (${HORIZON_LABEL[g.horizon]}; progress check every ${g.cycleDays} days)`;
-  const changes = [
-    ...update.added.map(g => `- Added: ${g.title}`),
-    ...update.changedTitles.map(t => `- Updated: ${t}`),
-    ...update.retired.map(g => `- Dropped: ${g.title}`),
-  ];
 
   return [
-    changes.length ? 'Done — the goals are set. What changed:' : 'The goals already cover that, so nothing needed to change.',
-    ...changes,
+    update.added.length ? 'Done — added:' : 'Nothing was added.',
+    ...update.added.map(g => `- ${g.title}`),
+    ...notSetNote(update.notSet),
     '',
     '**Long-term goals**',
     ...update.goals.map(line),
-    ...uncoveredNote(update.uncoveredAreas ?? []),
     ...(update.planOffered
       ? [
           '',

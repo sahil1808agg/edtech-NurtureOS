@@ -6,7 +6,7 @@ import { addDays } from './dates.js';
 // docs/specs/09-goals-and-cycles.md. Every write here runs as the service
 // role — parents only ever read these tables (RLS family_read).
 
-export type GoalHorizon = '3_months' | '6_months' | '1_year' | 'multi_year';
+export type GoalHorizon = '6_months' | '1_year' | 'multi_year';
 export type GoalStatus = 'active' | 'upcoming' | 'achieved' | 'retired';
 export type GoalActivityStatus = 'active' | 'removed';
 export type GoalActivityKind = 'home' | 'resource' | 'local';

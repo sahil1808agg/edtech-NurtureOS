@@ -2,21 +2,16 @@ import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../../../lib/db/server';
 import { requestGoalsGeneration } from '../../../../../server/pipeline/request-goals-generation';
 import { parseChosen } from '../../../../../server/goals/chosen';
-import { setGoalsFromChat } from '../../../../../server/chat/actions';
 
 export const runtime = 'nodejs';
 
 /**
- * The parent asks for long-term goals — from the "Set long-term goals"
- * button under the findings message in chat, or on the Report & plan tab.
- * Starts the goals.generate job directly (no chat model call); the goals
- * summary is posted into chat when it's ready. See
- * docs/specs/09-goals-and-cycles.md, flow 1.
- *
- * `fromChat: true` also records the tap in the thread — the parent's choice
- * as their own message plus a short acknowledgement — so the conversation
- * reads naturally and the button (shown only under the latest message)
- * goes away.
+ * Goal setup's "Set these goals" (docs/specs/10-goals-first.md): starts the
+ * goals.generate job with exactly the goals the parent picked — suggestions
+ * and their own. Goals come only from the parent now
+ * (docs/specs/13-chosen-goals-only.md), so this is the only body accepted;
+ * the old report-based "Set long-term goals" / "Update goals from this
+ * report" paths are gone. The goals summary is posted into chat when ready.
  */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id: childId } = await params;
@@ -36,32 +31,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   const body = await request.json().catch(() => null);
 
-  // Goal setup's "Set these goals" (docs/specs/10-goals-first.md): exactly
-  // the goals the parent picked, first time only.
-  if (Array.isArray(body?.chosen)) {
-    const chosen = await parseChosen(childId, body.chosen);
-    if (typeof chosen === 'string') return NextResponse.json({ error: chosen }, { status: 400 });
-    const result = await requestGoalsGeneration(childId, { chosenGoals: chosen });
-    if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
-    return NextResponse.json({ status: 'queued' }, { status: 202 });
-  }
-
-  // A child who already has goals gets them updated from the latest
-  // findings rather than refused — a new report's findings message (or an
-  // older "Set long-term goals" button) lands here once goals exist.
-  if (body?.fromChat === true) {
-    // Also records the tap and a placeholder the goals job replaces (server/chat/actions.ts).
-    const result = await setGoalsFromChat({ childId, familyId: child.family_id, firstName: child.first_name, channel: 'app' });
-    if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
-    // Returned so the thread shows them at once, without waiting on realtime.
-    return NextResponse.json({ status: 'queued', userMessage: result.userMessage, assistantMessage: result.assistantMessage }, { status: 202 });
-  }
-
-  const result = await requestGoalsGeneration(childId, {
-    allowUpdate: true,
-    parentRequest: 'Update the goals to reflect the latest report.',
-  });
+  const chosen = await parseChosen(childId, Array.isArray(body?.chosen) ? body.chosen : []);
+  if (typeof chosen === 'string') return NextResponse.json({ error: chosen }, { status: 400 });
+  const result = await requestGoalsGeneration(childId, { chosenGoals: chosen });
   if (!result.ok) return NextResponse.json({ error: result.error, reason: result.reason }, { status: result.status });
-
   return NextResponse.json({ status: 'queued' }, { status: 202 });
 }

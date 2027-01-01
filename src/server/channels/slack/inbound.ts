@@ -6,7 +6,7 @@ import { setActivityDayStatus } from '../../db/schedule.js';
 import { setGoalActivityDayStatus } from '../../db/goal-schedule.js';
 import { runChatTurn } from '../../chat/turn.js';
 import { attachReportToChat } from '../../chat/attachments.js';
-import { setGoalsFromChat, buildPlanFromChat, applyGoalProposal, keepGoals, type ChatActionChild, type ChatActionResult } from '../../chat/actions.js';
+import { buildPlanFromChat, applyGoalProposal, keepGoals, type ChatActionChild, type ChatActionResult } from '../../chat/actions.js';
 import { ACTION_LABEL, type MessageAction } from '../../../lib/chat-actions.js';
 import { postMessage, updateMessage, respond, fileInfo, downloadFile, type SlackBlock } from './client.js';
 import { plainMessage, linkButtonMessage, childPickerMessage, welcomeMessage, addChildMessage, setGoalsMessage, type ButtonPayload } from './format.js';
@@ -313,9 +313,10 @@ async function runAction(link: ChannelLink, child: FamilyChild, action: MessageA
       await postMessage(link.dmChannelId, plainMessage(`Send ${child.firstName}’s school report here — a PDF, or a clear photo of each page.`));
       return;
     case 'set_goals':
-    case 'update_goals':
-      result = await setGoalsFromChat(target);
-      break;
+      // A button tap can open a form, but this action arrives without one to
+      // open — so it posts the Choose goals button (docs/specs/13-chosen-goals-only.md).
+      await postMessage(link.dmChannelId, setGoalsMessage(child.id, child.firstName));
+      return;
     case 'build_plan':
     case 'build_plan_anyway':
       result = await buildPlanFromChat(target);

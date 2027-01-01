@@ -7,6 +7,8 @@ export interface ChildRow {
   familyId: string;
   dob: string;
   firstName: string;
+  grade: string | null;
+  board: string | null;
   /**
    * For the planning agent's find_nearby_resources tool
    * (docs/specs/08-orchestrator-chat.md). lat/lng come from the autocomplete
@@ -20,13 +22,15 @@ export interface ChildRow {
 }
 
 export async function getChild(childId: string): Promise<ChildRow> {
-  const { data, error } = await serviceClient().from('children').select('id, family_id, dob, first_name, lat, lng, city, pincode').eq('id', childId).single();
+  const { data, error } = await serviceClient().from('children').select('id, family_id, dob, first_name, grade, board, lat, lng, city, pincode').eq('id', childId).single();
   if (error || !data) throw new Error(`child ${childId} not found: ${error?.message ?? 'no row'}`);
   return {
     id: data.id,
     familyId: data.family_id,
     dob: data.dob,
     firstName: data.first_name,
+    grade: data.grade ?? null,
+    board: data.board ?? null,
     lat: data.lat ?? null,
     lng: data.lng ?? null,
     city: data.city ?? null,

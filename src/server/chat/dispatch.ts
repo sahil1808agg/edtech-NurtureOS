@@ -10,13 +10,16 @@ import {
   RequestReportReanalysisArgs,
   FindNearbyResourcesArgs,
   UpdateChildProfileArgs,
-  UpdateGoalsArgs,
+  AddGoalArgs,
+  DropGoalArgs,
 } from './tools.js';
 import { getFindingForEdit, updateFinding } from '../db/findings.js';
 import {
   getPlanActivityForEdit,
   updatePlanActivity,
   getChild,
+  ageMonthsFromDob,
+  getParentWeeklyMinutes,
   getTargetFindings,
   setFamilyInterests,
 } from '../db/plans.js';
@@ -24,7 +27,11 @@ import { getChildProfile, updateChildProfile as saveChildProfile } from '../db/c
 import { enqueue } from '../queue/enqueue.js';
 import { requestGoalsGeneration } from '../pipeline/request-goals-generation.js';
 import { requestCyclesStart } from '../pipeline/request-cycles-start.js';
-import { childHasGoals } from '../db/goals.js';
+import { childHasGoals, getGoals, getActiveCycles, updateGoal, completeCycle } from '../db/goals.js';
+import { rescheduleGoals } from '../db/goal-schedule.js';
+import { weeklyCapacity } from '../goals/capacity.js';
+import { fitNewGoals } from '../goals/goal-changes.js';
+import type { FindingArea } from '../../lib/finding-areas.js';
 import { searchNearbyPlaces, geocodeAddress } from '../places/google-places.js';
 import type { PlanGenerateJobData, PlanGenerateAudit } from '../queue/jobs/plan-generate.js';
 
@@ -92,8 +99,10 @@ export async function dispatchTool(name: string, rawArgs: unknown, ctx: ToolDisp
       return requestReportReanalysis(parsed.data as ReturnType<(typeof RequestReportReanalysisArgs)['parse']>, ctx);
     case 'regenerate_plan':
       return regeneratePlan(ctx);
-    case 'update_goals':
-      return updateGoals(parsed.data as ReturnType<(typeof UpdateGoalsArgs)['parse']>, ctx);
+    case 'add_goal':
+      return addGoal(parsed.data as ReturnType<(typeof AddGoalArgs)['parse']>, ctx);
+    case 'drop_goal':
+      return dropGoal(parsed.data as ReturnType<(typeof DropGoalArgs)['parse']>, ctx);
     case 'build_plan':
       return buildPlan(ctx);
     case 'update_family_interests':
@@ -123,7 +132,7 @@ async function regeneratePlan(ctx: ToolDispatchContext): Promise<ToolDispatchRes
     return {
       ok: false,
       summary: '',
-      error: { code: 'ON_GOALS', message: 'this child is on long-term goals — use update_goals to change the goals, or build_plan to plan the next few weeks for them' },
+      error: { code: 'ON_GOALS', message: 'this child is on long-term goals — use add_goal or drop_goal to change the goals, or build_plan to plan the next few weeks for them' },
     };
   }
 
@@ -167,19 +176,72 @@ async function regeneratePlan(ctx: ToolDispatchContext): Promise<ToolDispatchRes
 }
 
 /**
- * Sets up or updates the child's long-term goals in the background
- * (goals.generate, spec 09 flows 1 and 5), passing the parent's request
- * through as-is. Same entry point as the "Set long-term goals" button, but
- * allowed to update an existing set.
+ * Adds one goal the parent asked for, in their words
+ * (docs/specs/13-chosen-goals-only.md). Checked here, before anything is
+ * queued: not a goal the child already has, and room in the week alongside
+ * the current goals — existing goals are never pushed out, so when there's
+ * no room the agent asks the parent which to drop. goals.generate then plans
+ * it and posts the result in this chat.
  */
-async function updateGoals(args: { request: string }, ctx: ToolDispatchContext): Promise<ToolDispatchResult> {
-  const result = await requestGoalsGeneration(ctx.childId, { allowUpdate: true, parentRequest: args.request });
+async function addGoal(args: { title: string; area?: FindingArea }, ctx: ToolDispatchContext): Promise<ToolDispatchResult> {
+  const title = args.title.trim();
+  const goals = await getGoals(ctx.childId, { statuses: ['active'] });
+  const list = goals.map(g => `[${g.id}] ${g.title}`).join('; ');
+
+  if (goals.some(g => g.title.trim().toLowerCase() === title.toLowerCase())) {
+    return { ok: false, summary: '', error: { code: 'ALREADY_A_GOAL', message: `the child already has the goal "${title}"` } };
+  }
+
+  const child = await getChild(ctx.childId);
+  const capacity = weeklyCapacity(ageMonthsFromDob(child.dob), await getParentWeeklyMinutes(child.familyId));
+  // An unknown area is checked at the strictest minimum dose, so a goal
+  // that's let through here also fits once the model picks its area.
+  const { fits } = fitNewGoals([{ area: args.area ?? 'reading_writing' }], goals, capacity);
+  if (fits.length === 0) {
+    return {
+      ok: false,
+      summary: '',
+      error: {
+        code: 'NO_ROOM',
+        message: `no room in the week for another goal alongside the current ones (${list}). Ask the parent which one to drop; once they say, call drop_goal and then add_goal again.`,
+      },
+    };
+  }
+
+  const result = await requestGoalsGeneration(ctx.childId, { chosenGoals: [{ title, area: args.area ?? null, suggestionId: null }] });
   if (!result.ok) return { ok: false, summary: '', error: { code: 'NOT_STARTED', message: result.error } };
 
-  await writeAudit(ctx, 'update_goals', 'child', ctx.childId, null, { request: args.request, mode: result.mode });
+  await writeAudit(ctx, 'add_goal', 'child', ctx.childId, null, { title, area: args.area ?? null });
   return {
     ok: true,
-    summary: `Started ${result.mode === 'update' ? 'updating the goals' : 'setting up long-term goals'} in the background for: "${args.request}". The result is posted in this chat by itself in a minute or two — do not describe any goals now; tell the parent it's on its way.`,
+    summary: `Started adding the goal "${title}" in the background. It is planned and posted in this chat by itself in a minute or two — do not describe its activities now; tell the parent it's on its way.`,
+  };
+}
+
+/**
+ * Drops one of the child's goals: it's retired, its running cycle is closed,
+ * and the schedule is rebuilt without it — the same as a goal retired
+ * before spec 13, but only ever because the parent said so. No model call.
+ */
+async function dropGoal(args: { goalId: string }, ctx: ToolDispatchContext): Promise<ToolDispatchResult> {
+  const goals = await getGoals(ctx.childId, { statuses: ['active'] });
+  const goal = goals.find(g => g.id === args.goalId);
+  if (!goal) {
+    return { ok: false, summary: '', error: { code: 'NOT_FOUND', message: "that isn't one of this child's current goals — check the ids in Current plan" } };
+  }
+
+  await updateGoal(goal.id, { status: 'retired' });
+  const cycle = (await getActiveCycles(ctx.childId)).find(c => c.goalId === goal.id);
+  if (cycle) {
+    await completeCycle(cycle.id, { activities: [], removedActivityIds: [], parentNotes: 'Goal dropped', checkpointAnswer: null });
+    await rescheduleGoals(ctx.childId);
+  }
+
+  await writeAudit(ctx, 'drop_goal', 'child_goal', goal.id, { title: goal.title, status: 'active' }, { status: 'retired' });
+  const left = goals.length - 1;
+  return {
+    ok: true,
+    summary: `Dropped the goal "${goal.title}"${cycle ? ' and stopped its plan' : ''}. ${left === 0 ? 'The child has no goals now.' : `${left} goal${left === 1 ? '' : 's'} left.`}`,
   };
 }
 

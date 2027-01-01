@@ -1,0 +1,193 @@
+{
+  "ranAt": "2027-01-01T05:16:27.576Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "goals-008",
+      "description": "Young child (4 years), no device. Parent asked for more arts and crafts and no glitter. Parent set 60 min/week.",
+      "verdict": "PASS",
+      "checks": {
+        "growthFirst": {
+          "pass": true,
+          "detail": "1 goal(s) on developing areas (2 area(s)); expected at least 1."
+        },
+        "withinLimit": {
+          "pass": true,
+          "detail": "2 goal(s) kept, 2 of 2 returned marked active; limit 2."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "communication 14d, reading_writing 14d"
+        },
+        "strengthGoal": {
+          "pass": true,
+          "detail": "Built on a strength: \"Tell long, imaginative stories with a clear beginning, middle and end\"."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Weekly library storytime\" L2, \"Weekly art and craft class\" L2."
+        },
+        "include: arts and crafts": {
+          "pass": true,
+          "detail": "In \"Tell long, imaginative stories with a clear beginning, middle and end\", \"Hold a pencil with control and write letters clearly\" [keyword]"
+        },
+        "exclude: glitter": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 2,
+      "weeklyMinutes": 60,
+      "goals": [
+        {
+          "existingGoalId": null,
+          "title": "Tell long, imaginative stories with a clear beginning, middle and end",
+          "area": "communication",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Tells a several-minute story in order with a beginning, middle and end, adding details about characters and places",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000002"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Picture-card story retell",
+              "instructions": "Draw three or four pictures from a story you both know, then mix them up so the child orders and retells the story, which practises story structure.",
+              "steps": [
+                "Draw three or four simple pictures from a story you both know",
+                "Mix the pictures and ask the child to put them back in the right order",
+                "Ask the child to tell the story while pointing at each picture",
+                "Prompt with 'what happened next?' when they pause"
+              ],
+              "materials": [
+                "Paper",
+                "Crayons or colour pencils"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly library storytime",
+              "instructions": "Take the child to a story session at the local library once a week, then ask them to retell the story on the way home.",
+              "steps": [
+                "Find a weekly children's story session at a nearby library",
+                "Listen along with the child and notice the characters and the problem in the story",
+                "On the way home, ask the child to retell the story in their own words",
+                "Ask what they would have done differently at the end"
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids library storytime"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Toy-and-puppet storytelling",
+              "instructions": "Set out a few toys or sock puppets and ask the child to make up a story with a character, a place and something that goes wrong.",
+              "steps": [
+                "Choose two toys or puppets to be the characters",
+                "Ask the child where the story happens",
+                "Prompt for a problem and how the character solves it",
+                "Retell the story back with extra detail so the child hears a fuller version"
+              ],
+              "materials": [
+                "Two or three toys or sock puppets"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        },
+        {
+          "existingGoalId": null,
+          "title": "Hold a pencil with control and write letters clearly",
+          "area": "reading_writing",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Traces lines and shapes with a steady grip and writes their name with controlled strokes",
+          "sourceFindingIds": [
+            "a8000000-0000-4000-8000-000000000001"
+          ],
+          "sourcePreference": null,
+          "status": "active",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Trace lines, curves and zigzags",
+              "instructions": "Draw dotted lines, curves and zigzags for the child to trace with a crayon, which builds steady pencil control.",
+              "steps": [
+                "Draw a few dotted lines, curves and zigzags on a sheet of paper",
+                "Show the child how to start at one end and follow the dots slowly",
+                "Let the child trace each line, then try drawing the shapes freehand",
+                "Praise slow, steady strokes rather than speed"
+              ],
+              "materials": [
+                "Paper",
+                "Crayons or thick pencils"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Weekly art and craft class",
+              "instructions": "Join a weekly art and craft session where the child draws, paints and cuts, giving plenty of relaxed practice with pencils and scissors.",
+              "steps": [
+                "Find a weekly art and craft class for young children nearby",
+                "Let the child choose what to draw or make at each session",
+                "At home, keep the drawings in a folder and look through them together",
+                "Ask the child to tell you about what they made"
+              ],
+              "materials": [],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids art and craft class"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Playdough squeezing and bead threading",
+              "instructions": "Squeezing playdough and threading beads strengthens the hand and finger muscles that steady a pencil.",
+              "steps": [
+                "Give the child a ball of playdough to squeeze, roll and pinch",
+                "Show how to press thumb and fingers together to make small shapes",
+                "Set out large beads and a lace for threading",
+                "Thread together a bracelet, keeping the beads moving steadily"
+              ],
+              "materials": [
+                "Playdough",
+                "Large beads",
+                "Threading lace"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ],
+          "origin": "report"
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "promptVersion": "goals:8",
+      "latencyMs": 17096
+    }
+  ]
+}

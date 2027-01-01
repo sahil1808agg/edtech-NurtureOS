@@ -5,11 +5,13 @@
  * knows them. Shared by the app thread (ChatThread) and Slack
  * (server/channels/slack/format.ts); free of server imports.
  */
-export type MessageAction = 'set_goals' | 'update_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals' | 'see_today';
+export type MessageAction = 'set_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals' | 'see_today';
 
 export const ACTION_LABEL: Record<MessageAction, string> = {
-  set_goals: 'Set long-term goals',
-  update_goals: 'Update goals from this report',
+  // Opens goal setup (app) or the Choose goals form (Slack) — goals come only
+  // from the parent (docs/specs/13-chosen-goals-only.md). The retired
+  // 'update_goals' is now unknown, so old buttons for it no longer show.
+  set_goals: 'Choose goals',
   build_plan: 'Build a plan',
   build_plan_anyway: 'Build a plan without a report',
   upload_report: 'Upload school report',
