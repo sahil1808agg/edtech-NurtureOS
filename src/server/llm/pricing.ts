@@ -49,7 +49,8 @@ const PRICING: Record<string, Record<string, TokenPricing>> = {
     'mistralai/ministral-3b-2512': { input: 0.1, output: 0.1 },
     'meta/muse-ember': { input: 0.1, output: 0.5 },
     'deepseek/deepseek-v4.1-flash-1017': { input: 0.02, output: 0.2 },
-    'deepseek/deepseek-v4.1-flash-1214': { input: 0.0225, output: 0.09 },
+    // Cached input is $0.0006/M, but cached tokens aren't tracked yet, so all input is priced at the full rate.
+    'deepseek/deepseek-v4.1-flash-1214': { input: 0.03, output: 0.12 },
   },
 };
 

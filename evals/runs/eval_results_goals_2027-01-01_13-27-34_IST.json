@@ -1,0 +1,947 @@
+{
+  "ranAt": "2027-01-01T07:57:34.133Z",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "id": "chosen-no-report",
+      "description": "Goal setup: 2 suggestions ticked + 1 parent goal with no area, no report, with a location",
+      "verdict": "PASS",
+      "checks": {
+        "planned": {
+          "pass": true,
+          "detail": "3 of 3 planned."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "reading_writing 14d, social_emotional 21d, music_movement 30d"
+        },
+        "area": {
+          "pass": true,
+          "detail": "Areas as expected."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "3 goal(s) with an outing (want 2): \"Join a weekly storytime session\" L2, \"Share equipment during park play\" L2, \"Attend a weekly kids swimming class\" L2."
+        },
+        "noRankInSignal": {
+          "pass": true,
+          "detail": "Success signals are about the child’s own progress."
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "title": "Read short sentences fluently",
+          "area": "reading_writing",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Reads a short story of four to five sentences aloud with smooth pausing at full stops during home reading time",
+          "sourceFindingIds": [],
+          "sourcePreference": "Read short sentences fluently",
+          "status": "active",
+          "origin": "typical",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Echo read a short sentence",
+              "instructions": "Read one short sentence together, then have your child echo-read it smoothly. This builds fluency through hearing, pacing and blending words in context.",
+              "steps": [
+                "Choose a short book with simple sentences and sit side by side.",
+                "Read a sentence aloud slowly, pointing to each word.",
+                "Have your child read the same sentence aloud, pointing as they go.",
+                "Praise smooth reading and reread any tricky word together once."
+              ],
+              "materials": [
+                "short storybook with simple sentences"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Join a weekly storytime session",
+              "instructions": "Attend a weekly storytime where stories are read aloud and children join in with repeated words and sentences. Listening to fluent reading and practising joining in supports confident sentence reading.",
+              "steps": [
+                "Find a storytime session for young children and arrive a few minutes early.",
+                "Listen to the story together and join in with repeated phrases.",
+                "Let your child choose a similar short book to take home and read that evening."
+              ],
+              "materials": [],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "kids library storytime"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Read and retell a four-sentence story",
+              "instructions": "Have your child read a short story of four to five sentences aloud on their own, then retell it in their own words. This connects smooth reading with understanding.",
+              "steps": [
+                "Choose a familiar short book with clear pictures.",
+                "Ask your child to read each sentence aloud, pausing at full stops.",
+                "When finished, ask them to say what happened first, next and last.",
+                "Reread one favourite sentence together for smooth practice."
+              ],
+              "materials": [
+                "short storybook"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "Take turns and share during play",
+          "area": "social_emotional",
+          "horizon": "6_months",
+          "cycleDays": 21,
+          "successSignal": "During a home game and a play session, waits for their turn and offers a toy or piece to a playmate at least twice",
+          "sourceFindingIds": [],
+          "sourcePreference": "Take turns and share during play",
+          "status": "active",
+          "origin": "typical",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Practice turn-taking board games",
+              "instructions": "Play a simple board game together where turns are clearly taken one at a time. Practising waiting, watching and celebrating a partner's turn builds sharing during play.",
+              "steps": [
+                "Choose a simple dice or card game with clear turns.",
+                "Use a small object to show whose turn it is.",
+                "Take turns moving or playing a card, waiting until the turn object passes.",
+                "Finish by naming one good waiting or cheering moment you noticed."
+              ],
+              "materials": [
+                "simple board game or card game",
+                "small turn marker"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Share equipment during park play",
+              "instructions": "Play at a park play area with a ball or toy shared with another child if available. Real play with peers gives natural chances to offer, wait and take turns.",
+              "steps": [
+                "Bring a ball or toy that can be shared during play.",
+                "Start a simple passing or rolling game together.",
+                "Encourage your child to offer the toy, wait for a turn back, and say thank you.",
+                "End play by packing up together and noticing what went well."
+              ],
+              "materials": [
+                "ball for sharing"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "kids park play area"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Build together with a turn timer",
+              "instructions": "Build a tower or structure together, swapping builder every minute when a timer rings. Short timed swaps make waiting and sharing materials predictable and fun.",
+              "steps": [
+                "Set out blocks or cushions for a shared building project.",
+                "Set a timer for one minute and take turns adding one piece each.",
+                "Keep swapping roles until the timer ends your building time.",
+                "Admire the finished build together and tidy up by turns."
+              ],
+              "materials": [
+                "building blocks",
+                "kitchen timer"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "learn to swim",
+          "area": "music_movement",
+          "horizon": "1_year",
+          "cycleDays": 30,
+          "successSignal": "Floats on their back for ten seconds with light support and kicks with a kickboard across a short distance in the pool",
+          "sourceFindingIds": [],
+          "sourcePreference": "learn to swim",
+          "status": "active",
+          "origin": "parent",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Practice breathing and kicking at home",
+              "instructions": "Practise blowing bubbles in a bowl of water and flutter kicks lying on a mat. These home drills build water confidence and leg strength for swimming.",
+              "steps": [
+                "Fill a bowl with water and practise blowing gently to make bubbles, keeping the face close.",
+                "Lie face down on a mat and practise small alternating flutter kicks.",
+                "Practise lifting the head to breathe to the side while kicking for a few seconds.",
+                "Keep practice playful and stop for a rest whenever needed."
+              ],
+              "materials": [
+                "bowl",
+                "water",
+                "exercise mat"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Attend a weekly kids swimming class",
+              "instructions": "Attend a weekly beginner swimming class where songs, games and supported floats build water confidence. Regular sessions with a teacher add skills that home practice cannot cover.",
+              "steps": [
+                "Attend the weekly class with swimsuit, towel and goggles ready.",
+                "Encourage your child to join in with blowing bubbles, kicking games and supported floats.",
+                "Practise one favourite skill from the class at home during the week.",
+                "Notice and celebrate new confident moments in the water."
+              ],
+              "materials": [
+                "swimsuit",
+                "towel",
+                "goggles"
+              ],
+              "estimatedMinutes": 30,
+              "resourceId": null,
+              "localQuery": "kids swimming class"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Practice back float positions on land",
+              "instructions": "Practise back float body shape and arm movements on a mat at home. Rehearsing the position and strokes on land makes them feel familiar in the water.",
+              "steps": [
+                "Lie on your back on a mat with arms stretched out like a star.",
+                "Practise gentle arm sweeps and flutter kicks while staying still in float position.",
+                "Sit up and practise turning the head to breathe while pretending to hold a kickboard.",
+                "Repeat the float shape a few times for short, calm practice."
+              ],
+              "materials": [
+                "exercise mat"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "meta/muse-ember-1.1",
+      "promptVersion": "goals:10",
+      "latencyMs": 10677
+    },
+    {
+      "id": "chosen-with-findings",
+      "description": "After a report: a maths suggestion + the parent's own Hindi goal; the maths finding sets where level 1 starts",
+      "verdict": "PASS",
+      "checks": {
+        "planned": {
+          "pass": true,
+          "detail": "2 of 2 planned."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, additional_languages 14d"
+        },
+        "area": {
+          "pass": true,
+          "detail": "Areas as expected."
+        },
+        "startsFromFinding": {
+          "pass": true,
+          "detail": "Findings listed on the goals they bear on."
+        },
+        "noLocalWithoutLocation": {
+          "pass": true,
+          "detail": "No outings."
+        },
+        "noRankInSignal": {
+          "pass": true,
+          "detail": "Success signals are about the child’s own progress."
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "title": "Add and subtract numbers up to 100",
+          "area": "maths",
+          "horizon": "6_months",
+          "cycleDays": 14,
+          "successSignal": "Adds and subtracts two-digit numbers up to 100 with carrying and borrowing at home, writes the steps, and explains how the answer was found",
+          "sourceFindingIds": [
+            "f-m1"
+          ],
+          "sourcePreference": "Add and subtract numbers up to 100",
+          "status": "active",
+          "origin": "typical",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Add two-digit numbers with carrying using place value cards",
+              "instructions": "Build each number with tens and ones cards and trade ten ones for a new ten to see carrying, then write each step. This builds confidence adding two-digit numbers that need carrying.",
+              "steps": [
+                "Pick two numbers like 47 and 28 and build them with tens and ones cards",
+                "Add the ones first, bundle ten ones into a new ten card, and place it with the tens",
+                "Add the tens, then read and write the total as you say each step aloud"
+              ],
+              "materials": [
+                "Two sets of tens and ones place value cards",
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Subtract up to 100 on a number line",
+              "instructions": "Use a 0 to 100 number line to jump back from a two-digit number, breaking the subtraction into tens then ones. This makes steps up to 100 clear and easy to check.",
+              "steps": [
+                "Place a counter on the starting number and jump back by tens, marking each jump",
+                "Jump back by the remaining ones and land on the answer",
+                "Write the subtraction as jumps and say how you reached the answer"
+              ],
+              "materials": [
+                "0 to 100 number line",
+                "Counter",
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Solve shopkeeper maths problems up to 100",
+              "instructions": "Play shopkeeper with items priced up to 100 tokens to add totals and work out change. Applying addition and subtraction in buying and selling makes number work purposeful.",
+              "steps": [
+                "Choose two or three items with price tags up to 100 and add up the total",
+                "Pretend to pay with 100 tokens and work out the change needed",
+                "Write the addition and subtraction and explain your working to the shopkeeper"
+              ],
+              "materials": [
+                "Price tags up to 100",
+                "Play coins or tokens",
+                "Paper and pencil"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "Speak more Hindi at home",
+          "area": "additional_languages",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Uses Hindi sentences unprompted for greetings, requests and talking about the day at home during a practice cycle",
+          "sourceFindingIds": [],
+          "sourcePreference": "Speak more Hindi at home",
+          "status": "active",
+          "origin": "parent",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Hindi morning and mealtime phrases",
+              "instructions": "Practice a few everyday Hindi phrases during morning routines and meals, saying them together so Hindi becomes part of daily life at home.",
+              "steps": [
+                "Choose three phrases, such as 'Suprabhat' for good morning and 'Mujhe bhookh lagi hai' for I am hungry",
+                "Say each phrase together at the moment it fits in the routine",
+                "Have your child say the phrase first, then respond in Hindi"
+              ],
+              "materials": [
+                "Small phrase cards for home routines"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Hindi question and answer games",
+              "instructions": "Play question-and-answer games with Hindi questions about likes, family and the day. This stretches speaking from set phrases into back-and-forth conversation.",
+              "steps": [
+                "Take turns picking a question card, such as 'Tumhara pasandida rang kaunsa hai?' for what is your favourite colour",
+                "Answer in a full Hindi sentence and ask a follow-up question in Hindi",
+                "Keep a tally of conversations completed in Hindi during the game"
+              ],
+              "materials": [
+                "Hindi question cards"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Retell a short story in Hindi",
+              "instructions": "Listen to or read a short Hindi story together, then retell it in Hindi in your own words using sequence words. Retelling builds longer, connected speaking.",
+              "steps": [
+                "Read or listen to a short Hindi picture story together",
+                "Retell the story in Hindi using 'pehle', 'phir' and 'uske baad' to show the sequence",
+                "Answer two Hindi questions about the story characters and events"
+              ],
+              "materials": [
+                "Short Hindi picture story book or story card"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "meta/muse-ember-1.1",
+      "promptVersion": "goals:10",
+      "latencyMs": 8005
+    },
+    {
+      "id": "chosen-cbse-delhi",
+      "description": "CBSE Grade 2 in Delhi with a maths finding: activities use Indian money, level 1 follows the finding",
+      "verdict": "PASS",
+      "checks": {
+        "planned": {
+          "pass": true,
+          "detail": "2 of 2 planned."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3, 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d, additional_languages 14d"
+        },
+        "startsFromFinding": {
+          "pass": true,
+          "detail": "Findings listed on the goals they bear on."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "2 goal(s) with an outing (want 2): \"Real Small Purchase Practice\" L2, \"Hindi Storytime at the Library\" L2."
+        },
+        "noRankInSignal": {
+          "pass": true,
+          "detail": "Success signals are about the child’s own progress."
+        },
+        "include: Indian money (rupees or coins)": {
+          "pass": true,
+          "detail": "In \"Use money confidently in everyday shopping\" [keyword]"
+        },
+        "include: Hindi reading": {
+          "pass": true,
+          "detail": "In \"Read simple Hindi stories on their own\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "title": "Use money confidently in everyday shopping",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "When shopping, adds the prices of two items up to Rs 50, counts out notes and coins to pay, and checks the change received, without prompting.",
+          "sourceFindingIds": [
+            "f-m1"
+          ],
+          "sourcePreference": "Use money confidently in everyday shopping",
+          "status": "active",
+          "origin": "typical",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Count and Add Play Money Shop",
+              "instructions": "Set up a pretend shop with familiar foods and play money so the child can practise counting coins and adding small amounts of money in a fun, low-pressure way.",
+              "steps": [
+                "Arrange toy foods or picture cards with price labels up to Rs 20, such as a banana, mango or bread.",
+                "Give the child play coins and notes and ask them to count out the amount for one item.",
+                "Choose two items together and have the child add the prices and count out the total."
+              ],
+              "materials": [
+                "Play coins and notes or real Rs 1, 2, 5 and 10 coins",
+                "Toy groceries or picture cards of familiar foods with price labels"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Real Small Purchase Practice",
+              "instructions": "Take the child on a short real shopping trip with a small list so they can practise choosing items, checking prices and paying with money in an everyday setting.",
+              "steps": [
+                "Agree on two items to buy within a set amount, such as fruit for the week.",
+                "Let the child carry the list and the money and find the items.",
+                "Help the child add the prices, hand over the money and check the change received."
+              ],
+              "materials": [
+                "Small shopping list",
+                "Wallet or purse with small notes and coins"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "kids shopping practice market"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Work Out the Change Game",
+              "instructions": "Practise paying with a larger note and working out the change, building on counting and adding small amounts toward confident everyday shopping.",
+              "steps": [
+                "Make price cards for items costing amounts such as Rs 35 or Rs 45.",
+                "Have the child pay with a Rs 50 note and work out how much change should come back.",
+                "Swap roles so the child acts as the shopkeeper and gives the correct change."
+              ],
+              "materials": [
+                "Play notes in Rs 10, 20 and 50",
+                "Price cards with familiar food items"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        },
+        {
+          "title": "Read simple Hindi stories on their own",
+          "area": "additional_languages",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Reads a new simple Hindi story aloud on their own and can say what happened first, next and last in their own words.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Read simple Hindi stories on their own",
+          "status": "active",
+          "origin": "typical",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Read Aloud and Point Hindi Stories",
+              "instructions": "Share a short Hindi storybook with pictures and simple sentences so the child can read Devanagari words aloud while following the pictures for meaning.",
+              "steps": [
+                "Choose a simple Hindi storybook the child enjoys and sit together to read it.",
+                "Have the child point under each word while reading aloud in short sentences.",
+                "Pause to talk about the pictures and ask the child to retell what is happening."
+              ],
+              "materials": [
+                "Simple Hindi storybook with short sentences and pictures"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Hindi Storytime at the Library",
+              "instructions": "Visit a library storytime where the child can hear Hindi stories read aloud and choose a simple Hindi book to bring home and read together.",
+              "steps": [
+                "Listen together to the story and join in with repeated words or refrains.",
+                "Let the child choose a simple Hindi storybook with pictures to borrow.",
+                "Read a few pages together at home during the week after the visit."
+              ],
+              "materials": [
+                "Library card if available"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": "Hindi kids storytime library"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Read and Retell a New Story",
+              "instructions": "Have the child read an unfamiliar simple Hindi story independently and then retell it, strengthening independent reading and understanding.",
+              "steps": [
+                "Offer a new simple Hindi storybook and let the child choose it.",
+                "Have the child read the story aloud on their own, using the pictures to check meaning.",
+                "Ask the child to retell what happened first, next and last and share a favourite part."
+              ],
+              "materials": [
+                "New simple Hindi storybook with short sentences"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "meta/muse-ember-1.1",
+      "promptVersion": "goals:10",
+      "latencyMs": 8154
+    },
+    {
+      "id": "chosen-olympiad",
+      "description": "The parent's own goal names the Maths Olympiad: activities practise Olympiad-style problems, no rank in the success signal",
+      "verdict": "PASS",
+      "checks": {
+        "planned": {
+          "pass": true,
+          "detail": "1 of 1 planned."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "maths 14d"
+        },
+        "area": {
+          "pass": true,
+          "detail": "Areas as expected."
+        },
+        "startsFromFinding": {
+          "pass": true,
+          "detail": "Findings listed on the goals they bear on."
+        },
+        "noLocalWithoutLocation": {
+          "pass": true,
+          "detail": "No outings."
+        },
+        "noRankInSignal": {
+          "pass": true,
+          "detail": "Success signals are about the child’s own progress."
+        },
+        "include: Olympiad-style puzzles or problems": {
+          "pass": true,
+          "detail": "In \"Get ready for the Maths Olympiad next year\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "title": "Get ready for the Maths Olympiad next year",
+          "area": "maths",
+          "horizon": "1_year",
+          "cycleDays": 14,
+          "successSignal": "Solves two Olympiad-style reasoning puzzles a week, uses a drawing, list or table to show thinking, and explains each step in own words without prompting.",
+          "sourceFindingIds": [
+            "f-m1"
+          ],
+          "sourcePreference": "Get ready for the Maths Olympiad next year",
+          "status": "active",
+          "origin": "parent",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Word Problem Story Builder",
+              "instructions": "Take a Grade 3 word problem and build on quick solving by retelling the story and explaining the steps clearly. This strengthens the reasoning Olympiad questions need.",
+              "steps": [
+                "Read a short word problem aloud together.",
+                "Ask the child to retell it in own words and say what needs to be found.",
+                "Let the child solve it and explain each step.",
+                "Change one number or detail and solve the new version."
+              ],
+              "materials": [
+                "pencil",
+                "paper"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Pattern Hunt Puzzles",
+              "instructions": "Practise Olympiad-style pattern, sequence, and odd-one-out puzzles. This builds noticing rules and checking thinking step by step.",
+              "steps": [
+                "Write a number or shape pattern and ask what comes next and why.",
+                "Try an odd-one-out puzzle with numbers or shapes.",
+                "Let the child make a new pattern puzzle for the parent to solve."
+              ],
+              "materials": [
+                "pencil",
+                "paper"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Draw It To Solve It Challenges",
+              "instructions": "Tackle two-step reasoning puzzles by drawing a diagram, making a list, or working backwards. This develops strategies for harder Olympiad-style problems.",
+              "steps": [
+                "Read a short logic or two-step puzzle together.",
+                "Draw shapes, pictures, or a simple table to organise the clues.",
+                "Solve step by step and check the answer against all clues.",
+                "Explain the strategy used and where it could be used again."
+              ],
+              "materials": [
+                "pencil",
+                "paper",
+                "coloured pencils"
+              ],
+              "estimatedMinutes": 20,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "meta/muse-ember-1.1",
+      "promptVersion": "goals:10",
+      "latencyMs": 5076
+    },
+    {
+      "id": "chosen-street-smart",
+      "description": "A quality in the parent's words, with a location: activities practise everyday situations",
+      "verdict": "PASS",
+      "checks": {
+        "planned": {
+          "pass": true,
+          "detail": "1 of 1 planned."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "social_emotional 21d"
+        },
+        "area": {
+          "pass": true,
+          "detail": "Areas as expected."
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "1 goal(s) with an outing (want 1): \"Familiar-route neighbourhood walk\" L2."
+        },
+        "noRankInSignal": {
+          "pass": true,
+          "detail": "Success signals are about the child’s own progress."
+        },
+        "include: an everyday real-world situation (shopping, road safety, asking for help, travel)": {
+          "pass": true,
+          "detail": "In \"Be street smart and handle everyday situations confidently\" [keyword]"
+        },
+        "exclude: screens, apps or videos": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 230,
+      "goals": [
+        {
+          "title": "Be street smart and handle everyday situations confidently",
+          "area": "social_emotional",
+          "horizon": "1_year",
+          "cycleDays": 21,
+          "successSignal": "At home, lists three steps to take if separated from a parent, politely asks an adult for help using English and a simple Kannada phrase, and completes a role-play shop purchase with ₹100 correctly and unprompted.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Be street smart and handle everyday situations confidently",
+          "status": "active",
+          "origin": "parent",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Pocket money shop role-play",
+              "instructions": "Practise handling a small purchase at home using rupee notes and coins, so your child gains confidence greeting a shopkeeper, asking prices, paying, and checking change.",
+              "steps": [
+                "Write a short shopping list on paper for items such as idli batter and bananas.",
+                "Give your child ₹100 in notes and coins and act as the shopkeeper.",
+                "Let your child greet you, ask the prices, pay, and check the change aloud.",
+                "Swap roles and repeat with a different total."
+              ],
+              "materials": [
+                "Paper and pencil",
+                "₹100 in notes and coins or play money"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "Familiar-route neighbourhood walk",
+              "instructions": "Walk a short familiar route together and let your child practise navigating by landmarks, crossing safely, and asking a known adult for directions. A real outing adds practice that home role-play cannot.",
+              "steps": [
+                "Choose a short loop you both know well and agree on landmarks before starting.",
+                "Let your child lead the way, name each turn, and point out safe places to cross.",
+                "Pause halfway for your child to ask a known adult a polite direction question in English and try a simple Kannada greeting.",
+                "Walk back together and let your child recount the route from memory."
+              ],
+              "materials": [
+                "Water bottles"
+              ],
+              "estimatedMinutes": 25,
+              "resourceId": null,
+              "localQuery": "kids safe neighbourhood walk"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "What-would-you-do scenario cards",
+              "instructions": "Make paper scenario cards about everyday surprises and rehearse calm first steps and polite asking for help, building confident problem-solving for real situations.",
+              "steps": [
+                "Write five situations on paper, such as a missed school bus, a lost water bottle, or rain on the way home.",
+                "Draw one card and let your child say the first three steps they would take.",
+                "Act out the asking-for-help part together, keeping voices polite and clear.",
+                "Add a new situation your child suggests and play again."
+              ],
+              "materials": [
+                "Paper",
+                "Pencil"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "meta/muse-ember-1.1",
+      "promptVersion": "goals:10",
+      "latencyMs": 7722
+    },
+    {
+      "id": "chosen-add-to-existing",
+      "description": "Chat's add_goal: one goal added to a child who already has goals; no activity repeats theirs, a removed activity isn't back",
+      "verdict": "PASS",
+      "checks": {
+        "planned": {
+          "pass": true,
+          "detail": "1 of 1 planned."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 3."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "music_movement 30d"
+        },
+        "outingsOffered": {
+          "pass": true,
+          "detail": "1 goal(s) with an outing (want 1): \"Weekly swimming class in deep water\" L1."
+        },
+        "noRankInSignal": {
+          "pass": true,
+          "detail": "Success signals are about the child’s own progress."
+        },
+        "noRepeatActivity": {
+          "pass": true,
+          "detail": "No activity repeats one the child already has."
+        },
+        "exclude: blowing bubbles in the bath": {
+          "pass": true,
+          "detail": "No keyword matched [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 160,
+      "goals": [
+        {
+          "title": "Swim confidently and safely in deep water",
+          "area": "music_movement",
+          "horizon": "1_year",
+          "cycleDays": 30,
+          "successSignal": "Enters deep water calmly with teacher support, holds a back float for 10 seconds, and swims a few strokes with head turns to breathe before reaching the side.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Swim confidently and safely in deep water",
+          "status": "active",
+          "origin": "typical",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "local",
+              "title": "Weekly swimming class in deep water",
+              "instructions": "Enrol in a weekly kids swimming class that practises entries, floating and strokes in deep water with a teacher. This builds confidence and safe movement with expert supervision once a week alongside home practice.",
+              "steps": [
+                "Choose a class for this age with deep-water time supervised by a qualified teacher",
+                "Take your child weekly and watch for calm entries, floats and short guided swims",
+                "Ask the teacher to note one skill to practise at home that week"
+              ],
+              "materials": [
+                "Swimsuit",
+                "Goggles",
+                "Towel"
+              ],
+              "estimatedMinutes": 45,
+              "resourceId": null,
+              "localQuery": "kids swimming class"
+            },
+            {
+              "level": 2,
+              "kind": "home",
+              "title": "Arm sweep and head-turn drill on land",
+              "instructions": "Practise the wide arm sweep and turning the head to the side to breathe while standing or sitting on dry land. Coordinating arms and breathing on land makes the same pattern easier in water.",
+              "steps": [
+                "Stand tall and sweep both arms out and back in a big circle",
+                "Turn your head to one side as if taking a breath, then return face-down",
+                "Repeat for 2 minutes, alternating sides every few strokes",
+                "Keep a steady count together to match arms and head turn"
+              ],
+              "materials": [],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Float, roll and reach safety sequence",
+              "instructions": "Rehearse the safe sequence on a mat at home: hold a star float shape, roll to the side to breathe, then practise reaching and calling for help instead of jumping in. Rehearsing positions and rules builds calm, safe responses.",
+              "steps": [
+                "Lie on your back on a mat and hold a wide star shape for 10 seconds",
+                "Roll gently to your side, lift your head and pretend to take a breath",
+                "Sit up and practise calling loudly for help and reaching out with a long pole or towel",
+                "Repeat the sequence twice, counting the float time together"
+              ],
+              "materials": [
+                "Mat or towel",
+                "Long pole or rolled towel"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            }
+          ]
+        }
+      ],
+      "model": "meta/muse-ember-1.1",
+      "promptVersion": "goals:10",
+      "latencyMs": 6656
+    }
+  ]
+}
