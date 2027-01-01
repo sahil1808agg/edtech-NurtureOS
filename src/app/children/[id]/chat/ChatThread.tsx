@@ -10,7 +10,7 @@ import { supabaseBrowser } from '../../../../lib/db/browser';
 import { SourceViewer } from '../../../../components/SourceViewer';
 import { useRouter } from 'next/navigation';
 import { nextStepPrompt, isChatNextStep, type ChatNextStep, type NextStepExample } from '../../../../lib/chat-next-step';
-import { ACTION_LABEL, SECONDARY_ACTIONS, findActions, type MessageAction } from '../../../../lib/chat-actions';
+import { ACTION_LABEL, SECONDARY_ACTIONS, CHECKPOINT_ACTIONS, findActions, findCycleId, type MessageAction } from '../../../../lib/chat-actions';
 
 // Mirrors src/server/db/messages.ts's ChatMessageRow shape (as JSON over the
 // wire) — kept as a local type rather than importing the server module,
@@ -205,6 +205,11 @@ function actionRoute(action: MessageAction, toolResults: unknown): string {
     case 'build_plan':
     case 'build_plan_anyway':
       return 'cycles';
+    // A cycle's last-day checkpoint question carries its cycleId (jobs/cycles-end.ts).
+    case 'checkpoint_yes':
+    case 'checkpoint_partly':
+    case 'checkpoint_not_yet':
+      return `cycles/${findCycleId(toolResults)}/checkpoint`;
     default:
       return 'goals';
   }
@@ -707,7 +712,7 @@ export function ChatThread({
       const res = await fetch(`/api/children/${childId}/${actionRoute(action, toolResults)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fromChat: true }),
+        body: JSON.stringify(CHECKPOINT_ACTIONS.has(action) ? { action } : { fromChat: true }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -718,7 +723,12 @@ export function ChatThread({
       // they show straight away; the pending reply then keeps the polling
       // fallback running until the job replaces it, realtime or not.
       setMessages((prev) => {
-        let next = prev;
+        // An answered checkpoint question loses its buttons straight away
+        // (the server has already taken them off the stored message).
+        const cycleId = CHECKPOINT_ACTIONS.has(action) ? findCycleId(toolResults) : null;
+        let next = cycleId
+          ? prev.map((m) => (findCycleId(m.toolResults) === cycleId ? { ...m, toolResults: { cycleId, checkpointAnswer: action } } : m))
+          : prev;
         if (body.userMessage) next = upsertMessage(next, body.userMessage);
         if (body.assistantMessage) next = upsertMessage(next, body.assistantMessage);
         return next;
@@ -793,8 +803,11 @@ export function ChatThread({
           {messages.map((m, i) => {
             // Only the latest message offers its actions — once anything
             // follows it (the tap's own messages, or the parent typing),
-            // the choice has moved on.
-            const actions = i === messages.length - 1 && m.status !== 'pending' ? findActions(m.toolResults) : [];
+            // the choice has moved on. A checkpoint question is the
+            // exception: several can arrive together (one per cycle ending),
+            // so each keeps its Yes / Partly / Not yet until it's answered.
+            const found = m.status !== 'pending' ? findActions(m.toolResults) : [];
+            const actions = i === messages.length - 1 ? found : found.filter((a) => CHECKPOINT_ACTIONS.has(a));
             return (
               <Fragment key={m.id}>
                 <MessageBubble message={m} onViewEvidence={setEvidenceReport} />

@@ -168,23 +168,36 @@ only when no day in that week has room, rather than dropped.
 
 ### 4. Cycle ends (per goal, staggered) — no model call
 
-When a goal's `end_date` passes (daily job, alongside the digest), all in
-code:
+> **Revised 2027-01-01** (decided with Sahil): the next cycle starts
+> automatically, and the checkpoint is asked on the cycle's last day with
+> Yes / Partly / Not yet buttons, so the answer can shape the next cycle.
+> This replaces "Next cycle (on request)" below and decision 1's "cycles
+> only on request" for every cycle after the first. The first cycle is
+> still started by the parent ("Build a plan").
 
-1. Mark the cycle `completed` and record `outcome` from
-   `plan_activity_days` (done/skipped per activity) and any parent notes.
-2. Post a templated message in chat: "Reading goal — your 2-week cycle has
-   ended: 8 of 10 sessions done. Can she read these 5 words without help?
-   When you're ready, ask me to start the next cycle." (the checkpoint).
-3. The goal's activities drop off Today; the Goals tab shows "Cycle finished —
-   start the next one" on that goal.
+A daily job, `cycles.end` (07:00 IST, before the 07:30 Slack morning card),
+all in code:
 
-**Next cycle (on request):** the parent asks in chat or taps "Start next
-cycle". Flow 2 runs with the recorded outcome — harder, easier, or the same
-focus — and updates `progress_summary`. If the success signal looks met, the
-reply suggests marking the goal achieved and activating the next `upcoming`
-goal (the parent confirms). Several finished goals can be started in one
-request, as one call.
+1. **Last day (`end_date` = today): ask the checkpoint.** Post one message per
+   ending cycle in the app chat and, for a Slack family, the DM: "Last day of
+   this Reading cycle (focus: …). Does Aarav …?" with **Yes / Partly / Not yet**
+   buttons. Optional to answer. The answer is saved on the cycle
+   (`goal_cycles.checkpoint_answer`) and the buttons go; asked once per cycle
+   (`checkpoint_asked_at`).
+2. **Day after (`end_date` < today): close it.** Mark the cycle `completed`
+   with `outcome`: per activity, sessions scheduled / done / skipped from
+   `plan_activity_days`; removed activities; the checkpoint answer.
+3. **Start the next cycle.** Queue `cycles.start` for just those goals (not
+   goals whose first cycle the parent hasn't asked for). Flow 2 runs with the
+   recorded outcome: harder, easier, or the same focus. One message per
+   child: what each finished cycle came to ("8 of 10 sessions done"), then
+   the new cycles' summary, in the app and, for a Slack family, the DM.
+4. A retired or dropped goal's cycle is already closed (`drop_goal`), so it's
+   never restarted. A failed `cycles.start` leaves the goal without a running
+   cycle; the parent can still tap "Build a plan".
+
+Out of scope for now: suggesting a goal is achieved when the success signal
+looks met, and `progress_summary`.
 
 ### 5. Parent changes
 
@@ -329,7 +342,7 @@ Still open:
 4. Goals tab UI; Today reads from cycles.
 5. Weekly capacity (`capacity.ts`, with unit tests) — needed by steps 2–3,
    so built alongside them.
-6. Cycle-end job (flow 4, no model call) + chat message + "start next cycle"
+6. ✅ (2027-01-02) Cycle-end job (flow 4, no model call) + chat message + "start next cycle"
    request path.
 7. Remove/edit flows (flow 5), update mode for goals.
 8. Chat context + planning agent tools + eval rewrite.

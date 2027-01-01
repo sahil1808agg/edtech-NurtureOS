@@ -241,3 +241,32 @@ export function buildCyclesSummaryForChat(
     "Each day's share is on the Today tab. When a goal's cycle ends, I'll check in on how it went before planning the next one.",
   ].join('\n');
 }
+
+/**
+ * A cycle's last-day checkpoint question (jobs/cycles-end.ts, spec 09 flow 4):
+ * the parent answers Yes / Partly / Not yet, and the next cycle — started
+ * tomorrow — builds on it.
+ */
+export function buildCheckpointQuestionForChat(q: { area: FindingArea; goalTitle: string; focus: string; checkpoint: string }): string {
+  return [
+    `**Last day of this ${FINDING_AREA_LABEL[q.area]} cycle** (${q.goalTitle})`,
+    `This cycle's focus: ${q.focus}`,
+    '',
+    q.checkpoint,
+    '',
+    'Tap an answer if you can — tomorrow’s next cycle will build on it.',
+  ].join('\n');
+}
+
+/** What each finished cycle came to — the opening of the message that brings its next cycle (jobs/cycles-end.ts). */
+export function buildCyclesFinishedForChat(
+  firstName: string,
+  finished: Array<{ area: FindingArea; goalTitle: string; done: number; scheduled: number }>,
+): string {
+  const line = (f: (typeof finished)[number]) =>
+    `- **${FINDING_AREA_LABEL[f.area]}:** ${f.goalTitle} — ${f.scheduled ? `${f.done} of ${f.scheduled} sessions done` : 'no sessions were scheduled'}`;
+  return [
+    `${firstName}’s ${finished.length === 1 ? 'cycle has' : 'cycles have'} finished:`,
+    ...finished.map(line),
+  ].join('\n');
+}

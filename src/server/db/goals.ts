@@ -51,6 +51,10 @@ export interface Goal {
 }
 
 /** What happened in a cycle, recorded when it ends (spec 09, flow 4). */
+/** The three checkpoint buttons (migration 0029). */
+export type CheckpointAnswer = 'yes' | 'partly' | 'not_yet';
+export const CHECKPOINT_ANSWER_LABEL: Record<CheckpointAnswer, string> = { yes: 'Yes', partly: 'Partly', not_yet: 'Not yet' };
+
 export interface CycleOutcome {
   activities: Array<{ goalActivityId: string; title: string; scheduled: number; done: number; skipped: number }>;
   removedActivityIds: string[];
@@ -77,6 +81,10 @@ export interface GoalCycle {
   checkpoint: string;
   status: CycleStatus;
   outcome: CycleOutcome | null;
+  /** The parent's tap on the last day's checkpoint question (migration 0029), if any. */
+  checkpointAnswer: CheckpointAnswer | null;
+  /** When the cycle-end job asked it — set once, so it's asked once. */
+  checkpointAskedAt: string | null;
   activities: CycleActivity[];
 }
 
@@ -85,7 +93,7 @@ const GOAL_COLUMNS =
 const ACTIVITY_COLUMNS =
   'id, goal_id, kind, title, instructions, steps, materials, estimated_minutes, resource_id, local_query, local_place, level, status';
 const CYCLE_COLUMNS =
-  'id, goal_id, family_id, child_id, cycle_no, start_date, end_date, focus, checkpoint, status, outcome, cycle_activities(goal_activity_id, times_per_week)';
+  'id, goal_id, family_id, child_id, cycle_no, start_date, end_date, focus, checkpoint, status, outcome, checkpoint_answer, checkpoint_asked_at, cycle_activities(goal_activity_id, times_per_week)';
 
 interface GoalActivityRowDb {
   id: string;
@@ -133,6 +141,8 @@ interface CycleRowDb {
   checkpoint: string;
   status: CycleStatus;
   outcome: CycleOutcome | null;
+  checkpoint_answer: CheckpointAnswer | null;
+  checkpoint_asked_at: string | null;
   cycle_activities: Array<{ goal_activity_id: string; times_per_week: number }> | null;
 }
 
@@ -188,6 +198,8 @@ function cycleFromRow(row: CycleRowDb): GoalCycle {
     checkpoint: row.checkpoint,
     status: row.status,
     outcome: row.outcome,
+    checkpointAnswer: row.checkpoint_answer,
+    checkpointAskedAt: row.checkpoint_asked_at,
     activities: (row.cycle_activities ?? []).map(a => ({ goalActivityId: a.goal_activity_id, timesPerWeek: a.times_per_week })),
   };
 }
@@ -512,6 +524,64 @@ export async function getCyclesEndedBefore(today: string): Promise<GoalCycle[]> 
 
   if (error) throw new Error(`fetching cycles ended before ${today}: ${error.message}`);
   return ((data ?? []) as CycleRowDb[]).map(cycleFromRow);
+}
+
+/** Active cycles, across every child, whose last day is `today` and whose checkpoint hasn't been asked — the cycle-end job's "ask" list (migration 0029). */
+export async function getCyclesEndingOn(today: string): Promise<GoalCycle[]> {
+  const { data, error } = await serviceClient()
+    .from('goal_cycles')
+    .select(CYCLE_COLUMNS)
+    .eq('status', 'active')
+    .eq('end_date', today)
+    .is('checkpoint_asked_at', null);
+
+  if (error) throw new Error(`fetching cycles ending on ${today}: ${error.message}`);
+  return ((data ?? []) as CycleRowDb[]).map(cycleFromRow);
+}
+
+/**
+ * Claims asking a cycle's checkpoint: sets checkpoint_asked_at only if it's
+ * still unset. Returns false if another run got there first, so the question
+ * is posted once even if the job runs twice.
+ */
+export async function markCheckpointAsked(cycleId: string): Promise<boolean> {
+  const { data, error } = await serviceClient()
+    .from('goal_cycles')
+    .update({ checkpoint_asked_at: new Date().toISOString() })
+    .eq('id', cycleId)
+    .is('checkpoint_asked_at', null)
+    .select('id');
+
+  if (error) throw new Error(`marking checkpoint asked for cycle ${cycleId}: ${error.message}`);
+  return (data ?? []).length > 0;
+}
+
+/**
+ * Saves the parent's checkpoint answer on one of this child's cycles. On a
+ * cycle that has already closed it's copied into `outcome` too, so a late
+ * answer still reaches the cycle after next. Returns the cycle, or null if
+ * it isn't this child's.
+ */
+export async function saveCheckpointAnswer(childId: string, cycleId: string, answer: CheckpointAnswer): Promise<GoalCycle | null> {
+  const cycle = await getCycle(cycleId);
+  if (!cycle || cycle.childId !== childId) return null;
+
+  const patch: Record<string, unknown> = { checkpoint_answer: answer };
+  if (cycle.outcome) patch.outcome = { ...cycle.outcome, checkpointAnswer: CHECKPOINT_ANSWER_LABEL[answer] };
+  const { error } = await serviceClient().from('goal_cycles').update(patch).eq('id', cycleId);
+  if (error) throw new Error(`saving checkpoint answer for cycle ${cycleId}: ${error.message}`);
+  return { ...cycle, checkpointAnswer: answer };
+}
+
+/** The done / skipped / to-do status of every scheduled day in a cycle — what its outcome is counted from. */
+export async function getCycleDays(cycleId: string): Promise<Array<{ goalActivityId: string; status: 'todo' | 'done' | 'skipped' }>> {
+  const { data, error } = await serviceClient()
+    .from('plan_activity_days')
+    .select('goal_activity_id, status')
+    .eq('cycle_id', cycleId);
+
+  if (error) throw new Error(`fetching scheduled days for cycle ${cycleId}: ${error.message}`);
+  return (data ?? []).map(r => ({ goalActivityId: r.goal_activity_id as string, status: r.status as 'todo' | 'done' | 'skipped' }));
 }
 
 /** Replaces a running cycle's activities — used when one is removed and the cycle is refilled (goal-schedule.ts). */

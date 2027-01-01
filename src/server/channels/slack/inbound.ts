@@ -6,7 +6,7 @@ import { setActivityDayStatus } from '../../db/schedule.js';
 import { setGoalActivityDayStatus } from '../../db/goal-schedule.js';
 import { runChatTurn } from '../../chat/turn.js';
 import { attachReportToChat } from '../../chat/attachments.js';
-import { buildPlanFromChat, applyGoalProposal, keepGoals, type ChatActionChild, type ChatActionResult } from '../../chat/actions.js';
+import { buildPlanFromChat, applyGoalProposal, keepGoals, answerCheckpoint, type ChatActionChild, type ChatActionResult } from '../../chat/actions.js';
 import { ACTION_LABEL, type MessageAction } from '../../../lib/chat-actions.js';
 import { postMessage, updateMessage, respond, fileInfo, downloadFile, type SlackBlock } from './client.js';
 import { plainMessage, linkButtonMessage, childPickerMessage, welcomeMessage, addChildMessage, setGoalsMessage, type ButtonPayload } from './format.js';
@@ -328,6 +328,13 @@ async function runAction(link: ChannelLink, child: FamilyChild, action: MessageA
         return;
       }
       result = action === 'apply_goal_changes' ? await applyGoalProposal(target, proposalId) : await keepGoals(target, proposalId);
+      break;
+    case 'checkpoint_yes':
+    case 'checkpoint_partly':
+    case 'checkpoint_not_yet':
+      // The button's id field carries the cycle here (format.ts messageButtons).
+      if (!proposalId) return;
+      result = await answerCheckpoint(target, proposalId, action);
       break;
   }
 

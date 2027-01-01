@@ -1,6 +1,8 @@
-import { getConversationByChild } from '../db/conversations.js';
-import { appendMessage, getPendingJobMessage, updateMessage } from '../db/messages.js';
-import { deliverIfSlack } from '../channels/slack/deliver.js';
+import { getConversationByChild, getOrCreateConversation } from '../db/conversations.js';
+import { appendMessage, getPendingJobMessage, updateMessage, type ChatMessageRow } from '../db/messages.js';
+import { deliverIfSlack, deliverToSlack } from '../channels/slack/deliver.js';
+import { getSlackLinksForFamily } from '../db/channel-links.js';
+import { slackConfigured } from '../channels/slack/client.js';
 
 /**
  * Goals and plans are built by background jobs (goals.generate, cycles.start)
@@ -64,4 +66,34 @@ export async function postJobResult(childId: string, job: BackgroundJob, content
     return;
   }
   await appendMessage({ conversationId: conversation.id, familyId: conversation.familyId, role: 'assistant', content, status: 'complete', toolResults });
+}
+
+/**
+ * Posts a message nobody asked for just now — the cycle-end job's checkpoint
+ * question and its "cycle finished, next one started" summary
+ * (docs/specs/09-goals-and-cycles.md, flow 4). It goes into the child's chat
+ * and, for a family on Slack, their DM too, so it reaches the parent where
+ * they are. Returns the stored message.
+ */
+export async function postUnprompted(childId: string, familyId: string, content: string, toolResults?: unknown): Promise<ChatMessageRow> {
+  const conversation = await getOrCreateConversation(childId, familyId);
+  const link = slackConfigured() ? (await getSlackLinksForFamily(familyId))[0] : undefined;
+  const message = await appendMessage({
+    conversationId: conversation.id,
+    familyId,
+    role: 'assistant',
+    content,
+    status: 'complete',
+    toolResults,
+    channel: link ? 'slack' : 'app',
+  });
+  if (link) {
+    try {
+      await deliverToSlack(message, { dmChannelId: link.dmChannelId });
+    } catch (err) {
+      // Saved in the app chat either way; a Slack outage mustn't fail the job.
+      console.error(`[slack] delivering message ${message.id} failed:`, err);
+    }
+  }
+  return message;
 }

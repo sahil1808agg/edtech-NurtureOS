@@ -1,5 +1,5 @@
 import type { SlackBlock, SlackMessage } from './client.js';
-import { ACTION_LABEL, SECONDARY_ACTIONS, findActions, findProposalId, type MessageAction } from '../../../lib/chat-actions.js';
+import { ACTION_LABEL, SECONDARY_ACTIONS, findActions, findProposalId, findCycleId, type MessageAction } from '../../../lib/chat-actions.js';
 import { isChatNextStep, nextStepPrompt, type ChatNextStep } from '../../../lib/chat-next-step.js';
 
 /**
@@ -119,7 +119,8 @@ function button(text: string, payload: ButtonPayload, actionId: string, primary 
  */
 export function messageButtons(toolResults: unknown, childId: string, firstName: string): SlackBlock | null {
   const actions = findActions(toolResults);
-  const proposalId = findProposalId(toolResults) ?? undefined;
+  // p: the id the buttons act on — a goals preview's proposal, or a checkpoint question's cycle.
+  const proposalId = findProposalId(toolResults) ?? findCycleId(toolResults) ?? undefined;
   const elements: SlackBlock[] = actions.map((action, i) =>
     button(ACTION_LABEL[action], { kind: 'action', c: childId, action, p: proposalId }, `chat_action_${i}`, i === 0 && !SECONDARY_ACTIONS.has(action)),
   );

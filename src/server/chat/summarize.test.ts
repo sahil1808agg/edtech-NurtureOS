@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { goalsNextActions, buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat, buildGoalEvidenceForChat } from './summarize.js';
+import { goalsNextActions, buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat, buildGoalEvidenceForChat, buildCheckpointQuestionForChat, buildCyclesFinishedForChat } from './summarize.js';
 
 const goals = [
   { title: 'Prepare for the Maths Olympiad', area: 'maths' as const, horizon: '1_year' as const, cycleDays: 14, status: 'active' },
@@ -61,5 +61,28 @@ describe('buildGoalEvidenceForChat', () => {
   });
   it('adds nothing without goals', () => {
     expect(buildGoalEvidenceForChat([])).toBe('');
+  });
+});
+
+describe('cycle-end messages', () => {
+  it('asks the checkpoint with the goal and focus', () => {
+    const text = buildCheckpointQuestionForChat({
+      area: 'reading_writing',
+      goalTitle: 'Read short chapter books on their own',
+      focus: 'Reading a page alone',
+      checkpoint: 'Does Aarav read a page alone without help?',
+    });
+    expect(text).toContain('Last day of this Reading & writing cycle');
+    expect(text).toContain('Does Aarav read a page alone without help?');
+  });
+
+  it('says what each finished cycle came to', () => {
+    const text = buildCyclesFinishedForChat('Aarav', [
+      { area: 'maths', goalTitle: 'Use money confidently', done: 8, scheduled: 10 },
+      { area: 'music_movement', goalTitle: 'Swim confidently', done: 0, scheduled: 0 },
+    ]);
+    expect(text).toContain('Aarav’s cycles have finished');
+    expect(text).toContain('Use money confidently — 8 of 10 sessions done');
+    expect(text).toContain('Swim confidently — no sessions were scheduled');
   });
 });

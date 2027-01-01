@@ -1,5 +1,7 @@
 import { getOrCreateConversation } from '../db/conversations.js';
-import { appendMessage, type AppendMessageInput, type ChatMessageRow, type MessageChannel } from '../db/messages.js';
+import { appendMessage, getCheckpointMessage, updateMessage, type AppendMessageInput, type ChatMessageRow, type MessageChannel } from '../db/messages.js';
+import { saveCheckpointAnswer, CHECKPOINT_ANSWER_LABEL } from '../db/goals.js';
+import { deliverIfSlack } from '../channels/slack/deliver.js';
 import { getProposal, decideProposal } from '../db/goal-proposals.js';
 import { requestGoalsGeneration } from '../pipeline/request-goals-generation.js';
 import { requestCyclesStart } from '../pipeline/request-cycles-start.js';
@@ -74,6 +76,37 @@ export async function keepGoals(child: ChatActionChild, proposalId: string): Pro
 
   const messages = await record(child, 'Keep my current goals', {
     content: `Okay — ${child.firstName}’s goals stay exactly as they are. Tell me any time if you’d like to change them.`,
+    status: 'complete',
+  });
+  return { ok: true, ...messages };
+}
+
+const ANSWER_BY_ACTION = { checkpoint_yes: 'yes', checkpoint_partly: 'partly', checkpoint_not_yet: 'not_yet' } as const;
+export type CheckpointAction = keyof typeof ANSWER_BY_ACTION;
+
+/**
+ * Yes / Partly / Not yet under a cycle's last-day checkpoint question
+ * (jobs/cycles-end.ts). Saves the answer on the cycle — the next cycle is
+ * built from it — takes the buttons off the question, in the app and in
+ * Slack, and records the tap in the thread. No model call.
+ */
+export async function answerCheckpoint(child: ChatActionChild, cycleId: string, action: CheckpointAction): Promise<ChatActionResult> {
+  const answer = ANSWER_BY_ACTION[action];
+  const cycle = await saveCheckpointAnswer(child.childId, cycleId, answer);
+  if (!cycle) return { ok: false, status: 404, error: 'That question was not found.' };
+
+  const conversation = await getOrCreateConversation(child.childId, child.familyId);
+  const question = await getCheckpointMessage(conversation.id, cycleId);
+  if (question) {
+    const updated = await updateMessage(question.id, { toolResults: { cycleId, checkpointAnswer: answer } });
+    await deliverIfSlack(updated);
+  }
+
+  const messages = await record(child, CHECKPOINT_ANSWER_LABEL[answer], {
+    content:
+      cycle.status === 'active'
+        ? 'Thanks, noted. The next cycle starts tomorrow and will build on that.'
+        : 'Thanks, noted. It’ll help shape the cycles after this one.',
     status: 'complete',
   });
   return { ok: true, ...messages };

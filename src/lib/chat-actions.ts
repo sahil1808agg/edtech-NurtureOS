@@ -5,7 +5,7 @@
  * knows them. Shared by the app thread (ChatThread) and Slack
  * (server/channels/slack/format.ts); free of server imports.
  */
-export type MessageAction = 'set_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals' | 'see_today';
+export type MessageAction = 'set_goals' | 'build_plan' | 'build_plan_anyway' | 'upload_report' | 'apply_goal_changes' | 'keep_goals' | 'see_today' | 'checkpoint_yes' | 'checkpoint_partly' | 'checkpoint_not_yet';
 
 export const ACTION_LABEL: Record<MessageAction, string> = {
   // Opens goal setup (app) or the Choose goals form (Slack) — goals come only
@@ -18,6 +18,10 @@ export const ACTION_LABEL: Record<MessageAction, string> = {
   apply_goal_changes: 'Apply these changes',
   keep_goals: 'Keep my current goals',
   see_today: 'See today’s activities',
+  // A cycle's last-day checkpoint question (jobs/cycles-end.ts) — the message carries its cycleId.
+  checkpoint_yes: 'Yes',
+  checkpoint_partly: 'Partly',
+  checkpoint_not_yet: 'Not yet',
 };
 
 /** Shown as an outline button next to the main one — the "no, leave it" choice. */
@@ -38,4 +42,13 @@ export function findActions(toolResults: unknown): MessageAction[] {
 export function findProposalId(toolResults: unknown): string | null {
   const proposalId = (toolResults as { proposalId?: unknown } | null)?.proposalId;
   return typeof proposalId === 'string' ? proposalId : null;
+}
+
+/** The checkpoint buttons, which answer one cycle's question rather than moving the chat on. */
+export const CHECKPOINT_ACTIONS = new Set<MessageAction>(['checkpoint_yes', 'checkpoint_partly', 'checkpoint_not_yet']);
+
+/** The cycle a checkpoint question's buttons answer (jobs/cycles-end.ts). */
+export function findCycleId(toolResults: unknown): string | null {
+  const cycleId = (toolResults as { cycleId?: unknown } | null)?.cycleId;
+  return typeof cycleId === 'string' ? cycleId : null;
 }

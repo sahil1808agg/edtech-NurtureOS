@@ -9,7 +9,7 @@ import { fitCycle } from '../../goals/cycle-fit.js';
 import { buildCyclesSummaryForChat } from '../../chat/summarize.js';
 import { getFindingsForChat } from '../../db/findings.js';
 import { goalEvidence } from '../../goals/goal-evidence.js';
-import { postJobResult } from '../../chat/background-jobs.js';
+import { postJobResult, postUnprompted } from '../../chat/background-jobs.js';
 
 /**
  * Builds the plan from a child's goals: one cycle for every active goal that
@@ -36,7 +36,17 @@ export async function createCyclesStartQueue(boss: PgBoss): Promise<void> {
 export interface CyclesStartJobData {
   childId: string;
   requestId?: string;
+  /**
+   * Started by the cycle-end job (jobs/cycles-end.ts), not the parent: only
+   * these goals (whose cycle just finished) get a new cycle, the result is
+   * posted unprompted — app chat and Slack DM — after `intro` (what the
+   * finished cycles came to), and nothing is said if there's nothing to start.
+   */
+  next?: { goalIds: string[]; intro: string };
 }
+
+const NEXT_CYCLE_FAILURE_MESSAGE =
+  'I couldn’t plan the next cycle just now. Nothing is lost — tap **Build a plan** below to try again.';
 
 const CYCLES_FAILURE_MESSAGE = 'We couldn’t build the plan just now. Your goals are unchanged — try again in a little while.';
 
@@ -45,7 +55,12 @@ export async function registerCyclesStartWorker(boss: PgBoss): Promise<void> {
     try {
       await startCycles(job.data);
     } catch (err) {
-      if (job.retryCount >= job.retryLimit) await postToChat(job.data.childId, CYCLES_FAILURE_MESSAGE).catch(() => {});
+      if (job.retryCount >= job.retryLimit) {
+        const notify = job.data.next
+          ? getChild(job.data.childId).then(c => postUnprompted(c.id, c.familyId, `${job.data.next!.intro}\n\n${NEXT_CYCLE_FAILURE_MESSAGE}`, { actions: ['build_plan'] }))
+          : postToChat(job.data.childId, CYCLES_FAILURE_MESSAGE);
+        await notify.catch(() => {});
+      }
       throw err;
     }
   });
@@ -67,8 +82,14 @@ export async function goalsNeedingCycles(childId: string): Promise<Goal[]> {
 }
 
 export async function startCycles(data: CyclesStartJobData): Promise<void> {
-  const { childId, requestId } = data;
-  const toStart = await goalsNeedingCycles(childId);
+  const { childId, requestId, next } = data;
+  const needing = await goalsNeedingCycles(childId);
+  // From the cycle-end job: only the goals whose cycle just finished.
+  const toStart = next ? needing.filter(g => next.goalIds.includes(g.id)) : needing;
+  if (toStart.length === 0 && next) {
+    console.warn(`[cycles.start] child ${childId}: none of the finished goals needs a new cycle — nothing to start`);
+    return;
+  }
   if (toStart.length === 0) {
     console.warn(`[cycles.start] child ${childId} has no active goal without a running cycle — nothing to start`);
     // Still answer chat's "building the plan" placeholder, or it would spin forever.
@@ -167,22 +188,26 @@ export async function startCycles(data: CyclesStartJobData): Promise<void> {
 
   await rescheduleGoals(childId, startDate);
 
-  await postToChat(
-    childId,
-    buildCyclesSummaryForChat(
-      started.map(({ goal, cycle, bank }) => ({
-        goalTitle: goal.title,
-        area: goal.area,
-        startDate: cycle.startDate,
-        endDate: cycle.endDate,
-        focus: cycle.focus,
-        checkpoint: cycle.checkpoint,
-        activities: cycle.activities.map(a => {
-          const act = bank.find(b => b.id === a.goalActivityId)!;
-          return { title: act.title, timesPerWeek: a.timesPerWeek, kind: act.kind };
-        }),
-      })),
-    ),
-    PLAN_READY_RESULTS,
+  const summary = buildCyclesSummaryForChat(
+    started.map(({ goal, cycle, bank }) => ({
+      goalTitle: goal.title,
+      area: goal.area,
+      startDate: cycle.startDate,
+      endDate: cycle.endDate,
+      focus: cycle.focus,
+      checkpoint: cycle.checkpoint,
+      activities: cycle.activities.map(a => {
+        const act = bank.find(b => b.id === a.goalActivityId)!;
+        return { title: act.title, timesPerWeek: a.timesPerWeek, kind: act.kind };
+      }),
+    })),
   );
+
+  // Nobody asked just now (the cycle-end job started it): post it to the
+  // parent, in the app and on Slack, after what the finished cycles came to.
+  if (next) {
+    await postUnprompted(childId, child.familyId, `${next.intro}\n\nHere’s what comes next, built on how it went:\n\n${summary}`, PLAN_READY_RESULTS);
+    return;
+  }
+  await postToChat(childId, summary, PLAN_READY_RESULTS);
 }

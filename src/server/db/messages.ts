@@ -128,6 +128,20 @@ export async function getPendingJobMessage(conversationId: string, job: string):
   return data ? fromRow(data) : null;
 }
 
+/** The checkpoint question posted for a cycle (jobs/cycles-end.ts), found by the cycleId it carries. */
+export async function getCheckpointMessage(conversationId: string, cycleId: string): Promise<ChatMessageRow | null> {
+  const { data, error } = await serviceClient()
+    .from('messages')
+    .select(COLUMNS)
+    .eq('conversation_id', conversationId)
+    .eq('tool_results->>cycleId', cycleId)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`fetching checkpoint message for cycle ${cycleId}: ${error.message}`);
+  return data ? fromRow(data) : null;
+}
+
 /** Default page size for listMessages. */
 export const MESSAGE_PAGE_SIZE = 50;
 
