@@ -1,0 +1,117 @@
+{
+  "note": "Draft 2027-01-02 for Sahil's review: skills for the gaps normalise v2 can't match (PE, social-emotional, science and design, music, drama, reading phonics). rawLabels are real report labels seen unmatched or mismatched; they become IB aliases. moveAliases re-points existing aliases that sit on the wrong skill. Apply with: node scripts/apply-skill-ontology-proposal.mjs skill-ontology-gaps-proposal.json --dry-run",
+  "proposals": [
+    {
+      "code": "PSPE.MOTOR.GROSS_MOTOR",
+      "name": "Balance, Coordination and Gross Motor Control",
+      "domain": "PSPE",
+      "rawLabels": ["Develops physical balance and coordination", "Demonstrates control in gross motor movement"]
+    },
+    {
+      "code": "PSPE.MOTOR.FUNDAMENTAL_MOVEMENT",
+      "name": "Fundamental Movement Skills (Running, Jumping, Throwing, Catching)",
+      "domain": "PSPE",
+      "rawLabels": ["Explores running, jumping and throwing using correct movement patterns."]
+    },
+    {
+      "code": "PSPE.MOTOR.FINE_MOTOR",
+      "name": "Fine Motor Control (Cutting, Folding, Gripping)",
+      "domain": "PSPE",
+      "rawLabels": ["Cuts, folds and joins simple materials with growing dexterity."]
+    },
+    {
+      "code": "PSPE.PARTICIPATION.GAMES_AND_TEAMWORK",
+      "name": "Taking Part in Games, Teamwork and Fair Play",
+      "domain": "PSPE",
+      "rawLabels": ["Participates positively in partner and group movement activities."]
+    },
+    {
+      "code": "PSPE.PARTICIPATION.CONFIDENCE",
+      "name": "Confidence in Trying New Physical Activities",
+      "domain": "PSPE",
+      "rawLabels": ["Develops confidence by trying new movement skills and participating actively."]
+    },
+    {
+      "code": "SEL.SELF.CONFIDENCE_AND_INDEPENDENCE",
+      "name": "Confidence, Independence and Trying New Things",
+      "domain": "SEL",
+      "rawLabels": []
+    },
+    {
+      "code": "SEL.SELF.MANAGING_FEELINGS",
+      "name": "Recognising and Managing Feelings",
+      "domain": "SEL",
+      "rawLabels": []
+    },
+    {
+      "code": "SEL.SOCIAL.COOPERATION",
+      "name": "Cooperating, Sharing and Taking Turns",
+      "domain": "SEL",
+      "rawLabels": ["learn to work confidently in their groups."]
+    },
+    {
+      "code": "SEL.SOCIAL.RELATIONSHIPS",
+      "name": "Making Friends and Showing Care for Others",
+      "domain": "SEL",
+      "rawLabels": []
+    },
+    {
+      "code": "SEL.LEARNING.ENGAGEMENT",
+      "name": "Focus, Persistence and Engagement in Learning",
+      "domain": "SEL",
+      "rawLabels": []
+    },
+    {
+      "code": "SCI.INQUIRY.INVESTIGATING",
+      "name": "Asking Questions, Predicting and Testing Ideas",
+      "domain": "SCI",
+      "rawLabels": ["Builds a simple construction, changes one variable, and tests it again."]
+    },
+    {
+      "code": "SCI.DESIGN.BUILDING_AND_MAKING",
+      "name": "Designing, Building and Improving Models",
+      "domain": "SCI",
+      "rawLabels": []
+    },
+    {
+      "code": "ARTS.MUSIC.RESPONDING",
+      "name": "Responding to Music and Talking About It",
+      "domain": "ARTS",
+      "rawLabels": ["Share how different pieces of music make them feel.", "Talk about music using simple musical words such as beat, rhythm, fast, slow, loud, and soft."]
+    },
+    {
+      "code": "ARTS.MUSIC.RHYTHM_AND_SINGING",
+      "name": "Keeping a Beat, Rhythm and Singing",
+      "domain": "ARTS",
+      "rawLabels": []
+    },
+    {
+      "code": "ARTS.DRAMA.IMAGINATIVE_EXPRESSION",
+      "name": "Role Play, Imagination and Dramatic Expression",
+      "domain": "ARTS",
+      "rawLabels": [
+        "Learners use their imagination through different activities like pictures, stories, music, and objects.",
+        "They express their ideas through speaking, drawing, listening, and movement."
+      ]
+    },
+    {
+      "code": "LANG.READING.PHONICS_DECODING",
+      "name": "Phonics and Decoding (Letter Sounds, CVC Words, Digraphs, Magic e)",
+      "domain": "LANG",
+      "rawLabels": [
+        "Reads short sentences containing CVC words and short vowel digraphs",
+        "Recalls simple CVC (consonant-vowel-consonant) words",
+        "Recognizes and identifies consonant blends at the beginning, middle, and end of words",
+        "Identifies and reads common digraphs such as ai, oa, ie, ee , or, ng, oo, OO, ch, sh, th, qu, ue",
+        "Reads words with magic e (like cake, bike, nose)",
+        "Identify and apply knowledge of magic e"
+      ]
+    }
+  ],
+  "moveAliases": [
+    { "rawLabel": "Develop physical balance and coordination", "from": "ARTS.DANCE.MOVEMENT_CREATION", "to": "PSPE.MOTOR.GROSS_MOTOR" },
+    { "rawLabel": "Describe how music makes them feel", "from": "ARTS.DANCE.RESPONDING", "to": "ARTS.MUSIC.RESPONDING" },
+    { "rawLabel": "Identify the rhythmic patterns.", "from": "ARTS.DANCE.RESPONDING", "to": "ARTS.MUSIC.RHYTHM_AND_SINGING" },
+    { "rawLabel": "Express their responses to music in multiple ways (drawings, games, songs, dance, oral discussion).", "from": "ARTS.DANCE.RESPONDING", "to": "ARTS.MUSIC.RESPONDING" }
+  ]
+}

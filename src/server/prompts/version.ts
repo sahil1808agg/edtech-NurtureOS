@@ -4,7 +4,7 @@
  */
 export const PROMPT_VERSIONS = {
   extract:     process.env.PROMPT_VERSION_EXTRACT     ?? '4',
-  normalise:   process.env.PROMPT_VERSION_NORMALISE   ?? '1',
+  normalise:   process.env.PROMPT_VERSION_NORMALISE   ?? '2',
   analyse:     process.env.PROMPT_VERSION_ANALYSE     ?? '3',
   corroborate: process.env.PROMPT_VERSION_CORROBORATE ?? '1',
   // Long-term goals with activity banks — replaces plan for children on

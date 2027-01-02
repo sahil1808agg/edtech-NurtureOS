@@ -1,5 +1,5 @@
 import type { PgBoss } from 'pg-boss';
-import { runNormalise } from '../../pipeline/normalise.js';
+import { runNormalise, labelKey, type NormaliseLabel } from '../../pipeline/normalise.js';
 import { normaliseValue } from '../../../lib/ontology/scales.js';
 import { getReport, updateReportStatus } from '../../db/reports.js';
 import { buildFailureMessageForChat } from '../../chat/summarize.js';
@@ -51,9 +51,16 @@ export async function registerReportNormaliseWorker(boss: PgBoss): Promise<void>
     }
 
     const candidates = await getSkillCandidates(board);
-    const rawLabels = [...new Set(extraction.cells.map(c => c.rawLabel))];
+    // One entry per distinct label in its subject and section: "Reading" under
+    // English and under Hindi are matched separately.
+    const labels = new Map<string, NormaliseLabel>();
+    for (const c of extraction.cells) {
+      const l = { label: c.rawLabel, subject: c.subject || null, section: c.section };
+      labels.set(labelKey(l), l);
+    }
+    const labelList = [...labels.values()];
 
-    const result = await runNormalise({ board, programme: null, scaleId, candidates, rawLabels }, report.familyId, requestId);
+    const result = await runNormalise({ board, programme: null, candidates, labels: labelList }, report.familyId, requestId);
 
     if (!result.ok) {
       if (result.error.code === 'PROVIDER_ERROR' && result.error.retryable) {
@@ -65,18 +72,16 @@ export async function registerReportNormaliseWorker(boss: PgBoss): Promise<void>
     }
 
     const skillIdByCode = await getSkillIdsByCode(
-      result.value.observations.map(o => o.skillId).filter((s): s is string => s !== null),
+      result.value.matches.map(m => m.skillId).filter((s): s is string => s !== null),
     );
-    const skillIdByLabel = new Map(
-      result.value.observations.map(o => [o.rawLabel, { skillId: o.skillId, confidence: o.confidence }]),
-    );
+    const matchByKey = new Map(labelList.map((l, i) => [labelKey(l), result.value.matches[i]]));
 
     // Normalise (the LLM call) only maps rawLabel -> skillId. The actual raw ->
     // 0..1 conversion is deterministic (normaliseValue), not a model judgment —
     // this is where per-term ObservationRow rows actually get assembled.
     const observations: ObservationInsert[] = [];
     for (const cell of extraction.cells) {
-      const mapping = skillIdByLabel.get(cell.rawLabel);
+      const mapping = matchByKey.get(labelKey({ label: cell.rawLabel, subject: cell.subject || null, section: cell.section }));
       const skillUuid = mapping?.skillId ? skillIdByCode.get(mapping.skillId) ?? null : null;
 
       for (const v of cell.values) {
@@ -93,7 +98,8 @@ export async function registerReportNormaliseWorker(boss: PgBoss): Promise<void>
           rawValue: v.rawValue,
           normalised,
           isAmbiguous,
-          confidence: mapping?.confidence ?? cell.confidence,
+          // Matched: how sure the skill match is. Unmatched: how sure extract read it.
+          confidence: mapping?.skillId ? mapping.confidence : cell.confidence,
           sourceRef: cell.sourceRef,
         });
       }

@@ -1,6 +1,8 @@
 /**
  * Inserts a reviewed skill-ontology proposal into skills + skill_aliases.
  * Idempotent: an existing skill code or alias is skipped, not duplicated.
+ * An optional `moveAliases` list ({ rawLabel, from, to } skill codes)
+ * re-points aliases that sit on the wrong skill; one already on `to` is left.
  *
  *   node scripts/apply-skill-ontology-proposal.mjs [proposal-file] [--include-attendance] [--dry-run]
  *
@@ -31,7 +33,7 @@ const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_RO
 const BOARD = "IB";
 const PROGRAMME = null;
 
-const { proposals } = JSON.parse(readFileSync(file, "utf8"));
+const { proposals, moveAliases = [] } = JSON.parse(readFileSync(file, "utf8"));
 
 const skipped = proposals.filter((p) => !includeAttendance && p.domain === "ATTENDANCE");
 const toApply = proposals.filter((p) => includeAttendance || p.domain !== "ATTENDANCE");
@@ -91,6 +93,26 @@ for (const p of toApply) {
   }
 }
 
+let aliasesMoved = 0, aliasesAlreadyMoved = 0;
+for (const m of moveAliases) {
+  const { data: skills } = await admin.from("skills").select("id, code").in("code", [m.from, m.to]);
+  const from = skills?.find((x) => x.code === m.from);
+  const to = skills?.find((x) => x.code === m.to);
+  if (!to) {
+    if (dryRun) { console.log(`[dry-run] would move "${m.rawLabel.slice(0, 50)}" to ${m.to} (added above)`); continue; }
+    throw new Error(`move: skill ${m.to} doesn't exist`);
+  }
+  const { data: alias } = await admin.from("skill_aliases").select("id, skill_id").eq("board", BOARD).eq("raw_label", m.rawLabel).maybeSingle();
+  if (!alias) { console.log(`move: no ${BOARD} alias "${m.rawLabel.slice(0, 50)}", skipped`); continue; }
+  if (alias.skill_id === to.id) { aliasesAlreadyMoved++; continue; }
+  if (from && alias.skill_id !== from.id) { console.log(`move: "${m.rawLabel.slice(0, 50)}" isn't on ${m.from}, skipped`); continue; }
+  if (dryRun) { console.log(`[dry-run] would move "${m.rawLabel.slice(0, 50)}" ${m.from} -> ${m.to}`); continue; }
+  const { error } = await admin.from("skill_aliases").update({ skill_id: to.id }).eq("id", alias.id);
+  if (error) throw new Error(`moving alias "${m.rawLabel}": ${error.message}`);
+  aliasesMoved++;
+}
+
 console.log(`\nskills:  ${skillsInserted} inserted, ${skillsExisting} already existed`);
 console.log(`aliases: ${aliasesInserted} inserted, ${aliasesExisting} already existed`);
+if (moveAliases.length) console.log(`moved:   ${aliasesMoved} moved, ${aliasesAlreadyMoved} already on the right skill`);
 if (dryRun) console.log("\n(dry run — nothing was written)");
