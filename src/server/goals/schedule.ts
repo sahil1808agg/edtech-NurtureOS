@@ -61,7 +61,7 @@ export function scheduleCycles(
   fromDate: string,
   dayMinutes: DayMinutes,
   /** Rows kept as they are (done or skipped days) — they count toward each day's load. */
-  existing: Array<{ goalActivityId: string; day: string; estimatedMinutes: number | null; kind: string }> = [],
+  existing: Array<{ goalActivityId: string; day: string; estimatedMinutes: number | null; kind: string; status?: string }> = [],
 ): ScheduledDay[] {
   const lastDay = cycles.reduce((max, c) => (c.endDate > max ? c.endDate : max), fromDate);
   const load = new Map<string, DayLoad>();
@@ -77,8 +77,9 @@ export function scheduleCycles(
     else l.outside += 1;
     l.activityIds.add(e.goalActivityId);
   }
-  // Sessions already kept count toward that week's target for their activity.
-  const keptByActivityDay = existing.map(e => ({ id: e.goalActivityId, day: e.day }));
+  // Sessions already done count toward that week's target for their activity.
+  // A skipped one doesn't: it's made up on another day that week if there's room.
+  const keptByActivityDay = existing.filter(e => e.status !== 'skipped').map(e => ({ id: e.goalActivityId, day: e.day }));
 
   const out: ScheduledDay[] = [];
   const budget = (day: string) => (isWeekend(day) ? dayMinutes.weekendDayMinutes : dayMinutes.weekdayMinutes);
@@ -144,4 +145,47 @@ export function scheduleCycles(
   }
 
   return out.sort((a, b) => a.day.localeCompare(b.day));
+}
+
+export interface DaySession {
+  goalActivityId: string;
+  day: string;
+  kind: string;
+  estimatedMinutes: number | null;
+}
+
+/**
+ * Where a session skipped on `skippedOn` is made up: the earliest later day
+ * up to `lastDay` (the end of that cycle week) within the usual rules — at
+ * most MAX_PER_DAY activities, not the same activity twice, one outing a day,
+ * and a home activity only where the day's minutes have room. Null when no
+ * day has room, and the session stays skipped.
+ */
+export function pickMakeUpDay(
+  session: { goalActivityId: string; kind: string; estimatedMinutes: number | null },
+  skippedOn: string,
+  lastDay: string,
+  /** Every session already on the days after skippedOn, whatever its status. */
+  days: DaySession[],
+  dayMinutes: DayMinutes,
+): string | null {
+  const cost = session.kind === 'local' ? 0 : session.estimatedMinutes ?? DEFAULT_ACTIVITY_MINUTES;
+  for (let day = addDays(skippedOn, 1); day <= lastDay; day = addDays(day, 1)) {
+    const onDay = days.filter(d => d.day === day);
+    if (onDay.length >= MAX_PER_DAY) continue;
+    if (onDay.some(d => d.goalActivityId === session.goalActivityId)) continue;
+    if (session.kind === 'local' && onDay.filter(d => d.kind === 'local').length >= MAX_OUTSIDE_PER_DAY) continue;
+    const minutes = onDay.filter(d => d.kind !== 'local').reduce((sum, d) => sum + (d.estimatedMinutes ?? DEFAULT_ACTIVITY_MINUTES), 0);
+    const budget = isWeekend(day) ? dayMinutes.weekendDayMinutes : dayMinutes.weekdayMinutes;
+    if (session.kind !== 'local' && minutes + cost > budget) continue;
+    return day;
+  }
+  return null;
+}
+
+/** The last day of the cycle week `day` falls in — weeks run in 7-day blocks from the cycle's start, and stop at its end. */
+export function cycleWeekEnd(cycle: { startDate: string; endDate: string }, day: string): string {
+  const daysIn = Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${cycle.startDate}T00:00:00Z`)) / 86_400_000);
+  const weekEnd = addDays(cycle.startDate, Math.floor(Math.max(0, daysIn) / 7) * 7 + 6);
+  return weekEnd < cycle.endDate ? weekEnd : cycle.endDate;
 }

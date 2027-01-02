@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { scheduleCycles, MAX_PER_DAY, MAX_OUTSIDE_PER_DAY, type ScheduleCycle } from './schedule.js';
+import { scheduleCycles, pickMakeUpDay, cycleWeekEnd, MAX_PER_DAY, MAX_OUTSIDE_PER_DAY, type ScheduleCycle } from './schedule.js';
 
 // 2026-12-14 is a Monday.
 const MONDAY = '2026-12-14';
@@ -101,5 +101,56 @@ describe('scheduleCycles', () => {
     const short: ScheduleCycle = { ...reading, endDate: '2026-12-21' };
     const r = scheduleCycles([short], '2026-12-19', minutes);
     expect(count(r, 'r1', '2026-12-19', '2026-12-21')).toBe(1); // round(3 × 3/7)
+  });
+});
+
+describe('skipped sessions', () => {
+  const twiceAWeek: ScheduleCycle = {
+    cycleId: 'c-two',
+    endDate: '2026-12-20',
+    activities: [{ goalActivityId: 't1', kind: 'home', estimatedMinutes: 10, timesPerWeek: 2 }],
+  };
+
+  it('counts a done day toward the week, but not a skipped one', () => {
+    const done = scheduleCycles([twiceAWeek], MONDAY, minutes, [{ goalActivityId: 't1', day: MONDAY, estimatedMinutes: 10, kind: 'home', status: 'done' }]);
+    expect(done.filter(r => r.goalActivityId === 't1')).toHaveLength(1);
+    const skipped = scheduleCycles([twiceAWeek], MONDAY, minutes, [{ goalActivityId: 't1', day: MONDAY, estimatedMinutes: 10, kind: 'home', status: 'skipped' }]);
+    expect(skipped.filter(r => r.goalActivityId === 't1')).toHaveLength(2);
+    expect(skipped.some(r => r.day === MONDAY)).toBe(false);
+  });
+
+  const home = { goalActivityId: 'h1', kind: 'home', estimatedMinutes: 10 };
+  const on = (day: string, goalActivityId: string, kind = 'home', estimatedMinutes: number | null = 10) => ({ day, goalActivityId, kind, estimatedMinutes });
+
+  it('makes a skipped session up on the next day with room', () => {
+    expect(pickMakeUpDay(home, MONDAY, '2026-12-20', [], minutes)).toBe('2026-12-15');
+  });
+
+  it('skips days that are full, already have the activity, or have no minutes left', () => {
+    const days = [
+      on('2026-12-15', 'x1'), on('2026-12-15', 'x2'), on('2026-12-15', 'x3'), // three already
+      on('2026-12-16', 'h1'), // the same activity
+      on('2026-12-17', 'x4', 'home', 15), // 15 + 10 is over the weekday's 20
+    ];
+    expect(pickMakeUpDay(home, MONDAY, '2026-12-20', days, minutes)).toBe('2026-12-18');
+  });
+
+  it('puts an outing only where there is no other outing', () => {
+    const outing = { goalActivityId: 'o1', kind: 'local', estimatedMinutes: 60 };
+    const days = [on('2026-12-15', 'o2', 'local', 45), on('2026-12-16', 'x1', 'home', 20)];
+    expect(pickMakeUpDay(outing, MONDAY, '2026-12-20', days, minutes)).toBe('2026-12-16');
+  });
+
+  it('leaves it skipped when no day that week has room', () => {
+    expect(pickMakeUpDay(home, '2026-12-20', '2026-12-20', [], minutes)).toBeNull();
+    expect(pickMakeUpDay({ ...home, estimatedMinutes: 40 }, MONDAY, '2026-12-18', [], minutes)).toBeNull();
+  });
+
+  it('finds the end of the cycle week a day falls in', () => {
+    const cycle = { startDate: '2026-12-12', endDate: '2026-12-25' };
+    expect(cycleWeekEnd(cycle, '2026-12-12')).toBe('2026-12-18');
+    expect(cycleWeekEnd(cycle, '2026-12-18')).toBe('2026-12-18');
+    expect(cycleWeekEnd(cycle, '2026-12-19')).toBe('2026-12-25');
+    expect(cycleWeekEnd({ startDate: '2026-12-12', endDate: '2026-12-15' }, '2026-12-13')).toBe('2026-12-15');
   });
 });

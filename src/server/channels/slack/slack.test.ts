@@ -122,6 +122,14 @@ describe('todayCard', () => {
     expect(decodeButton(actions[0].elements[1].value)).toEqual({ kind: 'activity', c: 'c1', src: 'goal', a: 'a1', status: 'skipped' });
     expect(JSON.stringify(card.blocks)).toContain('✅ Done');
   });
+
+  it('says where a skipped activity moved to', () => {
+    const activity = { id: 'a1', title: 'Number hunt', instructions: 'Find numbers.', estimatedMinutes: 15, source: 'goal' as const, dayStatus: 'skipped' as const };
+    const moved = todayCard({ childId: 'c1', firstName: 'Meera', activities: [{ ...activity, movedTo: '2027-01-04' }] });
+    expect(JSON.stringify(moved.blocks)).toContain('⏭ Skipped today — moved to Mon 4 Jan');
+    const stayed = todayCard({ childId: 'c1', firstName: 'Meera', activities: [{ ...activity, movedTo: null }] });
+    expect(JSON.stringify(stayed.blocks)).toContain('⏭ Skipped today"');
+  });
 });
 
 describe('welcomeMessage', () => {

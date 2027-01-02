@@ -243,9 +243,18 @@ export interface TodayCardActivity {
   estimatedMinutes: number | null;
   source?: 'goal';
   dayStatus: 'todo' | 'done' | 'skipped';
+  /** A session skipped today: the day it was moved to, or null when no day that week had room. */
+  movedTo?: string | null;
 }
 
 const STATUS_LINE: Record<'done' | 'skipped', string> = { done: '✅ Done', skipped: '⏭ Skipped today' };
+
+/** "⏭ Skipped today — moved to Mon 4 Jan", or just "⏭ Skipped today". */
+function statusLine(activity: TodayCardActivity): string {
+  if (activity.dayStatus !== 'skipped' || !activity.movedTo) return STATUS_LINE[activity.dayStatus as 'done' | 'skipped'];
+  const day = new Date(`${activity.movedTo}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  return `${STATUS_LINE.skipped} — moved to ${day}`;
+}
 
 function shorten(text: string, max: number): string {
   const oneLine = text.replace(/\s+/g, ' ').trim();
@@ -282,7 +291,7 @@ export function todayCard(input: { childId: string; firstName: string; activitie
         ],
       });
     } else {
-      blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: STATUS_LINE[activity.dayStatus] }] });
+      blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: statusLine(activity) }] });
     }
   }
 

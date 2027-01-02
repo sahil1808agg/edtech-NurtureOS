@@ -25,6 +25,8 @@ export interface ScheduledActivity {
   completed: boolean;
   snoozedUntil: string | null;
   dayStatus: DayStatus;
+  /** For a session skipped today: the day it was moved to, or null when no day that week had room. */
+  movedTo?: string | null;
   /** Always "goal" now; kept because Today and Slack buttons carry it. */
   source?: 'goal';
 }
