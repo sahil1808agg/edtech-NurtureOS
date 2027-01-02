@@ -15,7 +15,9 @@ import { renderPromptTemplate } from './load-template.js';
 export function buildPlanningAgentSystemPrompt(ctx: ChildContext): string {
   return renderPromptTemplate('chat-planning-agent', {
     childName: ctx.childName,
-    activeFindingsSummary: ctx.activeFindingsSummary,
+    // Today's date and the child's age. No findings: goals never come from the
+    // report, and the report agent answers questions about it.
+    aboutChild: ctx.aboutChild,
     currentPlanSummary: ctx.currentPlanSummary,
     standingPreferences: ctx.standingPreferences,
   });

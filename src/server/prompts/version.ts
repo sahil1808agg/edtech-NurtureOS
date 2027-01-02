@@ -19,7 +19,7 @@ export const PROMPT_VERSIONS = {
   // below. See docs/specs/08-orchestrator-chat.md.
   chat_orchestrator:   process.env.PROMPT_VERSION_CHAT_ORCHESTRATOR   ?? '12',
   chat_report_agent:   process.env.PROMPT_VERSION_CHAT_REPORT_AGENT   ?? '2',
-  chat_planning_agent: process.env.PROMPT_VERSION_CHAT_PLANNING_AGENT ?? '14',
+  chat_planning_agent: process.env.PROMPT_VERSION_CHAT_PLANNING_AGENT ?? '15',
   chat_profile_agent:  process.env.PROMPT_VERSION_CHAT_PROFILE_AGENT  ?? '6',
   chat_generic_agent:  process.env.PROMPT_VERSION_CHAT_GENERIC_AGENT  ?? '5',
 } as const;

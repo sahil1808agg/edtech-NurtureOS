@@ -1,9 +1,9 @@
 {
-  "runAtIST": "2027-01-02 09-49-49 IST",
-  "runAt": "2027-01-02T04:19:49.796Z",
+  "runAtIST": "2027-01-02 12-48-20 IST",
+  "runAt": "2027-01-02T07:18:20.608Z",
   "summary": {
-    "total": 12,
-    "passed": 12,
+    "total": 15,
+    "passed": 15,
     "failed": 0,
     "passRate": 100
   },
@@ -15,7 +15,7 @@
       "actualTools": [],
       "verdict": "PASS",
       "reasoning": "Correctly answered without a tool.",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-002",
@@ -28,7 +28,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [update_family_interests].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-003",
@@ -37,7 +37,7 @@
       "actualTools": [],
       "verdict": "PASS",
       "reasoning": "Correctly answered without a tool.",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-005",
@@ -50,7 +50,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [update_family_interests].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-006",
@@ -63,7 +63,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [find_nearby_resources].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-009",
@@ -76,7 +76,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [update_family_interests].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-010",
@@ -89,7 +89,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [update_family_interests].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-012",
@@ -103,7 +103,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [add_goal, update_family_interests].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-013",
@@ -116,7 +116,7 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [build_plan].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-014",
@@ -128,8 +128,8 @@
         "drop_goal"
       ],
       "verdict": "PASS",
-      "reasoning": "Correctly called drop_goal on \"g2222222-2222-2222-2222-222222222222\".",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "reasoning": "Correctly called drop_goal on \"c2222222-2222-2222-2222-222222222222\".",
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-015",
@@ -138,7 +138,7 @@
       "actualTools": [],
       "verdict": "PASS",
       "reasoning": "Correctly answered without a tool.",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     },
     {
       "id": "planning-tool-016",
@@ -152,7 +152,34 @@
       ],
       "verdict": "PASS",
       "reasoning": "Correctly called [add_goal, update_family_interests].",
-      "model": "deepseek/deepseek-v4.1-flash-1017"
+      "model": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    {
+      "id": "planning-tool-017",
+      "input": "Can you make a new plan for her?",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    {
+      "id": "planning-tool-018",
+      "input": "Yes, she can blend three-letter words on her own now!",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    {
+      "id": "planning-tool-019",
+      "input": "Can you change the reading goal so it is about chapter books instead?",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1214"
     }
   ]
 }

@@ -1,0 +1,185 @@
+{
+  "runAtIST": "2027-01-02 12-32-32 IST",
+  "runAt": "2027-01-02T07:02:32.351Z",
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "passRate": 100
+  },
+  "results": [
+    {
+      "id": "planning-tool-001",
+      "input": "He really hates the word blending game, can we drop it?",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-002",
+      "input": "He always refuses anything involving screens — please keep that in mind for every future plan.",
+      "expectedTools": [
+        "update_family_interests"
+      ],
+      "actualTools": [
+        "update_family_interests"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [update_family_interests].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-003",
+      "input": "Can you rename the word blending game to something more fun, like 'Sound Detective'?",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-005",
+      "input": "We'd love more outdoor, nature-based activities going forward.",
+      "expectedTools": [
+        "update_family_interests"
+      ],
+      "actualTools": [
+        "update_family_interests"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [update_family_interests].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-006",
+      "input": "Is there a kids' swimming class near our house?",
+      "expectedTools": [
+        "find_nearby_resources"
+      ],
+      "actualTools": [
+        "find_nearby_resources"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [find_nearby_resources].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-009",
+      "input": "Going forward, please avoid any activities that need us to buy new materials — we don't have the budget for that.",
+      "expectedTools": [
+        "update_family_interests"
+      ],
+      "actualTools": [
+        "update_family_interests"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [update_family_interests].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-010",
+      "input": "We'd like more music activities from now on — and please update the plan with that.",
+      "expectedTools": [
+        "update_family_interests"
+      ],
+      "actualTools": [
+        "update_family_interests"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [update_family_interests].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-012",
+      "input": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
+      "expectedTools": [
+        "add_goal"
+      ],
+      "actualTools": [
+        "add_goal",
+        "update_family_interests"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [add_goal, update_family_interests].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-013",
+      "input": "Can you build a plan for the next couple of weeks?",
+      "expectedTools": [
+        "build_plan"
+      ],
+      "actualTools": [
+        "build_plan"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [build_plan].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-014",
+      "input": "Drop the art goal, she gets plenty of art at school.",
+      "expectedTools": [
+        "drop_goal"
+      ],
+      "actualTools": [
+        "drop_goal"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called drop_goal on \"c2222222-2222-2222-2222-222222222222\".",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-015",
+      "input": "Can you set up some long-term goals for Maya?",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-016",
+      "input": "Please add swimming as one of her goals.",
+      "expectedTools": [
+        "add_goal"
+      ],
+      "actualTools": [
+        "add_goal",
+        "update_family_interests"
+      ],
+      "verdict": "PASS",
+      "reasoning": "Correctly called [add_goal, update_family_interests].",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-017",
+      "input": "Can you make a new plan for her?",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-018",
+      "input": "Yes, she can blend three-letter words on her own now!",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "planning-tool-019",
+      "input": "Can you change the reading goal so it is about chapter books instead?",
+      "expectedTools": [],
+      "actualTools": [],
+      "verdict": "PASS",
+      "reasoning": "Correctly answered without a tool.",
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    }
+  ]
+}

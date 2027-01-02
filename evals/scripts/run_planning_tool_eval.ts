@@ -36,6 +36,8 @@ interface TestCase {
   expectedGoalId?: string;
   /** Other tool sets that also count as correct (e.g. saving a preference alongside add_goal). */
   acceptableToolSets?: ToolName[][];
+  /** Adds a third goal with no plan yet, for the cases where build_plan is the right call. */
+  goalWithoutPlan?: boolean;
   note: string;
 }
 
@@ -50,7 +52,7 @@ interface EvalResult {
 }
 
 // The child on long-term goals: Current plan is the goals block chat/context.ts
-// builds. a3333333... is "Word blending game"; g2222222... is the Arts goal.
+// builds. a3333333... is "Word blending game"; c2222222... is the Arts goal. Ids must be real UUIDs (hex only), or the model "fixes" them to match the tool schema.
 const FIXTURE_CONTEXT: ChildContext = {
   childName: 'Maya',
   activeFindingsSummary: [
@@ -60,10 +62,10 @@ const FIXTURE_CONTEXT: ChildContext = {
   ].join('\n'),
   currentPlanSummary: [
     'The plan is built from long-term goals — as many as fit the week; each runs a short cycle of activities.',
-    '- Goal [g1111111-1111-1111-1111-111111111111] Reading & writing: Sound out unfamiliar words confidently (success looks like: reads a new page aloud, sounding out tricky words without help)',
+    '- Goal [c1111111-1111-1111-1111-111111111111] Reading & writing: Sound out unfamiliar words confidently (success looks like: reads a new page aloud, sounding out tricky words without help)',
     '    current cycle 2026-12-13 to 2026-12-26, focus: Blending three-letter words; check at the end: Does Maya blend new three-letter words on her own?',
     '    - [a3333333-3333-3333-3333-333333333333] Word blending game — 3× a week, ~10 min: Blend sounds into words with letter cards.',
-    '- Goal [g2222222-2222-2222-2222-222222222222] Arts: Draw and talk about her pictures (success looks like: describes what she drew and why)',
+    '- Goal [c2222222-2222-2222-2222-222222222222] Arts: Draw and talk about her pictures (success looks like: describes what she drew and why)',
     '    current cycle 2026-12-13 to 2026-12-26, focus: Describing colours and shapes; check at the end: Does Maya describe her drawing unprompted?',
     '    - [a4444444-4444-4444-4444-444444444444] Picture talk — 2× a week, ~10 min: Draw, then describe the picture.',
   ].join('\n'),
@@ -73,6 +75,12 @@ const FIXTURE_CONTEXT: ChildContext = {
   report: null,
 };
 
+// A third goal with no cycle yet — the build_plan cases add it to Current plan.
+const GOAL_WITHOUT_PLAN = [
+  '- Goal [c3333333-3333-3333-3333-333333333333] Maths: Count and compare numbers to 100 (success looks like: compares two numbers and says which is bigger)',
+  '    no plan built for it yet',
+].join('\n');
+
 function sameSet(a: string[], b: string[]): boolean {
   if (a.length !== b.length) return false;
   const sortedA = [...a].sort();
@@ -81,7 +89,8 @@ function sameSet(a: string[], b: string[]): boolean {
 }
 
 async function evaluateCase(testCase: TestCase): Promise<EvalResult> {
-  const system = buildPlanningAgentSystemPrompt(FIXTURE_CONTEXT);
+  const context = testCase.goalWithoutPlan ? { ...FIXTURE_CONTEXT, currentPlanSummary: `${FIXTURE_CONTEXT.currentPlanSummary}\n${GOAL_WITHOUT_PLAN}` } : FIXTURE_CONTEXT;
+  const system = buildPlanningAgentSystemPrompt(context);
   const turn = await callChatModel('chat_planning_agent', system, [{ role: 'user', content: testCase.input }], PLANNING_AGENT_TOOL_DEFINITIONS_FOR_MODEL);
   const calls = turn.message.toolCalls ?? [];
   const actualTools = calls.map(c => c.name);
