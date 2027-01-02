@@ -105,6 +105,8 @@ export function scheduleCycles(
         b.act.timesPerWeek - a.act.timesPerWeek ||
         (b.act.estimatedMinutes ?? 0) - (a.act.estimatedMinutes ?? 0),
     );
+    // Each activity's place in that order, to stagger where its sessions start.
+    const order = [...new Set(sessions.map(s => s.act.goalActivityId))];
 
     for (const s of sessions) {
       const cost = s.act.kind === 'local' ? 0 : s.act.estimatedMinutes ?? DEFAULT_ACTIVITY_MINUTES;
@@ -114,10 +116,16 @@ export function scheduleCycles(
       });
       if (candidates.length === 0) continue;
 
-      // Aim for an even spread: session k of n sits near position (k+0.5)/n
-      // of the week. Prefer days with room in their minutes, then the
-      // closest to that spot, then the lightest.
-      const ideal = ((s.k + 0.5) * s.days.length) / s.n;
+      // Aim for an even spread: session k of n sits near position (k+phase)/n
+      // of the week, where phase staggers activities — the first starts on
+      // the week's first day, the rest are offset through it. With the same
+      // spot for every activity, days filled up at the same points: (k+0.5)/n
+      // never chose the first day, so a cycle's first day (the day the parent
+      // starts) was always empty; k/n piled everything onto the first days.
+      // Prefer days with room in their minutes, then the closest to that
+      // spot, then the lightest.
+      const phase = order.indexOf(s.act.goalActivityId) / order.length;
+      const ideal = ((s.k + phase) * s.days.length) / s.n;
       const fits = candidates.filter(d => loadOf(d).minutes + cost <= budget(d));
       const pool = fits.length ? fits : candidates;
       const best = pool.sort(

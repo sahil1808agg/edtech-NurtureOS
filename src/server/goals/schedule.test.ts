@@ -72,6 +72,17 @@ describe('scheduleCycles', () => {
     }
   });
 
+  it('has something on the first day of each week, the day a cycle starts included', () => {
+    const twiceAWeek: ScheduleCycle = {
+      cycleId: 'c-two',
+      endDate: '2026-12-27',
+      activities: [{ goalActivityId: 't1', kind: 'home', estimatedMinutes: 10, timesPerWeek: 2 }],
+    };
+    const out = scheduleCycles([twiceAWeek], MONDAY, minutes);
+    expect(out.some(r => r.day === MONDAY)).toBe(true);
+    expect(out.some(r => r.day === '2026-12-21')).toBe(true);
+  });
+
   it('spreads an activity across the week', () => {
     const days = rows.filter(r => r.goalActivityId === 'r1' && r.day <= '2026-12-20').map(r => r.day).sort();
     expect(new Set(days).size).toBe(3);
