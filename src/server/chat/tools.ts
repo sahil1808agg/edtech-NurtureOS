@@ -74,7 +74,7 @@ export type ToolName = keyof typeof TOOL_SCHEMAS;
 
 const TOOL_DESCRIPTIONS: Record<ToolName, string> = {
   edit_finding_statement: "Reword a finding's statement. The model's original wording is preserved.",
-  exclude_finding: 'Drop a finding from the active set; it stops being used for plans.',
+  exclude_finding: "Take a finding out: it's hidden from the parent and no longer shapes where goal activities start. Use when the parent disagrees with what it says, after they confirm.",
   restore_finding: 'Bring a previously excluded finding back into the active set.',
   update_family_interests:
     "Replace the family's saved standing preferences with the FULL consolidated list — not just the newest one. Merge any preference that overlaps with an existing one into a single clean entry instead of listing near-duplicates side by side, carry forward every other preference that should still hold, and drop any the parent has since contradicted. Persists, and is used the next time goals are planned or a cycle starts. Does not change the current plan.",

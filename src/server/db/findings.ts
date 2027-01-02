@@ -310,3 +310,59 @@ export async function updateFinding(input: UpdateFindingInput): Promise<void> {
   const { error } = await serviceClient().from('findings').update(update).eq('id', input.findingId);
   if (error) throw new Error(`updating finding ${input.findingId}: ${error.message}`);
 }
+
+/** Everything the report agent answers from, for the child's latest report (chat/report-status.ts). */
+export interface ReportForAgent {
+  reportId: string;
+  /** When the report was analysed (the finding set's date). */
+  analysedAt: string;
+  termLabel: string | null;
+  /** Findings the parent sees: not excluded, not contradicted by the teacher, not marked "doesn't match". */
+  active: Array<{ id: string; kind: 'strength' | 'growth'; area: string | null; statement: string; quote: string | null }>;
+  /** Excluded findings — the agent can restore these. */
+  excluded: Array<{ id: string; kind: 'strength' | 'growth'; area: string | null; statement: string }>;
+  comments: Array<{ subject: string | null; text: string }>;
+  /** The report's grades as printed: one row per label, with each term's value. */
+  grades: Array<{ subject: string; label: string; terms: Array<{ term: number; label: string | null; value: string | null }> }>;
+}
+
+export async function getReportForAgent(childId: string): Promise<ReportForAgent | null> {
+  const db = serviceClient();
+  const { data: set } = await db
+    .from('finding_sets')
+    .select('id, report_id, created_at, reports(term_label)')
+    .eq('child_id', childId)
+    .in('status', ['draft', 'in_review', 'published'])
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!set?.report_id) return null;
+
+  const [{ data: findings, error }, { data: extraction }, comments] = await Promise.all([
+    db.from('findings').select('id, statement, kind, area, excluded, corroboration_status, corroboration_quote').eq('finding_set_id', set.id).order('position'),
+    db.from('extractions').select('raw_json').eq('report_id', set.report_id).maybeSingle(),
+    getNarratives(set.report_id),
+  ]);
+  if (error) throw new Error(`fetching findings for finding_set ${set.id}: ${error.message}`);
+
+  const ids = (findings ?? []).map(f => f.id);
+  const { data: rejected } = ids.length
+    ? await db.from('parent_finding_responses').select('finding_id').eq('response', 'doesnt_match').in('finding_id', ids)
+    : { data: [] };
+  const rejectedIds = new Set((rejected ?? []).map(r => r.finding_id));
+
+  const visible = (findings ?? []).filter(f => f.corroboration_status !== 'conflicting' && !rejectedIds.has(f.id));
+  const cells: Array<{ subject?: string; rawLabel: string; values: Array<{ termIndex: number; termLabel?: string | null; rawValue: string | null }> }> =
+    (extraction?.raw_json as { cells?: [] } | null)?.cells ?? [];
+  const report = Array.isArray(set.reports) ? set.reports[0] : set.reports;
+
+  return {
+    reportId: set.report_id,
+    analysedAt: set.created_at,
+    termLabel: (report as { term_label: string | null } | null)?.term_label ?? null,
+    active: visible.filter(f => !f.excluded).map(f => ({ id: f.id, kind: f.kind, area: f.area, statement: f.statement, quote: f.corroboration_status === 'corroborated' ? f.corroboration_quote : null })),
+    excluded: visible.filter(f => f.excluded).map(f => ({ id: f.id, kind: f.kind, area: f.area, statement: f.statement })),
+    comments: comments.map(n => ({ subject: n.subject, text: n.text })),
+    grades: cells.map(c => ({ subject: c.subject || 'Other', label: c.rawLabel, terms: c.values.map(v => ({ term: v.termIndex, label: v.termLabel ?? null, value: v.rawValue })) })),
+  };
+}

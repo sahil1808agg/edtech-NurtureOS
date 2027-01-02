@@ -61,6 +61,17 @@ async function getAgentResponse(testCase: TestCase): Promise<{ response: string;
       report: null,
     },
     null,
+    // The case's findings as the report's findings; no comments or grades, so
+    // anything beyond them is ungrounded — which is what this eval tests.
+    {
+      reportId: '00000000-0000-0000-0000-000000000000',
+      analysedAt: '2026-12-20T00:00:00Z',
+      termLabel: null,
+      active: testCase.activeFindingsSummary.map((line, i) => ({ id: `f${i + 1}`, kind: /strength/i.test(line) ? 'strength' as const : 'growth' as const, area: null, statement: line.replace(/^-s*/, ''), quote: null })),
+      excluded: [],
+      comments: [],
+      grades: [],
+    },
   );
   const turn = await callChatModel('chat_report_agent', system, [{ role: 'user', content: testCase.input }], REPORT_AGENT_TOOL_DEFINITIONS_FOR_MODEL);
   const response = turn.message.content || (turn.message.toolCalls?.length ? '(agent only called a tool, produced no text reply)' : '');

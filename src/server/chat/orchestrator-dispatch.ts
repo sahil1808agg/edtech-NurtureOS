@@ -6,6 +6,7 @@ import { buildPlanningAgentSystemPrompt } from '../prompts/chat-planning-agent.j
 import { buildProfileAgentSystemPrompt } from '../prompts/chat-profile-agent.js';
 import { buildGenericAgentSystemPrompt } from '../prompts/chat-generic-agent.js';
 import { getChildProfile } from '../db/children.js';
+import { getReportForAgent } from '../db/findings.js';
 import {
   REPORT_AGENT_TOOL_DEFINITIONS_FOR_MODEL,
   PLANNING_AGENT_TOOL_DEFINITIONS_FOR_MODEL,
@@ -99,7 +100,7 @@ async function runReportAgent(question: string, ctx: AgentDispatchContext): Prom
     toolCalls.push({ call: { id: 'auto-reanalyse', name: 'request_report_reanalysis', args: { reportId: reportCtx.reanalysisRequestedForReportId } }, result });
   }
 
-  const system = buildReportAgentSystemPrompt(ctx.childContext, reportCtx.statusNote);
+  const system = buildReportAgentSystemPrompt(ctx.childContext, reportCtx.statusNote, await getReportForAgent(ctx.childId));
   const { text, toolCalls: loopToolCalls } = await runAgentToolLoop(
     'chat_report_agent',
     system,
