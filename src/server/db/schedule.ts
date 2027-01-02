@@ -1,4 +1,5 @@
 import { todayISODate } from './dates.js';
+import type { ResourceLink, NearbyLink } from '../goals/activity-links.js';
 import { getGoalScheduleForDay } from './goal-schedule.js';
 
 // The day-by-day schedule behind Today (plan_activity_days). Since spec 14
@@ -27,6 +28,10 @@ export interface ScheduledActivity {
   dayStatus: DayStatus;
   /** For a session skipped today: the day it was moved to, or null when no day that week had room. */
   movedTo?: string | null;
+  /** The curated resource it uses, if any (activity-links.ts). */
+  resource?: ResourceLink | null;
+  /** For an outing: the nearby places found when it was made. */
+  nearby?: NearbyLink[];
   /** Always "goal" now; kept because Today and Slack buttons carry it. */
   source?: 'goal';
 }

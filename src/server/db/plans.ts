@@ -213,6 +213,14 @@ export async function getResourceCandidates(): Promise<Resource[]> {
   }));
 }
 
+/** Title and link for each of these resources — what an activity's resourceId points the parent to. */
+export async function getResourceLinks(ids: string[]): Promise<Map<string, { title: string; url: string }>> {
+  if (!ids.length) return new Map();
+  const { data, error } = await serviceClient().from('resources').select('id, title, url').in('id', ids);
+  if (error) throw new Error(`reading resources: ${error.message}`);
+  return new Map((data ?? []).map(r => [r.id as string, { title: r.title as string, url: r.url as string }]));
+}
+
 /**
  * Feeds the goals step's priorFailures — every activity the parent has ever
  * removed for this child, so a new goal's bank never hands one back (or a

@@ -1,3 +1,4 @@
+import type { ResourceLink, NearbyLink } from '../../goals/activity-links.js';
 import type { SlackBlock, SlackMessage } from './client.js';
 import { ACTION_LABEL, SECONDARY_ACTIONS, findActions, findProposalId, findCycleId, type MessageAction } from '../../../lib/chat-actions.js';
 import { isChatNextStep, nextStepPrompt, type ChatNextStep } from '../../../lib/chat-next-step.js';
@@ -245,6 +246,32 @@ export interface TodayCardActivity {
   dayStatus: 'todo' | 'done' | 'skipped';
   /** A session skipped today: the day it was moved to, or null when no day that week had room. */
   movedTo?: string | null;
+  /** The curated resource it uses, if any. */
+  resource?: ResourceLink | null;
+  /** For an outing: nearby places to do it. */
+  nearby?: NearbyLink[];
+  /** How to do it, in order — for a home activity these can hold the puzzles or questions themselves. */
+  steps?: string[];
+}
+
+/** A section's text tops out at 3000 characters in Slack. */
+const SECTION_MAX = 3000;
+
+/** The steps as a numbered list, without the nearby places (they get their own line). */
+function stepsText(activity: TodayCardActivity): string {
+  const steps = (activity.steps ?? []).filter(s => !s.startsWith('Try one of these nearby:'));
+  return steps.map((s, i) => `${i + 1}. ${escapeMrkdwn(s.replace(/\s+/g, ' ').trim())}`).join('\n');
+}
+
+/** Where to do it: the resource's link, or up to three nearby places with their distance. */
+function linksLine(activity: TodayCardActivity): string | null {
+  if (activity.resource) return `📖 <${activity.resource.url}|${escapeMrkdwn(activity.resource.title)}>`;
+  const nearest = [...(activity.nearby ?? [])].sort((a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity));
+  const places = nearest.slice(0, 3).map(p => {
+    const name = p.url ? `<${p.url}|${escapeMrkdwn(p.name)}>` : escapeMrkdwn(p.name);
+    return p.distanceKm != null ? `${name} (${p.distanceKm} km)` : name;
+  });
+  return places.length ? `📍 Nearby: ${places.join(' · ')}` : null;
 }
 
 const STATUS_LINE: Record<'done' | 'skipped', string> = { done: '✅ Done', skipped: '⏭ Skipped today' };
@@ -254,6 +281,11 @@ function statusLine(activity: TodayCardActivity): string {
   if (activity.dayStatus !== 'skipped' || !activity.movedTo) return STATUS_LINE[activity.dayStatus as 'done' | 'skipped'];
   const day = new Date(`${activity.movedTo}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
   return `${STATUS_LINE.skipped} — moved to ${day}`;
+}
+
+/** Cuts text to `max` characters, keeping its line breaks. */
+function clip(text: string, max: number): string {
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
 function shorten(text: string, max: number): string {
@@ -277,10 +309,13 @@ export function todayCard(input: { childId: string; firstName: string; activitie
 
   for (const activity of activities.slice(0, 15)) {
     const minutes = activity.estimatedMinutes ? ` · ${activity.estimatedMinutes} min` : '';
+    const steps = stepsText(activity);
     blocks.push({
       type: 'section',
-      text: { type: 'mrkdwn', text: `*${escapeMrkdwn(activity.title)}*${minutes}\n${escapeMrkdwn(shorten(activity.instructions, 280))}` },
+      text: { type: 'mrkdwn', text: clip(`*${escapeMrkdwn(activity.title)}*${minutes}\n${escapeMrkdwn(shorten(activity.instructions, 280))}${steps ? `\n${steps}` : ''}`, SECTION_MAX) },
     });
+    const links = linksLine(activity);
+    if (links) blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: links }] });
     const src = 'goal' as const;
     if (activity.dayStatus === 'todo') {
       blocks.push({

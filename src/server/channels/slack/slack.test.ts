@@ -123,6 +123,37 @@ describe('todayCard', () => {
     expect(JSON.stringify(card.blocks)).toContain('✅ Done');
   });
 
+  it('links the resource, or the nearby places for an outing', () => {
+    const base = { instructions: 'Do it.', estimatedMinutes: 15, source: 'goal' as const, dayStatus: 'todo' as const };
+    const card = todayCard({
+      childId: 'c1',
+      firstName: 'Meera',
+      activities: [
+        { ...base, id: 'a1', title: 'E-book', resource: { title: 'Oxford Owl', url: 'https://example.org/owl' } },
+        { ...base, id: 'a2', title: 'Art class', nearby: [{ name: 'Creative Space', distanceKm: 2.3, url: 'https://maps.google.com/?cid=1' }, { name: 'Art Hub', distanceKm: null, url: null }] },
+        { ...base, id: 'a3', title: 'Puzzle' },
+      ],
+    });
+    const contexts = card.blocks!.filter(b => b.type === 'context').map(b => JSON.stringify(b));
+    expect(contexts.some(c => c.includes('📖 <https://example.org/owl|Oxford Owl>'))).toBe(true);
+    expect(contexts.some(c => c.includes('📍 Nearby: <https://maps.google.com/?cid=1|Creative Space> (2.3 km) · Art Hub'))).toBe(true);
+    expect(contexts).toHaveLength(2);
+  });
+
+  it('lists the steps, leaving the nearby places to their own line', () => {
+    const card = todayCard({
+      childId: 'c1',
+      firstName: 'Meera',
+      activities: [{
+        id: 'a1', title: 'Puzzles', instructions: 'Solve them.', estimatedMinutes: 15, source: 'goal', dayStatus: 'todo',
+        steps: ['Puzzle 1: 3 cats have how many legs? (12)', 'Try one of these nearby:\n- Club — 1 km'],
+      }],
+    });
+    const section = JSON.stringify(card.blocks!.find(b => b.type === 'section'));
+    expect(section).toContain('1. Puzzle 1: 3 cats have how many legs? (12)');
+    expect(section).not.toContain('Try one of these nearby');
+  });
+
   it('says where a skipped activity moved to', () => {
     const activity = { id: 'a1', title: 'Number hunt', instructions: 'Find numbers.', estimatedMinutes: 15, source: 'goal' as const, dayStatus: 'skipped' as const };
     const moved = todayCard({ childId: 'c1', firstName: 'Meera', activities: [{ ...activity, movedTo: '2027-01-04' }] });

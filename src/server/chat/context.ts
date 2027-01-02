@@ -1,5 +1,6 @@
 import { serviceClient } from '../../lib/db/clients.js';
-import { getChild, getFamilyConstraints, ageMonthsFromDob } from '../db/plans.js';
+import { getChild, getFamilyConstraints, ageMonthsFromDob, getResourceLinks } from '../db/plans.js';
+import { nearbyFromSteps } from '../goals/activity-links.js';
 import { getScheduleForDay, todayISODate, type TodaySchedule } from '../db/schedule.js';
 import { getGoals, getActiveCycles, type Goal, type GoalCycle } from '../db/goals.js';
 import { getFindingsForChat, getLatestReportForChat, getChatFindingsDate } from '../db/findings.js';
@@ -89,6 +90,14 @@ async function buildGoalsPlanSummary(childId: string): Promise<string> {
   const [active, cycles] = await Promise.all([getGoals(childId, { statuses: ['active'] }), getActiveCycles(childId)]);
   const days = await cycleDays(cycles);
   const todayDate = todayISODate();
+  const resources = await getResourceLinks([...new Set(active.flatMap(g => g.activities.map(a => a.resourceId)).filter((id): id is string => !!id))]);
+  // Where to do it — the Slack Today card shows these as links too.
+  const where = (a: Goal['activities'][number]) => {
+    const resource = a.resourceId ? resources.get(a.resourceId) : undefined;
+    if (resource) return ` (uses: ${resource.title}, ${resource.url})`;
+    const nearby = a.kind === 'local' ? nearbyFromSteps(a.steps) : [];
+    return nearby.length ? ` (nearby: ${nearby.map(p => (p.distanceKm != null ? `${p.name}, ${p.distanceKm} km` : p.name)).join('; ')})` : '';
+  };
 
   const lines = active.map(g => {
     const cycle = cycles.find(c => c.goalId === g.id);
@@ -96,7 +105,7 @@ async function buildGoalsPlanSummary(childId: string): Promise<string> {
     if (!cycle) return `${head}\n    no plan built for it yet`;
     const acts = cycle.activities.map(ca => {
       const a = g.activities.find(x => x.id === ca.goalActivityId && x.status === 'active');
-      return a ? `    - [${a.id}] ${a.title} — ${a.kind === 'local' ? 'outside, ' : ''}${ca.timesPerWeek}× a week, ~${a.estimatedMinutes ?? '?'} min: ${a.instructions}` : null;
+      return a ? `    - [${a.id}] ${a.title} — ${a.kind === 'local' ? 'outside, ' : ''}${ca.timesPerWeek}× a week, ~${a.estimatedMinutes ?? '?'} min: ${a.instructions}${where(a)}` : null;
     });
     return [
       head,

@@ -1,6 +1,7 @@
 import { serviceClient } from '../../lib/db/clients.js';
 import { getActiveCycles, getGoals, removeGoalActivity, setCycleActivities, type GoalActivity } from './goals.js';
-import { getChild, ageMonthsFromDob, getParentWeeklyMinutes } from './plans.js';
+import { getChild, ageMonthsFromDob, getParentWeeklyMinutes, getResourceLinks } from './plans.js';
+import { nearbyFromSteps } from '../goals/activity-links.js';
 import { todayISODate } from './dates.js';
 import type { DayStatus, ScheduledActivity, TodaySchedule } from './schedule.js';
 import { weeklyCapacity, goalShareMinutes, cycleMinuteBounds } from '../goals/capacity.js';
@@ -100,6 +101,9 @@ export async function getGoalScheduleForDay(childId: string, date = todayISODate
   const bank = new Map<string, GoalActivity>();
   for (const g of goals) for (const a of g.activities) if (a.status === 'active') bank.set(a.id, a);
 
+  const todays = (dayRows ?? []).map(r => bank.get(r.goal_activity_id as string)).filter((a): a is GoalActivity => !!a);
+  const resources = await getResourceLinks([...new Set(todays.map(a => a.resourceId).filter((id): id is string => !!id))]);
+
   const activities: ScheduledActivity[] = (dayRows ?? [])
     .filter(r => bank.has(r.goal_activity_id as string))
     .map(r => {
@@ -118,6 +122,8 @@ export async function getGoalScheduleForDay(childId: string, date = todayISODate
         source: 'goal' as const,
         dayStatus: r.status as DayStatus,
         movedTo: r.status === 'skipped' ? movedTo.get(r.goal_activity_id as string) ?? null : null,
+        resource: a.resourceId ? resources.get(a.resourceId) ?? null : null,
+        nearby: a.kind === 'local' ? nearbyFromSteps(a.steps) : [],
       };
     });
 
