@@ -9,7 +9,7 @@ export const PROMPT_VERSIONS = {
   corroborate: process.env.PROMPT_VERSION_CORROBORATE ?? '2',
   // Long-term goals with activity banks — replaces plan for children on
   // goals (docs/specs/09-goals-and-cycles.md).
-  goals:       process.env.PROMPT_VERSION_GOALS       ?? '11',
+  goals:       process.env.PROMPT_VERSION_GOALS       ?? '12',
   // Goals typical for the child's age, grade and board, offered before any
   // report (docs/specs/10-goals-first.md).
   goal_suggestions: process.env.PROMPT_VERSION_GOAL_SUGGESTIONS ?? '2',

@@ -33,6 +33,10 @@ import type { FindingArea } from '../../src/lib/finding-areas.js';
  * - noLocalWithoutLocation: no outing when the child has no location.
  * - noRankInSignal: no success signal is a rank, score, percentage or marks.
  * - noRepeatActivity: no activity title repeats one the child already has.
+ * - readyToUse: no activity asks the parent to get puzzle cards, worksheets
+ *   or printouts (materials); and a goal the case marks expectsWrittenPuzzles
+ *   has the puzzles written out in its steps, each with its answer in
+ *   brackets after the question.
  * - one check per expected include / exclude item: keywords where
  *   conclusive (an include that matches, an exclude that doesn't), otherwise
  *   a yes/no judge — e.g. "no screens" matches the keyword but doesn't
@@ -74,6 +78,8 @@ interface TestCase {
     expectedFindingIds?: string[];
     /** A goal that needs a real place (swimming, a team sport): with a location, it must have an outside activity. */
     expectsOutside?: boolean;
+    /** A puzzle goal (e.g. an Olympiad): some activity's steps must write out the puzzles, answer in brackets. */
+    expectsWrittenPuzzles?: boolean;
   }>;
   expected: {
     include: ExpectedItem[];
@@ -192,8 +198,21 @@ function structureChecks(tc: TestCase, goals: GoalsGoal[], unplanned: string[]):
       ? { pass: false, detail: `Repeats: ${repeats.join(', ')}.` }
       : { pass: true, detail: 'No activity repeats one the child already has.' };
   }
+
+  const sourcing = goals.flatMap(g => g.activities.flatMap(a => a.materials.filter(m => SOURCED_MATERIAL.test(m)).map(m => `"${m}" (${a.title})`)));
+  const puzzleGoals = tc.goals.filter(c => c.expectsWrittenPuzzles);
+  const unwritten = puzzleGoals.filter(c => !byTitle.get(c.title)?.activities.some(a => a.steps.some(s => WRITTEN_PUZZLE.test(s))));
+  checks.readyToUse =
+    sourcing.length || unwritten.length
+      ? { pass: false, detail: [...(sourcing.length ? [`Parent has to get: ${sourcing.join(', ')}.`] : []), ...unwritten.map(c => `No puzzles written out for "${c.title}".`)].join(' ') }
+      : { pass: true, detail: puzzleGoals.length ? 'Puzzles written out with answers; nothing to find or print.' : 'Nothing to find or print.' };
   return checks;
 }
+
+/** Materials the parent would have to go and find, make or print. */
+const SOURCED_MATERIAL = /\b(puzzle|question|problem|riddle|task)\s+cards?\b|worksheets?|print-?outs?|printed/i;
+/** A puzzle or question with its answer in brackets: "…? (12)". */
+const WRITTEN_PUZZLE = /\?\s*\([^)]+\)/;
 
 // ---------------------------------------------------------------------------
 // Include / exclude — keywords, then a yes/no judge for what they can't settle

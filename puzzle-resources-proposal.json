@@ -1,0 +1,101 @@
+{
+  "note": "Puzzle and Olympiad practice batch (2027-01-02) — for goals like 'Prepare for IMO' and maths reasoning. Every URL was fetched directly (HTTP 200, page title checked) before inclusion. Nothing is inserted until approved: node scripts/apply-resources-proposal.mjs puzzle-resources-proposal.json",
+
+  "dropped_during_verification": [
+    { "candidate": "NRICH Stage 1 / Primary Students pages", "reason": "nrich.maths.org/stage1 is 404 and /primary-students is 403 from here; only /primary itself opened, kept below." },
+    { "candidate": "Transum and Maths is Fun puzzle pages", "reason": "Open fine, but mostly pitched at older children (secondary); not a clear fit for ages 6–9." },
+    { "candidate": "Education.com math puzzles", "reason": "Blocked by a bot check (403), and many worksheets need a paid account." },
+    { "candidate": "CEMC Problem of the Week (Waterloo)", "reason": "The URL I had is 404." }
+  ],
+
+  "resources": [
+    {
+      "title": "SOF International Mathematics Olympiad — Class 1 sample paper",
+      "kind": "worksheet",
+      "url": "https://sofworld.org/imo/class-1/sample-model-test-papers/imo-sample-papers-class-1",
+      "age_min": 66,
+      "age_max": 90,
+      "language": "en",
+      "skill_codes": ["MATH.NUMBER.WORD_PROBLEMS", "MATH.PATTERNS.REPEATING_AND_GROWING", "MATH.NUMBER.ADDITION_COMPUTATION"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title 'SOF International Mathematics Olympiad (IMO) Sample Paper Class 1'. SOF runs the IMO in India. The page has a Download button for the sample paper (PDF). I could not confirm whether downloading asks for a login."
+    },
+    {
+      "title": "SOF International Mathematics Olympiad — Class 2 sample paper",
+      "kind": "worksheet",
+      "url": "https://sofworld.org/imo/class-2/sample-model-test-papers/imo-sample-papers-class-2",
+      "age_min": 78,
+      "age_max": 102,
+      "language": "en",
+      "skill_codes": ["MATH.NUMBER.WORD_PROBLEMS", "MATH.PATTERNS.REPEATING_AND_GROWING", "MATH.NUMBER.PLACE_VALUE"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title 'SOF International Mathematics Olympiad (IMO) Sample Paper Class 2'. Same page layout and Download button as Class 1."
+    },
+    {
+      "title": "SOF International Mathematics Olympiad — Class 3 sample paper",
+      "kind": "worksheet",
+      "url": "https://sofworld.org/imo/class-3/sample-model-test-papers/imo-sample-papers-class-3",
+      "age_min": 90,
+      "age_max": 114,
+      "language": "en",
+      "skill_codes": ["MATH.NUMBER.WORD_PROBLEMS", "MATH.PATTERNS.REPEATING_AND_GROWING", "MATH.NUMBER.EQUAL_GROUPS"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title 'SOF International Mathematics Olympiad (IMO) Sample Paper Class 3'. Same page layout and Download button as Class 1."
+    },
+    {
+      "title": "Math Kangaroo — free sample questions",
+      "kind": "worksheet",
+      "url": "https://mathkangaroo.org/mks/practice/free-question-samples/",
+      "age_min": 72,
+      "age_max": 144,
+      "language": "en",
+      "skill_codes": ["MATH.NUMBER.WORD_PROBLEMS", "MATH.PATTERNS.REPEATING_AND_GROWING"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title 'Free Sample Questions - Practice Math Kangaroo'. Math Kangaroo is an international maths competition; samples are grouped by grade level (Levels 1–2 for grades 1–2). Its other practice booklets are paid — only this free page is linked."
+    },
+    {
+      "title": "Math Playground — logic games",
+      "kind": "game",
+      "url": "https://www.mathplayground.com/logicgames.html",
+      "age_min": 72,
+      "age_max": 144,
+      "language": "en",
+      "skill_codes": ["MATH.PATTERNS.REPEATING_AND_GROWING", "MATH.NUMBER.SORTING_AND_SETS"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title 'Logic Games | Fun Games for Kids | Math Playground'. Free browser puzzle games, no account; has ads. Screen-based — skip for families who asked for no screens."
+    },
+    {
+      "title": "NRICH (University of Cambridge) — primary maths problems",
+      "kind": "worksheet",
+      "url": "https://nrich.maths.org/primary",
+      "age_min": 60,
+      "age_max": 132,
+      "language": "en",
+      "skill_codes": ["MATH.NUMBER.WORD_PROBLEMS", "MATH.PATTERNS.REPEATING_AND_GROWING"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title 'Primary Students'. Free rich problems and puzzles from the University of Cambridge's NRICH project, no account needed."
+    },
+    {
+      "title": "K5 Learning — Grade 1 word problem worksheets",
+      "kind": "worksheet",
+      "url": "https://www.k5learning.com/free-math-worksheets/first-grade-1/word-problems",
+      "age_min": 72,
+      "age_max": 90,
+      "language": "en",
+      "skill_codes": ["MATH.NUMBER.WORD_PROBLEMS", "MATH.NUMBER.ADDITION_COMPUTATION", "MATH.NUMBER.SUBTRACTION_COMPUTATION"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title '1st grade word problem worksheets - free and printable | K5 Learning'. Same publisher as the K5 worksheets already in the table."
+    },
+    {
+      "title": "K5 Learning — Grade 2 word problem worksheets",
+      "kind": "worksheet",
+      "url": "https://www.k5learning.com/free-math-worksheets/second-grade-2/word-problems",
+      "age_min": 84,
+      "age_max": 102,
+      "language": "en",
+      "skill_codes": ["MATH.NUMBER.WORD_PROBLEMS", "MATH.NUMBER.ADDITION_COMPUTATION", "MATH.NUMBER.SUBTRACTION_COMPUTATION"],
+      "verified": true,
+      "verification_note": "Fetched directly, HTTP 200, title '2nd grade math word problem worksheets - free and printable | K5 Learning'."
+    }
+  ]
+}

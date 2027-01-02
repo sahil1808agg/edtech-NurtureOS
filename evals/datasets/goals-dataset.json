@@ -161,7 +161,8 @@
         "expectedArea": "maths",
         "expectedFindingIds": [
           "f-m1"
-        ]
+        ],
+        "expectsWrittenPuzzles": true
       }
     ],
     "expected": {
