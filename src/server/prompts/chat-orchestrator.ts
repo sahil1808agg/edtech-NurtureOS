@@ -33,7 +33,7 @@ export interface ChildContext {
 /** How long and how formatted a reply should be where the parent reads it. */
 const CHANNEL_GUIDE: Record<MessageChannel, string> = {
   slack:
-    'This conversation is a Slack DM, usually read on a phone. Keep the reply short: about 6 lines at most, answering exactly what was asked. Use at most a few short bullets and no headings. If there is more to say, end with one short offer ("Want the full list?") rather than writing it all.',
+    'This conversation is a Slack DM, usually read on a phone. Keep the reply short: about 6 lines at most, answering exactly what was asked. Use at most a few short bullets and no headings. If there is more to say, end with one short offer ("Want the full list?") rather than writing it all. Slack has no Today tab: when the parent asks about today, a card with today\'s activities and their Done / Not today buttons is posted right under your reply, so point to "the card below" to mark them — never to a Today tab or the app.',
   app: 'This conversation is in the NurtureOS app. Answer what was asked, clearly and in a warm, plain voice. Use short bullets for lists; avoid long walls of text and headings unless the answer genuinely has several parts.',
 };
 

@@ -9,7 +9,7 @@ Models are as set in `.env.local`. `goals`, `cycle` and `goal_suggestions` have 
 | # | Prompt | Model | Status | Version | Commit |
 |---|---|---|---|---|---|
 | 1 | `chat_generic_agent` | mistralai/ministral-3b-2512 | ✅ Done (2026-12-31); v4 = product facts updated for spec 13 ; v5 = product facts (one child per chat) | v5 | `d7cb4c4` |
-| 2 | `chat_orchestrator` | google/gemma-4-26b-a4b-it | ✅ Done (reviewed by Sahil); v11 = product facts updated for spec 13 ; v12 = other children answered from product facts, not the profile agent | v12 | — |
+| 2 | `chat_orchestrator` | google/gemma-4-26b-a4b-it | ✅ Done (reviewed by Sahil); v11 = product facts updated for spec 13 ; v12 = other children answered from product facts, not the profile agent ; v13 = Slack guide: no Today tab in Slack, point to the Today card posted under the reply (2027-01-02) | v13 | — |
 | 3 | `goal_suggestions` | deepseek/deepseek-v4.1-flash-1214, thinking low | ✅ Done (2027-01-01), eval 5/5 | v2 | `1d6e2e6` |
 | 4 | `goals` | deepseek/deepseek-v4.1-flash-1214, thinking high (own settings since 2027-01-01) | ✅ Done (2027-01-01) — chosen goals only (spec 13, `29f2db4`); v10 matches plans to goals by number; v11 home/outside mix per goal (spec 13 §7), eval 7/7 | v11 | `7c21f88` |
 | 5 | `cycle` | deepseek/deepseek-v4.1-flash-1214, thinking high (own settings since 2027-01-01) | 🔍 In review (2027-01-01) — v5: outside activities any frequency/day, own hard rules, child's name not he/she, parent's words as data. Model compared (1017 / 1214 / Muse Ember 1.1): 1214 best after a poor cycle, cheapest. Open: bank growth, eval (cycle-end job built) | v5 | `7c21f88` |

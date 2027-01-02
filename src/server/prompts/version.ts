@@ -17,7 +17,7 @@ export const PROMPT_VERSIONS = {
   cycle:       process.env.PROMPT_VERSION_CYCLE       ?? '5',
   // chatroute/chat are retired — replaced by the orchestrator + 3 agents
   // below. See docs/specs/08-orchestrator-chat.md.
-  chat_orchestrator:   process.env.PROMPT_VERSION_CHAT_ORCHESTRATOR   ?? '12',
+  chat_orchestrator:   process.env.PROMPT_VERSION_CHAT_ORCHESTRATOR   ?? '13',
   chat_report_agent:   process.env.PROMPT_VERSION_CHAT_REPORT_AGENT   ?? '3',
   chat_planning_agent: process.env.PROMPT_VERSION_CHAT_PLANNING_AGENT ?? '15',
   chat_profile_agent:  process.env.PROMPT_VERSION_CHAT_PROFILE_AGENT  ?? '6',

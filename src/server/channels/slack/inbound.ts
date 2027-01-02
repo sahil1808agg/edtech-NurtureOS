@@ -167,6 +167,13 @@ export async function handleInboundMessage(message: InboundMessage, opts: { chil
 
   if (!text) return;
   await runTurn(link, child, text);
+  // Slack has no Today tab: a message about today also gets the Today card, with its Done / Not today buttons.
+  if (mentionsToday(text)) await sendTodayCard(link.dmChannelId, child.id, child.firstName);
+}
+
+/** Whether a parent's message is about today — "today", "today's", "todays". Exported for tests. */
+export function mentionsToday(text: string): boolean {
+  return /\btoday(?:['’]?s)?\b/i.test(text);
 }
 
 /** One chat turn: a "thinking" message straight away, replaced by the reply (or its job's placeholder). */
