@@ -135,6 +135,12 @@ export interface CreateFindingSetInput {
   honestyPath: boolean;
   modelDeployment: string;
   promptVersion: string;
+  /**
+   * When the analyse job creating this set was queued. Any set for this report
+   * created since then — published or not — came from an earlier attempt of
+   * the same job that failed after saving it, so it's retired too.
+   */
+  attemptsSince?: Date;
 }
 
 export async function createFindingSet(input: CreateFindingSetInput): Promise<string> {
@@ -146,7 +152,9 @@ export async function createFindingSet(input: CreateFindingSetInput): Promise<st
   // already targets is correctly refused by the database. Marking the old draft
   // rejected retires it from the queue while leaving every existing reference
   // intact. Only drafts are touched — a published or rejected set is a decision
-  // already taken, and re-running analyse must never quietly undo it.
+  // already taken, and re-running analyse must never quietly undo it. The one
+  // exception is attemptsSince below: a set an earlier attempt of this same job
+  // published before failing is a leftover, not a decision.
   const { data: superseded, error: clearError } = await serviceClient()
     .from('finding_sets')
     .update({ status: 'rejected' })
@@ -156,6 +164,20 @@ export async function createFindingSet(input: CreateFindingSetInput): Promise<st
 
   if (clearError) {
     throw new Error(`superseding prior draft finding sets for report ${input.reportId}: ${clearError.message}`);
+  }
+
+  if (input.attemptsSince) {
+    const { data: abandoned, error: abandonError } = await serviceClient()
+      .from('finding_sets')
+      .update({ status: 'rejected' })
+      .eq('report_id', input.reportId)
+      .neq('status', 'rejected')
+      .gte('created_at', input.attemptsSince.toISOString())
+      .select('id');
+    if (abandonError) {
+      throw new Error(`retiring earlier attempts' finding sets for report ${input.reportId}: ${abandonError.message}`);
+    }
+    superseded?.push(...(abandoned ?? []));
   }
 
   for (const old of superseded ?? []) {

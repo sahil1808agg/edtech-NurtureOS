@@ -47,7 +47,7 @@ function sufficiencyThresholdsFromEnv(): SufficiencyThresholds {
 // themselves do run in parallel (Promise.all below), just without a counter
 // column to track cross-job completion.
 export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
-  await boss.work<ReportAnalyseJobData>(QUEUE, { localConcurrency: 2 }, async ([job]) => {
+  await boss.work<ReportAnalyseJobData, unknown, { localConcurrency: 2; includeMetadata: true }>(QUEUE, { localConcurrency: 2, includeMetadata: true }, async ([job]) => {
     const { reportId, requestId } = job.data;
     const report = await getReport(reportId);
     const observations = await getObservations(reportId);
@@ -64,6 +64,7 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
         honestyPath: true,
         modelDeployment: 'none — deterministic honesty path',
         promptVersion: 'none',
+        attemptsSince: job.createdOn,
       });
       // No review gate: the honesty path makes no claims about the child, so
       // there's nothing for a parent to confirm — it publishes immediately.
@@ -91,22 +92,14 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       return;
     }
 
-    await updateReportStatus(reportId, 'analysed');
-
     const validObservationIds = new Set(observations.map(o => o.id));
     const { kept } = citationGate(result.value.claims, validObservationIds);
-
     const honestyPath = result.value.insufficientEvidence || kept.length === 0;
-    const findingSetId = await createFindingSet({
-      familyId: report.familyId,
-      childId: report.childId,
-      reportId,
-      honestyPath,
-      modelDeployment: result.meta.modelDeployment,
-      promptVersion: result.meta.promptVersion,
-    });
 
-    const saved: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[] = [];
+    // Everything that can fail runs before the first write: a retry after a
+    // finding set is saved (and published) would leave a duplicate set behind.
+    const goals = await getGoals(report.childId, { statuses: ['active'] });
+    const running = goals.length ? new Set((await getActiveCycles(report.childId)).map(c => c.goalId)) : new Set<string>();
 
     // One corroborate call checks every finding against the teacher's comments.
     // If it fails, the findings still rest on the grades, so they're kept as
@@ -120,6 +113,19 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       requestId,
     );
     const verdicts = corroboration.ok ? corroboration.value : kept.map(() => ({ verdict: 'not_mentioned' as const, quote: null, narrativeId: null }));
+
+    await updateReportStatus(reportId, 'analysed');
+    const findingSetId = await createFindingSet({
+      familyId: report.familyId,
+      childId: report.childId,
+      reportId,
+      honestyPath,
+      modelDeployment: result.meta.modelDeployment,
+      promptVersion: result.meta.promptVersion,
+      attemptsSince: job.createdOn,
+    });
+
+    const saved: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[] = [];
 
     for (const [index, claim] of kept.entries()) {
       await saveFinding({
@@ -147,7 +153,6 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
     // goal has no plan yet, "Build a plan" now that it can start at their
     // level. A report never sets or changes goals — only the parent does
     // (docs/specs/13-chosen-goals-only.md).
-    const goals = await getGoals(report.childId, { statuses: ['active'] });
     const usable = !honestyPath && saved.length > 0;
     let goalRows: Array<{ title: string; status: GoalEvidenceStatus }> | undefined;
     let actions: string[] = [];
@@ -155,7 +160,6 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
     // when the report gave nothing to go on, so the prompt stays as it was.
     let nextStep: string | undefined;
     if (goals.length && usable) {
-      const running = new Set((await getActiveCycles(report.childId)).map(c => c.goalId));
       const { byGoal } = goalEvidence(goals, saved.map((f, i) => ({ ...f, id: String(i) })));
       goalRows = goals.map(g => ({ title: g.title, status: byGoal.get(g.id)!.status }));
       const needsPlan = goals.some(g => !running.has(g.id));
