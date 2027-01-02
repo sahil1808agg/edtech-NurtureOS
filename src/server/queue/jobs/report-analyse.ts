@@ -1,5 +1,9 @@
 import type { PgBoss } from 'pg-boss';
 import { runAnalyse } from '../../pipeline/analyse.js';
+import type { AnalyseObservation } from '../../prompts/analyse.js';
+import { getExtractionOutput, getSkillNamesById } from '../../db/observations.js';
+import { levelName } from '../../../lib/ontology/scales.js';
+import type { ObservationRow } from '../../pipeline/types.js';
 import { runCorroborate } from '../../pipeline/corroborate.js';
 import { citationGate } from '../../gates/citation.js';
 import { sufficiencyGate, type SufficiencyThresholds, DEFAULT_SUFFICIENCY } from '../../gates/sufficiency.js';
@@ -76,7 +80,7 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       return;
     }
 
-    const result = await runAnalyse({ childId: report.childId, reportId, observations }, report.familyId, requestId);
+    const result = await runAnalyse({ observations: await forAnalyse(reportId, observations) }, report.familyId, requestId);
 
     if (!result.ok) {
       if (result.error.code === 'PROVIDER_ERROR' && result.error.retryable) {
@@ -178,4 +182,31 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
       { report: { id: reportId, sourceType: report.sourceType }, actions, ...(nextStep ? { nextStep } : {}) },
     );
   });
+}
+
+/**
+ * What analyse reads for each observation: the skill's name (not its id),
+ * the subject it's under — taken from the stored extraction, since
+ * observations don't keep it — and the printed grade with its level's name.
+ */
+async function forAnalyse(reportId: string, observations: ObservationRow[]): Promise<AnalyseObservation[]> {
+  const [extraction, skillNames] = await Promise.all([
+    getExtractionOutput(reportId),
+    getSkillNamesById([...new Set(observations.map(o => o.skillId).filter((id): id is string => id !== null))]),
+  ]);
+  const ref = (label: string, r: { page: number; table?: number; row?: number; cell?: number }) =>
+    JSON.stringify([label, r.page, r.table ?? null, r.row ?? null, r.cell ?? null]);
+  const subjectByCell = new Map(extraction.cells.map(c => [ref(c.rawLabel, c.sourceRef), c.subject || null]));
+
+  return observations.map(o => ({
+    id: o.id,
+    skill: o.skillId ? skillNames.get(o.skillId) ?? null : null,
+    label: o.rawLabel,
+    subject: subjectByCell.get(ref(o.rawLabel, o.sourceRef as { page: number })) ?? null,
+    term: o.termIndex,
+    grade: o.rawValue,
+    level: levelName(o.scaleId, o.rawValue),
+    scale: o.scaleId,
+    score: o.normalised,
+  }));
 }

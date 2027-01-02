@@ -22,10 +22,8 @@ const AnalyseOutputSchema = z.object({
       reasoning: z.string(),
     })
   ),
-  // No upper bound: the claim count follows the domain areas the observations
-  // support, the same way the plan's activity count follows the findings.
-  // A ceiling here would not trim — safeParse rejects the whole response, so an
-  // over-long answer would cost every claim in it rather than the last one.
+  // No length limit here: safeParse would reject the whole response over one
+  // extra claim. The cap (capClaims) trims after parsing instead.
   insufficientEvidence: z.boolean(),
 });
 
@@ -36,6 +34,24 @@ export async function runAnalyse(input: AnalyseInput, familyId?: string, request
   const result = await callModel('analyse', msg, AnalyseOutputSchema, familyId, requestId);
   if (!result.ok) return result;
 
-  const claims = result.value.claims.map(c => ({ ...c, area: isFindingArea(c.area) ? c.area : ('other' as const) }));
+  const claims = capClaims(result.value.claims.map(c => ({ ...c, area: isFindingArea(c.area) ? c.area : ('other' as const) })));
   return { ...result, value: { ...result.value, claims } };
+}
+
+/** Findings shown to the parent per report: at most this many per area, and this many in all (prompts/analyse.ts). */
+export const MAX_CLAIMS_PER_AREA = 2;
+export const MAX_CLAIMS = 10;
+
+/** Keeps the first claims in the model's order — it puts the clearest first — within the per-area and total caps. */
+export function capClaims<C extends { area: string }>(claims: C[]): C[] {
+  const perArea = new Map<string, number>();
+  const out: C[] = [];
+  for (const c of claims) {
+    if (out.length >= MAX_CLAIMS) break;
+    const n = perArea.get(c.area) ?? 0;
+    if (n >= MAX_CLAIMS_PER_AREA) continue;
+    perArea.set(c.area, n + 1);
+    out.push(c);
+  }
+  return out;
 }

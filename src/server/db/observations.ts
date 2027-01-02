@@ -95,3 +95,11 @@ export async function saveObservations(reportId: string, rows: ObservationInsert
 
   if (error) throw new Error(`saving observations: ${error.message}`);
 }
+
+/** Skill names by skill uuid — what analyse reads instead of the raw ids. */
+export async function getSkillNamesById(ids: string[]): Promise<Map<string, string>> {
+  if (ids.length === 0) return new Map();
+  const { data, error } = await serviceClient().from('skills').select('id, name').in('id', ids);
+  if (error) throw new Error(`fetching skill names: ${error.message}`);
+  return new Map((data ?? []).map(s => [s.id as string, s.name as string]));
+}

@@ -106,3 +106,20 @@ export function normaliseValue(
     ? { normalised: null, isAmbiguous: false, unrecognised: true }
     : { normalised: mapped, isAmbiguous: false, unrecognised: false };
 }
+
+/** What a level is called, for the enumerated scales whose printed grade is a code (P -> Proficient). */
+const LEVEL_NAMES: Record<string, Record<string, string>> = {
+  IB_OPCE: { O: "Outstanding", P: "Proficient", C: "Consolidating", E: "Emerging" },
+  EE_ME_AE_BE: { EE: "Exceeding expectations", ME: "Meeting expectations", AE: "Approaching expectations", BE: "Below expectations" },
+};
+
+/**
+ * The level's name for a printed grade, when the scale has names for its
+ * levels; otherwise the grade itself (Cambridge "B", MYP "6", a percentage).
+ * null when there's no value.
+ */
+export function levelName(scaleId: string, raw: string | null | undefined): string | null {
+  if (isAmbiguousRaw(raw)) return null;
+  const value = (raw as string).trim();
+  return LEVEL_NAMES[scaleId]?.[value.toUpperCase()] ?? value;
+}
