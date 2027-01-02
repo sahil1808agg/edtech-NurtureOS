@@ -48,6 +48,8 @@ export default async function ReportAndPlanPage({ params }: { params: Promise<{ 
         .select('id, kind, area, statement, finding_set_id')
         .in('finding_set_id', setIds)
         .eq('excluded', false)
+        // Contradicted by the teacher's comments: kept on record, never shown to the parent.
+        .neq('corroboration_status', 'conflicting')
     : { data: [] };
 
   type FindingRow = { id: string; kind: string; area: string | null; statement: string; finding_set_id: string };

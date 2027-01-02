@@ -129,11 +129,15 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
     );
   }
 
-  const { data: findings } = await db
+  // A finding the teacher's comments contradict is kept on record but hidden
+  // from the parent; a reviewer looking at someone else's report still sees it.
+  let findingsQuery = db
     .from('findings')
     .select('id, kind, area, statement, original_statement, excluded, corroboration_status, corroboration_quote, position')
     .eq('finding_set_id', findingSet.id)
     .order('position');
+  if (report.family_id === user.familyId) findingsQuery = findingsQuery.neq('corroboration_status', 'conflicting');
+  const { data: findings } = await findingsQuery;
 
   const findingIds = (findings ?? []).map((f) => f.id);
   const { data: citations } = findingIds.length

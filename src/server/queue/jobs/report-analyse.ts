@@ -108,35 +108,30 @@ export async function registerReportAnalyseWorker(boss: PgBoss): Promise<void> {
 
     const saved: { kind: 'strength' | 'growth'; area: FindingArea; statement: string }[] = [];
 
-    // Fan the per-claim corroborate calls out in parallel — they're independent
-    // LLM round-trips and were previously awaited one at a time, which made
-    // this stage's latency scale linearly with the number of candidate claims.
-    const corroborations = await Promise.all(
-      kept.map(claim =>
-        runCorroborate({
-          claimStatement: claim.statement,
-          narratives: narratives.map(n => ({ id: n.id, subject: n.subject, text: n.text })),
-        }, report.familyId, requestId)
-      )
+    // One corroborate call checks every finding against the teacher's comments.
+    // If it fails, the findings still rest on the grades, so they're kept as
+    // "not mentioned" rather than dropped.
+    const corroboration = await runCorroborate(
+      {
+        findings: kept.map(c => ({ kind: c.kind, area: c.area, statement: c.statement })),
+        narratives: narratives.map(n => ({ id: n.id, subject: n.subject, text: n.text })),
+      },
+      report.familyId,
+      requestId,
     );
+    const verdicts = corroboration.ok ? corroboration.value : kept.map(() => ({ verdict: 'not_mentioned' as const, quote: null, narrativeId: null }));
 
     for (const [index, claim] of kept.entries()) {
-      const corroboration = corroborations[index];
-
-      if (!corroboration.ok) {
-        // A single claim failing to corroborate should not lose every other
-        // claim in the set — drop just this one and continue.
-        continue;
-      }
-
       await saveFinding({
         findingSetId,
         familyId: report.familyId,
         position: index + 1,
         claim,
-        corroboration: corroboration.value,
+        corroboration: verdicts[index],
       });
-      saved.push({ kind: claim.kind, area: claim.area, statement: claim.statement });
+      // A finding the teacher's comments contradict is kept on record but never
+      // shown to the parent — here, on the report page or the Report & plan tab.
+      if (verdicts[index].verdict !== 'conflicting') saved.push({ kind: claim.kind, area: claim.area, statement: claim.statement });
     }
 
     // No review gate: gates (sufficiency/citation/corroboration) passed, so

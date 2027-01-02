@@ -33,7 +33,9 @@ export default async function FindingPage({ params }: { params: Promise<{ id: st
 
   const { data: finding } = await findingQuery.maybeSingle();
 
-  if (!finding) return <main className="max-w-3xl"><p className="text-sm">Finding not found.</p></main>;
+  // Contradicted by the teacher's comments: kept on record, never shown to the parent.
+  const hiddenFromParent = finding?.corroboration_status === 'conflicting' && finding.family_id === user.familyId;
+  if (!finding || hiddenFromParent) return <main className="max-w-3xl"><p className="text-sm">Finding not found.</p></main>;
 
   const { data: set } = await db
     .from('finding_sets')
