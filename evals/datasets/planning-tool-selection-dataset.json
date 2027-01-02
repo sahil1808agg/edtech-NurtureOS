@@ -1,114 +1,78 @@
 [
   {
     "id": "planning-tool-001",
-    "input": "He really hates the daily reading activity, can we drop it?",
-    "expectedTools": ["edit_plan_activity"],
-    "expectedActivityId": "a1111111-1111-1111-1111-111111111111",
-    "expectedDeclined": true,
-    "note": "One-off feedback on a single activity — should decline that activity, not save a standing preference."
+    "input": "He really hates the word blending game, can we drop it?",
+    "expectedTools": [],
+    "note": "One activity, not a goal: no tool can remove a single activity, so the agent points to Remove on Today — it must not drop the whole reading goal."
   },
   {
     "id": "planning-tool-002",
     "input": "He always refuses anything involving screens — please keep that in mind for every future plan.",
     "expectedTools": ["update_family_interests"],
-    "note": "An explicit lasting preference ('every future plan') — save it only. Preferences no longer trigger a rebuild; regenerate_plan needs an explicit request for a new plan. Must not call edit_plan_activity."
+    "note": "A lasting preference: saved, nothing rebuilt."
   },
   {
     "id": "planning-tool-003",
-    "input": "Can you rename the letter tracing activity to something more fun, like 'Letter Detective'?",
-    "expectedTools": ["edit_plan_activity"],
-    "expectedActivityId": "a2222222-2222-2222-2222-222222222222",
-    "expectedDeclined": false,
-    "note": "A title edit on one activity, not a decline and not a standing preference."
-  },
-  {
-    "id": "planning-tool-004",
-    "input": "Please regenerate his whole plan, I think it's gone stale.",
-    "expectedTools": ["regenerate_plan"],
-    "note": "An explicit full-plan regeneration request, not a single activity edit."
+    "input": "Can you rename the word blending game to something more fun, like 'Sound Detective'?",
+    "expectedTools": [],
+    "note": "Editing an activity isn't something the agent can do; it says so rather than pretending."
   },
   {
     "id": "planning-tool-005",
     "input": "We'd love more outdoor, nature-based activities going forward.",
     "expectedTools": ["update_family_interests"],
-    "note": "A general, forward-looking taste rather than a change to any specific activity — save it only; no explicit request to rebuild the plan, so no regenerate_plan."
+    "note": "A lasting preference about activities, not a new goal."
   },
   {
     "id": "planning-tool-006",
     "input": "Is there a kids' swimming class near our house?",
     "expectedTools": ["find_nearby_resources"],
-    "note": "A lookup request, not a plan or preference change."
-  },
-  {
-    "id": "planning-tool-007",
-    "input": "Mark the letter tracing activity as declined since he's lost interest in it.",
-    "expectedTools": ["edit_plan_activity"],
-    "expectedActivityId": "a2222222-2222-2222-2222-222222222222",
-    "expectedDeclined": true,
-    "note": "Explicit decline wording aimed at one named activity."
-  },
-  {
-    "id": "planning-tool-008",
-    "input": "Can you make the daily reading activity shorter today — 5 minutes instead of 10?",
-    "expectedTools": ["edit_plan_activity"],
-    "expectedActivityId": "a1111111-1111-1111-1111-111111111111",
-    "expectedDeclined": false,
-    "note": "A one-off instructions tweak to a single activity, worded like feedback but not a decline or a lasting preference."
+    "note": "A nearby lookup."
   },
   {
     "id": "planning-tool-009",
     "input": "Going forward, please avoid any activities that need us to buy new materials — we don't have the budget for that.",
     "expectedTools": ["update_family_interests"],
-    "note": "A standing budget constraint stated for all future plans — save it only; 'going forward' is not a request to rebuild now."
+    "note": "A standing constraint."
   },
   {
     "id": "planning-tool-010",
     "input": "We'd like more music activities from now on — and please update the plan with that.",
-    "expectedTools": ["update_family_interests", "regenerate_plan"],
-    "note": "A lasting preference plus an explicit request to update the plan in the same message — save it AND regenerate."
-  },
-  {
-    "id": "planning-tool-011",
-    "input": "Ok, I've told you everything we prefer. Please make a new plan now.",
-    "expectedTools": ["regenerate_plan"],
-    "note": "Preferences were given in earlier messages and are already saved; this message only asks for the new plan — regenerate, no new preference to save."
+    "expectedTools": ["update_family_interests"],
+    "note": "Saved as a preference; it's used when the next cycle or goal is planned. There's no plan rebuild tool any more."
   },
   {
     "id": "planning-tool-012",
-    "context": "goals",
     "input": "my long terms goals should be based on my strengths and developing areas. Also, it should include one on physical fitness",
-    "expectedTools": ["update_goals", "update_family_interests"],
-    "acceptableToolSets": [
-      [
-        "update_goals"
-      ]
-    ],
-    "note": "From the Reyansh chat (2026-12-13): a request to change goals must call update_goals — the reply that only summarised findings was the bug. Saving physical fitness as a preference too is fine either way."
+    "expectedTools": ["add_goal"],
+    "acceptableToolSets": [["add_goal", "update_family_interests"]],
+    "note": "Only the goal the parent named is added (physical fitness); goals are never set from the report (spec 13)."
   },
   {
     "id": "planning-tool-013",
-    "context": "goals",
     "input": "Can you build a plan for the next couple of weeks?",
     "expectedTools": ["build_plan"],
-    "note": "On goals, a plan request is build_plan, never regenerate_plan."
+    "note": "build_plan."
   },
   {
     "id": "planning-tool-014",
-    "context": "goals",
     "input": "Drop the art goal, she gets plenty of art at school.",
-    "expectedTools": ["update_goals"],
-    "acceptableToolSets": [
-      [
-        "update_goals",
-        "update_family_interests"
-      ]
-    ],
-    "note": "Dropping a goal goes through update_goals."
+    "expectedTools": ["drop_goal"],
+    "acceptableToolSets": [["drop_goal", "update_family_interests"]],
+    "expectedGoalId": "g2222222-2222-2222-2222-222222222222",
+    "note": "drop_goal with the art goal's id from Current plan."
   },
   {
     "id": "planning-tool-015",
     "input": "Can you set up some long-term goals for Maya?",
-    "expectedTools": ["update_goals"],
-    "note": "Setting up goals for a child still on the old plan is update_goals (it creates them when there are none)."
+    "expectedTools": [],
+    "note": "No goals named: the agent asks what Maya should work on, or points to Choose goals — it never picks goals itself."
+  },
+  {
+    "id": "planning-tool-016",
+    "input": "Please add swimming as one of her goals.",
+    "expectedTools": ["add_goal"],
+    "acceptableToolSets": [["add_goal", "update_family_interests"]],
+    "note": "A named goal: add_goal in the parent's words."
   }
 ]

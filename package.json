@@ -23,11 +23,8 @@
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "eval:routing": "tsx evals/scripts/run_evals.ts",
     "eval:grounding": "tsx evals/scripts/run_grounding_eval.ts",
-    "eval:venue": "tsx evals/scripts/run_local_venue_eval.ts",
     "eval:nearby": "tsx evals/scripts/run_nearby_resources_eval.ts",
     "eval:planning-tools": "tsx evals/scripts/run_planning_tool_eval.ts",
-    "eval:local-mix": "tsx evals/scripts/run_local_mix_eval.ts",
-    "eval:plan-quality": "tsx evals/scripts/run_plan_quality_eval.ts",
     "eval:goals": "tsx evals/scripts/run_goals_eval.ts",
     "eval:goal-suggestions": "tsx evals/scripts/run_goal_suggestions_eval.ts",
     "eval:sen": "tsx evals/scripts/run_sen_eval.ts"

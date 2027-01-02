@@ -1,22 +1,11 @@
 import { getScheduleForDay, todayISODate, type ScheduledActivity } from '../../db/schedule.js';
-import { getCurrentPlan } from '../../db/plans.js';
 import { postMessage, type SlackMessage } from './client.js';
 import { todayCard } from './format.js';
 
-/**
- * Today's activities for a child as the Today tab shows them — a child on
- * goals from their running cycles; otherwise the old plan's schedule, but
- * only once that plan is approved (getScheduleForDay leaves that check to
- * its callers, as the daily digest does).
- */
+/** Today's activities for a child as the Today tab shows them — from their goals' running cycles. */
 export async function todaysActivities(childId: string, date = todayISODate()): Promise<ScheduledActivity[]> {
   const schedule = await getScheduleForDay(childId, date);
-  if (!schedule) return [];
-  if (schedule.source === 'plan') {
-    const plan = await getCurrentPlan(childId);
-    if (plan?.status !== 'approved' && plan?.status !== 'published') return [];
-  }
-  return schedule.activities;
+  return schedule?.activities ?? [];
 }
 
 export async function buildTodayCard(childId: string, firstName: string): Promise<SlackMessage> {

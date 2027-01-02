@@ -9,7 +9,7 @@ export interface LocationInput {
 
 /**
  * The model only picks a search phrase for a "local" activity (see
- * prompts/plan.ts) — it never invents a real place, address, or URL. This
+ * prompts/goals.ts) — it never invents a real place, address, or URL. This
  * resolves each one against the same Google Places lookup the chat tool
  * uses (find_nearby_resources) and folds the real result into the
  * instructions. Mirrors the fallback rule already documented for that tool

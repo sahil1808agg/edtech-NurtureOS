@@ -12,15 +12,11 @@ import { callChatModel } from '../../src/server/llm/chat-client.js';
  * possible eval" approach as run_evals.ts (orchestrator routing) — just one
  * layer deeper: where that eval checks which AGENT gets called, this checks
  * which TOOL the planning agent picks once it's already been handed a turn,
- * and (for edit_plan_activity) whether it targeted the right activityId
- * with the right declined flag. This is exactly the ambiguity
- * templates/chat-planning-agent.md calls out — one-off feedback on a single
- * activity (edit_plan_activity/decline) vs. a lasting preference
- * (update_family_interests) — and the ambiguity that produced the
- * routing-eval miss on "mark the reading activity as declined" (see
- * evals/datasets/dataset.json planning-003). No judge needed: tool choice and args
- * are exact-match checks on the model's own first tool-call turn, not a
- * semantic judgment about text it wrote.
+ * and (for drop_goal) whether it targeted the right goal. The ambiguities it
+ * covers (templates/chat-planning-agent.md): one activity vs a whole goal,
+ * a lasting preference vs a new goal, and goals only ever being what the
+ * parent names (docs/specs/13-chosen-goals-only.md). No judge needed: tool
+ * choice and args are exact-match checks on the model's first tool-call turn.
  */
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -34,20 +30,12 @@ function formatIST(date: Date): string {
 interface TestCase {
   id: string;
   input: string;
+  /** Empty: the agent should answer without calling any tool. */
   expectedTools: ToolName[];
-  /** Only checked when expectedTools includes edit_plan_activity. */
-  expectedActivityId?: string;
-  /**
-   * true requires declined to be exactly true. false requires it NOT to be
-   * true — `undefined` (field omitted, meaning "don't touch declined") is a
-   * valid way to satisfy false, since editPlanActivity (dispatch.ts) treats
-   * an omitted declined as "leave it as-is," not "set it to false".
-   */
-  expectedDeclined?: boolean;
-  /** Other tool sets that also count as correct (e.g. saving a preference alongside update_goals is fine either way). */
+  /** Only checked when the agent calls drop_goal. */
+  expectedGoalId?: string;
+  /** Other tool sets that also count as correct (e.g. saving a preference alongside add_goal). */
   acceptableToolSets?: ToolName[][];
-  /** "goals": the child is on long-term goals (docs/specs/09-goals-and-cycles.md) — GOALS_FIXTURE_CONTEXT. Default: the old-plan fixture. */
-  context?: 'plan' | 'goals';
   note: string;
 }
 
@@ -61,9 +49,8 @@ interface EvalResult {
   model: string;
 }
 
-// Same fixture ids as evals/datasets/dataset.json's FIXTURE_CONTEXT, so an activityId
-// check here means something concrete: a1111111... is "Daily reading",
-// a2222222... is "Letter tracing".
+// The child on long-term goals: Current plan is the goals block chat/context.ts
+// builds. a3333333... is "Word blending game"; g2222222... is the Arts goal.
 const FIXTURE_CONTEXT: ChildContext = {
   childName: 'Maya',
   activeFindingsSummary: [
@@ -72,28 +59,18 @@ const FIXTURE_CONTEXT: ChildContext = {
     '- [f3333333-3333-3333-3333-333333333333] Handwriting legibility is inconsistent, especially with lowercase letters',
   ].join('\n'),
   currentPlanSummary: [
-    '- [a1111111-1111-1111-1111-111111111111] Daily reading: Read 10 minutes aloud together, sounding out tricky words',
-    '- [a2222222-2222-2222-2222-222222222222] Letter tracing: Practice lowercase letter formation 3x/week',
+    'The plan is built from long-term goals — as many as fit the week; each runs a short cycle of activities.',
+    '- Goal [g1111111-1111-1111-1111-111111111111] Reading & writing: Sound out unfamiliar words confidently (success looks like: reads a new page aloud, sounding out tricky words without help)',
+    '    current cycle 2026-12-13 to 2026-12-26, focus: Blending three-letter words; check at the end: Does Maya blend new three-letter words on her own?',
+    '    - [a3333333-3333-3333-3333-333333333333] Word blending game — 3× a week, ~10 min: Blend sounds into words with letter cards.',
+    '- Goal [g2222222-2222-2222-2222-222222222222] Arts: Draw and talk about her pictures (success looks like: describes what she drew and why)',
+    '    current cycle 2026-12-13 to 2026-12-26, focus: Describing colours and shapes; check at the end: Does Maya describe her drawing unprompted?',
+    '    - [a4444444-4444-4444-4444-444444444444] Picture talk — 2× a week, ~10 min: Draw, then describe the picture.',
   ].join('\n'),
   standingPreferences: '(none stated yet)',
   aboutChild: 'Today is Wednesday 30 December 2026. The child is 7 years 2 months old, in Grade 2.',
   channel: 'app',
   report: null,
-};
-
-// The same child on long-term goals: Current plan is the goals block
-// chat/context.ts builds for a child on goals.
-const GOALS_FIXTURE_CONTEXT: ChildContext = {
-  ...FIXTURE_CONTEXT,
-  currentPlanSummary: [
-    'The plan is built from long-term goals; each goal working on now runs a short cycle of activities.',
-    '- Goal [g1111111-1111-1111-1111-111111111111] Reading & writing: Sound out unfamiliar words confidently (success looks like: reads a new page aloud, sounding out tricky words without help)',
-    '    current cycle 2026-12-13 to 2026-12-26, focus: Blending three-letter words; check at the end: Does she blend new three-letter words on her own?',
-    '    - [a3333333-3333-3333-3333-333333333333] Word blending game — 3× a week, ~10 min: Blend sounds into words with letter cards.',
-    '- Goal [g2222222-2222-2222-2222-222222222222] Arts: Draw and talk about her pictures (success looks like: describes what she drew and why)',
-    '    current cycle 2026-12-13 to 2026-12-26, focus: Describing colours and shapes; check at the end: Does she describe her drawing unprompted?',
-    '    - [a4444444-4444-4444-4444-444444444444] Picture talk — 2× a week, ~10 min: Draw, then describe the picture.',
-  ].join('\n'),
 };
 
 function sameSet(a: string[], b: string[]): boolean {
@@ -104,7 +81,7 @@ function sameSet(a: string[], b: string[]): boolean {
 }
 
 async function evaluateCase(testCase: TestCase): Promise<EvalResult> {
-  const system = buildPlanningAgentSystemPrompt(testCase.context === 'goals' ? GOALS_FIXTURE_CONTEXT : FIXTURE_CONTEXT);
+  const system = buildPlanningAgentSystemPrompt(FIXTURE_CONTEXT);
   const turn = await callChatModel('chat_planning_agent', system, [{ role: 'user', content: testCase.input }], PLANNING_AGENT_TOOL_DEFINITIONS_FOR_MODEL);
   const calls = turn.message.toolCalls ?? [];
   const actualTools = calls.map(c => c.name);
@@ -115,24 +92,16 @@ async function evaluateCase(testCase: TestCase): Promise<EvalResult> {
   if (![testCase.expectedTools, ...(testCase.acceptableToolSets ?? [])].some(set => sameSet(actualTools, set))) {
     verdict = 'FAIL';
     reasoning = `Expected tool(s) [${testCase.expectedTools.join(', ')}] but got [${actualTools.length ? actualTools.join(', ') : '(none)'}].`;
-  } else if (testCase.expectedActivityId !== undefined || testCase.expectedDeclined !== undefined) {
-    const editCall = calls.find(c => c.name === 'edit_plan_activity');
-    const args = editCall?.args as { activityId?: string; declined?: boolean; title?: string; instructions?: string } | undefined;
-
-    if (testCase.expectedActivityId !== undefined && args?.activityId !== testCase.expectedActivityId) {
+  } else if (testCase.expectedGoalId !== undefined && calls.some(c => c.name === 'drop_goal')) {
+    const goalId = (calls.find(c => c.name === 'drop_goal')?.args as { goalId?: string } | undefined)?.goalId;
+    if (goalId !== testCase.expectedGoalId) {
       verdict = 'FAIL';
-      reasoning = `edit_plan_activity targeted activityId "${args?.activityId}" but expected "${testCase.expectedActivityId}".`;
-    } else if (testCase.expectedDeclined === true && args?.declined !== true) {
-      verdict = 'FAIL';
-      reasoning = `edit_plan_activity called with declined=${args?.declined} but expected declined=true.`;
-    } else if (testCase.expectedDeclined === false && args?.declined === true) {
-      verdict = 'FAIL';
-      reasoning = `edit_plan_activity called with declined=true but this was a non-decline edit — expected declined to stay false/unset.`;
+      reasoning = `drop_goal targeted goalId "${goalId}" but expected "${testCase.expectedGoalId}".`;
     } else {
-      reasoning = `Correctly called edit_plan_activity on "${args?.activityId}" with declined=${args?.declined}.`;
+      reasoning = `Correctly called drop_goal on "${goalId}".`;
     }
   } else {
-    reasoning = `Correctly called [${actualTools.join(', ')}].`;
+    reasoning = actualTools.length ? `Correctly called [${actualTools.join(', ')}].` : 'Correctly answered without a tool.';
   }
 
   return {

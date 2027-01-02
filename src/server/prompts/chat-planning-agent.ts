@@ -2,10 +2,10 @@ import type { ChildContext } from './chat-orchestrator.js';
 import { renderPromptTemplate } from './load-template.js';
 
 /**
- * The planning agent. Wraps the existing home-activity plan generation
- * (regenerate_plan, dispatch.ts — unchanged) and adds find_nearby_resources
- * (Google Places, anchored on the child's city/pincode) for nearby
- * activities/classes.
+ * The planning agent: the child's goals and the plan built from them
+ * (add_goal, drop_goal, build_plan, update_family_interests — dispatch.ts),
+ * plus find_nearby_resources (Google Places, anchored on the child's
+ * city/pincode) for nearby activities/classes.
  *
  * Wording lives in templates/chat-planning-agent.md, not here — open that
  * file to review or edit what's actually sent to the model. See

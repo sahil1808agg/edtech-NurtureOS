@@ -30,19 +30,14 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
 
     // Goals come first, then a school report so the plan starts at the
     // child's level — recommended, not required (docs/specs/10-goals-first.md).
-    // A child who uploaded a report before goals can still set them from its
-    // findings on the Report & plan tab.
-    let goalsDetail = 'Pick from goals that suit their age and class, or add your own.';
-    if (!journey.hasGoals && journey.hasPublishedReport) goalsDetail += ' You can also set them from the report’s findings on the Report & plan tab.';
+    const goalsDetail = 'Pick from goals that suit their age and class, or add your own.';
 
     const uploaded = journey.reports.length > 0;
     const reportDetail = journey.reportInProgress && latest
       ? `${REPORT_STAGE[latest.status] ?? 'Working on it'}. The page updates itself as it moves along.`
       : 'Recommended — so the plan starts at their current level. We show what they’re good at and where they need more work for each goal.';
 
-    const planDetail = journey.planError
-      ? journey.planError
-      : journey.hasGoals && journey.hasPublishedReport
+    const planDetail = journey.hasGoals && journey.hasPublishedReport
         ? 'Your goals and report are in. Build a plan for the next few weeks on the Report & plan tab — it starts from what the report shows.'
         : journey.hasGoals
           ? 'You can also build one without a report — activities then start at what’s typical for their age.'
@@ -101,19 +96,11 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
         <Link href={planTab} className="shrink-0 text-xs underline">See the full plan</Link>
       </div>
 
-      {journey.planError && (
-        <p className="mt-3 rounded-lg border border-[var(--border)] p-3 text-sm" role="status">
-          {journey.planError}
-        </p>
-      )}
-
       {finished ? (
         <div className="mt-3 rounded-lg border border-[var(--border)] p-4">
           <p className="text-sm font-medium">This plan has finished.</p>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            {schedule?.source === 'goals'
-              ? 'Ready for the next few weeks? Plan the next cycle for your goals.'
-              : 'Ready for the next two weeks? Build a new plan from the latest report.'}
+            Ready for the next few weeks? Plan the next cycle for your goals.
           </p>
           <Link href={planTab} className="mt-3 inline-block rounded bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white">
             Get a new plan
@@ -121,7 +108,7 @@ export default async function TodayPage({ params }: { params: Promise<{ id: stri
         </div>
       ) : unscheduled ? (
         <>
-          {/* The schedule is built in the background after the plan is approved (plan.schedule job). */}
+          {/* A cycle has started but its days aren't written yet — they follow in a moment (cycles.start). */}
           <AutoRefresh active />
           <p className="mt-3 text-sm text-[var(--muted)]">Putting together today’s list…</p>
         </>

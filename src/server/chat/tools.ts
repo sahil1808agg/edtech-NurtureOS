@@ -22,23 +22,6 @@ export const EditFindingStatementArgs = z.object({
 export const ExcludeFindingArgs = z.object({ findingId: z.string().uuid() });
 export const RestoreFindingArgs = z.object({ findingId: z.string().uuid() });
 
-export const EditPlanActivityArgs = z
-  .object({
-    activityId: z.string().uuid(),
-    title: z.string().min(1).max(200).optional(),
-    instructions: z.string().min(1).max(2000).optional(),
-    declined: z.boolean().optional(),
-    completed: z.boolean().optional(),
-  })
-  .refine(a => a.title !== undefined || a.instructions !== undefined || a.declined !== undefined || a.completed !== undefined, {
-    message: 'at least one field to change',
-  });
-
-// No childId field: the model is never told the child's internal id (only
-// its name, via ChildContext), so asking it to supply one as an argument
-// just invites a hallucinated placeholder — this tool always targets
-// ToolDispatchContext.childId, the conversation's own child, instead.
-export const RegeneratePlanArgs = z.object({});
 // Takes the full consolidated list, not a single new entry to append — see
 // setFamilyInterests() in db/plans.ts for why consolidation has to happen
 // here, in the model's own judgment, rather than via string matching.
@@ -46,18 +29,20 @@ export const UpdateFamilyInterestsArgs = z.object({
   interests: z.array(z.string().min(1).max(200)).min(1).max(20),
 });
 export const RequestReportReanalysisArgs = z.object({ reportId: z.string().uuid() });
-// The parent's request in their own words — passed to the goals model as-is
-// (docs/specs/09-goals-and-cycles.md, flow 5). No childId, same as RegeneratePlanArgs.
 // Goals come only from the parent (docs/specs/13-chosen-goals-only.md): add_goal
 // adds the goal in their words, drop_goal retires one. Same title limit as goal setup.
 export const AddGoalArgs = z.object({ title: z.string().min(1).max(120), area: z.enum(FINDING_AREAS).optional() });
 export const DropGoalArgs = z.object({ goalId: z.string().uuid() });
+// No childId field: the model is never told the child's internal id (only
+// its name, via ChildContext), so asking it to supply one as an argument
+// just invites a hallucinated placeholder — this tool always targets
+// ToolDispatchContext.childId, the conversation's own child, instead.
 export const BuildPlanArgs = z.object({});
 export const FindNearbyResourcesArgs = z.object({
   query: z.string().min(1).max(200),
 });
 
-// No childId field, same reasoning as RegeneratePlanArgs — this always
+// No childId field, same reasoning as BuildPlanArgs — this always
 // targets ToolDispatchContext.childId, the conversation's own child.
 // `location` is free text (e.g. "we moved to Bandra West, Mumbai"), resolved
 // server-side against Google Places (see dispatch.ts) rather than asking the
@@ -76,8 +61,6 @@ export const TOOL_SCHEMAS = {
   edit_finding_statement: EditFindingStatementArgs,
   exclude_finding: ExcludeFindingArgs,
   restore_finding: RestoreFindingArgs,
-  edit_plan_activity: EditPlanActivityArgs,
-  regenerate_plan: RegeneratePlanArgs,
   update_family_interests: UpdateFamilyInterestsArgs,
   request_report_reanalysis: RequestReportReanalysisArgs,
   add_goal: AddGoalArgs,
@@ -93,10 +76,8 @@ const TOOL_DESCRIPTIONS: Record<ToolName, string> = {
   edit_finding_statement: "Reword a finding's statement. The model's original wording is preserved.",
   exclude_finding: 'Drop a finding from the active set; it stops being used for plans.',
   restore_finding: 'Bring a previously excluded finding back into the active set.',
-  edit_plan_activity: "Change an activity's title/instructions, or mark it declined or completed.",
-  regenerate_plan: "Re-run plan generation for the child's current active findings. Only when the parent explicitly asks for a new or updated plan — never just because a preference was saved.",
   update_family_interests:
-    "Replace the family's saved standing preferences with the FULL consolidated list — not just the newest one. Merge any preference that overlaps with an existing one into a single clean entry instead of listing near-duplicates side by side, carry forward every other preference that should still hold, and drop any the parent has since contradicted. Persists across every future plan regeneration. Does not rebuild the plan — only call regenerate_plan as well if the parent explicitly asked for an updated plan.",
+    "Replace the family's saved standing preferences with the FULL consolidated list — not just the newest one. Merge any preference that overlaps with an existing one into a single clean entry instead of listing near-duplicates side by side, carry forward every other preference that should still hold, and drop any the parent has since contradicted. Persists, and is used the next time goals are planned or a cycle starts. Does not change the current plan.",
   request_report_reanalysis: 'Re-run finding analysis for a report. Queues the work; does not block the reply.',
   add_goal:
     "Add one long-term goal the parent asked for, in their own words as the title (e.g. \"Swim confidently\", \"Get ready for the Maths Olympiad next year\"). Pass area only if it is obvious. The goal is added exactly as given and planned in the background; the result is posted in this chat. Refused if the child already has that goal, or if there is no room in the week — then ask the parent which goal to drop first.",
@@ -131,8 +112,6 @@ export const REPORT_AGENT_TOOLS: readonly ToolName[] = [
 ];
 
 export const PLANNING_AGENT_TOOLS: readonly ToolName[] = [
-  'edit_plan_activity',
-  'regenerate_plan',
   'update_family_interests',
   'add_goal',
   'drop_goal',

@@ -58,20 +58,19 @@ export async function runChatTurn(input: ChatTurnInput): Promise<ChatTurnResult>
   });
 
   // Reloaded after every agent hand-off below (not just once per turn) — an
-  // agent call can mutate the plan/findings/profile (e.g. regenerate_plan),
+  // agent call can mutate the goals/findings/profile (e.g. drop_goal),
   // and both the orchestrator's own next call and any agent called in a
   // later iteration need CHILD CONTEXT to reflect that, not the pre-call
   // snapshot. Without this, the orchestrator's final reply (and a
-  // same-turn second agent call) describe the plan as it was BEFORE
-  // regenerate_plan ran, not what it actually produced — observed in
-  // practice: a regenerated plan that added local activities, described
-  // back to the parent as the old all-home plan.
+  // same-turn second agent call) describe things as they were BEFORE the
+  // change, not what it actually produced — observed in practice with the
+  // old plans: a rebuilt plan described back to the parent as the old one.
   let childContext = await loadChildContext(childId, { channel });
   let system = buildOrchestratorSystemPrompt(childContext);
   const history: ChatTurnMessage[] = [...toChatHistory(priorMessages), { role: 'user', content }];
 
   // One id for this whole turn — the orchestrator call, every agent it hands
-  // off to, and any tool-triggered model call (e.g. regenerate_plan) all log
+  // off to, and any tool-triggered model call (e.g. add_goal's goals.generate) all log
   // under it, so the observability dashboard can show them as one workflow.
   // See migration 0014.
   const requestId = crypto.randomUUID();

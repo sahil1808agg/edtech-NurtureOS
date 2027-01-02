@@ -241,7 +241,7 @@ export interface TodayCardActivity {
   title: string;
   instructions: string;
   estimatedMinutes: number | null;
-  source?: 'plan' | 'goal';
+  source?: 'goal';
   dayStatus: 'todo' | 'done' | 'skipped';
 }
 
@@ -272,7 +272,7 @@ export function todayCard(input: { childId: string; firstName: string; activitie
       type: 'section',
       text: { type: 'mrkdwn', text: `*${escapeMrkdwn(activity.title)}*${minutes}\n${escapeMrkdwn(shorten(activity.instructions, 280))}` },
     });
-    const src = activity.source ?? 'plan';
+    const src = 'goal' as const;
     if (activity.dayStatus === 'todo') {
       blocks.push({
         type: 'actions',

@@ -1,0 +1,132 @@
+{
+  "ranAt": "2027-01-02T04:25:30.140Z",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "chosen-football-all-outside",
+      "description": "A team-sport goal with a location: it can be mostly or all outside practice, more than once a week",
+      "verdict": "PASS",
+      "checks": {
+        "planned": {
+          "pass": true,
+          "detail": "1 of 1 planned."
+        },
+        "banksSized": {
+          "pass": true,
+          "detail": "Banks of 4."
+        },
+        "cycleLength": {
+          "pass": true,
+          "detail": "music_movement 30d"
+        },
+        "needsOutside": {
+          "pass": true,
+          "detail": "\"First Small-Sided Football Session\" (Play football in a team with confidence) L2, \"Small-Sided Match with Team Talk\" (Play football in a team with confidence) L4"
+        },
+        "noRankInSignal": {
+          "pass": true,
+          "detail": "Success signals are about the child’s own progress."
+        },
+        "include: football practice or a football class": {
+          "pass": true,
+          "detail": "In \"Play football in a team with confidence\" [keyword]"
+        }
+      },
+      "maxActiveGoals": 4,
+      "weeklyMinutes": 230,
+      "goals": [
+        {
+          "title": "Play football in a team with confidence",
+          "area": "music_movement",
+          "horizon": "1_year",
+          "cycleDays": 30,
+          "successSignal": "In a practice game, the child calls for the ball or points to where they want a pass at least three times, completes at least three short passes to teammates and joins the team huddle without needing a reminder.",
+          "sourceFindingIds": [],
+          "sourcePreference": "Play football in a team with confidence",
+          "status": "active",
+          "origin": "parent",
+          "activities": [
+            {
+              "level": 1,
+              "kind": "home",
+              "title": "Ball Comfort at Home",
+              "instructions": "Build easy confidence with the ball by practising close touches in a small space and looking up between touches. Short, playful repetitions help the child feel in control before joining team play.",
+              "steps": [
+                "Clear a 2–3 metre space and place the ball at your child's feet.",
+                "Play for 60 seconds at a time: tap the ball between the inside of both feet, then stop it under a sole.",
+                "Repeat for 4–5 rounds, with the child looking up to call out a colour or object you show after each round."
+              ],
+              "materials": [
+                "football",
+                "two small markers or water bottles"
+              ],
+              "estimatedMinutes": 10,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 2,
+              "kind": "local",
+              "title": "First Small-Sided Football Session",
+              "instructions": "Join a local under-10 football session where the child learns simple team routines and plays a small-sided game at a comfortable pace. The aim is to enjoy taking part, follow the coach's instructions and touch the ball often.",
+              "steps": [
+                "Book a local kids' football class that uses small-sided games and fits the child's Grade 4 age group.",
+                "Arrive early and let the child warm up with the group.",
+                "During the session, encourage the child to take part in every game and tell you one thing they enjoyed afterwards."
+              ],
+              "materials": [
+                "football boots or grippy trainers",
+                "shin pads if the class asks for them",
+                "water bottle"
+              ],
+              "estimatedMinutes": 60,
+              "resourceId": null,
+              "localQuery": "kids football class"
+            },
+            {
+              "level": 3,
+              "kind": "home",
+              "title": "Call, Pass and Support",
+              "instructions": "Practise calling a teammate before passing and moving into space, which turns ball skills into confident team play. A family member can act as a teammate in a small area.",
+              "steps": [
+                "Set two markers about 4 metres apart and stand at one with your child at the other.",
+                "Have the child call your name, point to where you should stand, and pass firmly along the ground; return the pass the same way.",
+                "After 10 passes, add a rule: after every pass, the child moves to a new marker and calls for the ball again."
+              ],
+              "materials": [
+                "football",
+                "two or four markers or water bottles"
+              ],
+              "estimatedMinutes": 15,
+              "resourceId": null,
+              "localQuery": null
+            },
+            {
+              "level": 4,
+              "kind": "local",
+              "title": "Small-Sided Match with Team Talk",
+              "instructions": "Play in a local small-sided practice game and use a short team talk before and after to practise asking for the ball and encouraging teammates. This puts passing, movement and confident communication together.",
+              "steps": [
+                "Find a local kids' football session or community small-sided game and arrive in time for the warm-up.",
+                "Before play, help the child choose one thing to do in the game, such as calling 'pass' or 'space' when ready.",
+                "During the game, notice one moment they ask for the ball or encourage a teammate; afterwards, ask them to name something the team did well."
+              ],
+              "materials": [
+                "football boots or grippy trainers",
+                "shin pads if required",
+                "water bottle"
+              ],
+              "estimatedMinutes": 60,
+              "resourceId": null,
+              "localQuery": "kids small sided football game"
+            }
+          ]
+        }
+      ],
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "promptVersion": "goals:11",
+      "latencyMs": 11860
+    }
+  ]
+}

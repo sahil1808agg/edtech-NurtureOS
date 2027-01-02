@@ -100,7 +100,9 @@ interface EvalResult {
 }
 
 const SKILL_AREAS: FindingArea[] = ['reading_writing', 'maths', 'communication', 'additional_languages'];
-const RANK_WORDS = ['rank', 'score', 'percent', '%', 'marks', 'grade a', 'top 10', 'first place', 'medal'];
+// Test and competition results, not the words on their own: "score a goal" in
+// a football signal is fine, "a test score" is not.
+const RANK_WORDS = ['rank', 'ranked', 'test score', 'exam score', 'scores', 'percent', '%', 'marks', 'grade a', 'top 10', 'first place', 'medal'];
 // The judge goes through OpenRouter when that key is set (the app's own
 // models do), else OpenAI directly. LLM_MODEL_PLAN_JUDGE overrides the model.
 const JUDGE_PROVIDER = process.env.OPENROUTER_API_KEY ? 'openrouter' : 'openai';

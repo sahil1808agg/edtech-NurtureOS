@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { routeClient, currentUser } from '../../../../../lib/db/server';
 import { serviceClient } from '../../../../../lib/db/clients';
-import { enqueue } from '../../../../../server/queue/enqueue';
-import { maybeQueuePlanGeneration } from '../../../../../server/db/plans';
 
 export const runtime = 'nodejs';
 
@@ -78,42 +76,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     .update({ status: publishing ? 'published' : 'held' })
     .eq('id', set.report_id);
 
-  // Publishing findings starts the plan. A held report produces none, by
-  // design: we do not suggest activities off findings we would not stand behind.
-  //
-  // The parent's matches / does-not-match answers cannot reach this first plan —
-  // they can only respond once a finding is published, which is this moment. So
-  // their feedback shapes the *next* plan, and the child page keeps a control
-  // for rebuilding once they have given it. The singleton key stops a publish
-  // and a manual rebuild from racing into two plans.
-  // One plan in flight per child, the same rule the manual route enforces.
-  // Without it, publishing a second report while the first plan is still
-  // unreviewed leaves two drafts in the queue for one child — and the singleton
-  // key does not help, since it only collapses jobs that are still queued, not
-  // a plan that was already produced and is sitting in review.
-  // Everything above has already been written. If queueing the plan fails the
-  // approval still happened, so failing the whole request would report a
-  // success as an error — and the retry then hits "already published", which is
-  // exactly what a 500 here looked like from the outside. The plan is
-  // recoverable from the child page's "Create a plan" control, so this reports
-  // the approval and says the plan did not start.
-  let planQueued = false;
-  let planError: string | null = null;
-
-  if (publishing) {
-    try {
-      planQueued = await maybeQueuePlanGeneration(set.child_id, crypto.randomUUID(), enqueue);
-    } catch (err) {
-      planError = err instanceof Error ? err.message : 'could not start the plan';
-      console.error('[review:decision] approved but plan not queued', err);
-    }
-  }
-
+  // Publishing findings no longer starts a plan: plans come only from the
+  // parent's goals (docs/specs/14-remove-old-plans.md).
   return NextResponse.json({
     findingSetId: id,
     decision,
     status: publishing ? 'published' : 'held',
-    planQueued,
-    planError,
   });
 }

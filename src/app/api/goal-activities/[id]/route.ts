@@ -6,8 +6,8 @@ import type { DayStatus } from '../../../../server/db/schedule';
 export const runtime = 'nodejs';
 
 /**
- * Done / Not today / Remove for an activity from a goal's cycle — the goals
- * counterpart of /api/plan-activities/[id] (docs/specs/09-goals-and-cycles.md).
+ * Done / Not today / Remove for an activity from a goal's cycle
+ * (docs/specs/09-goals-and-cycles.md).
  *
  * `today: 'done' | 'skipped' | 'todo'` acts on today's entry only.
  * `removed: true` takes the activity out of its goal for good, refills that

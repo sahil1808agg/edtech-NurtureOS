@@ -2,7 +2,6 @@ import { ConsentError } from '../../consent/policy.js';
 import { IngestValidationError } from '../../reports/ingest.js';
 import { updateMessage as updateStoredMessage } from '../../db/messages.js';
 import { getLinkBySlackUser, listFamilyChildren, setActiveChild, type ChannelLink, type FamilyChild } from '../../db/channel-links.js';
-import { setActivityDayStatus } from '../../db/schedule.js';
 import { setGoalActivityDayStatus } from '../../db/goal-schedule.js';
 import { runChatTurn } from '../../chat/turn.js';
 import { attachReportToChat } from '../../chat/attachments.js';
@@ -272,10 +271,9 @@ export async function handleButtonClick(click: ButtonClick): Promise<void> {
     }
 
     case 'activity': {
-      const marked =
-        payload.src === 'goal'
-          ? await setGoalActivityDayStatus(payload.a, payload.status)
-          : await setActivityDayStatus(payload.a, payload.status);
+      // Every scheduled activity is a goal's now (docs/specs/14-remove-old-plans.md);
+      // a button left on an old plan card finds nothing to mark and says so.
+      const marked = await setGoalActivityDayStatus(payload.a, payload.status);
       if (!marked) {
         await respond(click.responseUrl, { text: 'That activity isn’t on today’s list, so there’s nothing to change.', replace_original: false, response_type: 'ephemeral' });
         return;

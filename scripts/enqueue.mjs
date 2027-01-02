@@ -3,7 +3,7 @@
  *
  *   node scripts/enqueue.mjs report.extract   '{"reportId":"..."}'
  *   node scripts/enqueue.mjs report.normalise '{"reportId":"..."}'
- *   node scripts/enqueue.mjs plan.generate    '{"childId":"..."}'
+ *   node scripts/enqueue.mjs cycles.start     '{"childId":"..."}'
  */
 import { readFileSync } from "node:fs";
 import { PgBoss } from "pg-boss";

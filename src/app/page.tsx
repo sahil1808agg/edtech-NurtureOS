@@ -48,14 +48,13 @@ export default async function Home() {
   // Scoped explicitly to the caller's family. RLS is deliberately wider for ops
   // (`... OR is_ops()`) so the review console can cross families — but this is
   // the parent view, and for a reviewer it must mean their own family.
-  const [{ data: children }, { data: reports }, { data: plans }, { data: goals }, { data: cycles }] = await Promise.all([
+  const [{ data: children }, { data: reports }, { data: goals }, { data: cycles }] = await Promise.all([
     db.from('children').select('id, first_name, grade').eq('family_id', user.familyId).order('first_name'),
     db
       .from('reports')
       .select('id, child_id, status, term_label, created_at')
       .eq('family_id', user.familyId)
       .order('created_at', { ascending: false }),
-    db.from('plans').select('id, child_id, cycle_no, status').eq('family_id', user.familyId),
     db.from('child_goals').select('child_id').eq('family_id', user.familyId).eq('status', 'active'),
     db.from('goal_cycles').select('child_id').eq('family_id', user.familyId).eq('status', 'active'),
   ]);
@@ -71,14 +70,9 @@ export default async function Home() {
   }
 
   // Goals come first (docs/specs/10-goals-first.md): a running cycle is a
-  // ready plan. Children still on an old plan (before goals) count it too.
+  // ready plan.
   const childrenWithGoals = new Set((goals ?? []).map((g) => g.child_id));
-  const childrenWithReadyPlan = new Set([
-    ...(cycles ?? []).map((c) => c.child_id),
-    ...(plans ?? [])
-      .filter((p) => !childrenWithGoals.has(p.child_id) && (p.status === 'approved' || p.status === 'published'))
-      .map((p) => p.child_id),
-  ]);
+  const childrenWithReadyPlan = new Set((cycles ?? []).map((c) => c.child_id));
 
   return (
     <main className="max-w-3xl">

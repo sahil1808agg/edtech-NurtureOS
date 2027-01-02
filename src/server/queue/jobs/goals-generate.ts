@@ -36,7 +36,7 @@ import { buildGoalsSummaryForChat, buildGoalsUpdateSummaryForChat, goalsNextActi
  */
 export const QUEUE = 'goals.generate';
 
-// Same budget as plan.generate: a call this size has been observed past
+// A call this size has been observed past
 // 120s, and an expiry shorter than the call makes pg-boss retry a still-
 // running attempt and produce duplicates.
 const QUEUE_OPTIONS = {

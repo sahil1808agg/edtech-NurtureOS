@@ -57,8 +57,8 @@ function outputTokens(usage: GenerateContentResponseUsageMetadata | undefined): 
 // Best-effort conversion, covering what tools.ts actually produces (object/
 // string/boolean, properties/required/enum) — not a general JSON-Schema
 // translator. Verified live against LLM_CHAT_PLANNING_AGENT_PROVIDER=gemini:
-// a zero-arg tool (regenerate_plan) and a tool with a required uuid-format
-// string plus an optional boolean (edit_plan_activity) both round-tripped
+// a zero-arg tool (build_plan) and a tool with a required uuid-format
+// string plus an optional boolean (since removed) both round-tripped
 // correctly. array/enum/number are still unverified — no current tool in
 // tools.ts exercises them.
 function toGeminiSchema(schema: unknown): Schema {

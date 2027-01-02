@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-01T05:01:42.267Z",
+  "ranAt": "2027-01-02T04:24:58.043Z",
   "passed": 5,
   "total": 5,
   "results": [
@@ -18,7 +18,7 @@
         },
         "nonAcademic": {
           "pass": true,
-          "detail": "\"Take turns and share with friends in play\", \"Swim and enjoy water play confidently\""
+          "detail": "\"Take turns and solve small conflicts with words\", \"Move confidently through dancing, climbing and ball games\""
         },
         "shortTitles": {
           "pass": true,
@@ -35,29 +35,29 @@
       },
       "suggestions": [
         {
-          "title": "Tell their own stories from picture books",
+          "title": "Recognise letters and sounds in everyday print",
           "area": "reading_writing",
-          "reason": "EYP2 is a stage when play-based inquiry builds early interest in stories, print and imagination."
+          "reason": "EYP2 is when children begin noticing letters and sounds in signs, books and labels through play."
         },
         {
-          "title": "Count and compare everyday objects with confidence",
+          "title": "Count and compare everyday objects confidently",
           "area": "maths",
-          "reason": "At this stage, children develop number sense through counting, sorting and comparing in everyday play."
+          "reason": "Early-years maths grows through sorting, counting and comparing toys, snacks and everyday things."
         },
         {
-          "title": "Take turns and share with friends in play",
+          "title": "Take turns and solve small conflicts with words",
           "area": "social_emotional",
-          "reason": "EYP2 group play is a key time for practising turn-taking, cooperation and friendly problem-solving."
+          "reason": "Preschool play is when sharing, waiting and negotiating with friends become central."
         },
         {
-          "title": "Swim and enjoy water play confidently",
+          "title": "Move confidently through dancing, climbing and ball games",
           "area": "music_movement",
-          "reason": "Mumbai's warm climate makes water play and early swimming a natural way to build physical confidence at this age."
+          "reason": "EYP2 children build coordination and body confidence through active play, music and movement."
         }
       ],
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "promptVersion": "goal_suggestions:2",
-      "latencyMs": 6193
+      "latencyMs": 3997
     },
     {
       "id": "age7-grade2-cbse",
@@ -74,7 +74,7 @@
         },
         "nonAcademic": {
           "pass": true,
-          "detail": "\"Share, take turns and sort out small fights calmly\", \"Build stamina and coordination through regular sport\""
+          "detail": "\"Make and keep friends during play and group work\", \"Build stamina and coordination through regular outdoor play\""
         },
         "shortTitles": {
           "pass": true,
@@ -91,29 +91,29 @@
       },
       "suggestions": [
         {
-          "title": "Read simple English and Hindi stories on their own",
+          "title": "Read short Hindi and English stories with understanding",
           "area": "reading_writing",
-          "reason": "Grade 2 is when CBSE children move from decoding words to reading short passages with understanding."
+          "reason": "Grade 2 CBSE builds early reading comprehension in both languages."
         },
         {
-          "title": "Use tables and mental maths for everyday problems",
+          "title": "Use addition and subtraction in daily life",
           "area": "maths",
-          "reason": "Grade 2 CBSE builds foundational numeracy through tables, addition and subtraction in daily contexts."
+          "reason": "Grade 2 focuses on foundational numeracy and simple everyday word problems."
         },
         {
-          "title": "Share, take turns and sort out small fights calmly",
+          "title": "Make and keep friends during play and group work",
           "area": "social_emotional",
-          "reason": "At this age children spend more time in groups and practise negotiating everyday disagreements."
+          "reason": "At this age, children practise sharing, turn-taking and settling small disagreements."
         },
         {
-          "title": "Build stamina and coordination through regular sport",
+          "title": "Build stamina and coordination through regular outdoor play",
           "area": "music_movement",
-          "reason": "Grade 2 is a good stage for regular physical play that builds coordination and stamina."
+          "reason": "Delhi's seasonal weather and school sports make regular outdoor activity a natural routine at this stage."
         }
       ],
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "promptVersion": "goal_suggestions:2",
-      "latencyMs": 7149
+      "latencyMs": 3281
     },
     {
       "id": "age11-year6-caie",
@@ -130,7 +130,7 @@
         },
         "nonAcademic": {
           "pass": true,
-          "detail": "\"Take on group responsibilities and see them through\", \"Play a sport regularly and build all-round fitness\""
+          "detail": "\"Resolve disagreements with friends calmly and independently\", \"Take part in a regular sport and build fitness\""
         },
         "shortTitles": {
           "pass": true,
@@ -147,29 +147,29 @@
       },
       "suggestions": [
         {
-          "title": "Plan and write longer stories and reports clearly",
+          "title": "Write well-structured stories and essays on their own",
           "area": "reading_writing",
-          "reason": "In Year 6, Cambridge primary children are expected to plan, draft and structure longer pieces of writing across subjects."
+          "reason": "In Year 6, writing typically moves on from single paragraphs to longer, structured pieces across subjects."
         },
         {
-          "title": "Solve multi-step maths problems and explain the steps",
+          "title": "Work confidently with fractions, percentages and ratios",
           "area": "maths",
-          "reason": "Upper primary maths moves into multi-step reasoning and explaining methods, not just giving answers."
+          "reason": "Cambridge primary maths at this stage steps up to fractions, percentages and multi-step problems."
         },
         {
-          "title": "Take on group responsibilities and see them through",
+          "title": "Resolve disagreements with friends calmly and independently",
           "area": "social_emotional",
-          "reason": "At the end of primary school, children increasingly take on shared roles in class and with friends."
+          "reason": "At the end of primary school, friendships matter more and children start sorting out peer issues themselves."
         },
         {
-          "title": "Play a sport regularly and build all-round fitness",
+          "title": "Take part in a regular sport and build fitness",
           "area": "music_movement",
-          "reason": "This is an age when regular physical activity builds habits and coordination that carry into secondary school."
+          "reason": "Year 6 children usually have the coordination and stamina to commit to a sport and enjoy getting fitter."
         }
       ],
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "promptVersion": "goal_suggestions:2",
-      "latencyMs": 6266
+      "latencyMs": 4858
     },
     {
       "id": "age6-no-board-swimming",
@@ -182,11 +182,11 @@
         },
         "areas": {
           "pass": true,
-          "detail": "4 area(s): reading_writing, maths, social_emotional, music_movement."
+          "detail": "4 area(s): music_movement, reading_writing, maths, additional_languages."
         },
         "nonAcademic": {
           "pass": true,
-          "detail": "\"Play fairly and resolve small disagreements calmly\", \"Swim confidently and safely in a pool\""
+          "detail": "\"Swim confidently and stay safe in the water\""
         },
         "shortTitles": {
           "pass": true,
@@ -202,34 +202,34 @@
         },
         "include: swim": {
           "pass": true,
-          "detail": "\"Swim confidently and safely in a pool\""
+          "detail": "\"Swim confidently and stay safe in the water\""
         }
       },
       "suggestions": [
         {
-          "title": "Read simple storybooks independently with understanding",
-          "area": "reading_writing",
-          "reason": "Grade 1 is when reading moves from single words to short sentences and simple stories."
-        },
-        {
-          "title": "Use everyday maths for money and measuring",
-          "area": "maths",
-          "reason": "Grade 1 builds foundational numeracy through counting, simple money and everyday measures."
-        },
-        {
-          "title": "Play fairly and resolve small disagreements calmly",
-          "area": "social_emotional",
-          "reason": "Grade 1 is a stage when group play and turn-taking become central to friendships."
-        },
-        {
-          "title": "Swim confidently and safely in a pool",
+          "title": "Swim confidently and stay safe in the water",
           "area": "music_movement",
-          "reason": "Grade 1 is a good stage for building water confidence through regular practice."
+          "reason": "At six, many children move from water confidence to independent strokes, and Bengaluru's warm weather makes swimming a year-round activity."
+        },
+        {
+          "title": "Read short story books on their own",
+          "area": "reading_writing",
+          "reason": "Grade 1 is when reading typically shifts from single words to short sentences and simple stories."
+        },
+        {
+          "title": "Use maths confidently in everyday situations",
+          "area": "maths",
+          "reason": "Grade 1 is when counting, adding and subtracting with real objects become everyday skills."
+        },
+        {
+          "title": "Pick up everyday Kannada or Hindi phrases",
+          "area": "additional_languages",
+          "reason": "Bengaluru is a multilingual city, and six is a natural age to learn local phrases through play and conversation."
         }
       ],
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "promptVersion": "goal_suggestions:2",
-      "latencyMs": 3780
+      "latencyMs": 2900
     },
     {
       "id": "age7-different-goals",
@@ -242,11 +242,11 @@
         },
         "areas": {
           "pass": true,
-          "detail": "4 area(s): reading_writing, maths, additional_languages, music_movement."
+          "detail": "4 area(s): reading_writing, maths, social_emotional, additional_languages."
         },
         "nonAcademic": {
           "pass": true,
-          "detail": "\"Ride a bicycle safely with confidence\""
+          "detail": "\"Stay calm and keep trying during tricky tasks\""
         },
         "shortTitles": {
           "pass": true,
@@ -263,29 +263,29 @@
       },
       "suggestions": [
         {
-          "title": "Write a short paragraph about their day",
+          "title": "Retell stories with a clear beginning, middle and end",
           "area": "reading_writing",
-          "reason": "Grade 2 is when many children begin linking a few sentences into a short piece of writing."
+          "reason": "Grade 2 CBSE work often asks children to understand and talk about stories, so retelling builds comprehension."
         },
         {
-          "title": "Use rupees and coins confidently in everyday situations",
+          "title": "Use multiplication tables up to 10 confidently",
           "area": "maths",
-          "reason": "Grade 2 maths commonly applies counting and simple calculations to money and daily quantities."
+          "reason": "Grade 2 introduces multiplication through repeated addition and tables, making this a natural next step."
         },
         {
-          "title": "Speak Hindi comfortably in everyday conversations",
+          "title": "Stay calm and keep trying during tricky tasks",
+          "area": "social_emotional",
+          "reason": "Grade 2 brings longer tasks and more independent work, so persistence and calm are useful habits to build."
+        },
+        {
+          "title": "Use everyday Hindi confidently in conversation",
           "area": "additional_languages",
-          "reason": "CBSE primary gives Hindi a central place, and Grade 2 is a good stage for building everyday speaking confidence."
-        },
-        {
-          "title": "Ride a bicycle safely with confidence",
-          "area": "music_movement",
-          "reason": "At this age children are developing balance and stamina, and cycling is a familiar outdoor activity in Delhi."
+          "reason": "Delhi children hear and use Hindi daily, and CBSE Grade 2 includes language practice that home conversation can support."
         }
       ],
       "model": "deepseek/deepseek-v4.1-flash-1214",
       "promptVersion": "goal_suggestions:2",
-      "latencyMs": 7217
+      "latencyMs": 11430
     }
   ]
 }

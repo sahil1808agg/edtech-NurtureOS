@@ -1,5 +1,5 @@
 import type { LlmMessage } from '../llm/types.js';
-import type { Resource } from './plan.js';
+import type { Resource } from '../db/plans.js';
 
 /**
  * Plans the long-term goals a parent chose — docs/specs/13-chosen-goals-only.md.

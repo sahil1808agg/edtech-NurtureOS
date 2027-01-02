@@ -5,7 +5,6 @@ import {
   EditFindingStatementArgs,
   ExcludeFindingArgs,
   RestoreFindingArgs,
-  EditPlanActivityArgs,
   UpdateFamilyInterestsArgs,
   RequestReportReanalysisArgs,
   FindNearbyResourcesArgs,
@@ -15,8 +14,6 @@ import {
 } from './tools.js';
 import { getFindingForEdit, updateFinding } from '../db/findings.js';
 import {
-  getPlanActivityForEdit,
-  updatePlanActivity,
   getChild,
   ageMonthsFromDob,
   getParentWeeklyMinutes,
@@ -33,7 +30,6 @@ import { weeklyCapacity } from '../goals/capacity.js';
 import { fitNewGoals } from '../goals/goal-changes.js';
 import type { FindingArea } from '../../lib/finding-areas.js';
 import { searchNearbyPlaces, geocodeAddress } from '../places/google-places.js';
-import type { PlanGenerateJobData, PlanGenerateAudit } from '../queue/jobs/plan-generate.js';
 
 /**
  * Executes one tool call an agent made, auditing it, and never trusting the
@@ -53,7 +49,7 @@ export interface ToolDispatchContext {
   actorProfileId: string;
   /** Which agent made this call — prefixes the audit_log action, e.g. "report_agent.edit_finding_statement". */
   agentName: 'report_agent' | 'planning_agent' | 'profile_agent';
-  /** The chat turn's correlation id — carried onto any model call a tool makes (e.g. the plan.generate job regenerate_plan queues) so it groups with the turn that triggered it. See migration 0014. */
+  /** The chat turn's correlation id — carried onto any model call a tool makes (e.g. the goals.generate job add_goal queues) so it groups with the turn that triggered it. See migration 0014. */
   requestId?: string;
 }
 
@@ -93,12 +89,8 @@ export async function dispatchTool(name: string, rawArgs: unknown, ctx: ToolDisp
       return setFindingExcluded(parsed.data as ReturnType<(typeof ExcludeFindingArgs)['parse']>, true, ctx);
     case 'restore_finding':
       return setFindingExcluded(parsed.data as ReturnType<(typeof RestoreFindingArgs)['parse']>, false, ctx);
-    case 'edit_plan_activity':
-      return editPlanActivity(parsed.data as ReturnType<(typeof EditPlanActivityArgs)['parse']>, ctx);
     case 'request_report_reanalysis':
       return requestReportReanalysis(parsed.data as ReturnType<(typeof RequestReportReanalysisArgs)['parse']>, ctx);
-    case 'regenerate_plan':
-      return regeneratePlan(ctx);
     case 'add_goal':
       return addGoal(parsed.data as ReturnType<(typeof AddGoalArgs)['parse']>, ctx);
     case 'drop_goal':
@@ -112,67 +104,6 @@ export async function dispatchTool(name: string, rawArgs: unknown, ctx: ToolDisp
     case 'update_child_profile':
       return updateChildProfile(parsed.data as ReturnType<(typeof UpdateChildProfileArgs)['parse']>, ctx);
   }
-}
-
-/**
- * Queues the plan rather than building it inline. The plan call plus the
- * schedule call run minutes end to end (plan alone observed at 128–227s),
- * and inline they held the whole chat turn — input locked, nothing shown —
- * until both finished. The plan.generate worker runs the same sequence
- * (generate → schedule → approve directly, no review gate) and posts the
- * plan summary into this conversation when done, or a failure message; the
- * chat's realtime subscription shows either without a refresh. The audit row
- * is written by the worker once the plan exists, so it still carries the
- * planId — `audit` below is what it needs to attribute it to this turn.
- */
-async function regeneratePlan(ctx: ToolDispatchContext): Promise<ToolDispatchResult> {
-  // A child on goals has no old-style plan to regenerate — it's hidden
-  // everywhere (docs/specs/09-goals-and-cycles.md).
-  if (await childHasGoals(ctx.childId)) {
-    return {
-      ok: false,
-      summary: '',
-      error: { code: 'ON_GOALS', message: 'this child is on long-term goals — use add_goal or drop_goal to change the goals, or build_plan to plan the next few weeks for them' },
-    };
-  }
-
-  const targetFindings = await getTargetFindings(ctx.childId);
-  if (targetFindings.length === 0) {
-    return { ok: false, summary: '', error: { code: 'NOTHING_TO_PLAN', message: "there's nothing to plan from yet — no published findings" } };
-  }
-
-  const audit: PlanGenerateAudit = {
-    actorProfileId: ctx.actorProfileId,
-    action: `${ctx.agentName}.regenerate_plan`,
-    conversationId: ctx.conversationId,
-    messageId: ctx.messageId,
-  };
-
-  // Same singleton key as requestPlanRegeneration(), so a chat request and a
-  // button/email request for the same child collapse into one job.
-  const jobId = await enqueue(
-    'plan.generate',
-    { childId: ctx.childId, requestId: ctx.requestId, audit } satisfies PlanGenerateJobData,
-    { singletonKey: `plan:${ctx.childId}` },
-  );
-
-  if (!jobId) {
-    return {
-      ok: true,
-      summary: 'A new plan is already being built for this child. It will be posted in this chat when ready — do not describe any activities now.',
-    };
-  }
-
-  // A fresh attempt is under way, so the last failure is no longer the news;
-  // the job sets it again if this attempt fails too.
-  await serviceClient().from('children').update({ plan_error: null, plan_error_at: null }).eq('id', ctx.childId);
-
-  return {
-    ok: true,
-    summary:
-      'Started building a new two-week plan in the background. It usually takes a minute or two, and the plan will be posted in this chat automatically when ready. The plan does not exist yet — do not describe or list any activities; just tell the parent it is on its way.',
-    after: { jobId },
-  };
 }
 
 /**
@@ -302,34 +233,6 @@ async function setFindingExcluded(args: { findingId: string }, excluded: boolean
 
   await writeAudit(ctx, excluded ? 'exclude_finding' : 'restore_finding', 'finding', finding.id, before, after);
   return { ok: true, summary: excluded ? 'Dropped that finding from the active set.' : 'Restored that finding.', before, after };
-}
-
-async function editPlanActivity(
-  args: { activityId: string; title?: string; instructions?: string; declined?: boolean; completed?: boolean },
-  ctx: ToolDispatchContext,
-): Promise<ToolDispatchResult> {
-  const activity = await getPlanActivityForEdit(args.activityId);
-  if (!activity || activity.familyId !== ctx.familyId) {
-    return { ok: false, summary: '', error: { code: 'NOT_FOUND', message: "couldn't find that activity" } };
-  }
-
-  const before = { title: activity.title, instructions: activity.instructions, declined: activity.declined, completed: activity.completed };
-  await updatePlanActivity({
-    activityId: activity.id,
-    title: args.title,
-    instructions: args.instructions,
-    declined: args.declined,
-    completed: args.completed,
-  });
-  const after = {
-    title: args.title ?? activity.title,
-    instructions: args.instructions ?? activity.instructions,
-    declined: args.declined ?? activity.declined,
-    completed: args.completed ?? activity.completed,
-  };
-
-  await writeAudit(ctx, 'edit_plan_activity', 'plan', activity.id, before, after);
-  return { ok: true, summary: `Updated the activity "${after.title}".`, before, after };
 }
 
 async function requestReportReanalysis(args: { reportId: string }, ctx: ToolDispatchContext): Promise<ToolDispatchResult> {

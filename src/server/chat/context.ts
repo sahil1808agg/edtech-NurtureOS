@@ -1,5 +1,5 @@
 import { serviceClient } from '../../lib/db/clients.js';
-import { getChild, getCurrentPlan, getFamilyConstraints, ageMonthsFromDob } from '../db/plans.js';
+import { getChild, getFamilyConstraints, ageMonthsFromDob } from '../db/plans.js';
 import { getScheduleForDay, todayISODate, type TodaySchedule } from '../db/schedule.js';
 import { getGoals, getActiveCycles, type Goal, type GoalCycle } from '../db/goals.js';
 import { getFindingsForChat, getLatestReportForChat, getChatFindingsDate } from '../db/findings.js';
@@ -20,9 +20,8 @@ import { BOARD_LABEL, isBoard } from '../../lib/boards.js';
  */
 export async function loadChildContext(childId: string, opts: { channel: MessageChannel }): Promise<ChildContext> {
   const child = await getChild(childId);
-  const [findings, plan, constraints, report, today, profile, findingsDate] = await Promise.all([
+  const [findings, constraints, report, today, profile, findingsDate] = await Promise.all([
     getFindingsForChat(childId),
-    getCurrentPlan(childId),
     getFamilyConstraints(child.familyId),
     getLatestReportForChat(childId),
     getScheduleForDay(childId),
@@ -50,44 +49,20 @@ export async function loadChildContext(childId: string, opts: { channel: Message
   const findingsWithDate =
     findings.length && findingsDate ? `From the report analysed on ${longDate(findingsDate.slice(0, 10))}:\n${activeFindingsSummary}` : activeFindingsSummary;
 
-  // A child on goals (docs/specs/09-goals-and-cycles.md) has their goals'
-  // cycles as the plan — the old plan is hidden everywhere else, so chat
-  // must not describe it either.
-  if (today?.source === 'goals') {
-    return {
-      ...base,
-      activeFindingsSummary: findingsWithDate,
-      currentPlanSummary: (await buildGoalsPlanSummary(childId)) + todaySummaryFor(today, true),
-    };
-  }
-
-  const currentPlanSummary = plan
-    ? plan.activities
-        .map(a => {
-          const tags = `${a.declined ? ' (declined)' : ''}${a.completed ? ' (done)' : ''}`;
-          const meta = [
-            a.estimatedMinutes != null ? `~${a.estimatedMinutes} min` : null,
-            a.materials.length ? `materials: ${a.materials.join(', ')}` : 'no materials needed',
-          ].join('; ');
-          const steps = a.steps.map((s, i) => `    ${i + 1}. ${s}`).join('\n');
-          return `- [${a.id}] ${a.title}${tags}: ${a.instructions} (${meta})\n${steps}`;
-        })
-        .join('\n')
-    : '(no plan yet)';
-
+  // The plan is always the goals' cycles (docs/specs/14-remove-old-plans.md).
   return {
     ...base,
     activeFindingsSummary: findingsWithDate,
-    currentPlanSummary: currentPlanSummary + todaySummaryFor(today, plan !== null),
+    currentPlanSummary: (await buildGoalsPlanSummary(childId)) + todaySummaryFor(today),
   };
 }
 
 /**
- * The plan is the full set; "today" is only what the schedule puts on
- * today's date (db/schedule.ts). Spelled out so "what's for today?" is
- * answered from the schedule, not from the whole plan.
+ * "Today" is only what the schedule puts on today's date (db/schedule.ts).
+ * Spelled out so "what's for today?" is answered from the schedule, not
+ * from every activity in the plan.
  */
-function todaySummaryFor(today: TodaySchedule | null, hasPlan: boolean): string {
+function todaySummaryFor(today: TodaySchedule | null): string {
   const todayDate = todayISODate();
   if (today && today.activities.length > 0) {
     const range = today.endsOn ? `; plan runs ${today.startsOn} to ${today.endsOn}` : '';
@@ -97,8 +72,7 @@ function todaySummaryFor(today: TodaySchedule | null, hasPlan: boolean): string 
     });
     return `\n\nSCHEDULED FOR TODAY (${todayDate}${range}):\n${lines.join('\n')}`;
   }
-  if (!hasPlan) return '';
-  if (today?.source === 'goals' && today.endsOn == null) {
+  if (today?.endsOn == null) {
     return `\n\nSCHEDULED FOR TODAY (${todayDate}): nothing — no plan has been built from the goals yet.`;
   }
   const finished = today?.endsOn != null && today.endsOn < todayDate;

@@ -33,12 +33,6 @@ export function ReviewActions({
       return;
     }
 
-    // Approved, but the plan did not start. Say so rather than looking like it
-    // worked — the child page has a control to start one.
-    if (decision === 'publish' && body.planError) {
-      setError('Approved, but we could not start the plan. Try "Create a plan" on your child’s page.');
-    }
-
     // Stay put. Reviewing happens on the report page now, and publishing turns
     // that same page into what the parent will see — which is the most useful
     // thing to look at immediately after deciding.

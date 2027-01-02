@@ -16,11 +16,9 @@ const STAGE_TIER: Record<PromptKey, ModelTier> = {
   normalise: 'reasoning',
   analyse: 'reasoning',
   corroborate: 'small',
-  plan: 'reasoning',
   goals: 'reasoning',
   goal_suggestions: 'reasoning',
   cycle: 'reasoning',
-  schedule: 'reasoning',
   // None of the four chat stages ever call dispatch() below — they go through
   // chat-client.ts's callChatModel(), which has its own per-stage resolution
   // (LLM_<STAGE>_PROVIDER, falling back to LLM_CHAT_PROVIDER). These entries
@@ -66,15 +64,11 @@ function env(key: string): string | undefined {
   return process.env[key] || undefined;
 }
 
-// A stage that replaces another inherits its per-stage settings until it has
-// its own: goals and cycles took over plan's job (docs/specs/09-goals-and-cycles.md),
-// so they run on whatever LLM_PLAN_* picks unless LLM_GOALS_* / LLM_CYCLE_* is set.
-// Goal suggestions (docs/specs/10-goals-first.md) follow plan the same way.
-const STAGE_FALLBACK: Partial<Record<PromptKey, PromptKey>> = { goals: 'plan', cycle: 'plan', goal_suggestions: 'plan' };
-
+// A stage's own setting (LLM_<STAGE>_PROVIDER / LLM_MODEL_<STAGE> / LLM_THINKING_<STAGE>).
+// Goals, cycle and goal suggestions used to borrow plan's until they had their
+// own; plan is gone (docs/specs/14-remove-old-plans.md), so there's no borrowing.
 function stageEnv(stage: PromptKey, key: (s: string) => string): string | undefined {
-  const fallback = STAGE_FALLBACK[stage];
-  return env(key(stage.toUpperCase())) ?? (fallback ? env(key(fallback.toUpperCase())) : undefined);
+  return env(key(stage.toUpperCase()));
 }
 
 /**

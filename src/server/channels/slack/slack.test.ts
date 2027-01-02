@@ -113,7 +113,7 @@ describe('todayCard', () => {
       firstName: 'Meera',
       activities: [
         { id: 'a1', title: 'Number hunt', instructions: 'Find numbers around the house.', estimatedMinutes: 15, source: 'goal', dayStatus: 'todo' },
-        { id: 'a2', title: 'Story time', instructions: 'Read together.', estimatedMinutes: null, source: 'plan', dayStatus: 'done' },
+        { id: 'a2', title: 'Story time', instructions: 'Read together.', estimatedMinutes: null, source: 'goal', dayStatus: 'done' },
       ],
     });
     expect(card.text).toBe('1 activity for Meera today.');
