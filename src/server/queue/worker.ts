@@ -9,7 +9,6 @@ import { createGoalsGenerateQueue, registerGoalsGenerateWorker } from './jobs/go
 import { createCyclesStartQueue, registerCyclesStartWorker } from './jobs/cycles-start.js';
 import { createCyclesEndQueue, registerCyclesEndWorker, QUEUE as CYCLES_END_QUEUE } from './jobs/cycles-end.js';
 import { createGoalSuggestionsGenerateQueue, registerGoalSuggestionsGenerateWorker } from './jobs/goal-suggestions-generate.js';
-import { createCheckinProcessQueue, registerCheckinProcessWorker } from './jobs/checkin-process.js';
 import { createDailyDigestQueue, registerDailyDigestWorker, QUEUE as DAILY_DIGEST_QUEUE } from './jobs/daily-digest.js';
 import { createSlackDailyPushQueue, registerSlackDailyPushWorker, QUEUE as SLACK_DAILY_PUSH_QUEUE } from './jobs/slack-daily-push.js';
 
@@ -46,9 +45,6 @@ async function main() {
   await registerCyclesEndWorker(boss);
   await boss.schedule(CYCLES_END_QUEUE, process.env.CYCLES_END_CRON || '0 7 * * *', {}, { tz: 'Asia/Kolkata' });
 
-  await createCheckinProcessQueue(boss);
-  await registerCheckinProcessWorker(boss);
-
   await createDailyDigestQueue(boss);
   await registerDailyDigestWorker(boss);
   // This worker's boss instance is the one maintenance-capable instance in
@@ -63,7 +59,7 @@ async function main() {
   await registerSlackDailyPushWorker(boss);
   await boss.schedule(SLACK_DAILY_PUSH_QUEUE, process.env.SLACK_DAILY_PUSH_CRON || '30 7 * * *', {}, { tz: 'Asia/Kolkata' });
 
-  console.log('Worker running. Registered queues: report.extract, report.normalise, report.analyse, plan.generate, plan.schedule, goals.generate, goal-suggestions.generate, cycles.start, cycles.end, checkin.process, plan.daily-digest, slack.daily-push');
+  console.log('Worker running. Registered queues: report.extract, report.normalise, report.analyse, plan.generate, plan.schedule, goals.generate, goal-suggestions.generate, cycles.start, cycles.end, plan.daily-digest, slack.daily-push');
 }
 
 main().catch((err) => {

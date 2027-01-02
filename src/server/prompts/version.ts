@@ -17,7 +17,6 @@ export const PROMPT_VERSIONS = {
   // One short-term cycle per goal (same spec, flow 2).
   cycle:       process.env.PROMPT_VERSION_CYCLE       ?? '5',
   schedule:    process.env.PROMPT_VERSION_SCHEDULE    ?? '1',
-  checkin:     process.env.PROMPT_VERSION_CHECKIN     ?? '2',
   // chatroute/chat are retired — replaced by the orchestrator + 3 agents
   // below. See docs/specs/08-orchestrator-chat.md.
   chat_orchestrator:   process.env.PROMPT_VERSION_CHAT_ORCHESTRATOR   ?? '11',

@@ -16,7 +16,7 @@ export async function createDailyDigestQueue(boss: PgBoss): Promise<void> {
 
 /**
  * The first fan-out job in this codebase — every other job
- * (report-extract/normalise/analyse, plan-generate, checkin-process) is
+ * (report-extract/normalise/analyse, plan-generate) is
  * triggered reactively for one entity. This one iterates every child with a
  * ready plan once a day, which is a different shape: no pagination (current
  * scale doesn't need it — this is the first job of its kind at all), and

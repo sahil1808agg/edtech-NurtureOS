@@ -21,7 +21,7 @@ Models are as set in `.env.local`. `goals`, `cycle` and `goal_suggestions` have 
 | 11 | `normalise` | meta/muse-ember | ⏳ Pending | v1 | |
 | 12 | `corroborate` | meta/muse-ember | ⏳ Pending | v1 | |
 | 13 | `schedule` | deepseek/deepseek-v4.1-flash-1017, thinking low | ⏳ Pending | v1 | |
-| 14 | `checkin` | gpt-4o-mini | ⏳ Pending | v2 | |
+| 14 | `checkin` | — | 🗑 Retired 2027-01-02 — never ran (nothing queued it, 0 check-in rows), built on old plans, and its 4 rules needed no model; the cycle-end checkpoint covers it for goals | — | not committed |
 | 15 | `plan` | deepseek/deepseek-v4.1-flash-1017, thinking high | ⏸ Skip unless children are still on old-style plans | v7 | |
 | — | `nurtureos-facts` (shared block) | used by orchestrator + generic agent | ✅ Covered through #1 and #2 | — | — |
 

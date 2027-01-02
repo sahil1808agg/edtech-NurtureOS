@@ -77,7 +77,7 @@ interface Filters {
 // imported so the filter list doesn't depend on what happens to be in the
 // current window (a stage with zero calls should still be selectable).
 const STAGES = [
-  'extract', 'normalise', 'analyse', 'corroborate', 'plan', 'schedule', 'checkin',
+  'extract', 'normalise', 'analyse', 'corroborate', 'plan', 'schedule',
   'chat_orchestrator', 'chat_report_agent', 'chat_planning_agent', 'chat_profile_agent', 'chat_generic_agent',
 ] as const;
 

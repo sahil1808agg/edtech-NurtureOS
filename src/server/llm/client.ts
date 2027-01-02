@@ -21,7 +21,6 @@ const STAGE_TIER: Record<PromptKey, ModelTier> = {
   goal_suggestions: 'reasoning',
   cycle: 'reasoning',
   schedule: 'reasoning',
-  checkin: 'small',
   // None of the four chat stages ever call dispatch() below — they go through
   // chat-client.ts's callChatModel(), which has its own per-stage resolution
   // (LLM_<STAGE>_PROVIDER, falling back to LLM_CHAT_PROVIDER). These entries
