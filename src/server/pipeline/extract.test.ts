@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { runExtract, type ExtractOutput } from "./extract.js";
+import { runExtract, oneBasedPages, type ExtractOutput } from "./extract.js";
 import { callModel } from "../llm/client.js";
 import type { CallMeta, StageResult } from "./types.js";
 
@@ -110,5 +110,24 @@ describe("runExtract", () => {
     if (result.ok) {
       expect(result.value.cells[0].values[0].rawValue).toBeNull();
     }
+  });
+});
+
+describe("oneBasedPages", () => {
+  const out = (pages: number[], narrativePage: number) => ({
+    cells: pages.map(page => ({ sourceRef: { page } })),
+    narratives: [{ sourceRef: { page: narrativePage } }],
+  });
+
+  it("leaves pages that already count from 1 alone", () => {
+    expect(oneBasedPages(out([1, 2], 3))).toEqual(out([1, 2], 3));
+  });
+
+  it("moves every page up by one when any page is 0", () => {
+    expect(oneBasedPages(out([0, 1], 2))).toEqual(out([1, 2], 3));
+  });
+
+  it("looks at narratives too", () => {
+    expect(oneBasedPages(out([1, 1], 0))).toEqual(out([2, 2], 1));
   });
 });

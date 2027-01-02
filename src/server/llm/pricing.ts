@@ -48,6 +48,7 @@ const PRICING: Record<string, Record<string, TokenPricing>> = {
     'amazon/nova-micro-v1': { input: 0.035, output: 0.14 },
     'mistralai/ministral-3b-2512': { input: 0.1, output: 0.1 },
     'meta/muse-ember': { input: 0.1, output: 0.5 },
+    'meta/muse-ember-1.1': { input: 0.07, output: 0.35 },
     'qwen/qwen4-35b-a3b': { input: 0.02, output: 0.15 },
     'google/gemma-4-26b-a4b-it': { input: 0.033, output: 0.121 },
     'deepseek/deepseek-v4.1-flash-1017': { input: 0.02, output: 0.2 },
