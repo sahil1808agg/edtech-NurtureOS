@@ -41,34 +41,6 @@ export async function getChildProfile(childId: string): Promise<ChildProfile> {
   };
 }
 
-export interface FamilyChildSummary {
-  id: string;
-  firstName: string;
-  grade: string;
-  board: string | null;
-}
-
-/**
- * The whole family's roster, not just the current conversation's child —
- * grounds the profile agent for "who are my children" / "what are Arjun's
- * details" questions, which otherwise have no real data source: the
- * orchestrator's own ChildContext only ever covers the ONE child the
- * conversation is scoped to. Without this, a "list my children" question
- * gets answered from the model's own memory of the conversation instead of
- * the database — which is exactly how a child that was asked about but
- * never actually added (consent never confirmed) ended up listed as real.
- */
-export async function listFamilyChildren(familyId: string): Promise<FamilyChildSummary[]> {
-  const { data, error } = await serviceClient()
-    .from('children')
-    .select('id, first_name, grade, board')
-    .eq('family_id', familyId)
-    .order('first_name');
-  if (error) throw new Error(`could not list children for family ${familyId}: ${error.message}`);
-
-  return (data ?? []).map(c => ({ id: c.id, firstName: c.first_name, grade: c.grade, board: c.board ?? null }));
-}
-
 export interface ChildProfilePatch {
   firstName?: string;
   dob?: string;

@@ -5,7 +5,7 @@ import { buildReportAgentSystemPrompt } from '../prompts/chat-report-agent.js';
 import { buildPlanningAgentSystemPrompt } from '../prompts/chat-planning-agent.js';
 import { buildProfileAgentSystemPrompt } from '../prompts/chat-profile-agent.js';
 import { buildGenericAgentSystemPrompt } from '../prompts/chat-generic-agent.js';
-import { getChildProfile, listFamilyChildren } from '../db/children.js';
+import { getChildProfile } from '../db/children.js';
 import {
   REPORT_AGENT_TOOL_DEFINITIONS_FOR_MODEL,
   PLANNING_AGENT_TOOL_DEFINITIONS_FOR_MODEL,
@@ -130,11 +130,8 @@ async function runPlanningAgent(question: string, ctx: AgentDispatchContext): Pr
 }
 
 async function runProfileAgent(question: string, ctx: AgentDispatchContext): Promise<AgentDispatchResult> {
-  const [profile, familyChildren] = await Promise.all([
-    getChildProfile(ctx.childId),
-    listFamilyChildren(ctx.familyId),
-  ]);
-  const system = buildProfileAgentSystemPrompt(ctx.childContext.childName, profile, familyChildren);
+  const profile = await getChildProfile(ctx.childId);
+  const system = buildProfileAgentSystemPrompt(ctx.childContext.childName, ctx.childContext.aboutChild, profile);
   const { text, toolCalls } = await runAgentToolLoop(
     'chat_profile_agent',
     system,

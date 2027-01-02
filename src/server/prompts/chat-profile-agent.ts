@@ -1,5 +1,5 @@
 import { renderPromptTemplate } from './load-template.js';
-import type { ChildProfile, FamilyChildSummary } from '../db/children.js';
+import type { ChildProfile } from '../db/children.js';
 
 /**
  * The profile agent — lets a parent update the child's name, date of birth,
@@ -9,12 +9,10 @@ import type { ChildProfile, FamilyChildSummary } from '../db/children.js';
  * carries findings/plan) so it can state current values and confirm exactly
  * what changed.
  *
- * Also grounded on the FULL family roster (every child, not just this
- * conversation's), loaded fresh each turn — without this, "who are my
- * children" / "is Arjun on file" has no real data source, and the model
- * falls back on its own memory of the conversation, which can include a
- * child that was discussed but never actually added. See
- * db/children.ts:listFamilyChildren.
+ * Knows only this conversation's child: questions about the family's other
+ * children are answered by the orchestrator from the product facts (switch
+ * child / home page), never from a roster. Also gets aboutChild (today's
+ * date and the child's age) so it can work out a date of birth.
  *
  * Wording lives in templates/chat-profile-agent.md, not here — open that
  * file to review or edit what's actually sent to the model. See
@@ -32,19 +30,15 @@ function formatCurrentProfile(profile: ChildProfile): string {
   return lines.join('\n');
 }
 
-function formatFamilyChildren(children: FamilyChildSummary[]): string {
-  if (children.length === 0) return '(none on file)';
-  return children.map(c => `- ${c.firstName} — ${c.grade}${c.board ? `, ${c.board}` : ''}`).join('\n');
-}
-
 export function buildProfileAgentSystemPrompt(
   childName: string,
+  /** Today's date and the child's age, grade and board, in one sentence (ChildContext.aboutChild). */
+  aboutChild: string,
   profile: ChildProfile,
-  familyChildren: FamilyChildSummary[],
 ): string {
   return renderPromptTemplate('chat-profile-agent', {
     childName,
     currentProfile: formatCurrentProfile(profile),
-    familyChildren: formatFamilyChildren(familyChildren),
+    aboutChild,
   });
 }

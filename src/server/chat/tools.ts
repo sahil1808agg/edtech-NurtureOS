@@ -144,7 +144,7 @@ const AGENT_DESCRIPTIONS: Record<AgentName, string> = {
   planning_agent:
     "Hand off to the planning agent for anything about the child's home-activity plan, or for nearby activities/classes/resources.",
   profile_agent:
-    "Hand off to the profile agent to change this child's name, date of birth, grade/class, curriculum board, or home location, or to ask who the family's children are / another child's details. It cannot add a child or edit any child other than this conversation's.",
+    "Hand off to the profile agent to check or change this child's own name, date of birth, grade/class, curriculum board, or home location. It knows only this conversation's child — not the family's other children — and cannot add a child.",
   generic_agent: "Hand off to the generic agent for ordinary parenting/education advice not tied to this child's specific data.",
 };
 

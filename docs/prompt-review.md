@@ -8,14 +8,14 @@ Models are as set in `.env.local`. `goals`, `cycle` and `goal_suggestions` have 
 
 | # | Prompt | Model | Status | Version | Commit |
 |---|---|---|---|---|---|
-| 1 | `chat_generic_agent` | mistralai/ministral-3b-2512 | ✅ Done (2026-12-31); v4 = product facts updated for spec 13 | v4 | `d7cb4c4` |
-| 2 | `chat_orchestrator` | google/gemma-4-26b-a4b-it | ✅ Done (reviewed by Sahil); v11 = product facts updated for spec 13 | v11 | — |
+| 1 | `chat_generic_agent` | mistralai/ministral-3b-2512 | ✅ Done (2026-12-31); v4 = product facts updated for spec 13 ; v5 = product facts (one child per chat) | v5 | `d7cb4c4` |
+| 2 | `chat_orchestrator` | google/gemma-4-26b-a4b-it | ✅ Done (reviewed by Sahil); v11 = product facts updated for spec 13 ; v12 = other children answered from product facts, not the profile agent | v12 | — |
 | 3 | `goal_suggestions` | deepseek/deepseek-v4.1-flash-1214, thinking low | ✅ Done (2027-01-01), eval 5/5 | v2 | `1d6e2e6` |
 | 4 | `goals` | deepseek/deepseek-v4.1-flash-1214, thinking high (own settings since 2027-01-01) | ✅ Done (2027-01-01) — chosen goals only (spec 13, `29f2db4`); v10 matches plans to goals by number; v11 home/outside mix per goal (spec 13 §7), eval 7/7 | v11 | `7c21f88` |
 | 5 | `cycle` | deepseek/deepseek-v4.1-flash-1214, thinking high (own settings since 2027-01-01) | 🔍 In review (2027-01-01) — v5: outside activities any frequency/day, own hard rules, child's name not he/she, parent's words as data. Model compared (1017 / 1214 / Muse Ember 1.1): 1214 best after a poor cycle, cheapest. Open: bank growth, eval (cycle-end job built) | v5 | `7c21f88` |
 | 6 | `analyse` | meta/muse-ember | ⏳ Pending | v3 | |
 | 7 | `chat_planning_agent` | deepseek/deepseek-v4.1-flash-1017, thinking high | ⏳ Pending — v14 (spec 14): old-plan instructions and the regenerate_plan / edit_plan_activity tools removed; eval:planning-tools 12/12 | v14 | |
-| 8 | `chat_profile_agent` | google/gemma-4-26b-a4b-it (chat-wide setting) | ⏳ Pending | v5 | |
+| 8 | `chat_profile_agent` | qwen/qwen4-35b-a3b (own settings since 2027-01-02) | ✅ Done (2027-01-02) — family roster removed (other children handled by the orchestrator from product facts), today's date + age added, full-date rule for DOB, board mapping (ICSE→CISCE, Cambridge→CAIE…), grade kept as the school names it, says what a change affects; smoke-tested 7/7 + orchestrator 3/3. Model compared on 11 cases ×2: Gemma 20/22, Qwen4 35B 21/22 (misses were asking on "moved up a grade"), Nova Micro 17/22 (invented birth dates, ICSE→IB) — moved to Qwen. No eval yet — not committed | v6 | |
 | 9 | `chat_report_agent` | meta/muse-ember | ⏳ Pending | v2 | |
 | 10 | `extract` | meta/muse-ember | ⏳ Pending | v3 | |
 | 11 | `normalise` | meta/muse-ember | ⏳ Pending | v1 | |
@@ -34,7 +34,7 @@ From reviews already done:
 - **goal suggestions** — swap the "Swim confidently in deep water" sample for an arts one; the age-4 Mumbai case suggested swimming unprompted.
 - **goal suggestions** — a few suggestions were shorter than 6 months (e.g. "Ride a bicycle safely with confidence"). Needs an eval check for the timeframe.
 - ~~**goal suggestions** — `goals.ts` still allows a `3_months` horizon~~ — dropped in goals v8 + migration 0028.
-- **deployment** — add `LLM_GOAL_SUGGESTIONS_PROVIDER`, `LLM_MODEL_GOAL_SUGGESTIONS`, `LLM_THINKING_GOAL_SUGGESTIONS` and `LLM_GOALS_PROVIDER`, `LLM_MODEL_GOALS`, `LLM_THINKING_GOALS` and `LLM_CYCLE_PROVIDER`, `LLM_MODEL_CYCLE`, `LLM_THINKING_CYCLE` on the deployment platform.
+- **deployment** — add `LLM_GOAL_SUGGESTIONS_PROVIDER`, `LLM_MODEL_GOAL_SUGGESTIONS`, `LLM_THINKING_GOAL_SUGGESTIONS` and `LLM_GOALS_PROVIDER`, `LLM_MODEL_GOALS`, `LLM_THINKING_GOALS` and `LLM_CYCLE_PROVIDER`, `LLM_MODEL_CYCLE`, `LLM_THINKING_CYCLE`, and `LLM_CHAT_PROFILE_AGENT_PROVIDER`, `LLM_MODEL_CHAT_PROFILE_AGENT` on the deployment platform.
 - **models** — goals moved to deepseek-v4.1-flash-1214 on 2027-01-01 (eval 6/6; vs 1017: similar depth, ~⅓ faster, cheaper). 1214 cached input ($0.0006/M) isn't tracked in pricing.ts, so dashboard costs read high.
 - **pricing** — `deepseek/deepseek-v4.1-flash-1017` in `src/server/llm/pricing.ts` says $0.02 / $0.20 per 1M; OpenRouter listed $0.04 / $0.30 on 2027-01-01. Confirm and update.
 - **goals** — apply `supabase/migrations/0028_drop_3_month_horizon.sql` in Supabase before deploying goals v8.
@@ -47,3 +47,5 @@ From reviews already done:
 - **outside activities** — no weekly limit on outside sessions across goals (spec 13 §7); add one back if children end up with too many.
 - **cleanup** — spec 14 left the empty `plans`, `plan_activities`, `checkins` tables, the old-plan columns of `plan_activity_days` and `children.plan_error`; drop them in a migration once spec 14 has shipped.
 - **versions** — `.env.local` pins `PROMPT_VERSION_*` for extract/normalise/analyse/corroborate and the four chat prompts to old numbers (e.g. the orchestrator at 1, code says 11), so the logs and observability show the wrong prompt versions. Remove those lines unless a pin is intended.
+- **profile agent** — turn the smoke test into an eval (`eval:profile`): DOB from a full date, partial date → asks, ICSE → CISCE, grade kept as given, location, "add my son" → no tool, "list my children" → orchestrator answers without an agent.
+- **models** — Gemma 4 26B is still the orchestrator's model and the chat-wide default (`LLM_MODEL_CHAT`). Compare alternatives (e.g. Qwen4 35B) on the routing eval before dropping it.
